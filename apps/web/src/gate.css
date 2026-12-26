@@ -48,6 +48,11 @@ main.network-watch{display:block;max-width:1160px;margin:auto;padding:26px 4vw 5
 .gate-overlay svg{filter:drop-shadow(0 1px 2px #1118);pointer-events:none}
 .gate-switch,.gate-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .gate-switch{position:absolute;left:0;top:-54px;flex-wrap:nowrap}
+.feed-crop{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.feed.gate-feed{margin-top:64px;overflow:visible}
+.gate-feed .gate-switch{top:-54px;left:14px}
+.gate-feed .gate-switch button{font-size:.86rem}
+.gate-feed .gate-point{z-index:1}
 .gate-switch button,.gate-tools button{font-size:.87rem;white-space:nowrap}
 .gate-overlay button.gate-point{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;min-height:44px;border:0;padding:0;touch-action:none;cursor:grab;background:transparent;display:grid;place-items:center}
 .gate-point:before{content:"";width:17px;height:17px;border-radius:50%;border:3px solid white;background:#7562d0;box-shadow:0 1px 5px #141224}

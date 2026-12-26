@@ -19,3 +19,7 @@ Checkpoint “Run a headless RTSP watch through the local Windows worker”. Bas
 Shared web controls now build and typecheck. scripts/rtsp-check.ts --browser running. Next inspect .relay-cache/rtsp27/{setup,mobile,desktop,armed}.png, then reuse GateEditor with PeoplePanel and the Windows background worker for webcam and capture tiles.
 
 Checkpoint “Share a responsive camera setup and gate editor across web clients”. Headless RTSP worker cf7e5a6. In-progress PeoplePanel.tsx adds gate callbacks for the next slice. Next • Wire PeoplePanel callbacks to Watch.tsx and scripts/windows/background.ts. Test with npm.cmd run test:watch and test:tray after rebuild, repeat RTSP browser test and verify Windows candidate.
+
+Foreground and tray entrance integration builds, lints and typechecks. Next scripts/gate-check.ts replays labelled person boxes over generated video, checks both camera owners and UI. Run npm.cmd run test:gate, npm.cmd run build:windows -- --candidate and npm.cmd run test:windows -- --candidate in isolated check mode.
+
+Checkpoint “Apply the shared entry gate to foreground and tray camera watches”. Prior web and RTSP controls d12d1bf, cf7e5a6. Reproducible guide evidence/entry/hub-camera.md. Next • Collect npm.cmd run build:windows -- --candidate and npm.cmd run test:windows -- --candidate from .relay-cache/candidate27-*.log. Verify candidate digest, private startup and original release preservation. Reconcile all memory files.

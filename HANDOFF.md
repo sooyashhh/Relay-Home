@@ -4,11 +4,11 @@
 
 C:\Users\Suyashhh\Documents\ChatGPT\CPR. Started on 8f76e06, preserve public 1.14 and untracked deliverables/android APKs. Local Git checkpoints only. See AGENTS.md, Relay-Home-Codex.md and root memory files. The earlier test hold is lifted. Physical pairing is deferred. Single developer. Shared mobile-first web/PWA, headless Windows AI hub and native Android. Historical instructions below are superseded where they conflict.
 
-Checkpoint “Share a responsive camera setup and gate editor across web clients”. Headless RTSP worker cf7e5a6. In-progress PeoplePanel.tsx adds gate callbacks for the next slice.
+Checkpoint “Apply the shared entry gate to foreground and tray camera watches”. Prior web and RTSP controls d12d1bf, cf7e5a6. Reproducible guide evidence/entry/hub-camera.md.
 
-npm.cmd run build and npm.cmd run test:rtsp -- --browser passed. Checked 390×844 and 1366×768 screenshots, keyboard and pointer changes, armed without tabs for 7.2 s, reopen, one explained synthetic entry persisted despite duplicate pulse and PIN disarm. See .relay-cache/rtsp-ui2.log. Corrected inline channel help and redundant header controls. Recheck final mobile header selector.
+npm.cmd run build, typecheck, lint, test:gate, test:watch, test:tray and test:rtsp -- --browser passed. npm.cmd test passed 49/49. Inspected command layout and corrected stale Away guidance and overlapping controls on 390 px. Logs .relay-cache/verify27-*, candidate27-*, integrate-*. No real devices tested.
 
-Next • Wire PeoplePanel callbacks to Watch.tsx and scripts/windows/background.ts. Test with npm.cmd run test:watch and test:tray after rebuild, repeat RTSP browser test and verify Windows candidate.
+Next • Collect npm.cmd run build:windows -- --candidate and npm.cmd run test:windows -- --candidate from .relay-cache/candidate27-*.log. Verify candidate digest, private startup and original release preservation. Reconcile all memory files.
 
 ## Archived handover follows
 

@@ -1,5 +1,7 @@
 import {Icon} from './HomeTour';
 import {NetworkWatch,type CameraApi} from './NetworkWatch';
+import {GateEditor,GateTools} from './GateEditor';
+import {defaultGate,validGate,presenceOnly,type Crossing} from '@relay/core';
 import {PeoplePanel,TrayPrompt,analyse} from './PeoplePanel';
 import {ProtectionSettings,Safety,safety} from './Safety';
 import {Companion,InstalledInput,requestFeed,type Input} from './CameraInputs';
@@ -54,7 +56,8 @@ export function Watch({watch,online,send,linkPhone,cameraApi}:{
   const [pulseFailed,setPulseFailed]=useState(false);
   const [percent,setPercent]=useState(0), [sound,setSound]=useState(true);
   const [localAlarm,setLocalAlarm]=useState<WatchSignal|null>(null);
-  const queue=useRef<{signal:WatchSignal|'familySeen';percent:number;observedAt:number}[]>([]);
+  const queue=useRef<{signal:WatchSignal|'familySeen';percent:number;observedAt:number;crossing?:Crossing}[]>([]);
+  const [gate,setGate]=useState(defaultGate),[directed,direct]=useState(true);
   const [clock,setClock]=useState(Date.now);
   useEffect(()=>{
     if(!watch.allowUntil)return;
@@ -69,6 +72,7 @@ export function Watch({watch,online,send,linkPhone,cameraApi}:{
   const tray=armed&&watch.background;
   const failed=watch.feedLost||!online||(!remote&&!tray&&(lost||!preview));
   const showing=armed?watch.mode:mode;
+  const directional=armed?!!watch.directional:showing==='motion'&&vision!=='off'&&directed;
   const expected=watch.events.some(e=>e.id===id&&e.kind==='expected');
   async function admit(){
     if(!id||busy)return;
@@ -141,7 +145,7 @@ export function Watch({watch,online,send,linkPhone,cameraApi}:{
       if(!sensor.current)return;
       const result=sensor.current(frame,now);
       setPercent(result.percent);
-      if(result.signal){
+      if(result.signal&&!(directional&&presenceOnly(result.signal))){
         const signal=result.signal;
         if(!queue.current.some(e=>e.signal===signal))queue.current.push({signal,percent:result.percent,observedAt:Date.now()});
         // The server decides if this particular doorway passage was expected.
@@ -149,7 +153,7 @@ export function Watch({watch,online,send,linkPhone,cameraApi}:{
       }
     },200);
     return ()=>clearInterval(sample);
-  },[preview,input,tile]);
+  },[preview,input,tile,directional]);
   const latest=useRef({lost,percent,localAlarm,send});
   latest.current={lost,percent,localAlarm,send};
   useEffect(()=>{
@@ -165,7 +169,7 @@ export function Watch({watch,online,send,linkPhone,cameraApi}:{
         const event=queue.current[0];
         const result=await p.send({action:'pulse',id,percent:event?.percent??p.percent,
           signal:p.lost?'lost':event?.signal??null,observedAt:event?.observedAt,
-          fresh:!p.lost&&performance.now()-lastFrame.current<800});
+          fresh:!p.lost&&performance.now()-lastFrame.current<800,crossing:p.lost?undefined:event?.crossing});
         if(active&&event&&!p.lost&&event===queue.current[0]){
           queue.current.shift();
           if(safety&&video.current&&!photographed.has(event.signal)&&shouldCapture(pictures,event.signal)&&
@@ -205,7 +209,7 @@ export function Watch({watch,online,send,linkPhone,cameraApi}:{
         if(!base||lost||performance.now()-lastFrame.current>1200) throw Error('Wait for a current camera frame.');
         if(measureFrame(base,base,zone).obscured) throw Error('Select a well-lit area with visible detail.');
         if(continuous&&keep&&input.kind==='device'){
-          const ok=await continuous({mode,pin,zone,sound,vision,profile,pictures,tile,fallWatch:fallWatch&&vision!=='off'});
+          const ok=await continuous({mode,pin,zone,sound,vision,profile,pictures,tile,gate:directional?gate:undefined,fallWatch:fallWatch&&vision!=='off'});
           stop();setPin('');setLost(false);setKeep(false);
           if(!ok)throw Error('Could not open the same camera in the tray. Check for duplicate camera names or use the foreground preview.');
           return;
@@ -215,7 +219,7 @@ export function Watch({watch,online,send,linkPhone,cameraApi}:{
           await audio.current.resume();
         }
         queue.current=[];sensor.current=detector(base,zone,mode,profile);
-        await send({action:'arm',mode,pin});
+        await send({action:'arm',mode,pin,...(directional?{directional,input:input.kind}:{})});
       }
       setPin('');
     } catch (e) {
@@ -250,10 +254,12 @@ export function Watch({watch,online,send,linkPhone,cameraApi}:{
             </>}
           </>}
         </div>}
-        <div className="feed" style={preview?{overflow:'hidden'}:undefined}>
+        <div className={'feed'+(directional&&preview&&!armed?' gate-feed':'')}>
+          <div className="feed-crop">
           <video muted playsInline ref={video} hidden={!preview} aria-label="Private local camera preview"
             style={{width:tile.side*100+'%',height:tile.side*100+'%',left:-(tile.index%tile.side)*100+'%',top:-Math.floor(tile.index/tile.side)*100+'%'}}/>
-          {preview?<button className="move-region" disabled={armed||busy} aria-label="Move watched area"
+          </div>
+          {preview&&directional?<GateEditor gate={gate} change={setGate} locked={armed||busy}/>:preview?<button className="move-region" disabled={armed||busy} aria-label="Move watched area"
             onKeyDown={e=>{
               const i=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key);
               if(i<0)return;e.preventDefault();
@@ -302,15 +308,15 @@ export function Watch({watch,online,send,linkPhone,cameraApi}:{
           </button>
           <InstalledInput open={open} busy={busy||!online}/>
         </>}
-        {!setup&&<div className="guard-foot">{tray?<b>Windows · {status}</b>:remote?<b>{watch.feedLost?'Camera offline':'Android · '+status}</b>:armed?<b>Changed pixels · {percent}%</b>:<span>{preview?'Click a location or use arrow keys to move the box.':'Camera off'}</span>}
+        {!setup&&<div className="guard-foot">{tray?<b>Windows · {status}</b>:remote?<b>{watch.feedLost?'Camera offline':'Android · '+status}</b>:directional?<span>{armed?'Watching inward crossings':'Drag the handles or use the arrow keys.'}</span>:armed?<b>Changed pixels · {percent}%</b>:<span>{preview?'Click a location or use arrow keys to move the box.':'Camera off'}</span>}
           {preview&&<button onClick={()=>{stop();if(!armed){setPin('');setKeep(false);}}} disabled={busy}>Stop camera</button>}</div>}
         {tray&&id&&analyse&&<TrayPrompt id={id}/>}
         {preview&&input.kind==='window'&&<p className="privacy-line">CCTV window · Foreground only. Check that the live clock advances. A paused recording can look like an empty room.</p>}
         {preview&&<Companion disabled={busy} exclude={input.kind==='device'?input.id:undefined}/>}
         {preview&&analyse&&!remote&&!tray&&<PeoplePanel key={tile.side+'-'+tile.index} tile={tile} video={video} id={id} mode={vision} profile={profile} fallWatch={fallWatch} setMode={setVision} busy={busy}
-          publish={signal=>{
-            if(!sensor.current)return;
-            queue.current.push({signal,percent:0,observedAt:Date.now()});
+          gate={directional?gate:undefined} publish={(signal,crossing)=>{
+            if(!sensor.current||directional&&presenceOnly(signal))return;
+            queue.current.push({signal,percent:0,observedAt:Date.now(),crossing});
             if(signal!=='familySeen')setLocalAlarm(signal);
           }}/>}
         {setup&&<p className="privacy-line">No video or audio is recorded. Family profiles are optional and stay on each device.</p>}
@@ -320,8 +326,10 @@ export function Watch({watch,online,send,linkPhone,cameraApi}:{
         {armed?<h2>{modeNames[showing]} watch</h2>:<>
         <h2>What are you watching?</h2>
         <div className="guard-modes camera-modes">{(['door','window','item','motion'] as const).map(k=><button disabled={busy} key={k} aria-pressed={showing===k} onClick={()=>setMode(k)}>{modeNames[k]}</button>)}</div>
-        <p>{modeHelp[showing]}</p></>}
-        {!armed&&<ProtectionSettings profile={profile} choose={choose} pictures={pictures} capture={capture} people={vision!=='off'} busy={busy}/>}
+        {showing==='motion'&&vision!=='off'&&<label className="sound-toggle"><input type="checkbox" disabled={busy} checked={directed} onChange={e=>direct(e.target.checked)}/> Require an inward crossing</label>}
+        <p>{directional?'Mark the entry line and shaded zone. Point the arrow inward. Keep the whole person in view.':modeHelp[showing]}</p>
+        {directional&&<GateTools gate={gate} change={setGate} locked={busy}/>}</>}
+        {!armed&&<ProtectionSettings directional={directional} profile={profile} choose={choose} pictures={pictures} capture={capture} people={vision!=='off'} busy={busy}/>}
         {!armed&&vision!=='off'&&<>
           <label className="sound-toggle"><input type="checkbox" disabled={busy} checked={fallWatch} onChange={e=>checkFalls(e.target.checked)}/> Possible fall alerts · Experimental</label>
           {fallWatch&&<p>Use a fixed, full-body view of one person. Can miss falls or mistake lying down for a fall. No automatic calls.</p>}
@@ -333,12 +341,12 @@ export function Watch({watch,online,send,linkPhone,cameraApi}:{
         </div>}
         {armed && (failed||alarm)&&<div className="danger" role="alert">{failed?'Monitoring interrupted. Check the camera and connection.':watchLabels[alarm!]+'. Review the scene.'} Disarm and check the area before rearming.</div>}
         {!armed&&preview&&lost&&<p role="alert">No fresh camera frames. Check the camera before arming.</p>}
-        {preview&&!armed&&<label>Area size<input type="range" min="16" max="82" value={Math.round(zone.width*100)} onChange={e=>move(zone.x+zone.width/2,zone.y+zone.height/2,Number(e.target.value)/100)}/></label>}
+        {preview&&!armed&&!directional&&<label>Area size<input type="range" min="16" max="82" value={Math.round(zone.width*100)} onChange={e=>move(zone.x+zone.width/2,zone.y+zone.height/2,Number(e.target.value)/100)}/></label>}
         {!armed&&<label className="sound-toggle"><input type="checkbox" checked={sound} onChange={e=>setSound(e.target.checked)}/> Play local alarm</label>}
         {!armed&&preview&&continuous&&input.kind==='device'&&<label className="sound-toggle"><input type="checkbox" checked={keep} onChange={e=>setKeep(e.target.checked)}/> Keep watching in the Windows tray</label>}
         {(preview||armed)&&<form onSubmit={e=>{e.preventDefault();void toggle();}}>
           <label>{armed?'Enter watch PIN':'Set a six-digit disarm PIN'}<input autoComplete="off" inputMode="numeric" type="password" maxLength={6} value={pin} onChange={e=>setPin(e.target.value.replace(/\D/g,''))}/></label>
-          <button className="primary" disabled={busy||!online||pin.length!==6||(!armed&&lost)}>{armed?'Disarm watch':'Arm watch'}</button>
+          <button className="primary" disabled={busy||!online||pin.length!==6||(!armed&&(lost||directional&&!validGate(gate)))}>{armed?'Disarm watch':'Arm watch'}</button>
           {armed&&showing==='door'&&!remote&&!alarm&&!failed&&!watch.allowUntil&&!expected&&
             <button className="allow-visitor" type="button" disabled={busy||!online||pin.length!==6} onClick={admit}>Allow one visitor</button>}
         </form>}
@@ -350,7 +358,8 @@ export function Watch({watch,online,send,linkPhone,cameraApi}:{
     {(!setup||watch.events.length>0)&&<section className="guard-history"><h2>Recent watch events</h2>
       {!watch.events.length&&<p>Arming, alerts and interruptions will appear here.</p>}
       {watch.events.map(event=><div key={event.observation?.eventId??event.id+event.kind}><b>{watchLabels[event.kind]}</b>
-        <span>{event.source==='phone'?'Android · ':''}{modeNames[event.mode]}{event.percent?' · '+event.percent+'% changed':''}</span>
+        <span>{event.source==='phone'?'Android · ':''}{modeNames[event.mode]}{event.percent?' · '+event.percent+'% changed':''}
+          {event.observation?.direction==='inward'?' · Track '+event.observation.trackId+' crossed inward and stayed inside':''}</span>
         <time>{new Date(event.at).toLocaleString()}</time></div>)}
     </section>}
   </main>;

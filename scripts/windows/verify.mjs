@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createServer } from 'node:net';
 
-const app = resolve('deliverables/Relay Home 1.14.exe');
+const app = process.argv.includes('--candidate')?resolve('.relay-cache/one-click/Relay Home candidate.exe'):resolve('deliverables/Relay Home 1.14.exe');
 const dir = await mkdtemp(join(tmpdir(),'Relay Home check '));
 const exe = join(dir,'Relay Home.exe');
 const data = join(dir,'check data');

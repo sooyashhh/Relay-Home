@@ -5,8 +5,9 @@ The latest homeowner direction applies across all sessions in [the project brief
 ## Session 1 • Camera to incident
 - [x] Preserve 1.14, establish baseline, restore strict builds.
 - [x] Track inward crossings, suppress pass-by alarms, record independent camera faults and recovery.
-- [ ] Test authorized RTSP channels on the headless hub, with shared preview and gate editor. Keep existing UVC, viewer, tile and Android paths.
-- [ ] Run isolated fixture, phone-route and browser checks. Record actual device status.
+- [x] Test a loopback RTSP channel on the headless hub with shared preview and gate editor. Preserve the UVC, viewer, tile and Android paths.
+- [x] Run isolated fixture, phone-route and browser checks. Record actual device status in [the acceptance guide](evidence/entry/hub-camera.md).
+- [ ] Follow up with a physical DVR/NVR and Android receiver when authorized. Check firmware, codec, real crossings, handheld receipt, occlusion and extended monitoring. ONVIF depends on the available profile.
 
 ## Session 2 • Reliable response and access
 - [ ] Add paired homeowner access over authenticated HTTPS with revocation and least privilege. Keep configuration local. Check that closing or losing the phone leaves the hub watching.

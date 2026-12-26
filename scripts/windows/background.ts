@@ -5,12 +5,15 @@ import {fullFeed,tileName,tileSource} from '../../packages/core/src/recorder';
 import {captureChoices,profiles,shouldCapture} from '../../packages/core/src/protection';
 import type {incidentPhotos} from './photos';
 import {localVision,noVision} from './vision';
-import { detector, measureFrame, watchModes } from '../../packages/core/src/watch';
+import { detector, measureFrame, watchModes,presenceOnly } from '../../packages/core/src/watch';
+import {gateTracker,validGate,feet} from '../../packages/core/src/gate';
 import type { createService } from '../../apps/server/src/service';
 
 type Radio=Awaited<ReturnType<typeof createService>>['radio'];
 const unit=z.number().min(0).max(1);
+const point=z.strictObject({x:unit,y:unit});
 const config=z.strictObject({
+  gate:z.strictObject({a:point,b:point,area:z.array(point).length(4)}).refine(validGate).optional(),
   pin:z.string().regex(/^\d{6}$/),mode:z.enum(watchModes),
   zone:z.strictObject({x:unit,y:unit,width:unit,height:unit}),
   sound:z.boolean(),
@@ -42,7 +45,8 @@ export function background(radio:Radio,origin:string,channel:string,fixture?:str
       const data=config.safeParse(payload);
       if(!data.success||busy||frame!==page.mainFrame()||new URL(frame.url()).origin!==origin||
         !new URL(frame.url()).pathname.startsWith('/examiner')||radio.read().id)return false;
-      const {mode,pin,zone,sound,vision,profile,pictures,fallWatch,tile}=data.data;
+      const {mode,pin,zone,sound,vision,profile,pictures,fallWatch,tile,gate}=data.data;
+      if(gate&&(mode!=='motion'||vision==='off'))return false;
       if(zone.width<.15||zone.height<.15||zone.width+zone.x>1.001||zone.height+zone.y>1.001)return false;
       busy=true;
       try{
@@ -108,7 +112,8 @@ export function background(radio:Radio,origin:string,channel:string,fixture?:str
         const base=new Uint8Array(first);
         if(measureFrame(base,base,zone).obscured)throw Error('No detail in view');
         const check=detector(base,zone,mode,profile);
-        const state=await radio.desktop({action:'arm',mode,pin});
+        const track=gate?gateTracker(gate):undefined;
+        const state=await radio.desktop({action:'arm',mode,pin,directional:!!track});
         const id=state.id;
         running=(tile.side>1?tileName(tile)+' · ':'')+profile+' mode · Snapshots '+(pictures==='off'?'off':'enabled')+(fallWatch?' · Fall alerts on':'');
         let fresh=Date.now(),sent=0,pending=false;
@@ -119,16 +124,23 @@ export function background(radio:Radio,origin:string,channel:string,fixture?:str
         }
         let reading=false,lastScan=0;
         async function scan(now:number){
-          if(reading||vision==='off'||now-lastScan<950||!id)return;
+          if(reading||vision==='off'||now-lastScan<(track?180:950)||!id)return;
           lastScan=now;reading=true;
           try{
+            const size=track?await sample(v=>v instanceof HTMLVideoElement?[v.videoWidth,v.videoHeight]:[v.width,v.height]):undefined;
             const raw=await sample(cameraSample).catch(()=>undefined);
             const interactive=requested>0&&performance.now()-requested<1800;
             const result=raw?await engine.inspect({action:'sample',session:id,mode:vision,raw,interactive,profile,fallWatch}):noVision;
+            if(track&&size&&result.bodies&&Date.now()-now<1200&&capture===browser&&radio.read().id===id){
+              for(const crossing of track(feet(result.bodies,size[0],size[1]),now)){
+                await radio.desktop({action:'pulse',id,percent:0,signal:'intrusion',crossing,observedAt:now});
+                if(sound)console.log('TONE');
+              }
+            }
             if(capture===browser&&radio.read().id===id&&result.detail&&vision==='family')
               current={id,detail:result.detail,at:performance.now()};
             for(const signal of [result.degraded?'visionLost' as const:undefined,result.signal,...(result.extra??[])]){
-              if(!signal||heard.has(signal)||capture!==browser||radio.read().id!==id)continue;
+              if(!signal||track&&presenceOnly(signal)||heard.has(signal)||capture!==browser||radio.read().id!==id)continue;
               const updated=await radio.desktop({action:'pulse',id,percent:0,signal,observedAt:now});
               heard.add(signal);
               captureIncident(signal);
@@ -152,7 +164,7 @@ export function background(radio:Radio,origin:string,channel:string,fixture?:str
             const result=check(new Uint8Array(raw),now);
             if(now-sent<850&&(!result.signal||heard.has(result.signal)))return;
             sent=now;
-            const updated=await radio.desktop({action:'pulse',id,percent:result.percent,signal:result.signal,observedAt:now});
+            const updated=await radio.desktop({action:'pulse',id,percent:result.percent,signal:result.signal,observedAt:now,fresh:true});
             if(result.signal&&!heard.has(result.signal)){
               heard.add(result.signal);
               if(updated.events.some(e=>e.id===id&&e.kind===result.signal))captureIncident(result.signal);

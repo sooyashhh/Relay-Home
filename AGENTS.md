@@ -30,3 +30,5 @@ Save all project changes and HANDOFF.md in this folder. Leave one concrete next 
 For headless RTSP use .\scripts\rtsp-fixture.ps1 once, then npm.cmd run test:rtsp. Reserve loopback port 18558. Use npm.cmd run build:windows -- --candidate to keep 1.14 untouched. Compile Android locally with .\scripts\build-android.ps1.
 
 Run npm.cmd run build before npm.cmd run test:rtsp -- --browser. Inspect screenshots in .relay-cache/rtsp27. Never commit fixture data or unrelated installers.
+
+npm.cmd run test:gate checks synthetic tracks in the foreground and tray. npm.cmd run test:watch and npm.cmd run test:tray exercise the legacy paths. See evidence/entry/hub-camera.md for channel setup. Verify packaging with npm.cmd run test:windows -- --candidate.

@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {cameraSample,type VisionMode,type VisionReply,type VisionRequest} from '../../../packages/core/src/camera-sample';
-import {watchLabels} from '@relay/core';
+import {feet,gateTracker,watchLabels,type Crossing,type Gate} from '@relay/core';
 import type {Profile,PatternAlert} from '../../../packages/core/src/protection';
 import {tileSource,type Tile} from '../../../packages/core/src/recorder';
 
@@ -29,10 +29,11 @@ export function TrayPrompt({id}:{id:string}){
     <p>Disarm with your PIN before changing protection settings.</p></div>:null;
 }
 
-export function PeoplePanel({video,mode,setMode,id,publish,busy,profile,fallWatch,tile}:{
+export function PeoplePanel({video,mode,setMode,id,publish,busy,profile,fallWatch,tile,gate}:{
+  gate?:Gate;
   tile:Tile;
   video:React.RefObject<HTMLVideoElement|null>;mode:VisionMode;setMode:(mode:VisionMode)=>void;
-  id:string|null;publish:(signal:NonNullable<VisionReply['signal']>|PatternAlert)=>void;busy:boolean;profile:Profile;fallWatch:boolean;
+  id:string|null;publish:(signal:NonNullable<VisionReply['signal']>|PatternAlert|'intrusion',crossing?:Crossing)=>void;busy:boolean;profile:Profile;fallWatch:boolean;
 }){
   const [reading,read]=useState<VisionReply>({});
   const [names,list]=useState<string[]>([]),[name,edit]=useState(''),[error,warn]=useState('');
@@ -51,6 +52,7 @@ export function PeoplePanel({video,mode,setMode,id,publish,busy,profile,fallWatc
     const expire=()=>{if(!stale)read({detail:'Waiting for a fresh camera check…'});};
     document.addEventListener('visibilitychange',expire);
     const sent=new Set<string>();
+    const track=gate&&id?gateTracker(gate):undefined;
     if(!id&&mode==='family'){
       changing.current=true;
       void analyse({action:'list',session}).then(r=>{
@@ -64,9 +66,15 @@ export function PeoplePanel({video,mode,setMode,id,publish,busy,profile,fallWatc
       pending.current=true;
       let result:VisionReply;
       try{
-        const raw=cameraSample(tileSource(tile,v));
+        const at=performance.now(),source=tileSource(tile,v);
+        const w=source instanceof HTMLVideoElement?source.videoWidth:source.width;
+        const h=source instanceof HTMLVideoElement?source.videoHeight:source.height;
+        const raw=cameraSample(source);
         if(!raw)return;
         result=await analyse({action:'sample',session,mode,raw,profile,fallWatch});
+        if(track&&!stale&&result.bodies&&performance.now()-at<1200){
+          for(const crossing of track(feet(result.bodies,w,h),at))emit.current('intrusion',crossing);
+        }
       }catch{result={detail:watchLabels.visionLost,signal:'visionLost'};}
       finally{pending.current=false;}
       if(stale||!result.detail)return;
@@ -78,9 +86,9 @@ export function PeoplePanel({video,mode,setMode,id,publish,busy,profile,fallWatc
         if(id&&signal&&!sent.has(signal)){sent.add(signal);emit.current(signal);}
       }
     }
-    const timer=setInterval(()=>void tick(),1000);
+    const timer=setInterval(()=>void tick(),track?200:1000);
     return ()=>{stale=true;clearInterval(timer);clearTimeout(expiry);document.removeEventListener('visibilitychange',expire);};
-  },[session,mode,id,video,profile,fallWatch,tile]);
+  },[session,mode,id,video,profile,fallWatch,tile,gate]);
   async function update(action:'add'|'remove'|'clear',alias=''){
     if(!analyse||id||busy||changing.current)return;
     changing.current=true;save(true);warn('');
@@ -100,7 +108,7 @@ export function PeoplePanel({video,mode,setMode,id,publish,busy,profile,fallWatc
       onChange={e=>setMode(e.target.checked?'people':'off')}/>Detect people in the full view</label>}
     {mode!=='off'&&<>
       <strong role="status">{reading.detail??'Starting person detection…'}</strong>
-      {!id&&<><p>Anyone in view can trigger an alert, even outside the box.</p>
+      {!id&&<><p>{gate?'Only confirmed entries trigger the gate alarm. Other safety checks stay active.':'Anyone in view can trigger an alert, even outside the box.'}</p>
         <label><input type="checkbox" checked={mode==='family'} disabled={locked}
           onChange={e=>setMode(e.target.checked?'family':'people')}/>Match family faces on this laptop</label>
         <p>Enable only with permission. Profiles stay encrypted here. A match never disarms the watch.</p>

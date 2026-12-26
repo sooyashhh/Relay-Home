@@ -8,13 +8,14 @@ type Photo={image:string;kind:WatchSignal|'familySeen';profile:Profile;at:number
 type Reply={ringing?:boolean;delivery?:string;received?:number;items?:string[];photo?:Photo;photoStatus?:string;message?:string};
 export const safety=(window as Window & {relaySafety?:(request:object)=>Promise<Reply>}).relaySafety;
 
-export function ProtectionSettings({profile,choose,pictures,capture,busy,people}:{
+export function ProtectionSettings({profile,choose,pictures,capture,busy,people,directional}:{
+  directional?:boolean;
   profile:Profile;choose:(profile:Profile)=>void;pictures:CaptureChoice;capture:(choice:CaptureChoice)=>void;busy:boolean;people:boolean;
 }){
   return <div className="rh-protection">
-    <strong>Protection mode</strong>
+    {directional?<p>Entry alerts require an inward crossing in every mode. Passing by or lingering outside stays quiet.</p>:<><strong>Protection mode</strong>
     <div className="profile-options">{profiles.map(p=><button key={p} disabled={busy} aria-pressed={p===profile} onClick={()=>choose(p)}>{p}</button>)}</div>
-    <p>{people?protectionHelp(profile):'Turn on Detect people for visit and lingering alerts. Door and window activity checks still run.'}</p>
+    <p>{people?protectionHelp(profile):'Turn on Detect people for visit and lingering alerts. Door and window activity checks still run.'}</p></>}
     {safety&&<><label>Encrypted snapshots
       <select value={pictures} disabled={busy} onChange={e=>capture(e.target.value as CaptureChoice)}>
         {captureChoices.map(c=><option key={c} value={c}>{captureNames[c]}</option>)}
