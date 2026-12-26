@@ -1,6 +1,6 @@
 # Relay Home • Smart Home Security and Emergency Alert System
 
-The latest homeowner direction applies across all sessions in [the project brief](Relay-Home-Codex.md). One responsive Phantom-inspired web app will serve Android, iPhone and desktop. Windows hosts local AI, monitoring, persistence and delivery without requiring an open window. Keep Windows installation, background startup and native Android features. No separate Windows homeowner UI.
+The latest homeowner direction applies across all sessions in [the project brief](Relay-Home-Codex.md). One responsive Phantom-inspired web app serves Android, iPhone and desktop. Windows hosts local AI, monitoring, persistence and delivery without requiring an open window. Keep Windows installation, background startup and native Android features. No separate Windows homeowner UI.
 
 ## Session 1 • Camera to incident
 - [x] Preserve 1.14, establish baseline, restore strict builds.
@@ -20,13 +20,13 @@ The latest homeowner direction applies across all sessions in [the project brief
 
 ## Session 3 • Homeowner experience and evidence
 - [ ] Finish unified camera-first Home, activity, devices and settings, accessible SOS, secondary lab and 3D. Inspect 390×844 and 1366×768 and test actual Android Chrome and iPhone Safari installation and reconnect.
+- [x] Placement guidance, uncertain tracks, keyboard disclosure, Escape focus, narrow dialogs, event wrapping and changed watch during disarm.
 - [ ] Validate bounded evidence, reboot and extended monitoring. Keep prior builds intact.
 - [x] Compare motion, person and directional logic on 120 identical labelled synthetic cases. [Results and definitions](evidence/entry/synthetic-policy.md).
 - [ ] Use separate tuning and held-out data for physical validation. Include low confidence, missed approach and identity swaps.
-- [ ] Complete the diagrams, report, slides, paper, viva, five-minute rehearsal and release checklist. Keep previous academic exports intact.
+- [x] Add [architecture and control diagrams, five-minute script and viva prompts](evidence/entry/examiner.md). Verify a separate preview on fresh and restored starts.
+- [ ] Complete the academic report, slides, paper, rehearsal with hardware and release checklist. Keep previous academic exports intact.
 
 Session 1 packaging exit • The isolated Windows candidate passed fresh and restored starts, busy port handling, both browsers, camera-off automatic startup and clean shutdown. Keep the candidate separate until the release phase.
 
 Follow [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for hardware dependencies and [TEST_RESULTS.md](TEST_RESULTS.md) for the scope of every claim.
-
-- [x] Placement guidance, ambiguous tracks, keyboard disclosure, Escape focus return, narrow dialog, long event wrapping and changed watch during disarm.

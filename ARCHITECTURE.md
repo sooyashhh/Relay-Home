@@ -37,3 +37,5 @@ The same Windows runtime serves both builds of the web workspace. Its isolated -
 scripts/entry-evaluation.ts supplies labelled synthetic observations to independent replay watches. Only the directional policy calls gateTracker. All policies use createWatch, an in-memory event sink and a virtual clock. The harness is outside the distributed hub and PWA.
 
 Home captures the watch ID when the PIN sheet opens. It invalidates the dialog if the watch changes and submits the captured ID for server validation. An arm prompt closes when the camera becomes unavailable. The modal title supplies its accessible name.
+
+The [examiner guide](evidence/entry/examiner.md) diagrams the hub, browser and independent camera, power and laboratory transitions. The isolated preview uses the same runtime and data contracts as Session 2.

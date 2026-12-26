@@ -48,3 +48,5 @@ Run npm.cmd run build:windows -- --session2 then npm.cmd run test:windows -- --s
 Run npm.cmd run evaluate:entry to write fresh synthetic trial data under .relay-cache/entry-evaluation. Compare with the frozen CSV in evidence/entry. Never overwrite a prior experiment or use its evaluation set to tune thresholds.
 
 Use npm.cmd run build:windows -- --preview and npm.cmd run test:windows -- --preview for subsequent preview changes. Never replace a known good Session 2 candidate with unverified source.
+
+Follow [examiner walkthrough](evidence/entry/examiner.md) for fixture evidence and safe demonstration steps. Keep new academic outputs versioned separately from results-v1.json and all legacy exports.

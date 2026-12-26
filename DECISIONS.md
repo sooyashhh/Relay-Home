@@ -28,3 +28,5 @@ Keep the Session 2 one-click build under the ignored cache. Preserve the origina
 Freeze the synthetic comparison before altering thresholds. Treat late detections and person swaps as distinct limitations. Do not infer identity from a track ID or present script timing as camera-to-phone latency.
 
 Only the watch displayed when a disarm sheet opened may be disarmed. Close the sheet if the hub changes watches. Present limitations beside the relevant camera and incident controls.
+
+Use the verified local Preview executable for the new demonstration. Keep Start-Demo.cmd tied to the published 1.14 distribution. Keep fixture logs, replay results and pending field validation explicit in academic work.

@@ -1,6 +1,6 @@
 # Relay Home
 
-**Local development branch** · [Session 2 homeowner app and headless hub](evidence/entry/session-2.md). The new browser controls, sampled electrical lab and Windows candidate are separate from the published 1.14 release described below.
+**Local development preview** · On this development laptop, open `.relay-cache\one-click\Relay Home Preview.exe`. Follow the [homeowner setup](evidence/entry/session-2.md), [examiner walkthrough](evidence/entry/examiner.md) and [entry policy comparison](evidence/entry/synthetic-policy.md). The published 1.14 release below is separate.
 
 ## One-click Windows app
 

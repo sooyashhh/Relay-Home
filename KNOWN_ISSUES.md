@@ -10,3 +10,5 @@
 The [synthetic comparison](evidence/entry/synthetic-policy.md) exposed 10 identity-swap false positives and 19 misses, including missed approach, short outside dwell and reduced confidence. Do not lower thresholds based on this test set. Validate on separately labelled footage.
 
 The 320 px, 390 px and desktop checks are Chromium emulation. Verify native Safari safe-area insets and the on-screen PIN keyboard on physical phones later.
+
+The walkthrough uses recorded fixture evidence for the gate and interruption plus an interactive lab. A full physical rehearsal, further device settings work and current academic exports are pending. The earlier academic files cover different experiments.

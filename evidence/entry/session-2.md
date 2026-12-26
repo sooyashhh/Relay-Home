@@ -4,7 +4,7 @@
 
 ## Start on the Windows laptop
 
-1. Use the local Windows x64 candidate `.relay-cache\one-click\Relay Home Session 2.exe`. The public 1.14 build predates these features. Keep the original release and its data. If another version is already running, disarm first and choose **Exit Relay Home** in its tray menu.
+1. Open the current Windows x64 preview `.relay-cache\one-click\Relay Home Preview.exe`. The previous candidate is `.relay-cache\one-click\Relay Home Session 2.exe`. The public 1.14 build predates these features. Keep the original release and its data. If another version is already running, disarm first and choose **Exit Relay Home** in its tray menu.
 2. Open the candidate. The first run extracts the bundled runtime. Chrome or Edge must be installed. No development account is required. The optional network-camera path uses a separate FFmpeg installation on PATH.
 3. On the laptop select **Home app & browser access**. Open the home app in another tab. On the first screen select **Show browser code**. Enter that code in the home app within five minutes. One code connects one browser. Use a private trusted device.
 4. In the local console, use **Set up camera**. For an authorized private RTSP source choose **Network camera or recorder**. Follow the [camera setup guide](hub-camera.md). Keep the setup preview open until armed. The browser app can mark the line and zone and arm a prepared RTSP preview. No camera login goes to the phone.
@@ -60,10 +60,10 @@ npm.cmd run test:gate
 npm.cmd run test:tray
 npm.cmd run test:watch
 .\scripts\build-android.ps1
-npm.cmd run build:windows -- --session2
-npm.cmd run test:windows -- --session2
+npm.cmd run build:windows -- --preview
+npm.cmd run test:windows -- --preview
 ```
 
 The isolated browser fixtures do not access the household camera. The RTSP source is a public-domain still. Movement decisions come from explicitly labelled synthetic tracks. See [test results](../../TEST_RESULTS.md) for measured outcomes.
 
-To return to the previous build, disarm, revoke browser grants, exit the tray application and start the saved Session 1 candidate or original 1.14 executable. Do not remove the local data directory. The optional Session 2 web listener does not run in older builds. Keep a backup before switching versions. No release was published.
+To return to the previous build, disarm, revoke browser grants, exit the tray application and start the saved Session 2 or Session 1 candidate or original 1.14 executable. Do not remove the local data directory. The optional Session 2 web listener does not run in older builds. Keep a backup before switching versions. No release was published.

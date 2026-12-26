@@ -20,6 +20,6 @@ Physical pairing remains deferred. See [hardware checks](KNOWN_ISSUES.md).
 
 ## Session 3 started
 
-Measured 120 scripted scenes across three policies, froze [raw data and results](evidence/entry/synthetic-policy.md) and added two repeatability and scoring tests. Next work is homeowner camera setup guidance, focus and responsive state checks. No hardware trials or release.
-
-After cf8f1f7 the PWA explains camera positioning and uncertain tracks. The disarm prompt now pins the original watch. Keyboard and narrow layout checks pass. Verify the isolated preview next.
+- cf8f1f7 measured 120 scripted scenes across three policies, froze [raw data and results](evidence/entry/synthetic-policy.md) and added two repeatability and scoring tests.
+- 97b89cd added camera and incident guidance, a disarm guard, keyboard and narrow layout checks and separate preview packaging.
+- Verified preview restart, recovered state, browser-independent video and automatic tray startup. Added [examiner walkthrough and diagrams](evidence/entry/examiner.md). Continue from HANDOFF.md for release preparation and physical limitations.
