@@ -18,3 +18,5 @@ The latest homeowner direction applies across all sessions in [the project brief
 - [ ] Finish unified camera-first Home, activity, devices and settings, accessible SOS, secondary lab and 3D. Inspect 390×844 and 1366×768 and test actual Android Chrome and iPhone Safari installation and reconnect.
 - [ ] Validate hub startup, one-click install, bounded evidence, reboot and extended monitoring. Run labelled evaluation trials and handover checks in the brief. Keep prior builds intact.
 
+
+Progress • Headless RTSP transport, CPU detector, independent outage, authenticated control and native Android compilation passed. Shared browser controls and close-window verification next.

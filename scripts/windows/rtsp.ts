@@ -1,0 +1,176 @@
+import {spawn,type ChildProcess} from 'node:child_process';
+import {randomUUID} from 'node:crypto';
+import {z} from 'zod';
+import {localIP} from './wireless';
+import {feet,gateTracker,validGate,type Gate,type Foot,type Crossing} from '../../packages/core/src/gate';
+import type {createService} from '../../apps/server/src/service';
+import type {localVision} from './vision';
+
+type Radio=Awaited<ReturnType<typeof createService>>['radio'];
+const point=z.strictObject({x:z.number().min(0).max(1),y:z.number().min(0).max(1)});
+const gate=z.strictObject({a:point,b:point,area:z.array(point).length(4)}).refine(validGate);
+const command=z.discriminatedUnion('action',[
+  z.strictObject({action:z.literal('connect'),address:z.string().max(1024),channel:z.int().min(1).max(256)}),
+  z.strictObject({action:z.literal('arm'),gate,pin:z.string().regex(/^\d{6}$/),sound:z.boolean()}),
+  z.strictObject({action:z.literal('read'),after:z.int().nonnegative().optional()}),
+  z.strictObject({action:z.literal('stop')}),
+]);
+function deny(message:string):never{throw Object.assign(Error(message),{status:400});}
+export function channelAddress(address:string,channel:number,fixture=false){
+  const invalid='Use a private IPv4 RTSP channel address. Encode special characters in credentials.';
+  if(/[^!-~]|['\\#]/.test(address)||!address.startsWith('rtsp://'))deny(invalid);
+  let url:URL;
+  try{url=new URL(address.replaceAll('{channel}',String(channel)));}catch{deny(invalid);}
+  if(url.protocol!=='rtsp:'||!(localIP(url.hostname)||fixture&&url.hostname==='127.0.0.1')
+    ||url.port==='0'||url.href.includes("'"))deny(invalid);
+  return url.href;
+}
+
+// One bounded, uncompressed BMP per decoded image. The UI receives that same
+// bitmap. Supply the top-left padded 416 RGBA expected by the existing worker.
+function pixels(bmp:Buffer){
+  const offset=bmp.readUInt32LE(10),w=bmp.readInt32LE(18),h=bmp.readInt32LE(22);
+  const stride=(3*w+3)&~3;
+  if(w<2||h<2||w>416||h>416||bmp.readUInt16LE(28)!==24||offset+h*stride>bmp.length)throw Error('Bitmap');
+  const rgba=Buffer.alloc(416*416*4,114);
+  let total=0,squares=0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const i=offset+(h-1-y)*stride+x*3,j=(y*416+x)*4;
+    rgba[j]=bmp[i+2];rgba[j+1]=bmp[i+1];rgba[j+2]=bmp[i];rgba[j+3]=255;
+    const v=(bmp[i]+6*bmp[i+1]+3*bmp[i+2])/10;
+    total+=v;squares+=v*v;
+  }
+  const mean=total/(w*h);
+  return {w,h,raw:rgba.toString('base64'),dark:mean<12||mean>246||squares/(w*h)-mean*mean<13};
+}
+
+export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVision>,'inspect'>,tone:()=>void,fixture=false){
+  let process:ChildProcess|undefined,address='',generation=0,seq=0;
+  let image:Buffer|undefined,frameAt=0,requested=0,attempt=0,retryAt=0,started=0;
+  let owner='',preview='',armedGate:Gate|undefined,tracker:ReturnType<typeof gateTracker>|undefined;
+  let busy=false,pending=false,sound=false,problem='',darkSince=0,lastPulse=0,analyzed=0,checkedAt=0;
+  let points:Foot[]=[],failed=false;
+  let queue:{signal:'intrusion'|'visionLost'|'obscured';crossing?:Crossing}[]=[];
+  const seen=new Set<string>();
+  function reset(){
+    generation++;address='';process?.kill();process=undefined;
+    owner='';image=undefined;tracker=undefined;armedGate=undefined;points=[];problem='';
+    frameAt=attempt=retryAt=darkSince=lastPulse=analyzed=checkedAt=0;
+    queue=[];seen.clear();failed=false;
+  }
+  function decode(){
+    const proc=spawn('ffmpeg',['-hide_banner','-loglevel','error','-protocol_whitelist','tcp,pipe,rtsp,rtp',
+      '-f','concat','-safe','0','-i','pipe:0','-map','0:v:0','-an','-vf',
+      'fps=6,scale=416:416:force_original_aspect_ratio=decrease','-c:v','bmp','-pix_fmt','bgr24',
+      '-f','image2pipe','pipe:1'],{windowsHide:true,stdio:['pipe','pipe','ignore']});
+    started=Date.now();process=proc;
+    proc.stdin.on('error',()=>{});
+    proc.stdin.end("ffconcat version 1.0\nfile '"+address+"'\noption rtsp_transport tcp\noption timeout 5000000\n");
+    let buf:Buffer=Buffer.alloc(0);
+    proc.stdout.on('data',(chunk:Buffer)=>{
+      if(process!==proc)return;
+      buf=Buffer.concat([buf,chunk]);
+      while(buf.length>=6){
+        const size=buf.readUInt32LE(2);
+        if(buf[0]!==66||buf[1]!==77||size<54||size>530000){proc.kill();return;}
+        if(buf.length<size)break;
+        image=buf.subarray(0,size);buf=buf.subarray(size);
+        seq++;frameAt=Date.now();attempt=0;problem='';
+      }
+    });
+    proc.on('error',()=>{if(process===proc)problem='FFmpeg unavailable on the Windows hub.';});
+    proc.on('close',()=>{
+      if(process!==proc)return;
+      process=undefined;image=undefined;points=[];checkedAt=0;
+      problem||='Stream unavailable. Check the channel and camera login. Retrying…';
+      retryAt=Date.now()+Math.min(12000,1000*2**attempt++);
+    });
+  }
+  async function inspect(bmp:Buffer,serial:number,at:number){
+    const token=generation,session=owner||preview;
+    busy=true;
+    try{
+      const {w,h,raw,dark}=pixels(bmp);
+      const reply=await engine.inspect({action:'sample',mode:'people',session,raw});
+      if(generation!==token||session!==(owner||preview)||!image||Date.now()-at>1200)return;
+      if(!reply.bodies)throw Error('No analysis');
+      points=feet(reply.bodies,w,h);
+      analyzed=serial;checkedAt=Date.now();
+      if(!owner||!tracker)return;
+      if(!dark)darkSince=0;
+      else if(!darkSince)darkSince=at;
+      else if(at-darkSince>=1500&&!seen.has('obscured')){
+        queue.push({signal:'obscured'});seen.add('obscured');
+      }
+      for(const crossing of tracker(points,at))queue.push({signal:'intrusion',crossing});
+    }catch{if(generation===token)checkedAt=0;}
+    finally{busy=false;}
+  }
+  async function pulse(now:number,live:boolean){
+    const token=generation;
+    pending=true;
+    try{
+      const event=live?queue[0]:undefined;
+      const before=radio.read();
+      const next=await radio.desktop({action:'pulse',id:owner,percent:0,fresh:live,
+        signal:live?event?.signal??null:'lost',crossing:event?.crossing});
+      if(token!==generation)return;
+      lastPulse=now;failed=false;
+      if(event)queue.shift();
+      if(sound&&(event||(!before.feedLost&&next.feedLost)))tone();
+    }finally{pending=false;}
+  }
+  let submitted=0,liveSince=0;
+  function tick(){
+    if(!address)return;
+    const now=Date.now(),active=radio.read().id;
+    if(!arming&&(owner?owner!==active:!!active||now-requested>30000)){reset();return;}
+    if(!process&&now>=retryAt)decode();
+    if(process&&now-Math.max(started,frameAt)>9000)process.kill();
+    const live=!!image&&now-frameAt<3000;
+    if(!live)liveSince=0;
+    else liveSince||=now;
+    if(live&&image&&!busy&&submitted!==seq){
+      submitted=seq;void inspect(image,seq,frameAt);
+    }
+    if(!owner)return;
+    if(!live){points=[];darkSince=0;}
+    if(live&&now-Math.max(checkedAt,liveSince)>3500&&!seen.has('visionLost')){
+      queue.push({signal:'visionLost'});seen.add('visionLost');
+    }
+    if(!pending&&(now-lastPulse>=900||live&&queue.length||!live&&!radio.read().feedLost))
+      void pulse(now,live).catch(()=>{failed=true;});
+  }
+  let arming=false;
+  async function handle(body:unknown){
+    const parsed=command.safeParse(body);
+    if(!parsed.success)deny('Check the channel, line, area and six-digit PIN.');
+    const c=parsed.data,now=Date.now();
+    if(arming)deny('Wait for arming to finish.');
+    if(owner&&radio.read().id!==owner)reset();
+    if(c.action==='read'){
+      requested=now;
+      const ready=!!image&&now-frameAt<1500;
+      const healthy=ready&&now-checkedAt<1800;
+      return {connected:!!address,ready,healthy,seq,analyzed,frameAt,gate:armedGate,
+        points:healthy?points:[],issue:failed?'Watch service unavailable':problem,
+        bitmap:ready&&c.after!==seq?image?.toString('base64'):undefined};
+    }
+    if(radio.read().id)deny('Disarm the active watch first.');
+    if(c.action==='stop'){reset();return {};}
+    if(c.action==='connect'){
+      const url=channelAddress(c.address,c.channel,fixture);
+      reset();address=url;requested=now;preview='preview-network-'+randomUUID();decode();return {};
+    }
+    if(!image||now-frameAt>1200||now-checkedAt>1500||pixels(image).dark)deny('Wait for fresh analysis and a clear, well-lit view.');
+    arming=true;
+    try{
+      const result=await radio.desktop({action:'arm',pin:c.pin,mode:'motion',directional:true,input:'rtsp'});
+      owner=result.id!;armedGate=c.gate;tracker=gateTracker(c.gate);sound=c.sound;
+      return {id:owner};
+    }finally{arming=false;}
+  }
+  const timer=setInterval(tick,100);
+  radio.registerCamera(handle);
+  return {close:()=>{clearInterval(timer);radio.registerCamera(undefined);reset();}};
+}

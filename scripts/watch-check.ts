@@ -89,7 +89,8 @@ async function run(){
       await click(exam,'Theft watch');
       await expect(exam.locator('.guard-history>div')).toHaveCount(4);
       await expect(exam.locator('video')).toBeHidden();
-      expect(posts.every(keys=>['action,mode,pin','action,id,pin','action,id,percent,signal'].includes(keys.join(',')))).toBe(true);
+      expect(posts.every(keys=>['action,mode,pin','action,id,pin','action,fresh,id,percent,signal',
+        'action,fresh,id,observedAt,percent,signal'].includes(keys.join(',')))).toBe(true);
       expect(errors).toEqual([]);
       console.log('PASS | Rendered both themes and viewports, 3D rotation, generated camera stream, resident alert, PIN rejection, camera loss, disarm and history');
     } finally {await browser.close();}

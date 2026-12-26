@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 if (process.platform!=='win32'||process.arch!=='x64') throw Error('Use Windows x64');
 const cache = resolve('.relay-cache/one-click');
 mkdirSync(cache,{recursive:true});
-const out = resolve('deliverables/Relay Home 1.14.exe');
+const out = process.argv.includes('--candidate')?join(cache,'Relay Home candidate.exe'):resolve('deliverables/Relay Home 1.14.exe');
 await build({
   entryPoints:['scripts/windows/vision-worker.ts'],bundle:true,platform:'node',
   target:'node22',format:'cjs',external:['onnxruntime-node'],outfile:join(cache,'vision.cjs'),

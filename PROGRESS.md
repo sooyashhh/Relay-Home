@@ -11,3 +11,7 @@ Typecheck and lint now pass. A public-domain image through loopback RTSP produce
 Architecture update, 27 Dec. Continue Session 1 with Windows as the headless processing hub and apps/web as the primary mobile-first homeowner UI. Preserve native Android and one-click startup. Implement RTSP independently of any browser via the authenticated service. Next check gate and recovery tests, then service + worker + browser fixture.
 
 Checkpoint “Track confirmed inward crossings and separate camera faults from alarms”. Baseline strict builds restored at 5a2b98e. Gate tracker, typed observations, Mongo incident records, duplicate suppression, Android route and fresh-frame recovery implemented. Next • Implement scripts/windows/rtsp.ts with one headless decoder and authenticated hub controls. Test FFmpeg → worker → registered API → gate event with the cached .relay-cache/rtsp27 fixture. Then integrate shared web preview.
+
+ca2c08a passed. Headless RTSP implementation now in scripts/windows/rtsp.ts. Next add scripts/rtsp-check.ts to test authorized API access, real CPU inference, loss/reconnect and no browser dependency. Android debug build running in .relay-cache/android27.log.
+
+Checkpoint “Run a headless RTSP watch through the local Windows worker”. Baseline 5a2b98e and gate service ca2c08a. See ARCHITECTURE.md for routes and setup. Next • Add apps/web/src/NetworkWatch.tsx and GateEditor for shared web preview, touch and keyboard polygon and line controls. Check Playwright at 390×844 and 1366×768 via scripts/rtsp-check.ts. Extend compatible foreground sources.

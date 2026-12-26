@@ -4,7 +4,7 @@ import type {VisionReply,VisionRequest} from '../../packages/core/src/camera-sam
 import {watchLabels} from '../../packages/core/src/watch';
 
 export const noVision:VisionReply={signal:'visionLost',detail:watchLabels.visionLost};
-export function localVision(){
+export function localVision(worker=resolve('vision.cjs')){
   let child:ChildProcess|undefined,idle:NodeJS.Timeout|undefined;
   let running=false;
   function close(){
@@ -19,7 +19,7 @@ export function localVision(){
     clearTimeout(idle);
     try{
       if(!child?.connected){
-        child=fork(resolve('vision.cjs'),[],{stdio:['ignore','ignore','ignore','ipc']});
+        child=fork(worker,[],{stdio:['ignore','ignore','ignore','ipc']});
         child.on('error',()=>{ /* The active request reports unavailable. */ });
       }
       const p=child;

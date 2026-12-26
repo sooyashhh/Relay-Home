@@ -11,6 +11,7 @@ import { localSession, pairWindow } from '../demo-session';
 import {connectUsb} from './usb';
 import {interfaces,privateAdapter,wireless} from './wireless';
 import {background} from './background';
+import {networkCamera} from './rtsp';
 import {localVision} from './vision';
 import {incidentPhotos} from './photos';
 import {internetAlerts} from './internet-alerts';
@@ -166,6 +167,7 @@ async function show(host:Host) {
   let browser:Browser|undefined,viewer:Page|undefined,examiner:Page|undefined;
   let camera:ReturnType<typeof background>|undefined;
   const vision=localVision();
+  const network=networkCamera(host.radio,vision,()=>console.log('TONE'));
   const photos=incidentPhotos(data);
   const internet=await internetAlerts(data);
   let loudUntil=0,stoppedAt=0;
@@ -425,6 +427,7 @@ async function show(host:Host) {
   await networkJob;
   await wifi?.close();
   await camera?.close();
+  network.close();
   await photos.flush();
   vision.close();
   await browser?.close();

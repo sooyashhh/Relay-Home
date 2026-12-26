@@ -4,3 +4,5 @@
 After fixing types in Windows and Android, npm.cmd run typecheck and npm.cmd run lint both passed. Local H.264 MediaMTX/FFmpeg smoke probe decoded 692224 RGBA bytes and YOLOX CPU returned one person (0.92588). Full fixture script follows.
 
 npm.cmd test passed 48/48 including TLS loopback and synthetic crossing tests. npm.cmd run typecheck and npm.cmd run lint passed. See .relay-cache/gate27-*.log. No physical phone or camera tested.
+
+Root .\scripts\build-android.ps1 passed (153063792 byte debug APK). .\scripts\rtsp-fixture.ps1 and npm.cmd run test:rtsp passed after correcting a false visionLost on the first reconnected frame. 13 s still H.264, CPU score 0.92588, one fault and local tone callback, Mongo linkage, fresh recovery, PIN stop. Logs .relay-cache/rtsp2.log, android27.log. npm.cmd run typecheck and lint passed. No real camera, recipients or physical pairing.

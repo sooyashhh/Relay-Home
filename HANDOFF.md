@@ -4,11 +4,11 @@
 
 C:\Users\Suyashhh\Documents\ChatGPT\CPR. Started on 8f76e06, preserve public 1.14 and untracked deliverables/android APKs. Local Git checkpoints only. See AGENTS.md, Relay-Home-Codex.md and root memory files. The earlier test hold is lifted. Physical pairing is deferred. Single developer. Shared mobile-first web/PWA, headless Windows AI hub and native Android. Historical instructions below are superseded where they conflict.
 
-Checkpoint “Track confirmed inward crossings and separate camera faults from alarms”. Baseline strict builds restored at 5a2b98e. Gate tracker, typed observations, Mongo incident records, duplicate suppression, Android route and fresh-frame recovery implemented.
+Checkpoint “Run a headless RTSP watch through the local Windows worker”. Baseline 5a2b98e and gate service ca2c08a. See ARCHITECTURE.md for routes and setup.
 
-npm.cmd test passed 48/48 including TLS loopback and synthetic crossing tests. npm.cmd run typecheck and npm.cmd run lint passed. See .relay-cache/gate27-*.log. No physical phone or camera tested.
+Root .\scripts\build-android.ps1 passed (153063792 byte debug APK). .\scripts\rtsp-fixture.ps1 and npm.cmd run test:rtsp passed after correcting a false visionLost on the first reconnected frame. 13 s still H.264, CPU score 0.92588, one fault and local tone callback, Mongo linkage, fresh recovery, PIN stop. Logs .relay-cache/rtsp2.log, android27.log. npm.cmd run typecheck and lint passed. No real camera, recipients or physical pairing.
 
-Next • Implement scripts/windows/rtsp.ts with one headless decoder and authenticated hub controls. Test FFmpeg → worker → registered API → gate event with the cached .relay-cache/rtsp27 fixture. Then integrate shared web preview.
+Next • Add apps/web/src/NetworkWatch.tsx and GateEditor for shared web preview, touch and keyboard polygon and line controls. Check Playwright at 390×844 and 1366×768 via scripts/rtsp-check.ts. Extend compatible foreground sources.
 
 ## Archived handover follows
 

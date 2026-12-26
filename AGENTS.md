@@ -26,3 +26,5 @@ Keep the current snapshot at the top. Include exact commands, the working direct
 ## Before a model switch
 
 Save all project changes and HANDOFF.md in this folder. Leave one concrete next action in the snapshot. If the user requests a handoff, stop after saving and report what was verified and what remains. An agent in a different workspace needs the actual updated source tree and handoff. Chat history alone is insufficient. Never promise automatic switching, continuous background execution or perfect recovery of unsaved changes.
+
+For headless RTSP use .\scripts\rtsp-fixture.ps1 once, then npm.cmd run test:rtsp. Reserve loopback port 18558. Use npm.cmd run build:windows -- --candidate to keep 1.14 untouched. Compile Android locally with .\scripts\build-android.ps1.

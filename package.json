@@ -20,6 +20,7 @@
     "test:objects": "tsx scripts/studio-objects.ts",
     "test:recording": "tsx scripts/recording-check.ts",
     "test:watch": "tsx scripts/watch-check.ts",
+    "test:rtsp": "tsx scripts/rtsp-check.ts",
     "test:mobile": "tsx scripts/mobile-check.ts",
     "test:continuous": "tsx scripts/continuous-check.ts",
     "test:standalone": "tsx scripts/standalone-check.ts",

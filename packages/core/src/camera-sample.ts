@@ -2,6 +2,7 @@ import type {Profile,PatternAlert} from './protection';
 export type VisionMode='off'|'people'|'family';
 export type VisionRequest={action:'sample'|'list'|'add'|'remove'|'clear'|'status';session:string;mode?:VisionMode;raw?:string;name?:string;interactive?:boolean;profile?:Profile;fallWatch?:boolean};
 export type VisionReply={
+  bodies?:{x:number;y:number;h:number;score:number}[];
   extra?:PatternAlert[];empty?:boolean;
   detail?:string;signal?:'personSeen'|'unmatched'|'groupSeen'|'replayRisk'|'visionLost'|'familySeen';
   names?:string[];ready?:boolean;error?:string;degraded?:boolean;

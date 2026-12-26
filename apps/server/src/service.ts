@@ -66,6 +66,7 @@ export async function createService(
   intervalMs = 1000,
   config?: SyncConfig,
   tls?: ListenerTLS,
+  sourceKind:'live'|'replay'='live',
 ) {
   const saved = await store.latest();
   let current = saved ?? begin(null, randomInt(1, 2147483647));
@@ -100,7 +101,7 @@ export async function createService(
       const role=pairing.role(socket.handshake.auth.token);
       if(role) socket.emit('watch',role==='examiner'?state:{...state,events:[]});
     }
-  });
+  },Date.now,sourceKind);
   async function publish(next: typeof current) {
     await store.save(next, config?.origin);
     const { runId, incidents, samples } = next.snapshot;
@@ -285,6 +286,17 @@ export async function createService(
     next();
   });
   app.get('/api/snapshot', (_req, res) => res.json(current.snapshot));
+  let networkCamera:((request:unknown)=>Promise<unknown>)|undefined;
+  app.post('/api/watch/camera',async(req,res)=>{
+    if(res.locals.role!=='examiner'||!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress??''))
+      throw new RequestError(403,'Open local camera setup on the hub');
+    if(!networkCamera)throw new RequestError(404,'Start the Windows hub to connect a network camera');
+    res.json(await networkCamera(req.body));
+  });
+  app.get('/api/watch/incidents',async(_req,res)=>{
+    if(res.locals.role!=='examiner')throw new RequestError(403,'Private console required');
+    res.json(await store.watchIncidents());
+  });
   app.post('/api/watch/link', async (_req,res)=>{
     if(res.locals.role!=='examiner')throw new RequestError(403,'Private console required');
     if(watch.read().id)throw new RequestError(409,'Disarm the current watch first');
@@ -507,6 +519,7 @@ export async function createService(
     // Internal capability for the Windows host. The LAN listener cannot
     // access examiner commands, the apartment socket or simulation data.
     radio:{
+      registerCamera:(handle:typeof networkCamera)=>{networkCamera=handle;},
       read:watch.read,
       desktop:(command:unknown)=>serial(()=>watch.act(command,'laptop',true)),
       async arm(ip:string,code:string,mode:WatchMode,pin:string){

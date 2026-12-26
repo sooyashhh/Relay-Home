@@ -59,13 +59,14 @@ async function edit(req:VisionRequest):Promise<VisionReply>{
   }
   return {names:[...all.keys()]};
 }
-async function scan(req:VisionRequest):Promise<VisionReply>{
+async function scan(req:VisionRequest,positions:NonNullable<VisionReply['bodies']>):Promise<VisionReply>{
   const now=Date.now(),rgb=Buffer.from(req.raw!,'base64'),family=req.mode==='family';
   if(rgb.length!==416*416*4)throw Error('Invalid frame');
   if(req.session!==session||now<recent)reset();
   if(now-recent>3500){live.clear();automatic.interrupt(now);count=seen=0;previous='';}
   session=req.session;recent=now;
   const bodies=await detect(rgb,false);
+  for(const {x,y,h,score} of bodies)positions.push({x,y,h,score});
   let degraded=false;
   const faces=family?await detect(rgb,true).catch(()=>{degraded=true;return [];}):[];
   const [body]=bodies,[face]=faces;
@@ -125,7 +126,9 @@ async function scan(req:VisionRequest):Promise<VisionReply>{
 }
 async function respond(request:VisionRequest){
   try{
-    const reply=request.action==='sample'?await scan(request):await edit(request);
+    const positions:NonNullable<VisionReply['bodies']>=[];
+    const reply=request.action==='sample'?await scan(request,positions):await edit(request);
+    if(request.action==='sample')reply.bodies=positions;
     if(request.action==='sample'&&!request.session.startsWith('preview-')){
       const result=visits.observe(reply.signal,!!reply.empty,performance.now(),request.profile??'Away');
       reply.extra=result.extra;

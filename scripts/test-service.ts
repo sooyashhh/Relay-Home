@@ -14,6 +14,7 @@ export async function testService(
   port = 0,
   config?: SyncConfig,
   tls?: ListenerTLS,
+  sourceKind:'live'|'replay'='live',
 ) {
   const dbName = 'relay_test_' + randomUUID().replaceAll('-', '');
   const uri = 'mongodb://127.0.0.1:27017/' + dbName;
@@ -25,6 +26,7 @@ export async function testService(
       intervalMs,
       config,
       tls,
+      sourceKind,
     );
     await new Promise<void>((r, reject) => {
       service.http.once('error', reject);
