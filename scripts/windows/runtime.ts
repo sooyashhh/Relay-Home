@@ -164,10 +164,15 @@ async function verify(host:Host, viewer:Page, examiner:Page) {
 }
 
 async function show(host:Host) {
-  let browser:Browser|undefined,viewer:Page|undefined,examiner:Page|undefined;
-  let camera:ReturnType<typeof background>|undefined;
   const vision=localVision();
   const network=networkCamera(host.radio,vision,()=>console.log('TONE'));
+  try{await runWindows(host,vision);}
+  finally{network.close();vision.close();}
+}
+
+async function runWindows(host:Host,vision:ReturnType<typeof localVision>){
+  let browser:Browser|undefined,viewer:Page|undefined,examiner:Page|undefined;
+  let camera:ReturnType<typeof background>|undefined;
   const photos=incidentPhotos(data);
   const internet=await internetAlerts(data);
   let loudUntil=0,stoppedAt=0;
@@ -427,9 +432,7 @@ async function show(host:Host) {
   await networkJob;
   await wifi?.close();
   await camera?.close();
-  network.close();
   await photos.flush();
-  vision.close();
   await browser?.close();
   await connecting;
   if(release)await release().catch(()=>undefined);

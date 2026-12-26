@@ -10,16 +10,14 @@ The latest homeowner direction applies across all sessions in [the project brief
 - [ ] Follow up with a physical DVR/NVR and Android receiver when authorized. Check firmware, codec, real crossings, handheld receipt, occlusion and extended monitoring. ONVIF depends on the available profile.
 
 ## Session 2 • Reliable response and access
+- [ ] Start with an explicit armed, warning, alarm, acknowledgement and recovery controller. Preserve independent feed health, visitor consent, Home, Away and Night profiles. Define the decision table before extending the transport.
 - [ ] Add paired homeowner access over authenticated HTTPS with revocation and least privilege. Keep configuration local. Check that closing or losing the phone leaves the hub watching.
 - [ ] Add installable PWA manifest, icons, standalone layout, app-shell-only offline cache, explicit offline and stale states. Never cache authenticated responses, live frames, credentials or safety commands.
 - [ ] Implement incident correlation, acknowledgement, retries and delivery receipts. Preserve Android foreground service, camera, alerts, SOS and offline operation.
-- [ ] Verify real laptop battery transitions separately from simulated electrical lab measurements.
+- [ ] Verify actual laptop AC, battery and unknown transitions with debounce. Keep simulated electrical lab measurements separate. Test 230 V, 5 A, 50 Hz and 60° for 1150 VA, 575 W and PF 0.5, zero load, transient, sustained fault, trip and reset. Use the full acceptance criteria in Relay-Home-Codex.md.
 
 ## Session 3 • Homeowner experience and evidence
 - [ ] Finish unified camera-first Home, activity, devices and settings, accessible SOS, secondary lab and 3D. Inspect 390×844 and 1366×768 and test actual Android Chrome and iPhone Safari installation and reconnect.
 - [ ] Validate hub startup, one-click install, bounded evidence, reboot and extended monitoring. Run labelled evaluation trials and handover checks in the brief. Keep prior builds intact.
 
-
-Progress • Headless RTSP transport, CPU detector, independent outage, authenticated control and native Android compilation passed. Shared browser controls and close-window verification next.
-
-Shared RTSP editor, arming, close-window continuity and replayed incident UI verified. Next extend direction controls to other compatible Windows sensors.
+Session 1 packaging exit • The isolated Windows candidate passed fresh and restored starts, busy port handling, both browsers, camera-off automatic startup and clean shutdown. Keep the candidate separate until the release phase.

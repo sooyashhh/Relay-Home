@@ -12,3 +12,5 @@ Use external FFmpeg on PATH with no extra production listener. Limit manual RTSP
 RTSP starts with a directional entrance watch. Put the white line across the threshold and aim its arrow into the shaded polygon. Keep person confidence separate from intent. Do not equate a responsive viewport with a paired mobile browser.
 
 Directional entry defaults on for Windows Entrance with person detection. Preserve the ordinary motion mode via the checkbox. Keep capture-device tray support and the dedicated viewer foreground restriction. The existing Android sensor does not yet implement a directional editor. Keep remote users on the shared web route in the upcoming access phase.
+
+Keep the session restart record short. The complete pre-phase HANDOFF.md from commit 8f76e06 is preserved byte-for-byte at [handoff-v1.14.md](evidence/entry/handoff-v1.14.md). Treat historical release status and no-test instructions as superseded. The active development brief authorizes local verification.

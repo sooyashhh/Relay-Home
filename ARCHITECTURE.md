@@ -14,7 +14,11 @@ WatchEvent.id remains the watch ID for compatibility. Its optional observation c
 
 Keep current loopback administration and native paired TLS separate. Introduce an authenticated HTTPS homeowner origin with scoped device authorization and revocation before allowing remote web views. Share the same responsive routes across browsers. Cache only versioned public shell assets in the PWA. Reconnect to the authoritative hub state before enabling controls. Show the last observation time and stale status while disconnected. Never queue arm, disarm or SOS for silent replay. Browser installation and notification support require physical platform checks.
 
+## Implemented hub paths
+
 Windows registers networkCamera through service.radio.registerCamera. POST /api/watch/camera accepts local examiner connect, read, arm and stop only. Disarm uses the existing PIN route. GET /api/watch/incidents is examiner-only. The FFmpeg child reads an in-memory channel over stdin, emits one BMP stream, and supplies the exact same pixels to the authorized preview and localVision. Only metadata enters Mongo. Idle previews expire after 30 seconds. Armed RTSP monitoring survives browser closure. Decoder retry backs off to 12 seconds. Tests create a replay-only service.
+
+scripts/windows/runtime.ts show() owns networkCamera and localVision and closes both in a finally block around runWindows(). This also covers early returns during package checks. The app uses the existing launcher, private database and automatic tray path. The dedicated package test uses an isolated temporary database.
 
 apps/web/src/NetworkWatch.tsx reads authenticated no-store frames. GateEditor.tsx edits normalized geometry by pointer and keyboard. The hub retains geometry while armed. Closing the page discards its in-memory preview. A reopened local authorized client obtains the active geometry.
 
