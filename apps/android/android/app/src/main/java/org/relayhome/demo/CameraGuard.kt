@@ -214,8 +214,6 @@ class CameraGuard:Service(){
             val sensor=manager.getCameraCharacteristics(id).get(CameraCharacteristics.SENSOR_ORIENTATION)?:0
             val screen=getSystemService(android.view.WindowManager::class.java).defaultDisplay
             reader=output
-            var previousTile:IntArray?=null
-            var lastChange=SystemClock.elapsedRealtime()
             output.setOnImageAvailableListener({r->
                 if(closing||reader!=r)return@setOnImageAvailableListener
                 try{
@@ -251,11 +249,6 @@ class CameraGuard:Service(){
                             val x=region.left+(n%80)*region.width()/80
                             val y=region.top+(n/80)*region.height()/60
                             buf.get(y*plane.rowStride+x*plane.pixelStride).toInt() and 255
-                        }
-                        if(tile.side>1){
-                            if(!a.contentEquals(previousTile))lastChange=now
-                            previousTile=a
-                            if(now-lastChange>=12000){trip("lost");return@use}
                         }
                         val alert=entry?.sample(a,now)?:detector.sample(a,now)
                         percent=entry?.percent?:detector.percent

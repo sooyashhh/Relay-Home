@@ -128,9 +128,11 @@ export async function wireless(data:string,ip:string,radio:Radio,port=4318){
       const check=proof&&!confirmed&&supportsChecks&&last-sent<=30000?proof:undefined;
       const s=radio.read();
       const since=device.since;
-      const events=s.events.filter(e=>(Date.parse(e.at)>=since||e.id===s.id)&&
+      const events=s.events.filter(e=>(!e.observation||e.observation.sourceKind==='live')&&(Date.parse(e.at)>=since||e.id===s.id)&&
         [...watchSignals,'interrupted'].includes(e.kind))
-        .map(({id,kind,source,mode})=>({id,kind,source,...(mode==='door'||mode==='window'?{mode}:{})})).reverse();
+        .map(({id,kind,source,mode,observation})=>({id,kind,source,
+          ...(observation&&['intrusion','lost'].includes(kind)?{eventId:observation.eventId}:{}),
+          ...(mode==='door'||mode==='window'?{mode}:{})})).reverse();
       return send(200,{armed:!!s.id,source:s.source,alarm:s.alarm,feedLost:s.feedLost,events,check,sos});
     }catch{return send(400);}
   });

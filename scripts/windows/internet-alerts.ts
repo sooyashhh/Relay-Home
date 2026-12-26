@@ -66,10 +66,11 @@ export async function internetAlerts(dir:string){
     let notify=false;
     for(const e of watch.events){
       if(e.source!=='laptop'||!watchSignals.some(k=>k===e.kind)||Date.parse(e.at)<=since)continue;
-      const key=e.id+'/'+e.kind;
+      if(e.observation&&e.observation.sourceKind!=='live')continue;
+      const key=e.observation?.eventId??e.id+'/'+e.kind;
       if(seen.has(key))continue;
       if(seen.size>=256){
-        const recent=new Set(watch.events.map(item=>item.id+'/'+item.kind));
+        const recent=new Set(watch.events.map(item=>item.observation?.eventId??item.id+'/'+item.kind));
         for(const old of seen)if(!recent.has(old))seen.delete(old);
       }
       seen.add(key);

@@ -48,6 +48,7 @@ internal fun signalLabel(key:String)=when(key){
     "sustained" -> "Sustained movement near opening"
     "sceneShift" -> "Camera view shifted or obstructed"
     "detailChange" -> "Local detail changed near opening"
+    "intrusion" -> "Person entered the protected area"
     "personSeen" -> "Person detected · Identity unconfirmed"
     "unmatched" -> "Face not matched · Check the visitor"
     "groupSeen" -> "Multiple people · Check everyone"
@@ -200,7 +201,7 @@ class AlertLink:Service(){
             val recent=mutableSetOf<String>()
             for(i in 0 until events.length()){
                 val e=events.getJSONObject(i)
-                val key=e.getString("id")+"-"+e.getString("kind")
+                val key=e.optString("eventId",e.getString("id")+"-"+e.getString("kind"))
                 recent.add(key)
                 if(prior.add(key) && prefs.getString("ownWatch","")!=e.getString("id")){
                     val source=if(e.optString("source")=="phone") "Phone" else "Laptop"

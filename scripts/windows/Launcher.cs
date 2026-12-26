@@ -40,6 +40,7 @@ internal static class Launcher {
         UpdatePower();
         string text=state=="lost"?"Camera feed interrupted":
             state=="detailChange"?"Local detail changed near opening":
+            state=="intrusion"?"Person entered the protected area":
             state=="personSeen"?"Person detected - Identity unconfirmed":
             state=="unmatched"?"Face not matched - Check the visitor":
             state=="groupSeen"?"Multiple people - Check everyone":

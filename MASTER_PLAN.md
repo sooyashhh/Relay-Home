@@ -1,0 +1,20 @@
+# Relay Home • Smart Home Security and Emergency Alert System
+
+The latest homeowner direction applies across all sessions in [the project brief](Relay-Home-Codex.md). One responsive Phantom-inspired web app will serve Android, iPhone and desktop. Windows hosts local AI, monitoring, persistence and delivery without requiring an open window. Keep Windows installation, background startup and native Android features. No separate Windows homeowner UI.
+
+## Session 1 • Camera to incident
+- [x] Preserve 1.14, establish baseline, restore strict builds.
+- [x] Track inward crossings, suppress pass-by alarms, record independent camera faults and recovery.
+- [ ] Test authorized RTSP channels on the headless hub, with shared preview and gate editor. Keep existing UVC, viewer, tile and Android paths.
+- [ ] Run isolated fixture, phone-route and browser checks. Record actual device status.
+
+## Session 2 • Reliable response and access
+- [ ] Add paired homeowner access over authenticated HTTPS with revocation and least privilege. Keep configuration local. Check that closing or losing the phone leaves the hub watching.
+- [ ] Add installable PWA manifest, icons, standalone layout, app-shell-only offline cache, explicit offline and stale states. Never cache authenticated responses, live frames, credentials or safety commands.
+- [ ] Implement incident correlation, acknowledgement, retries and delivery receipts. Preserve Android foreground service, camera, alerts, SOS and offline operation.
+- [ ] Verify real laptop battery transitions separately from simulated electrical lab measurements.
+
+## Session 3 • Homeowner experience and evidence
+- [ ] Finish unified camera-first Home, activity, devices and settings, accessible SOS, secondary lab and 3D. Inspect 390×844 and 1366×768 and test actual Android Chrome and iPhone Safari installation and reconnect.
+- [ ] Validate hub startup, one-click install, bounded evidence, reboot and extended monitoring. Run labelled evaluation trials and handover checks in the brief. Keep prior builds intact.
+

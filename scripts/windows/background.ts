@@ -111,7 +111,6 @@ export function background(radio:Radio,origin:string,channel:string,fixture?:str
         const state=await radio.desktop({action:'arm',mode,pin});
         const id=state.id;
         running=(tile.side>1?tileName(tile)+' · ':'')+profile+' mode · Snapshots '+(pictures==='off'?'off':'enabled')+(fallWatch?' · Fall alerts on':'');
-        let prior=first,changedAt=Date.now();
         let fresh=Date.now(),sent=0,pending=false;
         const heard=new Set<string>();
         function captureIncident(kind:string){
@@ -149,11 +148,6 @@ export function background(radio:Radio,origin:string,channel:string,fixture?:str
               return;
             }
             fresh=now;
-            if(tile.side>1){
-              if(raw.some((v,i)=>v!==prior[i]))changedAt=now;
-              if(now-changedAt>=12000)throw Error('Recorder view frozen');
-              prior=raw;
-            }
             void scan(now).catch(()=>undefined);
             const result=check(new Uint8Array(raw),now);
             if(now-sent<850&&(!result.signal||heard.has(result.signal)))return;

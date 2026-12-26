@@ -76,6 +76,16 @@ test('Wi-Fi single-use pairing, event scope, camera consent, disarm, restart and
     assert.equal((await post('camera',{action:'disarm',id,pin:'000000'},sensor)).status,400);
     assert.equal((await post('camera',{action:'disarm',id,pin},sensor)).status,200);
     assert.equal(host.radio.read().id,null);
+    const gate=await host.radio.desktop({action:'arm',pin,mode:'motion',directional:true,input:'rtsp'});
+    const sample={action:'pulse',id:gate.id,percent:0};
+    await host.radio.desktop({...sample,signal:'personSeen'});
+    const crossing={trackId:1,ordinal:1,confidence:.9};
+    await host.radio.desktop({...sample,signal:'intrusion',crossing});
+    await host.radio.desktop({...sample,signal:'intrusion',crossing});
+    const alerts=(await post('status',{},token)).body.events as unknown as {kind:string;eventId:string}[];
+    assert.deepEqual(alerts.map(e=>e.kind),['changed','intrusion']);
+    assert.equal(alerts[1].eventId,host.radio.read().events[0].observation?.eventId);
+    await host.radio.desktop({action:'disarm',id:gate.id,pin});
     await hub.close();hub=await start();
     assert.equal(hub.health().night?.state,'interrupted');
     assert.equal(hub.health().test,'idle');

@@ -3,13 +3,17 @@ import { promisify } from 'node:util';
 import { z } from 'zod';
 import {isEntryMode,peopleAlerts,watchModes,watchSignals,visitorMs,type WatchEvent,type WatchReading,type WatchState} from '@relay/core';
 import type { Store } from './store.js';
+import {presenceOnly,type Crossing,type Observation,type WatchIncident} from '@relay/core';
 
 const derive=promisify(scrypt);
 const pin=z.string().regex(/^\d{6}$/);
 const command=z.discriminatedUnion('action',[
-  z.strictObject({action:z.literal('arm'),mode:z.enum(watchModes),pin}),
+  z.strictObject({action:z.literal('arm'),mode:z.enum(watchModes),pin,directional:z.boolean().optional(),
+    input:z.enum(['device','rtsp','window']).optional()}),
   z.strictObject({action:z.literal('visitor'),id:z.uuid(),pin}),
   z.strictObject({action:z.literal('pulse'),id:z.uuid(),percent:z.int().min(0).max(100),
+    fresh:z.boolean().optional(),crossing:z.strictObject({trackId:z.int().positive(),ordinal:z.int().positive(),
+      confidence:z.number().min(.5).max(1)}).optional(),
     signal:z.enum([...watchSignals,'expected','familySeen']).nullable(),observedAt:z.int().nonnegative().optional()}),
   z.strictObject({action:z.literal('disarm'),id:z.uuid(),pin}),
 ]);
@@ -19,15 +23,30 @@ function reject(status:number,message:string):never {
 
 // Independent of the simulation clock, replay, scenario selection and remote sync.
 export async function createWatch(store:Pick<Store,'recordWatch'|'watchEvents'>,
-  publish:(state:WatchState)=>void, time=Date.now) {
+  publish:(state:WatchState)=>void, time=Date.now,sourceKind:Observation['sourceKind']='live') {
   let state:WatchState={id:null,mode:'item',alarm:null,feedLost:false,events:await store.watchEvents()};
   let last=0, retryAt=0, failures=0;
   let allowedAt=0;
   const delivered=new Set<WatchReading>();
   let secret:Buffer|undefined, salt:Buffer|undefined;
-  async function record(kind:WatchEvent['kind'], percent:number, next:WatchState) {
+  const crossings=new Set<string>();
+  let healthySince:number|undefined;
+  async function record(kind:WatchEvent['kind'], percent:number, next:WatchState,crossing?:Crossing) {
     const event:WatchEvent={id:next.id??state.id!,at:new Date(time()).toISOString(),kind,percent,mode:next.mode,source:next.source??state.source};
-    await store.recordWatch(event);
+    const eventId=randomUUID();
+    const fault=kind==='lost'||kind==='interrupted'||kind==='visionLost';
+    event.observation={version:1,eventId,watchId:event.id,timestamp:event.at,type:kind,sourceKind,
+      sourceId:event.source==='phone'?'phone':'laptop-'+(next.input??state.input??'device'),
+      health:kind==='disarmed'?'inactive':next.feedLost||kind==='interrupted'?'interrupted':
+        kind==='visionLost'||kind==='obscured'?'degraded':'available',
+      reasonCodes:crossing?['tracked_outside','line_crossed_inward','confirmed_inside']:[kind],
+      ...(crossing?{trackId:crossing.trackId,zoneId:'gate',direction:'inward',confidence:crossing.confidence}:{}),
+    };
+    const incident:WatchIncident|undefined=fault||watchSignals.some(k=>k===kind)?{
+      incidentId:eventId,relatedEventIds:[eventId],severity:fault?'fault':kind==='intrusion'?'high':'review',
+      evidenceRefs:[],deliveryAttempts:[],acknowledgedAt:null,
+    }:undefined;
+    await store.recordWatch(event,incident);
     state={...next,events:[event,...state.events].slice(0,30)};
     publish(state);
   }
@@ -37,6 +56,7 @@ export async function createWatch(store:Pick<Store,'recordWatch'|'watchEvents'>,
     await record('interrupted',0,{...state,id:null});
   }
   async function lost(){
+    healthySince=undefined;
     if(state.id&&!state.feedLost)
       await record('lost',0,{...state,feedLost:true,allowUntil:0,alarm:state.alarm??'lost'});
   }
@@ -55,11 +75,15 @@ export async function createWatch(store:Pick<Store,'recordWatch'|'watchEvents'>,
       const c=parsed.data;
       if(c.action==='arm'){
         if(state.id) reject(409,'Another watch is already active');
+        if(c.directional&&(source!=='laptop'||c.mode!=='motion'))reject(400,'Use an entrance camera on the hub');
+        if(c.input==='rtsp'&&(!background||!c.directional))reject(400,'Use hub setup for a network camera');
         salt=randomBytes(16);
         secret=await derive(c.pin,salt,32) as Buffer;
         retryAt=failures=0;
         delivered.clear();allowedAt=0;
-        await record('armed',0,{...state,id:randomUUID(),source,background,mode:c.mode,alarm:null,feedLost:false,allowUntil:0});
+        crossings.clear();healthySince=undefined;
+        await record('armed',0,{...state,id:randomUUID(),source,background,mode:c.mode,alarm:null,feedLost:false,allowUntil:0,
+          directional:!!c.directional,input:c.input??'device'});
         last=time();
       } else {
         if (!state.id||c.id!==state.id) reject(409,'Watch session changed');
@@ -82,14 +106,15 @@ export async function createWatch(store:Pick<Store,'recordWatch'|'watchEvents'>,
             state={...state,allowUntil:allowedAt+visitorMs};publish(state);
             return state;
           }
-          await record('disarmed',0,{...state,id:null,source:undefined,background:false,alarm:null,feedLost:false,allowUntil:0});
+          await record('disarmed',0,{...state,id:null,source:undefined,input:undefined,directional:false,background:false,alarm:null,feedLost:false,allowUntil:0});
           secret=undefined;
           salt=undefined;
         } else {
           if(state.background&&!background)reject(403,'Use the active background sensor');
-          const signal=c.signal;
+          if((c.signal==='intrusion')!==!!c.crossing||c.crossing&&!state.directional)reject(400,'Invalid gate crossing');
+          const signal=state.directional&&c.signal&&presenceOnly(c.signal)?null:c.signal;
           const people=signal==='familySeen'||peopleAlerts.some(kind=>kind===signal);
-          if(signal&&!people&&signal!=='lost'&&signal!=='obscured'){
+          if(signal&&!people&&signal!=='lost'&&signal!=='obscured'&&signal!=='intrusion'){
             const compatible=signal==='movement'?state.mode==='motion':signal==='changed'?state.mode==='item':
               signal==='expected'?source==='phone'&&state.mode==='door':
               signal==='doorPass'||signal==='doorChange'?state.mode==='door':
@@ -97,7 +122,20 @@ export async function createWatch(store:Pick<Store,'recordWatch'|'watchEvents'>,
             if(!compatible)reject(400,'Sensor does not match the armed mode');
           }
           if(c.signal==='lost'||time()-last>=6500) await lost();
-          if(signal&&signal!=='lost'&&!delivered.has(signal)){
+          if(state.feedLost&&signal!=='lost'&&c.fresh){
+            healthySince??=time();
+            if(time()-healthySince>=500){
+              await record('recovered',0,{...state,feedLost:false,alarm:state.alarm==='lost'?null:state.alarm});
+              healthySince=undefined;
+            }
+          }else healthySince=undefined;
+          if(c.crossing){
+            const key=c.crossing.trackId+'/'+c.crossing.ordinal;
+            if(!crossings.has(key)){
+              await record('intrusion',0,{...state,alarm:'intrusion'},c.crossing);
+              crossings.add(key);
+            }
+          }else if(signal&&signal!=='lost'&&!delivered.has(signal)){
             // Phone-only approval is made at the active sensor using its disarm PIN.
             // A desktop approval is checked here, including for a tray-owned stream.
             const allowed=signal==='doorPass'&&source==='laptop'&&!state.alarm&&!state.feedLost&&
@@ -108,8 +146,8 @@ export async function createWatch(store:Pick<Store,'recordWatch'|'watchEvents'>,
               await record(kind,0,state);
             }else if(kind==='expected'){
               await record('expected',c.percent,{...state,allowUntil:0});
-            }else if(!state.alarm||people||isEntryMode(state.mode)||peopleAlerts.some(k=>k===state.alarm)){
-              await record(kind,c.percent,{...state,alarm:kind,allowUntil:0});
+            }else if(!state.alarm||people||isEntryMode(state.mode)||peopleAlerts.some(k=>k===state.alarm)||state.directional){
+              await record(kind,c.percent,{...state,alarm:state.alarm==='intrusion'?'intrusion':kind,allowUntil:0});
             }
             delivered.add(signal);delivered.add(kind);
           }

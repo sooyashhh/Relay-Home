@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import type { Delivery, WatchEvent } from '@relay/core';
+import type { Delivery, WatchEvent, WatchIncident } from '@relay/core';
 import type { PrivateRun } from './simulation.js';
 export async function openStore(uri: string) {
   const db = await mongoose
@@ -22,14 +22,20 @@ export async function openStore(uri: string) {
   const runs = db.model('Run', schema);
   const audits = db.collection('audit');
   const watches = db.collection<WatchEvent>('watch_events');
+  const incidents = db.collection<WatchIncident>('watch_incidents');
+  await incidents.createIndex({incidentId:1},{unique:true});
   const deliveries = db.collection<Delivery>('deliveries');
   await deliveries.createIndex({ runId: 1, id: 1 }, { unique: true });
   return {
     async watchEvents(): Promise<WatchEvent[]> {
       return watches.find({}, { projection: { _id: 0 } }).sort({ _id: -1 }).limit(30).toArray();
     },
-    async recordWatch(event: WatchEvent) {
+    async recordWatch(event: WatchEvent,incident?:WatchIncident) {
       await watches.insertOne({...event});
+      if(incident)await incidents.updateOne({incidentId:incident.incidentId},{$setOnInsert:incident},{upsert:true});
+    },
+    async watchIncidents(){
+      return incidents.find({},{projection:{_id:0}}).sort({_id:-1}).limit(30).toArray();
     },
     async dispatch(record: Delivery) {
       await deliveries.insertOne({ ...record });

@@ -1,0 +1,94 @@
+export type Point={x:number;y:number};
+export type Foot=Point & {confidence:number};
+export type Gate={a:Point;b:Point;area:Point[]};
+export type Crossing={trackId:number;ordinal:number;confidence:number};
+export const defaultGate:Gate={
+  a:{x:.46,y:.16},b:{x:.46,y:.88},
+  area:[{x:.46,y:.16},{x:.92,y:.16},{x:.92,y:.88},{x:.46,y:.88}],
+};
+const distance=(a:Point,b:Point)=>Math.hypot(b.x-a.x,b.y-a.y);
+function side({a,b}:Gate,p:Point){
+  return ((p.x-a.x)*(b.y-a.y)-(p.y-a.y)*(b.x-a.x))/distance(a,b);
+}
+function contains(area:Point[],p:Point){
+  let inside=false;
+  area.forEach((a,i)=>{
+    const b=area[(i+1)%area.length];
+    if((a.y>p.y)!==(b.y>p.y)&&p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)inside=!inside;
+  });
+  return inside;
+}
+export function validGate(g:Gate){
+  const {area,a,b}=g;
+  if(distance(a,b)<.1||area.length!==4||![a,b,...area].every(p=>p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1))return false;
+  // A convex quadrilateral avoids crossed edges and ambiguous interiors.
+  const turns=area.map((v,i)=>side({a:v,b:area[(i+1)%4],area},area[(i+2)%4]));
+  return (turns.every(x=>x>.03)||turns.every(x=>x<-.03))&&area.some(p=>side(g,p)>.06);
+}
+function through(g:Gate,p:Point,q:Point){
+  const {a,b}=g,t=side(g,p)/(side(g,p)-side(g,q));
+  const x=p.x+t*(q.x-p.x),y=p.y+t*(q.y-p.y);
+  const u=((x-a.x)*(b.x-a.x)+(y-a.y)*(b.y-a.y))/distance(a,b)**2;
+  return u>=0&&u<=1;
+}
+
+// YOLOX uses a 416 square with padding on the bottom or right. Use the
+// displayed, already rotated and cropped tile dimensions, never the CSS box.
+export function feet(boxes:{x:number;y:number;h:number;score:number}[],w:number,h:number):Foot[]{
+  const unit=Math.max(w,h)/416;
+  return boxes.map(b=>({x:b.x*unit/w,y:Math.min(1,(b.y+b.h/2)*unit/h),confidence:b.score}));
+}
+type Track={id:number;at:number;p:Foot;vx:number;vy:number;outside?:number;anchor?:Point;
+  passed?:boolean;inside?:number;ordinal:number};
+export function gateTracker(g:Gate){
+  if(!validGate(g))throw Error('Check the entry line and protected area');
+  let tracks:Track[]=[],last=-1,serial=0;
+  return (points:Foot[],now:number):Crossing[]=>{
+    if(now<=last)return [];
+    last=now;
+    tracks=tracks.filter(t=>now-t.at<=1250);
+    const observations=points.filter(p=>p.confidence>=.5&&p.confidence<=1&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1);
+    const matches=new Map<Foot,Track>(),taken=new Set<Track>();
+    const candidates=tracks.flatMap(t=>{
+      const dt=Math.min(500,now-t.at);
+      const prediction={x:t.p.x+dt*t.vx,y:t.p.y+dt*t.vy};
+      return observations.map(p=>({t,p,d:distance(prediction,p)}))
+        .filter(c=>c.d<=.12+dt*.00055&&distance(t.p,c.p)<=.4);
+    }).sort((a,b)=>a.d-b.d);
+    for(const {t,p} of candidates){
+      if(!matches.has(p)&&!taken.has(t)){matches.set(p,t);taken.add(t);}
+    }
+    const entries:Crossing[]=[];
+    for(const p of observations){
+      let t=matches.get(p);
+      if(!t){
+        t={id:++serial,at:now,p,vx:0,vy:0,ordinal:0};
+        tracks.push(t);
+      }else{
+        t.vx=(p.x-t.p.x)/(now-t.at);
+        t.vy=(p.y-t.p.y)/(now-t.at);
+        t.at=now;t.p=p;
+      }
+      const d=side(g,p);
+      if(d<-.035){
+        t.inside=undefined;t.passed=false;
+        t.outside??=now;
+        if(now-t.outside>=180)t.anchor=p;
+      }else if(d>.035){
+        t.outside=undefined;
+        if(!t.anchor)continue;
+        if(!t.passed&&!through(g,t.anchor,p)){t.anchor=undefined;continue;}
+        t.passed=true;
+        if(!contains(g.area,p)){t.inside=undefined;continue;}
+        t.inside??=now;
+        if(now-t.inside>=220){
+          entries.push({trackId:t.id,ordinal:++t.ordinal,confidence:p.confidence});
+          t.anchor=undefined;t.inside=undefined;t.passed=false;
+        }
+      }else{
+        t.outside=undefined;t.inside=undefined;
+      }
+    }
+    return entries;
+  };
+}

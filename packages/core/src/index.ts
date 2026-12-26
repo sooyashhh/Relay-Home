@@ -3,6 +3,7 @@ import {perimeterActions, type Perimeter} from './perimeter';
 export * from './perimeter';
 export * from './electrical';
 export * from './watch';
+export * from './gate';
 // Metres. North remains at the top on each client.
 export const apartment = {
   width: 9.3,

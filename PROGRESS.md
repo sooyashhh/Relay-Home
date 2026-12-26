@@ -7,3 +7,7 @@ Baseline checks recorded in TEST_RESULTS.md. Next fix Windows worker types and e
 Windows compilation now passes. Android project exposes three older type problems. Split recorder data from DOM code, preserve the React Native monotonic clock and guard timer cleanup. Next repeat npm.cmd run typecheck.
 
 Typecheck and lint now pass. A public-domain image through loopback RTSP produced a person score of 0.92588. Next implement normalized directed gate tracking, one incident per entry and explicit healthy pulses for recovery in packages/core/src and apps/server/src/watch.ts.
+
+Architecture update, 27 Dec. Continue Session 1 with Windows as the headless processing hub and apps/web as the primary mobile-first homeowner UI. Preserve native Android and one-click startup. Implement RTSP independently of any browser via the authenticated service. Next check gate and recovery tests, then service + worker + browser fixture.
+
+Checkpoint “Track confirmed inward crossings and separate camera faults from alarms”. Baseline strict builds restored at 5a2b98e. Gate tracker, typed observations, Mongo incident records, duplicate suppression, Android route and fresh-frame recovery implemented. Next • Implement scripts/windows/rtsp.ts with one headless decoder and authenticated hub controls. Test FFmpeg → worker → registered API → gate event with the cached .relay-cache/rtsp27 fixture. Then integrate shared web preview.

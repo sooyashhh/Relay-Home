@@ -10,21 +10,34 @@ export const modeHelp={
   window:'Frame the closed window and its edges. Watch for crossing, repeated motion and lasting changes.',
 };
 export const peopleAlerts=['personSeen','unmatched','groupSeen','replayRisk','visionLost','loitering','returnVisits','possibleFall'] as const;
-export const watchSignals=[...peopleAlerts,'changed','movement','obscured','lost','doorPass','windowPass','secondPass',
+export const presenceOnly=(signal:string)=>['movement','personSeen','unmatched','groupSeen','loitering','returnVisits'].includes(signal);
+export const watchSignals=[...peopleAlerts,'intrusion','changed','movement','obscured','lost','doorPass','windowPass','secondPass',
   'doorChange','windowChange','disturbance','sustained','sceneShift','detailChange','repeatAttempts'] as const;
 export type WatchSignal=typeof watchSignals[number];
 export type WatchReading=WatchSignal|'expected'|'familySeen';
 export const isEntryMode=(mode:WatchMode)=>mode==='door'||mode==='window';
 export const visitorMs=30000;
+export type Observation={
+  version:1;eventId:string;sourceId:string;watchId:string;timestamp:string;
+  sourceKind:'live'|'replay'|'simulated';type:WatchEvent['kind'];health:'available'|'interrupted'|'degraded'|'inactive';
+  trackId?:number;zoneId?:string;direction?:'inward'|'outward';confidence?:number;reasonCodes:string[];
+};
+export type WatchIncident={
+  incidentId:string;relatedEventIds:string[];severity:'high'|'fault'|'review';
+  evidenceRefs:string[];deliveryAttempts:{channel:string;at:string;result:string}[];acknowledgedAt:string|null;
+};
 export type WatchEvent = {
+  observation?:Observation;
   source?: 'laptop' | 'phone';
   at: string;
   id: string;
   mode: WatchMode;
-  kind: WatchReading | 'armed' | 'disarmed' | 'interrupted';
+  kind: WatchReading | 'armed' | 'disarmed' | 'interrupted' | 'recovered';
   percent: number;
 };
 export type WatchState = {
+  directional?:boolean;
+  input?:'device'|'window'|'rtsp';
   allowUntil?:number;
   background?: boolean;
   source?: 'laptop' | 'phone';
@@ -35,6 +48,8 @@ export type WatchState = {
   events: WatchEvent[];
 };
 export const watchLabels: Record<WatchEvent['kind'], string> = {
+  intrusion:'Person entered the protected area',
+  recovered:'Camera feed restored',
   armed: 'Watch armed',
   disarmed: 'Watch disarmed',
   changed: 'Item area changed',

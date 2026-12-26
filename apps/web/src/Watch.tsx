@@ -120,7 +120,7 @@ export function Watch({watch,online,send,linkPhone}:{
     const v=video.current!, canvas=document.createElement('canvas');
     canvas.width=frameW;canvas.height=frameH;
     const ctx=canvas.getContext('2d',{willReadFrequently:true})!;
-    let prior=-1,lastChange=performance.now();
+    let prior=-1;
     const sample=window.setInterval(()=>{
       const now=performance.now();
       if(v.currentTime===prior || v.readyState<2 || !stream.current?.active || stream.current.getVideoTracks()[0].muted){
@@ -133,13 +133,9 @@ export function Watch({watch,online,send,linkPhone}:{
       const data=ctx.getImageData(0,0,frameW,frameH).data;
       const frame=new Uint8Array(frameW*frameH);
       for(let i=0;i<frame.length;i++) frame[i]=(data[4*i]*3+data[4*i+1]*6+data[4*i+2])/10;
-      if(input.kind==='window'||tile.side>1){
-        const before=baseline.current;
-        if(!before||frame.some((v,i)=>v!==before[i]))lastChange=now;
-        if(now-lastChange>=12000){setLost(true);return;}
-      }
       baseline.current=frame;
-      if(!sensor.current){setLost(false);return;}
+      setLost(false);
+      if(!sensor.current)return;
       const result=sensor.current(frame,now);
       setPercent(result.percent);
       if(result.signal){
@@ -165,7 +161,8 @@ export function Watch({watch,online,send,linkPhone}:{
       try {
         const event=queue.current[0];
         const result=await p.send({action:'pulse',id,percent:event?.percent??p.percent,
-          signal:p.lost?'lost':event?.signal??null,observedAt:event?.observedAt});
+          signal:p.lost?'lost':event?.signal??null,observedAt:event?.observedAt,
+          fresh:!p.lost&&performance.now()-lastFrame.current<800});
         if(active&&event&&!p.lost&&event===queue.current[0]){
           queue.current.shift();
           if(safety&&video.current&&!photographed.has(event.signal)&&shouldCapture(pictures,event.signal)&&
@@ -342,7 +339,7 @@ export function Watch({watch,online,send,linkPhone}:{
     </div>
     {(!setup||watch.events.length>0)&&<section className="guard-history"><h2>Recent watch events</h2>
       {!watch.events.length&&<p>Arming, alerts and interruptions will appear here.</p>}
-      {watch.events.map(event=><div key={event.id+event.kind}><b>{watchLabels[event.kind]}</b>
+      {watch.events.map(event=><div key={event.observation?.eventId??event.id+event.kind}><b>{watchLabels[event.kind]}</b>
         <span>{event.source==='phone'?'Android · ':''}{modeNames[event.mode]}{event.percent?' · '+event.percent+'% changed':''}</span>
         <time>{new Date(event.at).toLocaleString()}</time></div>)}
     </section>}

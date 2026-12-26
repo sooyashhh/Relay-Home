@@ -1,14 +1,16 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
-## Session 1 | 27 Dec 2026 IST | feature/relay-final
+## Resume here • 27 Dec 2026 • Session 1 • feature/relay-final
 
-Root C:\Users\Suyashhh\Documents\ChatGPT\CPR. Baseline 8f76e06 on main. GitHub is public. Local changes only. The new brief supersedes the old test hold. Phone pairing remains deferred. PROGRESS.md was absent. Preserve all local APKs, original v1.14 release and academic evidence.
+C:\Users\Suyashhh\Documents\ChatGPT\CPR. Started on 8f76e06, preserve public 1.14 and untracked deliverables/android APKs. Local Git checkpoints only. See AGENTS.md, Relay-Home-Codex.md and root memory files. The earlier test hold is lifted. Physical pairing is deferred. Single developer. Shared mobile-first web/PWA, headless Windows AI hub and native Android. Historical instructions below are superseded where they conflict.
 
-Baseline build, lint and 45 tests passed. Typecheck found missing ONNX declarations and unsupported windowsHide in fork options. Next correct scripts/windows/vision.ts and reuse onnxruntime-common declarations. Prepare a loopback MediaMTX fixture under .relay-cache. See TEST_RESULTS.md.
+Checkpoint “Track confirmed inward crossings and separate camera faults from alarms”. Baseline strict builds restored at 5a2b98e. Gate tracker, typed observations, Mongo incident records, duplicate suppression, Android route and fresh-frame recovery implemented.
 
-Windows compilation now passes. Android project exposes three older type problems. Split recorder data from DOM code, preserve the React Native monotonic clock and guard timer cleanup. Next repeat npm.cmd run typecheck.
+npm.cmd test passed 48/48 including TLS loopback and synthetic crossing tests. npm.cmd run typecheck and npm.cmd run lint passed. See .relay-cache/gate27-*.log. No physical phone or camera tested.
 
-Typecheck and lint now pass. A public-domain image through loopback RTSP produced a person score of 0.92588. Next implement normalized directed gate tracking, one incident per entry and explicit healthy pulses for recovery in packages/core/src and apps/server/src/watch.ts.
+Next • Implement scripts/windows/rtsp.ts with one headless decoder and authenticated hub controls. Test FFmpeg → worker → registered API → gate event with the cached .relay-cache/rtsp27 fixture. Then integrate shared web preview.
+
+## Archived handover follows
 
 ## Resume here | 1.14 DVR and NVR tiles plus minimal internet notifications
 

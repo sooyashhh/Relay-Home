@@ -1,0 +1,15 @@
+# Relay Home architecture
+
+## Product boundary
+
+The Windows laptop owns long-lived processing. A homeowner can leave the web app without turning off a hub-owned sensor. The shared React app in apps/web is the primary interface on small screens and desktop. The Windows launcher installs and starts services, handles tray status and local setup. Do not build a parallel desktop dashboard. Retain the native Android camera, secure link, SOS and alert receiver. Reuse packages/core contracts for native functions.
+
+## Session 1 integration
+
+The existing Express watch service serializes commands, validates the owning sensor and PIN, and publishes WatchState to authenticated subscribers. Existing browser webcam and viewer watches require a foreground tab unless handed to the Windows capture worker. Android can own the single watch. RTSP will be owned directly by Windows, with one decoder supplying both the preview and inference. Pass only normalized gate geometry and watch actions to the hub. Treat lost frames, stationary frames and unavailable inference separately.
+
+WatchEvent.id remains the watch ID for compatibility. Its optional observation carries version 1, unique eventId, sourceId, watchId, ISO timestamp, sourceKind, type, health, reasonCodes and applicable trackId, zoneId, direction and confidence. Confidence is detector confidence. Unknown values are omitted. MongoDB watch_events retains observations and watch_incidents stores linked severity, evidence references, delivery attempts and acknowledgement. Empty lists or null mean there is no recorded proof. No external dispatch for replay or simulation.
+
+## Mobile access plan
+
+Keep current loopback administration and native paired TLS separate. Introduce an authenticated HTTPS homeowner origin with scoped device authorization and revocation before allowing remote web views. Share the same responsive routes across browsers. Cache only versioned public shell assets in the PWA. Reconnect to the authoritative hub state before enabling controls. Show the last observation time and stale status while disconnected. Never queue arm, disarm or SOS for silent replay. Browser installation and notification support require physical platform checks.

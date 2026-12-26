@@ -1,6 +1,14 @@
 # Relay Home | One continuing task
 
-Only one agent works at a time. Every new model inherits the same unfinished project. Do not delegate, spawn additional agents, create competing implementations, assign roles or introduce a coordination service. Use the current working folder and existing branch. This file describes how to work. MASTER.md defines the product and 24-day schedule. HANDOFF.md is the only changing progress record.
+Only one agent works at a time. Every new model inherits the same unfinished project. Do not delegate, spawn additional agents, create competing implementations, assign roles or introduce a coordination service. Use the current working folder and existing branch. MASTER.md preserves the original product and academic schedule.
+
+## Permanent project memory • 27 Dec 2026
+
+Assume no previous chat. Read HANDOFF.md, Relay-Home-Codex.md and all eight memory files before resuming. The latest user decisions in DECISIONS.md and MASTER_PLAN.md supersede conflicting historical notes. Use feature/relay-final and keep checkpoints local. Preserve public 1.14, local APKs, private profiles and evidence. Never publish changes, use a real camera, pair a phone or send alerts without owner authorization.
+
+Update after each meaningful milestone, including an interruption. Keep stable workflow and proof commands here, priorities in MASTER_PLAN.md, interfaces in ARCHITECTURE.md, chronological outcomes in PROGRESS.md, exact restart point in HANDOFF.md, rationale and preferences in DECISIONS.md, commands and measured outcomes in TEST_RESULTS.md and blockers in KNOWN_ISSUES.md. Reconcile every file. Commit reviewed, specific paths frequently. Never stage the whole checkout.
+
+Run npm.cmd run typecheck, npm.cmd run lint, npm.cmd test and npm.cmd run build from root. For tracking alone use node_modules\.bin\tsx.cmd --test tests/gate.test.ts. MongoDB must be available for integration tests. Keep new features in the shared mobile-first responsive app and headless Windows hub. Preserve native Android.
 
 ## At the beginning of every session
 

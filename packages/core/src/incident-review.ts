@@ -3,6 +3,8 @@ import {shouldCapture} from './protection';
 
 type Kind=WatchEvent['kind'];
 const explanation:Record<Kind,string>={
+  intrusion:'A tracked person crossed the entry line inward and stayed inside the protected area.',
+  recovered:'Two fresh camera checks confirmed that video resumed.',
   armed:'The watch started with a fresh reference view.',
   disarmed:'The watch accepted a disarm request. Detection ended.',
   interrupted:'The previous watch ended unexpectedly. The camera may need attention.',
