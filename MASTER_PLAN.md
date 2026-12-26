@@ -21,7 +21,8 @@ The latest homeowner direction applies across all sessions in [the project brief
 ## Session 3 • Homeowner experience and evidence
 - [ ] Finish unified camera-first Home, activity, devices and settings, accessible SOS, secondary lab and 3D. Inspect 390×844 and 1366×768 and test actual Android Chrome and iPhone Safari installation and reconnect.
 - [ ] Validate bounded evidence, reboot and extended monitoring. Keep prior builds intact.
-- [ ] Compare motion, person and directional logic on identical labelled trials. Keep synthetic, fixture and real observations separate.
+- [x] Compare motion, person and directional logic on 120 identical labelled synthetic cases. [Results and definitions](evidence/entry/synthetic-policy.md).
+- [ ] Use separate tuning and held-out data for physical validation. Include low confidence, missed approach and identity swaps.
 - [ ] Complete the diagrams, report, slides, paper, viva, five-minute rehearsal and release checklist. Keep previous academic exports intact.
 
 Session 1 packaging exit • The isolated Windows candidate passed fresh and restored starts, busy port handling, both browsers, camera-off automatic startup and clean shutdown. Keep the candidate separate until the release phase.

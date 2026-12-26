@@ -2,12 +2,14 @@
 
 ## Current checkpoint • 27 Dec 2026 IST
 
-Root C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. Session 2 software verified at “Verify the packaged Session 2 hub and homeowner video path”. Started from 4f152a9. See [progress](PROGRESS.md) and [test results](TEST_RESULTS.md). Public 1.14 and Session 1 Windows files preserved. Leave unrelated Opensky installer and deliverables/android/ untracked. All work is local, one developer, no release, real messages or camera use. Owner deferred physical phone pairing.
+Root C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. Session 2 software verified at ee14fe3. Started from 4f152a9. See [progress](PROGRESS.md) and [test results](TEST_RESULTS.md). Public 1.14 and Session 1 Windows files preserved. Leave unrelated Opensky installer and deliverables/android/ untracked. All work is local, one developer, no release, real messages or camera use. Owner deferred physical phone pairing.
 
 Read AGENTS.md, Relay-Home-Codex.md and all eight memory files. Keep one Phantom-inspired PWA for mobile and desktop, local AI and startup on Windows, native Android features and separate simulations. Original requirements in MASTER.md and [old handoff](evidence/entry/handoff-v1.14.md). See [setup and rollback](evidence/entry/session-2.md). The candidate is .relay-cache\one-click\Relay Home Session 2.exe. Debug APK remains in apps/android/android/app/build/outputs/apk/debug. No migration or test process needs resuming.
 
 Recheck with .\node_modules\.bin\tsx.cmd --test tests/response.test.ts tests/homeowner.test.ts tests/electrical-lab.test.ts. Run npm.cmd run build and npm.cmd run test:home for browser work. The first legacy browser run generated historical image paths. Fresh copies were saved in .relay-cache/s2-browser-proof, tracked originals restored and the isolated rerun passed with 14 cache files. Typecheck and lint passed.
 
-## Next work
+## Session 3 • synthetic comparison checkpoint
 
-Begin the independent Session 3 controlled comparison in scripts/entry-evaluation.ts. Use the real gateTracker and identical synthetic observations for three policies. Record all denominators, missed entries, false positives, timing endpoints and raw CSV apart from existing evidence. Keep the fixture and physical evidence distinct. See MASTER_PLAN.md and KNOWN_ISSUES.md for outstanding mobile UX, academic and hardware checks.
+“Measure entry policy tradeoffs across 120 labelled replay scenes” added scripts/entry-evaluation.ts and scripts/run-entry-evaluation.ts. Run npm.cmd run evaluate:entry and compare .relay-cache/entry-evaluation/trials.csv with evidence/entry/synthetic-policy-trials.csv. 59/59 tests, typecheck and lint passed. The directional rule missed 19 entries and incorrectly joined two people on all 10 identity-swap trials. No live device validation. See [full findings](evidence/entry/synthetic-policy.md).
+
+Next edit apps/web/home/main.tsx around GateEditor and incident details. Improve camera placement guidance, explain uncertain tracks, review narrow layouts, long events, keyboard and dialog focus in scripts/home-check.ts. Verify npm.cmd run build, npm.cmd run test:home and npm.cmd run test:rtsp -- --browser at both reference sizes. Keep the tested Session 2 executable intact. See MASTER_PLAN.md for remaining exports and [hardware gaps](KNOWN_ISSUES.md).

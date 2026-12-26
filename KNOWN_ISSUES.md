@@ -6,3 +6,5 @@
 - Verify the packaged executable with a real authorized DVR/NVR and FFmpeg on PATH. Use a dedicated read-only account on a trusted network because RTSP can be unencrypted. A failed foreground source may need reopening. Check actual orientation, firmware, clock, frozen video, occlusion, tracking swaps and recovery. Identical frames can be a stationary room. Desktop capture, single watch and native sensor limitations remain.
 - The real CPU detector saw a public-domain still through H.264. Movement decisions used labelled synthetic coordinates. No field calibration, end-to-end accuracy or latency claim. Physical evidence retention, extended operation and independent trials remain pending.
 - The older simulator bundle still gives a Vite size warning. Keep it separate from the PWA shell. Preserve the untracked installer and old APKs. No new release published.
+
+The [synthetic comparison](evidence/entry/synthetic-policy.md) exposed 10 identity-swap false positives and 19 misses, including missed approach, short outside dwell and reduced confidence. Do not lower thresholds based on this test set. Validate on separately labelled footage.

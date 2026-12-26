@@ -24,3 +24,5 @@ A separate Vite entry for the homeowner UI keeps simulation assets outside the P
 Log a device receipt separately from ntfy service acceptance, a visible browser receipt and the homeowner's acknowledgement. No receipt is inferred from the receiver simply polling.
 
 Keep the Session 2 one-click build under the ignored cache. Preserve the original executable, Session 1 candidate, frozen screenshots and shipped Android art. See [setup and rollback](evidence/entry/session-2.md).
+
+Freeze the synthetic comparison before altering thresholds. Treat late detections and person swaps as distinct limitations. Do not infer identity from a track ID or present script timing as camera-to-phone latency.

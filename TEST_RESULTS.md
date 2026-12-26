@@ -28,3 +28,7 @@ npm.cmd test passed 57/57. npm.cmd run typecheck and lint passed. .\scripts\buil
 npm.cmd run build:windows -- --session2 and npm.cmd run test:windows -- --session2 passed. 143255040 bytes, SHA-256 690529a7da29a4f7492bac3aab65749e6d516447c4cabf27e2a914e5095f99d7. Three zero exits in 100098 ms. Fresh Chrome and restored Edge each checked PWA access, 575 W and revocation alongside the legacy 3D trial. Busy port, saved data, camera-off tray startup and clean shutdown passed. Rechecked unchanged SHA-256 values for Session 1 and 1.14. See .relay-cache/s2pack-*.log.
 
 npm.cmd run test:rtsp -- --browser passed. CPU confidence 0.92588 on the static loopback source. Separate homeowner profile saw the 416 px feed and person after setup closed. Verified 13 s stationary hold, single fault and recovery, synthetic entry and PIN stop. test:gate, test:watch, test:tray, test:launch and test:browser passed. After isolating browser captures, test:browser again passed with 14 cache files and no tracked image changes. Typecheck and lint passed. See .relay-cache/s2reg-*, s2last-* and s2isolated-*.
+
+## Session 3 synthetic policy evaluation
+
+npm.cmd run evaluate:entry completed 120 cases × 3 policies. [Results and method](evidence/entry/synthetic-policy.md). Directional TP/FP/FN/TN 31/10/19/60. Motion 50/60/0/10 and person 50/50/0/20. No detector inference or hardware trial in this experiment. npm.cmd test passed 59/59 including independent label, timing and controller replay checks. npm.cmd run typecheck and npm.cmd run lint passed. Logs .relay-cache/s3controlled-*.log.

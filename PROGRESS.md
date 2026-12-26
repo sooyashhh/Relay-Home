@@ -14,6 +14,10 @@ Read [HANDOFF.md](HANDOFF.md) for the active checkpoint and [TEST_RESULTS.md](TE
 | 1d1d5ed | Scoped browser service, optional HTTPS, SOS control, revocation and laptop power history. |
 | a267bd0 | Shared mobile-first homeowner PWA, offline shell, Activity, Hub, gate and sampled protection lab. |
 | 550a47f | Native Android event receipts with Windows TLS integration and debug APK. |
-| Verify the packaged Session 2 hub and homeowner video path | One-click candidate, separate homeowner RTSP browser, startup, rollback guide and isolated browser evidence. |
+| ee14fe3 | One-click candidate, separate homeowner RTSP browser, startup, rollback guide and isolated browser evidence. |
 
 Physical pairing remains deferred. See [hardware checks](KNOWN_ISSUES.md).
+
+## Session 3 started
+
+Measured 120 scripted scenes across three policies, froze [raw data and results](evidence/entry/synthetic-policy.md) and added two repeatability and scoring tests. Next work is homeowner camera setup guidance, focus and responsive state checks. No hardware trials or release.
