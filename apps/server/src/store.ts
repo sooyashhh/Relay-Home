@@ -37,6 +37,21 @@ export async function openStore(uri: string) {
     async watchIncidents(){
       return incidents.find({},{projection:{_id:0}}).sort({_id:-1}).limit(30).toArray();
     },
+    async ackWatch(incidentId:string,at:string){
+      const updated=await incidents.updateOne({incidentId,acknowledgedAt:null},{$set:{acknowledgedAt:at}});
+      return !!updated.matchedCount||!!await incidents.findOne({incidentId});
+    },
+    async watchDelivery(incidentId:string,channel:string,result:string){
+      const unique=result==='received'||result==='queued'||result==='accepted';
+      const filter=unique?{incidentId,deliveryAttempts:{$not:{$elemMatch:{channel,result}}}}:{incidentId};
+      await incidents.updateOne(filter,{$push:{deliveryAttempts:{$each:[{channel,at:new Date().toISOString(),result}],$slice:-24}}});
+    },
+    async watchEvidence(watchId:string,kind:string,ref:string){
+      await incidents.updateOne({watchId,kind:kind as WatchEvent['kind']},{$addToSet:{evidenceRefs:ref}});
+    },
+    async removeEvidence(ref:string){
+      await incidents.updateMany({evidenceRefs:ref},{$pull:{evidenceRefs:ref}});
+    },
     async dispatch(record: Delivery) {
       await deliveries.insertOne({ ...record });
     },

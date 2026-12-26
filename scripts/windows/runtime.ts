@@ -173,8 +173,8 @@ async function show(host:Host) {
 async function runWindows(host:Host,vision:ReturnType<typeof localVision>){
   let browser:Browser|undefined,viewer:Page|undefined,examiner:Page|undefined;
   let camera:ReturnType<typeof background>|undefined;
-  const photos=incidentPhotos(data);
-  const internet=await internetAlerts(data);
+  const photos=incidentPhotos(data,host.radio);
+  const internet=await internetAlerts(data,host.radio.delivery);
   let loudUntil=0,stoppedAt=0;
   let wifi:Awaited<ReturnType<typeof wireless>>|undefined;
   let opening=false,backgroundMode=automatic;

@@ -3,7 +3,7 @@ import { promisify } from 'node:util';
 import { z } from 'zod';
 import {isEntryMode,peopleAlerts,watchModes,watchSignals,visitorMs,type WatchEvent,type WatchReading,type WatchState} from '@relay/core';
 import type { Store } from './store.js';
-import {presenceOnly,type Crossing,type Observation,type WatchIncident} from '@relay/core';
+import {decide,presenceOnly,type Crossing,type Observation,type WatchIncident} from '@relay/core';
 
 const derive=promisify(scrypt);
 const pin=z.string().regex(/^\d{6}$/);
@@ -22,9 +22,9 @@ function reject(status:number,message:string):never {
 }
 
 // Independent of the simulation clock, replay, scenario selection and remote sync.
-export async function createWatch(store:Pick<Store,'recordWatch'|'watchEvents'>,
-  publish:(state:WatchState)=>void, time=Date.now,sourceKind:Observation['sourceKind']='live') {
-  let state:WatchState={id:null,mode:'item',alarm:null,feedLost:false,events:await store.watchEvents()};
+export async function createWatch(store:Pick<Store,'recordWatch'|'watchEvents'> & Partial<Pick<Store,'ackWatch'>>,
+  publish:(state:WatchState)=>void, time=Date.now,sourceKind:Observation['sourceKind']='live',correlationMs=30000) {
+  let state:WatchState={id:null,mode:'item',alarm:null,feedLost:false,events:await store.watchEvents(),response:{phase:'disarmed'}};
   let last=0, retryAt=0, failures=0;
   let allowedAt=0;
   const delivered=new Set<WatchReading>();
@@ -44,10 +44,21 @@ export async function createWatch(store:Pick<Store,'recordWatch'|'watchEvents'>,
     };
     const incident:WatchIncident|undefined=fault||watchSignals.some(k=>k===kind)?{
       incidentId:eventId,relatedEventIds:[eventId],severity:fault?'fault':kind==='intrusion'?'high':'review',
+      watchId:event.id,kind,createdAt:event.at,sourceKind,reasons:event.observation.reasonCodes,
       evidenceRefs:[],deliveryAttempts:[],acknowledgedAt:null,
     }:undefined;
+    if(incident&&['lost','obscured','visionLost','sceneShift'].includes(kind)){
+      const entry=state.events.find(e=>e.kind==='intrusion'&&e.id===event.id&&
+        e.observation?.sourceId===event.observation!.sourceId&&e.observation?.sourceKind===sourceKind);
+      const elapsed=entry?time()-Date.parse(entry.at):-1;
+      if(entry?.observation&&elapsed>=0&&elapsed<=correlationMs){
+        incident.relatedIncidentId=entry.observation.eventId;
+        incident.relatedEventIds.unshift(entry.observation.eventId);
+        event.observation.reasonCodes.push('visibility_after_entry');
+      }
+    }
     await store.recordWatch(event,incident);
-    state={...next,events:[event,...state.events].slice(0,30)};
+    state={...next,response:decide(state.response,kind,incident),events:[event,...state.events].slice(0,30)};
     publish(state);
   }
   const recent=state.events[0];
@@ -68,6 +79,14 @@ export async function createWatch(store:Pick<Store,'recordWatch'|'watchEvents'>,
   }
   return {
     read:()=>state,
+    async acknowledge(id:string){
+      if(!z.uuid().safeParse(id).success||!await store.ackWatch?.(id,new Date(time()).toISOString()))
+        reject(404,'Incident not found');
+      if(state.response?.incidentId===id){
+        state={...state,response:{...state.response,phase:'acknowledged'}};
+        publish(state);
+      }
+    },
     check,
     async act(payload:unknown,source:'laptop'|'phone'='laptop',background=false){
       const parsed=command.safeParse(payload);
@@ -150,6 +169,10 @@ export async function createWatch(store:Pick<Store,'recordWatch'|'watchEvents'>,
               await record(kind,c.percent,{...state,alarm:state.alarm==='intrusion'?'intrusion':kind,allowUntil:0});
             }
             delivered.add(signal);delivered.add(kind);
+          }
+          if(state.response?.phase==='recovery'&&c.fresh&&!signal&&state.events[0].kind==='recovered'&&
+            time()-Date.parse(state.events[0].at)>=2500){
+            state={...state,response:{phase:'armed'}};publish(state);
           }
           last=time();
         }

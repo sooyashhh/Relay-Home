@@ -18,3 +18,5 @@ The primary product is a single mobile-first responsive web application for Andr
 ## Next
 
 Package verification passed in both browsers and automatic startup mode. Begin the Session 2 decision table in tests/watch.test.ts and the shared controller, then build secure paired web access and the PWA. See [MASTER_PLAN.md](MASTER_PLAN.md). Physical tests remain separately tracked in [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+
+27 Dec Session 2 • Session 2 started at 4f152a9. Implemented independent controller states, configurable visibility correlation, durable acknowledgement, evidence references and bounded ntfy retries. Next • Build apps/server/src/homeowner.ts and apps/web/home for scoped HTTPS, a single-use code, revocation, preview, action controls, stale handling and shell-only offline support. Verify two isolated browser profiles.

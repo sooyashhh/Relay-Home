@@ -23,6 +23,8 @@ export type Observation={
   trackId?:number;zoneId?:string;direction?:'inward'|'outward';confidence?:number;reasonCodes:string[];
 };
 export type WatchIncident={
+  watchId?:string;kind?:WatchEvent['kind'];createdAt?:string;sourceKind?:Observation['sourceKind'];
+  reasons?:string[];relatedIncidentId?:string;
   incidentId:string;relatedEventIds:string[];severity:'high'|'fault'|'review';
   evidenceRefs:string[];deliveryAttempts:{channel:string;at:string;result:string}[];acknowledgedAt:string|null;
 };
@@ -36,6 +38,7 @@ export type WatchEvent = {
   percent: number;
 };
 export type WatchState = {
+  response?:ResponseState;
   directional?:boolean;
   input?:'device'|'window'|'rtsp';
   allowUntil?:number;
@@ -47,6 +50,22 @@ export type WatchState = {
   feedLost: boolean;
   events: WatchEvent[];
 };
+export type ResponseState={phase:'disarmed'|'armed'|'warning'|'alarm'|'acknowledged'|'recovery';
+  incidentId?:string;linkedWarning?:string};
+export function decide(previous:ResponseState|undefined,kind:WatchEvent['kind'],incident?:WatchIncident):ResponseState{
+  if(kind==='armed')return {phase:'armed'};
+  if(kind==='disarmed'||kind==='interrupted')return {phase:'disarmed'};
+  const current=previous??{phase:'armed'};
+  if(kind==='recovered'){
+    if(current.phase==='alarm'||current.phase==='acknowledged')return {...current,linkedWarning:undefined};
+    return {phase:'recovery'};
+  }
+  if(!incident)return current;
+  if(incident.severity==='high')return {phase:'alarm',incidentId:incident.incidentId};
+  if(current.phase==='alarm'||current.phase==='acknowledged'&&incident.relatedIncidentId===current.incidentId)
+    return incident.relatedIncidentId===current.incidentId?{...current,linkedWarning:incident.incidentId}:current;
+  return {phase:'warning',incidentId:incident.incidentId};
+}
 export const watchLabels: Record<WatchEvent['kind'], string> = {
   intrusion:'Person entered the protected area',
   recovered:'Camera feed restored',

@@ -519,6 +519,11 @@ export async function createService(
     // Internal capability for the Windows host. The LAN listener cannot
     // access examiner commands, the apartment socket or simulation data.
     radio:{
+      delivery:store.watchDelivery,
+      evidence:store.watchEvidence,
+      removeEvidence:store.removeEvidence,
+      incidents:store.watchIncidents,
+      acknowledge:(id:string)=>serial(()=>watch.acknowledge(id)),
       registerCamera:(handle:typeof networkCamera)=>{networkCamera=handle;},
       read:watch.read,
       desktop:(command:unknown)=>serial(()=>watch.act(command,'laptop',true)),

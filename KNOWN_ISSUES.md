@@ -13,3 +13,5 @@ The real model fixture is a stationary public-domain still. Pass-by and entry se
 Browser tests verify the synthetic gate above generated camera frames. They do not prove calibration, physical camera orientation, long outages or Android delivery. Desk capture and tray watches retain their existing requirements. A failed dedicated camera may need manual reopening. Network retry is implemented for RTSP.
 
 The package check deliberately strips external programs from PATH and runs with camera off. Check RTSP inside the packaged app on a trusted camera host with FFmpeg before release. Automatic startup was exercised in isolated check mode. An actual OS reboot, sleep and extended monitoring were not exercised.
+
+Notification retries run in memory and expire after 60 seconds. A provider acceptance does not confirm device receipt. Tests use a stub, no live ntfy topic.

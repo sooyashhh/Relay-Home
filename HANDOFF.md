@@ -1,5 +1,9 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
+## Session 2 • 27 Dec 2026 • feature/relay-final
+
+Session 2 started at 4f152a9. Implemented independent controller states, configurable visibility correlation, durable acknowledgement, evidence references and bounded ntfy retries. 7/7 restart checks and 11/11 node_modules\.bin\tsx.cmd --test tests/response.test.ts tests/watch.test.ts tests/gate.test.ts passed. npm.cmd run typecheck and lint passed. Isolated MongoDB and local retry stub only. Next • Build apps/server/src/homeowner.ts and apps/web/home for scoped HTTPS, a single-use code, revocation, preview, action controls, stale handling and shell-only offline support. Verify two isolated browser profiles.
+
 ## Current checkpoint • 27 Dec 2026 IST
 
 Root C:\Users\Suyashhh\Documents\ChatGPT\CPR. Use feature/relay-final. Baseline 8f76e06, public GitHub release 1.14. Session 1 fixture acceptance complete. Latest implementation checkpoint “Close camera resources on every Windows runtime exit”. All work stays local. Do not push, publish, discard changes or involve additional agents. Leave untracked deliverables/android/ and any unrelated installer alone. The prior test hold was lifted for local development. Physical phone pairing remains deferred.

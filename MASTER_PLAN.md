@@ -21,3 +21,5 @@ The latest homeowner direction applies across all sessions in [the project brief
 - [ ] Validate hub startup, one-click install, bounded evidence, reboot and extended monitoring. Run labelled evaluation trials and handover checks in the brief. Keep prior builds intact.
 
 Session 1 packaging exit • The isolated Windows candidate passed fresh and restored starts, busy port handling, both browsers, camera-off automatic startup and clean shutdown. Keep the candidate separate until the release phase.
+
+- [x] Session 2 controller and configurable correlation, independent fault and recovery, Mongo receipts, local evidence links and bounded retry tests.
