@@ -15,3 +15,5 @@ Browser tests verify the synthetic gate above generated camera frames. They do n
 The package check deliberately strips external programs from PATH and runs with camera off. Check RTSP inside the packaged app on a trusted camera host with FFmpeg before release. Automatic startup was exercised in isolated check mode. An actual OS reboot, sleep and extended monitoring were not exercised.
 
 Notification retries run in memory and expire after 60 seconds. A provider acceptance does not confirm device receipt. Tests use a stub, no live ntfy topic.
+
+No actual charger change, Android or iPhone access tested. Browser access is opt-in. A trusted certificate for the configured hostname is required on phones.

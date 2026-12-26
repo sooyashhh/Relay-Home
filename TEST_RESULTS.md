@@ -16,3 +16,5 @@ Windows candidate verification first passed the Chrome assertions and shut down 
 npm.cmd run test:windows -- --candidate passed in 58,724 ms. Fresh Chrome, restored Edge, busy port, paired test views, 3D replay, local database shutdown and automatic tray startup with no camera or windows. All three process exits were zero. Candidate SHA-256 e106cbdf806e4d045ca16059a252a7f63c0112fbfc6bf0de5f5c816bec827c57. Original 1.14 still matches 7015f31972d897e88a640cfdce13ff492df8c13597941b4e7d644304871f4186. Test logs .relay-cache/fixed27-*.log. The camera and phone checks were isolated fixtures, with no household source, phone pairing or external destination.
 
 7/7 restart checks and 11/11 node_modules\.bin\tsx.cmd --test tests/response.test.ts tests/watch.test.ts tests/gate.test.ts passed. npm.cmd run typecheck and lint passed. Isolated MongoDB and local retry stub only.
+
+node_modules\.bin\tsx.cmd --test tests/homeowner.test.ts passed 2/2. Real Windows Forms SystemInformation.PowerStatus.PowerLineStatus returned Online. Simulated debounce checks passed. Typecheck passed. Fixed one unused callback argument and targeted ESLint passed.

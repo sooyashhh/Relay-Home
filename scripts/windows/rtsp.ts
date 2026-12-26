@@ -12,7 +12,7 @@ const gate=z.strictObject({a:point,b:point,area:z.array(point).length(4)}).refin
 const command=z.discriminatedUnion('action',[
   z.strictObject({action:z.literal('connect'),address:z.string().max(1024),channel:z.int().min(1).max(256)}),
   z.strictObject({action:z.literal('arm'),gate,pin:z.string().regex(/^\d{6}$/),sound:z.boolean()}),
-  z.strictObject({action:z.literal('read'),after:z.int().nonnegative().optional()}),
+  z.strictObject({action:z.literal('read'),after:z.int().nonnegative().optional(),observer:z.boolean().optional()}),
   z.strictObject({action:z.literal('stop')}),
 ]);
 function deny(message:string):never{throw Object.assign(Error(message),{status:400});}
@@ -149,7 +149,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
     if(arming)deny('Wait for arming to finish.');
     if(owner&&radio.read().id!==owner)reset();
     if(c.action==='read'){
-      requested=now;
+      if(!c.observer)requested=now;
       const ready=!!image&&now-frameAt<1500;
       const healthy=ready&&now-checkedAt<1800;
       return {connected:!!address,ready,healthy,seq,analyzed,frameAt,gate:armedGate,fixture,

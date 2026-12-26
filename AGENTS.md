@@ -36,3 +36,5 @@ Run npm.cmd run build before npm.cmd run test:rtsp -- --browser. Inspect screens
 npm.cmd run test:gate checks synthetic tracks in the foreground and tray. npm.cmd run test:watch and npm.cmd run test:tray exercise the legacy paths. See evidence/entry/hub-camera.md for channel setup. Verify packaging with npm.cmd run test:windows -- --candidate.
 
 Run node_modules\.bin\tsx.cmd --test tests/response.test.ts for the Session 2 decision and delivery table.
+
+Home API tests require OpenSSL on PATH for a temporary loopback certificate. Never use fixture keys for real access.

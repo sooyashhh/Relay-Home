@@ -16,3 +16,5 @@ Directional entry defaults on for Windows Entrance with person detection. Preser
 Keep the session restart record short. The complete pre-phase HANDOFF.md from commit 8f76e06 is preserved byte-for-byte at [handoff-v1.14.md](evidence/entry/handoff-v1.14.md). Treat historical release status and no-test instructions as superseded. The active development brief authorizes local verification.
 
 Default visibility window 30 s. Preserve alarm and camera ownership on acknowledgement. Retry transient ntfy responses after 1.5 and 5 seconds, at most three attempts per event. No replay or simulated dispatch.
+
+HTTPS on a private address requires explicit owner setup with a trusted certificate. Use RELAY_HOME_BIND, RELAY_HOME_HOST, RELAY_HOME_CERT and RELAY_HOME_KEY. No certificate installation or new physical pairing during development. Paired browser sessions expire after 30 days.

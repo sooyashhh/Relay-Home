@@ -122,6 +122,7 @@ internal static class Launcher {
         splash.Show();
     }
     static System.Windows.Forms.Timer siren;
+    static System.Windows.Forms.Timer supply;
     static void Alarm(bool on) {
         if(siren!=null){siren.Stop();siren.Dispose();siren=null;}
         if(!on)return;
@@ -216,6 +217,12 @@ internal static class Launcher {
     }
 
     static void MakeControls() {
+        supply=new System.Windows.Forms.Timer {Interval=1500};
+        supply.Tick+=delegate {
+            var mode=SystemInformation.PowerStatus.PowerLineStatus;
+            Send("supply "+(mode==PowerLineStatus.Online?"ac":mode==PowerLineStatus.Offline?"battery":"unknown"));
+        };
+        supply.Start();
         splash = new Form { Text="Relay Home", StartPosition=FormStartPosition.CenterScreen,
             FormBorderStyle=FormBorderStyle.FixedDialog, ControlBox=false, ClientSize=new Size(386,128),
             BackColor=Color.FromArgb(248,247,240), AutoScaleMode=AutoScaleMode.Dpi };

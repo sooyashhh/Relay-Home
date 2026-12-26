@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import type { Delivery, WatchEvent, WatchIncident } from '@relay/core';
 import type { PrivateRun } from './simulation.js';
+import type {PowerEvent} from '../../../packages/core/src/home';
 export async function openStore(uri: string) {
   const db = await mongoose
     .createConnection(uri, { serverSelectionTimeoutMS: 5000 })
@@ -23,10 +24,19 @@ export async function openStore(uri: string) {
   const audits = db.collection('audit');
   const watches = db.collection<WatchEvent>('watch_events');
   const incidents = db.collection<WatchIncident>('watch_incidents');
+  const owners=db.collection<{hash:string;origin:string;expires:Date}>('home_devices');
+  const power=db.collection<PowerEvent>('hub_power');
+  await owners.createIndex({expires:1},{expireAfterSeconds:0});
   await incidents.createIndex({incidentId:1},{unique:true});
   const deliveries = db.collection<Delivery>('deliveries');
   await deliveries.createIndex({ runId: 1, id: 1 }, { unique: true });
   return {
+    powerEvents:()=>power.find({},{projection:{_id:0}}).sort({_id:-1}).limit(12).toArray(),
+    async recordPower(event:PowerEvent){await power.insertOne({...event});},
+    async grant(hash:string,origin:string,expires:Date){await owners.insertOne({hash,origin,expires});},
+    async authorized(hash:string,origin:string){return !!await owners.findOne({hash,origin,expires:{$gt:new Date()}});},
+    async revoke(hash?:string){await owners.deleteMany(hash?{hash}:{});},
+    async countOwners(){return owners.countDocuments({expires:{$gt:new Date()}});},
     async watchEvents(): Promise<WatchEvent[]> {
       return watches.find({}, { projection: { _id: 0 } }).sort({ _id: -1 }).limit(30).toArray();
     },

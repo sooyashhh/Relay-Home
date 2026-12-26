@@ -2,7 +2,7 @@
 
 ## Session 2 • 27 Dec 2026 • feature/relay-final
 
-Session 2 started at 4f152a9. Implemented independent controller states, configurable visibility correlation, durable acknowledgement, evidence references and bounded ntfy retries. 7/7 restart checks and 11/11 node_modules\.bin\tsx.cmd --test tests/response.test.ts tests/watch.test.ts tests/gate.test.ts passed. npm.cmd run typecheck and lint passed. Isolated MongoDB and local retry stub only. Next • Build apps/server/src/homeowner.ts and apps/web/home for scoped HTTPS, a single-use code, revocation, preview, action controls, stale handling and shell-only offline support. Verify two isolated browser profiles.
+83f1b6b followed by scoped homeowner service, per-origin browser grants, optional HTTPS listener, SOS control and Windows power monitoring. node_modules\.bin\tsx.cmd --test tests/homeowner.test.ts passed 2/2. Real Windows Forms SystemInformation.PowerStatus.PowerLineStatus returned Online. Simulated debounce checks passed. Typecheck passed. Fixed one unused callback argument and targeted ESLint passed. Next • Implement the shared PWA under apps/web/home. Homeowners need a calm, clear, immediate view of the real hub with charcoal surfaces and lavender controls, following the approved Phantom reference. Verify launch, phone and desktop sizes, offline, stale commands and receipt handling.
 
 ## Current checkpoint • 27 Dec 2026 IST
 

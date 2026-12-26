@@ -12,6 +12,7 @@ import {connectUsb} from './usb';
 import {interfaces,privateAdapter,wireless} from './wireless';
 import {background} from './background';
 import {networkCamera} from './rtsp';
+import {startHomeListener} from './home-listener';
 import {localVision} from './vision';
 import {incidentPhotos} from './photos';
 import {internetAlerts} from './internet-alerts';
@@ -166,17 +167,23 @@ async function verify(host:Host, viewer:Page, examiner:Page) {
 async function show(host:Host) {
   const vision=localVision();
   const network=networkCamera(host.radio,vision,()=>console.log('TONE'));
-  try{await runWindows(host,vision);}
-  finally{network.close();vision.close();}
+  const mobile=check?undefined:await startHomeListener(host.radio.home).catch(()=>{console.log('STATUS Mobile HTTPS configuration unavailable');return undefined;});
+  try{await runWindows(host,vision,!!mobile);}
+  finally{network.close();vision.close();await mobile?.close();}
 }
 
-async function runWindows(host:Host,vision:ReturnType<typeof localVision>){
+async function runWindows(host:Host,vision:ReturnType<typeof localVision>,serving:boolean){
   let browser:Browser|undefined,viewer:Page|undefined,examiner:Page|undefined;
   let camera:ReturnType<typeof background>|undefined;
   const photos=incidentPhotos(data,host.radio);
   const internet=await internetAlerts(data,host.radio.delivery);
   let loudUntil=0,stoppedAt=0;
   let wifi:Awaited<ReturnType<typeof wireless>>|undefined;
+  if(!check)host.radio.home.setAlarm(mode=>{
+    if(mode==='loud'){console.log('SOS_ON');loudUntil=Date.now()+20000;}
+    if(mode==='stop'){console.log('SOS_OFF');loudUntil=0;stoppedAt=Date.now();}
+    return wifi?.emergency(mode!=='stop').delivery??'Hub only · No Android receiver linked';
+  });
   let opening=false,backgroundMode=automatic;
   let pairedAt=0;
   let networkJob=Promise.resolve();
@@ -185,7 +192,7 @@ async function runWindows(host:Host,vision:ReturnType<typeof localVision>){
   const closed=()=>{
     if(opening||(viewer&&!viewer.isClosed())||(examiner&&!examiner.isClosed()))return;
     const state=host.radio.read();
-    if(backgroundMode||wifi||state.background||state.source==='phone'&&state.id){
+    if(serving||backgroundMode||wifi||state.background||state.source==='phone'&&state.id){
       console.log('TRAY');
     }else finish();
   };
@@ -395,6 +402,9 @@ async function runWindows(host:Host,vision:ReturnType<typeof localVision>){
   let connecting:Promise<void>|undefined;
   let release:(()=>Promise<void>)|undefined;
   input.on('line',command => {
+    const supply=command.split(' ')[1];
+    if(command.startsWith('supply ')&&(supply==='ac'||supply==='battery'||supply==='unknown'))
+      void host.radio.home.samplePower(supply).catch(()=>undefined);
     if(command==='usb'&&!connecting){
       connecting=(async()=>{
         if(release)await release().catch(()=>undefined);

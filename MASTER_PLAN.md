@@ -23,3 +23,5 @@ The latest homeowner direction applies across all sessions in [the project brief
 Session 1 packaging exit • The isolated Windows candidate passed fresh and restored starts, busy port handling, both browsers, camera-off automatic startup and clean shutdown. Keep the candidate separate until the release phase.
 
 - [x] Session 2 controller and configurable correlation, independent fault and recovery, Mongo receipts, local evidence links and bounded retry tests.
+
+- [x] Scoped HTTPS API, origin-bound grants, revocation, local SOS control and persistent laptop power history.

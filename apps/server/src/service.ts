@@ -14,6 +14,7 @@ import { advance, awaitingReading, begin, beginLab, stepLab, prepare, trials } f
 import type { Store } from './store.js';
 import { Pairing } from './pairing.js';
 import { createWatch } from './watch.js';
+import {homeowner} from './homeowner';
 import { startSync, type SyncConfig } from './sync.js';
 
 const command = z.discriminatedUnion('action', [
@@ -287,6 +288,14 @@ export async function createService(
   });
   app.get('/api/snapshot', (_req, res) => res.json(current.snapshot));
   let networkCamera:((request:unknown)=>Promise<unknown>)|undefined;
+  const home=await homeowner(store,{read:watch.read,ack:id=>serial(()=>watch.acknowledge(id)),
+    camera:cmd=>networkCamera?.({...cmd as object,...((cmd as {action:string}).action==='read'?{observer:true}:{})}),disarm:(id,pin)=>serial(async()=>{
+      const current=watch.read();
+      if(!current.background||current.source!=='laptop')throw new RequestError(403,'Disarm this sensor on its owning device');
+      await watch.act({action:'disarm',id,pin});
+    })});
+  app.use('/home',home.router());
+  app.post('/api/home-devices',home.setup);
   app.post('/api/watch/camera',async(req,res)=>{
     if(res.locals.role!=='examiner'||!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress??''))
       throw new RequestError(403,'Open local camera setup on the hub');
@@ -519,6 +528,7 @@ export async function createService(
     // Internal capability for the Windows host. The LAN listener cannot
     // access examiner commands, the apartment socket or simulation data.
     radio:{
+      home,
       delivery:store.watchDelivery,
       evidence:store.watchEvidence,
       removeEvidence:store.removeEvidence,
