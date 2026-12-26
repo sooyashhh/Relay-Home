@@ -30,3 +30,5 @@ Freeze the synthetic comparison before altering thresholds. Treat late detection
 Only the watch displayed when a disarm sheet opened may be disarmed. Close the sheet if the hub changes watches. Present limitations beside the relevant camera and incident controls.
 
 Use the verified local Preview executable for the new demonstration. Keep Start-Demo.cmd tied to the published 1.14 distribution. Keep fixture logs, replay results and pending field validation explicit in academic work.
+
+27 Dec continuation. Prioritize multiple people and entry reliability, retain original model thresholds and separate baseline data from tuning tests. No physical pairing.

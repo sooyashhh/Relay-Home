@@ -23,3 +23,5 @@ Physical pairing remains deferred. See [hardware checks](KNOWN_ISSUES.md).
 - cf8f1f7 measured 120 scripted scenes across three policies, froze [raw data and results](evidence/entry/synthetic-policy.md) and added two repeatability and scoring tests.
 - 97b89cd added camera and incident guidance, a disarm guard, keyboard and narrow layout checks and separate preview packaging.
 - Verified preview restart, recovered state, browser-independent video and automatic tray startup. Added [examiner walkthrough and diagrams](evidence/entry/examiner.md). Continue from HANDOFF.md for release preparation and physical limitations.
+
+Session 3 resumed at a01e5a8. Froze independent synthetic group replay before tracker edits. Next • Implement bounded person NMS, global association and track scale continuity in scripts/windows/models.ts and packages/core/src/gate.ts. Compare after code freeze.

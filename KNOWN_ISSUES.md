@@ -12,3 +12,5 @@ The [synthetic comparison](evidence/entry/synthetic-policy.md) exposed 10 identi
 The 320 px, 390 px and desktop checks are Chromium emulation. Verify native Safari safe-area insets and the on-screen PIN keyboard on physical phones later.
 
 The walkthrough uses recorded fixture evidence for the gate and interruption plus an interactive lab. A full physical rehearsal, further device settings work and current academic exports are pending. The earlier academic files cover different experiments.
+
+The previous person postprocessor returned at most two bodies. This limit precedes tracking. The group study supplies all observations to both versions and isolates tracker behavior.

@@ -39,3 +39,5 @@ scripts/entry-evaluation.ts supplies labelled synthetic observations to independ
 Home captures the watch ID when the PIN sheet opens. It invalidates the dialog if the watch changes and submits the captured ID for server validation. An arm prompt closes when the camera becomes unavailable. The modal title supplies its accessible name.
 
 The [examiner guide](evidence/entry/examiner.md) diagrams the hub, browser and independent camera, power and laboratory transitions. The isolated preview uses the same runtime and data contracts as Session 2.
+
+The separate tracking study supplies the same foot positions and optional box heights to both trackers. Expected track IDs derive from initial observation order. All inputs are synthetic.

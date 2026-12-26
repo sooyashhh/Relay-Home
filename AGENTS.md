@@ -50,3 +50,5 @@ Run npm.cmd run evaluate:entry to write fresh synthetic trial data under .relay-
 Use npm.cmd run build:windows -- --preview and npm.cmd run test:windows -- --preview for subsequent preview changes. Never replace a known good Session 2 candidate with unverified source.
 
 Follow [examiner walkthrough](evidence/entry/examiner.md) for fixture evidence and safe demonstration steps. Keep new academic outputs versioned separately from results-v1.json and all legacy exports.
+
+Run .\node_modules\.bin\tsx.cmd scripts/tracking-study.ts. Compare cache output to evidence/entry/tracking-baseline.csv. Do not refresh the baseline.

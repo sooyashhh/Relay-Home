@@ -1,5 +1,9 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
+## Session 3 work • 27 Dec 2026 • branch feature/relay-final
+
+Session 3 resumed at a01e5a8. Froze independent synthetic group replay before tracker edits. 10/10 restart tests passed. .\\node_modules\\.bin\\tsx.cmd scripts/tracking-study.ts checked the 360 previous decisions, 1e-8 lab reference and 144 new cases. First run imported legacy electrical model. Corrected to electrical-lab.ts. Baseline saved without tuning. Next • Implement bounded person NMS, global association and track scale continuity in scripts/windows/models.ts and packages/core/src/gate.ts. Compare after code freeze.
+
 ## Current checkpoint • 27 Dec 2026 IST • Session 3 in progress
 
 Work in C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. This run began at 4f152a9. Session 2 software completed at ee14fe3. Session 3 comparison cf8f1f7, current implementation 97b89cd. Final documentation checkpoint “Record preview acceptance and the five-minute examiner walkthrough”. All commits are local. No migration, pending build or active test requires resumption. Leave untracked Opensky-0.9.18-win-x64-Setup.exe and deliverables/android/ alone.
