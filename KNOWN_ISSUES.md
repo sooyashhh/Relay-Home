@@ -8,3 +8,5 @@
 - The older simulator bundle still gives a Vite size warning. Keep it separate from the PWA shell. Preserve the untracked installer and old APKs. No new release published.
 
 The [synthetic comparison](evidence/entry/synthetic-policy.md) exposed 10 identity-swap false positives and 19 misses, including missed approach, short outside dwell and reduced confidence. Do not lower thresholds based on this test set. Validate on separately labelled footage.
+
+The 320 px, 390 px and desktop checks are Chromium emulation. Verify native Safari safe-area insets and the on-screen PIN keyboard on physical phones later.

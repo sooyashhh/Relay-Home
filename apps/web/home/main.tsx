@@ -40,6 +40,7 @@ function App(){
   const [tab,choose]=useState<typeof tabs[number]>('Home'),[sheet,open]=useState<Sheet>('');
   const [data,set]=useState<HomeData>(),[phase,change]=useState<'loading'|'pair'|'online'|'offline'>('loading');
   const [error,warn]=useState(''),[busy,wait]=useState(false),[gate,edit]=useState(defaultGate);
+  const disarmTarget=useRef<string|null>(null);
   const [notice,notify]=useState(''),[sound,ring]=useState(true);
   const dialog=useRef<HTMLDialogElement>(null),generation=useRef(0),seen=useRef(new Set<string>());
   const refresh=useRef<()=>void>(()=>{}),last=useRef(0);
@@ -100,6 +101,14 @@ function App(){
   const alarm=watch?.alarm,ack=watch?.response?.phase==='acknowledged';
   const active=data?.incidents.find(i=>i.incidentId===watch?.response?.incidentId);
   const selected=data?.incidents.find(i=>i.incidentId===sheet);
+  useEffect(()=>{
+    if(sheet==='disarm'&&watch?.id!==disarmTarget.current){
+      open('');notify('The watch changed. Review it before disarming.');
+    }
+    if(sheet==='arm'&&(armed||!f?.healthy||!f.ready)){
+      open('');notify('Camera status changed. Review it before arming.');
+    }
+  },[sheet,watch?.id,armed,f?.healthy,f?.ready]);
   const video=online&&f?.ready&&!!f.bitmap;
   const status=offline?'Hub offline':watch?.feedLost?'Camera offline':alarm?ack?'Acknowledged':alarm==='intrusion'?'Entry detected':'Check camera':armed?'Armed':'Disarmed';
   const pairing=phase==='pair'||!data&&tab!=='Lab';
@@ -142,8 +151,11 @@ function App(){
           <div className="no-video"><Icon name="Video"/><b>{offline?'Video unavailable':watch.feedLost?'Camera disconnected':armed?'Private camera':'No camera streaming'}</b>
             <small>{armed?'Check the source device for video.':'Open Set up camera on Windows.'}</small></div>}
         {video&&<><div className="spread"><small>{f?.points.length} detected</small><small>Frame · {time(f!.frameAt)}</small></div>
-          {!armed&&<><p>Point the line toward the shaded zone. Drag the dots to adjust.</p><GateTools gate={gate} change={edit} locked={false}/></>}</>}
-        {armed&&watch.background?<button disabled={!online} onClick={()=>open('disarm')}>Disarm watch</button>:
+          {!armed&&<><p>Drag the dots across the doorway. Aim the arrow into the shaded area.</p>
+            <details className="placement"><summary>Check camera placement</summary>
+              <p>Include the approach and the floor on both sides of the line. Watch the foot marker as someone walks through. If they first appear inside, the camera can miss the entry.</p>
+            </details><GateTools gate={gate} change={edit} locked={false}/></>}</>}
+        {armed&&watch.background?<button disabled={!online} onClick={()=>{disarmTarget.current=watch.id;open('disarm');}}>Disarm watch</button>:
           !armed&&video?<button disabled={!online||!f?.healthy||!validGate(gate)} className="main-action" onClick={()=>open('arm')}>Arm entrance</button>:
           armed&&<small>Disarm on the camera device.</small>}
       </section>
@@ -163,20 +175,20 @@ function App(){
     {tab==='Lab'&&<Lab/>}
     <nav>{tabs.map(t=><button key={t} disabled={!data&&t!=='Lab'&&t!=='Home'} aria-pressed={t===tab} onClick={()=>{choose(t);window.scrollTo(0,0);}}><Icon name={t}/>{t}</button>)}</nav>
     </main>}
-    <dialog ref={dialog} onCancel={close} aria-label="Home controls">
-      <div className="spread"><h2>{sheet==='sos'?'Emergency alert':sheet==='logout'?'Disconnect browser?':selected?'Incident details':sheet==='arm'?'Arm entrance':'Disarm watch'}</h2><button className="icon" aria-label="Close" onClick={close}><Icon name="Close"/></button></div>
+    <dialog ref={dialog} onCancel={close} aria-labelledby="sheet-title">
+      <div className="spread"><h2 id="sheet-title">{sheet==='sos'?'Emergency alert':sheet==='logout'?'Disconnect browser?':sheet==='arm'?'Arm entrance':sheet==='disarm'?'Disarm watch':'Incident details'}</h2><button className="icon" aria-label="Close" onClick={close}><Icon name="Close"/></button></div>
       {error&&<p role="alert">{error}</p>}
       {sheet==='sos'?<>
         <p>Send an SOS to the linked Android receiver. Silent keeps the hub quiet. Loud also sounds the hub for 20 seconds. No emergency services are contacted.</p>
         {(['silent','loud','stop'] as const).map(mode=><button key={mode} disabled={busy||!online} className={mode==='loud'?'sos':''} onClick={()=>void act({action:'sos',mode},mode==='stop'?'Hub sound stopped':'SOS requested')}>{mode==='silent'?'Silent SOS':mode==='loud'?'Loud SOS':'Stop hub sound'}</button>)}
       </>:sheet==='logout'?<button disabled={busy||!online} onClick={()=>void act({action:'logout'},'')}>Confirm disconnect</button>:
       selected?<Detail item={selected} data={data!} disabled={busy||!online} ack={()=>void act({action:'ack',id:sheet},'Acknowledged · Monitoring unchanged')}/>:
-      (sheet==='arm'||sheet==='disarm')&&<form onSubmit={e=>{
+      (sheet==='arm'||sheet==='disarm')?<form onSubmit={e=>{
         e.preventDefault();const pin=new FormData(e.currentTarget).get('pin');e.currentTarget.reset();
-        void act(sheet==='arm'?{action:'arm',pin,gate,sound}:{action:'disarm',pin,id:watch?.id},sheet==='arm'?'Entrance armed':'Watch disarmed');
+        void act(sheet==='arm'?{action:'arm',pin,gate,sound}:{action:'disarm',pin,id:disarmTarget.current},sheet==='arm'?'Entrance armed':'Watch disarmed');
       }}><label>{sheet==='arm'?'Set a six-digit PIN':'Watch PIN'}<input type="password" autoComplete="off" inputMode="numeric" name="pin" required maxLength={6} pattern="[0-9]{6}"/></label>
         {sheet==='arm'&&<label><input type="checkbox" checked={sound} onChange={e=>ring(e.target.checked)}/> Play a sound on the hub</label>}
-        <button disabled={busy||!online} className="main-action">Confirm {sheet}</button></form>}
+        <button disabled={busy||!online} className="main-action">Confirm {sheet}</button></form>:<p>This incident has left recent activity.</p>}
     </dialog>
   </div>;
 }
@@ -184,6 +196,7 @@ function Detail({item,data,disabled,ack}:{item:Item;data:HomeData;disabled:boole
   const events=data.watch.events.filter(e=>e.observation&&item.relatedEventIds.includes(e.observation.eventId)).reverse();
   return <><span className="badge">{item.sourceKind==='replay'?'Replay':'Camera'} · {item.severity}</span>
     <h3>{title(item)}</h3><p>{item.kind&&describeEvent(item.kind).reason}</p>
+    {item.kind==='intrusion'&&<small>Check the video before acting. Two people passing close together can appear as one track. The score measures person detection only.</small>}
     {item.relatedIncidentId&&<p className="amber">Visibility changed soon after an entry on this camera.</p>}
     {events.map(e=><div key={e.observation!.eventId} className="log"><small>{time(e.at)} · {watchLabels[e.kind]}</small>
       {e.observation?.direction&&<b>Track {e.observation.trackId} · Inward · {Math.round(e.observation.confidence!*100)}% person confidence</b>}</div>)}

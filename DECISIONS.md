@@ -26,3 +26,5 @@ Log a device receipt separately from ntfy service acceptance, a visible browser 
 Keep the Session 2 one-click build under the ignored cache. Preserve the original executable, Session 1 candidate, frozen screenshots and shipped Android art. See [setup and rollback](evidence/entry/session-2.md).
 
 Freeze the synthetic comparison before altering thresholds. Treat late detections and person swaps as distinct limitations. Do not infer identity from a track ID or present script timing as camera-to-phone latency.
+
+Only the watch displayed when a disarm sheet opened may be disarmed. Close the sheet if the hub changes watches. Present limitations beside the relevant camera and incident controls.

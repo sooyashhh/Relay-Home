@@ -46,3 +46,5 @@ Android build defaults to x86_64 and arm64-v8a. Keep debug outputs inside the Gr
 Run npm.cmd run build:windows -- --session2 then npm.cmd run test:windows -- --session2. Routine npm.cmd run test:browser writes .relay-cache/browser-check. The explicit --refresh-assets opt-in writes historical screenshots and Android assets. Leave it off during verification.
 
 Run npm.cmd run evaluate:entry to write fresh synthetic trial data under .relay-cache/entry-evaluation. Compare with the frozen CSV in evidence/entry. Never overwrite a prior experiment or use its evaluation set to tune thresholds.
+
+Use npm.cmd run build:windows -- --preview and npm.cmd run test:windows -- --preview for subsequent preview changes. Never replace a known good Session 2 candidate with unverified source.

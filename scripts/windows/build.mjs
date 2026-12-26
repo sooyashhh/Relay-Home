@@ -8,7 +8,8 @@ import { createHash } from 'node:crypto';
 if (process.platform!=='win32'||process.arch!=='x64') throw Error('Use Windows x64');
 const cache = resolve('.relay-cache/one-click');
 mkdirSync(cache,{recursive:true});
-const out = process.argv.includes('--session2')?join(cache,'Relay Home Session 2.exe'):
+const out = process.argv.includes('--preview')?join(cache,'Relay Home Preview.exe'):
+  process.argv.includes('--session2')?join(cache,'Relay Home Session 2.exe'):
   process.argv.includes('--candidate')?join(cache,'Relay Home candidate.exe'):resolve('deliverables/Relay Home 1.14.exe');
 await build({
   entryPoints:['scripts/windows/vision-worker.ts'],bundle:true,platform:'node',

@@ -28,3 +28,5 @@ The latest homeowner direction applies across all sessions in [the project brief
 Session 1 packaging exit • The isolated Windows candidate passed fresh and restored starts, busy port handling, both browsers, camera-off automatic startup and clean shutdown. Keep the candidate separate until the release phase.
 
 Follow [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for hardware dependencies and [TEST_RESULTS.md](TEST_RESULTS.md) for the scope of every claim.
+
+- [x] Placement guidance, ambiguous tracks, keyboard disclosure, Escape focus return, narrow dialog, long event wrapping and changed watch during disarm.

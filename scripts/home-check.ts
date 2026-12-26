@@ -44,6 +44,16 @@ async function run(){
         gate:radio.read().id?defaultGate:undefined,connected:true,bitmap:image};
     });
     await expect(p.getByText('AC connected')).toBeVisible();
+    const tips=p.getByText('Check camera placement',{exact:true});
+    await tips.focus();await p.keyboard.press('Enter');
+    await expect(p.getByText(/Include the approach/)).toBeVisible();
+    await shot('placement',320);
+    await p.keyboard.press('Enter');
+    await p.setViewportSize({width:390,height:844});
+    await click('Arm entrance');
+    await expect(p.getByRole('dialog',{name:'Arm entrance'})).toBeVisible();
+    await p.keyboard.press('Escape');
+    await expect(p.getByRole('button',{name:'Arm entrance',exact:true})).toBeFocused();
     await click('Arm entrance');await p.getByLabel('Set a six-digit PIN').fill('264818');await click('Confirm arm');
     await expect(p.getByRole('heading',{name:'Armed',exact:true})).toBeVisible();
     await expect.poll(()=>radio.read().id).toBeTruthy();
@@ -53,7 +63,12 @@ async function run(){
     const heartbeat=setInterval(()=>void radio.desktop({action:'pulse',id,percent:0,signal:null,fresh:true}).catch(()=>{}),750);
     try{
       await expect(p.getByRole('heading',{name:'Entry detected'})).toBeVisible();
-      await p.locator('.activity .row').first().click();await shot('incident');
+      await p.locator('.activity .row').first().click();await expect(p.getByRole('dialog',{name:'Incident details'})).toBeVisible();
+      await expect(p.getByText(/Two people passing/)).toBeVisible();
+      await shot('incident');await shot('incident-small',320);
+      await expect.poll(()=>p.locator('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth)).toBe(true);
+      await expect.poll(()=>p.locator('dialog').evaluate(d=>d.getBoundingClientRect().width)).toBe(320);
+      await p.setViewportSize({width:390,height:844});
       await click('Acknowledge');await expect(p.getByRole('heading',{name:'Acknowledged'})).toBeVisible();
       expect(radio.read().id).toBe(id);
       await click('SOS');await click('Silent SOS');await expect.poll(()=>alarms).toEqual(['silent']);
@@ -68,6 +83,12 @@ async function run(){
       await click('Home');await click('Disarm watch');await p.getByLabel('Watch PIN').fill('264818');await click('Confirm disarm');
       await expect.poll(()=>radio.read().id).toBeNull();
     }finally{clearInterval(heartbeat);}
+    // A separate local controller stops monitoring while the owner enters a PIN.
+    await click('Arm entrance');await p.getByLabel('Set a six-digit PIN').fill('264818');await click('Confirm arm');
+    await click('Disarm watch');await p.getByLabel('Watch PIN').fill('264818');
+    await radio.desktop({action:'disarm',id:radio.read().id,pin:'264818'});
+    await expect(p.getByRole('dialog')).toHaveCount(0);
+    await expect(p.getByText(/The watch changed/)).toBeVisible();
     radio.registerCamera(undefined);
     await expect(p.getByText('No camera streaming')).toBeVisible();
     await p.locator('button.banner').first().click();

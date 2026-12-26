@@ -32,3 +32,5 @@ npm.cmd run test:rtsp -- --browser passed. CPU confidence 0.92588 on the static 
 ## Session 3 synthetic policy evaluation
 
 npm.cmd run evaluate:entry completed 120 cases × 3 policies. [Results and method](evidence/entry/synthetic-policy.md). Directional TP/FP/FN/TN 31/10/19/60. Motion 50/60/0/10 and person 50/50/0/20. No detector inference or hardware trial in this experiment. npm.cmd test passed 59/59 including independent label, timing and controller replay checks. npm.cmd run typecheck and npm.cmd run lint passed. Logs .relay-cache/s3controlled-*.log.
+
+npm.cmd run build and test:home passed on the updated UI. Keyboard disclosure and Escape restored focus. The 320 px screenshot revealed browser default dialog margins. Corrected the width, asserted exactly 320 px with no internal horizontal overflow and inspected the corrected image. An external disarm while entering a PIN closed the pending prompt. Logs .relay-cache/s3home.log and .relay-cache/s3built.log.

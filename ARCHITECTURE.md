@@ -35,3 +35,5 @@ Android reports only event IDs whose corresponding notifications were observed i
 The same Windows runtime serves both builds of the web workspace. Its isolated --check runs homeowner pairing, sampled lab and revocation before legacy checks. The RTSP browser probe uses a separate homeowner context after local setup closes.
 
 scripts/entry-evaluation.ts supplies labelled synthetic observations to independent replay watches. Only the directional policy calls gateTracker. All policies use createWatch, an in-memory event sink and a virtual clock. The harness is outside the distributed hub and PWA.
+
+Home captures the watch ID when the PIN sheet opens. It invalidates the dialog if the watch changes and submits the captured ID for server validation. An arm prompt closes when the camera becomes unavailable. The modal title supplies its accessible name.

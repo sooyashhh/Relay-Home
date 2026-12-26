@@ -21,3 +21,5 @@ Physical pairing remains deferred. See [hardware checks](KNOWN_ISSUES.md).
 ## Session 3 started
 
 Measured 120 scripted scenes across three policies, froze [raw data and results](evidence/entry/synthetic-policy.md) and added two repeatability and scoring tests. Next work is homeowner camera setup guidance, focus and responsive state checks. No hardware trials or release.
+
+After cf8f1f7 the PWA explains camera positioning and uncertain tracks. The disarm prompt now pins the original watch. Keyboard and narrow layout checks pass. Verify the isolated preview next.
