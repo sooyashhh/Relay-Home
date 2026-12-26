@@ -4,6 +4,7 @@ import {Icon} from './HomeTour';
 import {HouseView} from './HouseView';
 import './security.css';
 import {Safety} from './Safety';
+import {BrowserAccess} from './BrowserAccess';
 import {describeEvent} from '../../../packages/core/src/incident-review';
 
 type Action='status'|'simulation'|'pair'|'pairPrivate'|'forget'|'test'|'night'|'stop'|'cancel';
@@ -87,7 +88,8 @@ function Activity({events,full,more}:{events:WatchState['events'];full:boolean;m
   </section>;
 }
 
-export function SecurityHome({camera,simulate,toggle,dark,watch,online}:{
+export function SecurityHome({camera,simulate,toggle,dark,watch,online,token}:{
+  token:string;
   camera:()=>void;simulate:()=>void;toggle:()=>void;dark:boolean;watch:WatchState;online:boolean;
 }){
   const [state,setState]=useState<Connection>(),[busy,working]=useState(false);
@@ -175,6 +177,7 @@ export function SecurityHome({camera,simulate,toggle,dark,watch,online}:{
         {problem&&!modal&&<p role="alert">{problem}</p>}
       </>}
       <Activity key={String(activity)} events={watch.events} full={activity} more={()=>switchTab(true)}/>
+      <BrowserAccess token={token}/>
     </main>
     <dialog className="phone-sheet" ref={dialog} aria-labelledby="phone-heading" onCancel={e=>{e.preventDefault();close();}}>
       <div className="phone-top"><span className="rh-symbol"><Icon name="phone" size={23}/></span>

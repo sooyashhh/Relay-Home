@@ -2,7 +2,7 @@
 
 ## Session 2 • 27 Dec 2026 • feature/relay-final
 
-83f1b6b followed by scoped homeowner service, per-origin browser grants, optional HTTPS listener, SOS control and Windows power monitoring. node_modules\.bin\tsx.cmd --test tests/homeowner.test.ts passed 2/2. Real Windows Forms SystemInformation.PowerStatus.PowerLineStatus returned Online. Simulated debounce checks passed. Typecheck passed. Fixed one unused callback argument and targeted ESLint passed. Next • Implement the shared PWA under apps/web/home. Homeowners need a calm, clear, immediate view of the real hub with charcoal surfaces and lavender controls, following the approved Phantom reference. Verify launch, phone and desktop sizes, offline, stale commands and receipt handling.
+Home PWA and simulated protection lab built on the HTTPS hub at 1d1d5ed. The original electrical circuit and tests are unchanged. npm.cmd run build and npm.cmd run test:home passed. HTTPS two-profile Chrome ran at 390×844 and 1366×768. Cache only contained approved public shell files. Offline reload, revoke, PIN, SOS stub, acknowledgement and lab reset passed. Fixed a build collision with original electrical.ts by keeping both originals and using electrical-lab.ts. Verified 1150 VA, 575 W and PF 0.50 to 1e-8. Next • Add event-specific Android device receipts to AlertLink.kt and wireless.ts. Rebuild native debug APK, test TLS receipts, run full tests, package and recheck candidate.
 
 ## Current checkpoint • 27 Dec 2026 IST
 

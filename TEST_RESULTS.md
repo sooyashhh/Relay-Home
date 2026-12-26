@@ -18,3 +18,5 @@ npm.cmd run test:windows -- --candidate passed in 58,724 ms. Fresh Chrome, resto
 7/7 restart checks and 11/11 node_modules\.bin\tsx.cmd --test tests/response.test.ts tests/watch.test.ts tests/gate.test.ts passed. npm.cmd run typecheck and lint passed. Isolated MongoDB and local retry stub only.
 
 node_modules\.bin\tsx.cmd --test tests/homeowner.test.ts passed 2/2. Real Windows Forms SystemInformation.PowerStatus.PowerLineStatus returned Online. Simulated debounce checks passed. Typecheck passed. Fixed one unused callback argument and targeted ESLint passed.
+
+npm.cmd run build and npm.cmd run test:home passed. HTTPS two-profile Chrome ran at 390×844 and 1366×768. Cache only contained approved public shell files. Offline reload, revoke, PIN, SOS stub, acknowledgement and lab reset passed. Fixed a build collision with original electrical.ts by keeping both originals and using electrical-lab.ts. Verified 1150 VA, 575 W and PF 0.50 to 1e-8.

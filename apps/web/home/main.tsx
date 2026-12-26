@@ -1,0 +1,197 @@
+import React,{useEffect,useRef,useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import type {HomeData,PowerMode} from '../../../packages/core/src/home';
+import {modeNames,watchLabels,type WatchIncident} from '../../../packages/core/src/watch';
+import {describeEvent} from '../../../packages/core/src/incident-review';
+import {defaultGate,validGate} from '../../../packages/core/src/gate';
+import {GateEditor,GateTools} from '../src/GateEditor';
+import {Lab} from './Lab';
+import './style.css';
+
+const paths={
+  Home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM9 21v-7h6v7',
+  Activity:'M2 12h5l3-8 4 16 3-8h5',
+  Hub:'M4 4h16v7H4zM4 14h16v6H4zM7 7.5h1M7 17h1',
+  Lab:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',
+  Entry:'M4 21h16M6 21V3h12v18M3 12h10m-3-3 3 3-3 3',
+  Shield:'M12 2 21 6v6q-1 7-9 10-8-3-9-10V6ZM8 12l3 3 5-6',
+  Video:'M3 6h12v12H3zM15 10l6-3v10l-6-3',
+  Arrow:'M9 6l6 6-6 6',Close:'M6 6l12 12M18 6 6 18',
+  Power:'M13 2 4 14h7l-1 8 10-13h-8z',SOS:'M12 8v5m0 3v.2M12 2 1 21h22z'
+};
+function Icon({name}:{name:keyof typeof paths}){
+  return <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" aria-hidden="true"><path d={paths[name]}/></svg>;
+}
+const supply:Record<PowerMode,string>={ac:'AC connected',battery:'On battery',unknown:'Power unknown'};
+const tabs=['Home','Activity','Hub','Lab'] as const;
+const time=(value:string|number)=>new Date(value).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const title=(item:Pick<WatchIncident,'kind'>)=>item.kind?watchLabels[item.kind]:'Earlier camera alert';
+type Item=HomeData['incidents'][number];
+type Sheet='sos'|'arm'|'disarm'|'logout'|string;
+async function api(body:object){
+  const response=await fetch('/home/api',{method:'POST',headers:{'Content-Type':'application/json','X-Relay-Home':'1'},
+    body:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(5000)});
+  const result=await response.json();
+  if(!response.ok)throw Object.assign(Error(result.error),{status:response.status});
+  return result;
+}
+function Brand(){return <strong className="brand"><img src="/home/icon-192.png" width="32" height="32" alt=""/>Relay Home</strong>;}
+function App(){
+  const [tab,choose]=useState<typeof tabs[number]>('Home'),[sheet,open]=useState<Sheet>('');
+  const [data,set]=useState<HomeData>(),[phase,change]=useState<'loading'|'pair'|'online'|'offline'>('loading');
+  const [error,warn]=useState(''),[busy,wait]=useState(false),[gate,edit]=useState(defaultGate);
+  const [notice,notify]=useState(''),[sound,ring]=useState(true);
+  const dialog=useRef<HTMLDialogElement>(null),generation=useRef(0),seen=useRef(new Set<string>());
+  const refresh=useRef<()=>void>(()=>{}),last=useRef(0);
+  const online=phase==='online',offline=phase==='offline';
+  function close(){open('');warn('');}
+  useEffect(()=>{
+    let active=true,timer:number,after=0,image='';
+    function stale(){
+      generation.current++;after=0;image='';change('offline');close();
+      set(old=>old?{...old,frame:undefined}:undefined);
+    }
+    async function poll(){
+      clearTimeout(timer);
+      const token=++generation.current;
+      try{
+        const result:HomeData=await api({action:'read',after});
+        if(!active||token!==generation.current)return;
+        if(!result.frame?.ready){image='';after=0;}
+        else if(result.frame.bitmap){image=result.frame.bitmap;after=result.frame.seq;}
+        if(result.frame)result.frame.bitmap=image;
+        last.current=Date.now();set(result);change('online');
+        if(document.visibilityState==='visible'){
+          for(const i of result.incidents.slice(0,8)){
+            if(seen.current.has(i.incidentId)||i.sourceKind!=='live'||i.deliveryAttempts.some(a=>a.channel==='home'&&a.result==='received'))continue;
+            seen.current.add(i.incidentId);
+            void api({action:'receipt',id:i.incidentId}).catch(()=>seen.current.delete(i.incidentId));
+          }
+        }
+      }catch(e){
+        if(!active||token!==generation.current)return;
+        if((e as {status?:number}).status===401){set(undefined);change('pair');after=0;image='';open('');return;}
+        stale();
+      }
+      if(active)timer=window.setTimeout(poll,document.hidden?6000:1100);
+    }
+    const resume=()=>{if(!document.hidden){stale();void poll();}};
+    const disconnect=()=>{stale();clearTimeout(timer);timer=window.setTimeout(poll,1200);};
+    refresh.current=()=>void poll();
+    window.addEventListener('online',resume);window.addEventListener('offline',disconnect);
+    document.addEventListener('visibilitychange',resume);
+    void poll();
+    return ()=>{active=false;clearTimeout(timer);window.removeEventListener('online',resume);window.removeEventListener('offline',disconnect);document.removeEventListener('visibilitychange',resume);};
+  },[]);
+  useEffect(()=>{if(sheet)dialog.current?.showModal();else dialog.current?.close();},[sheet]);
+  async function act(body:object,message:string){
+    if(busy)return;
+    if(phase!=='pair'&&(!online||Date.now()-last.current>5000)){warn('Wait for a fresh hub update.');refresh.current();return;}
+    wait(true);warn('');
+    try{
+      const result=await api(body);close();notify(result.delivery?message+' · '+result.delivery:message);
+      if('action' in body&&body.action==='logout'){set(undefined);change('pair');choose('Home');notify('');}
+      refresh.current();
+    }catch(e){
+      warn((e as {status?:number}).status?(e as Error).message:'Could not confirm this action. Check the hub before trying again.');
+    }finally{wait(false);}
+  }
+  const watch=data?.watch,armed=!!watch?.id,f=data?.frame;
+  const alarm=watch?.alarm,ack=watch?.response?.phase==='acknowledged';
+  const active=data?.incidents.find(i=>i.incidentId===watch?.response?.incidentId);
+  const selected=data?.incidents.find(i=>i.incidentId===sheet);
+  const video=online&&f?.ready&&!!f.bitmap;
+  const status=offline?'Hub offline':watch?.feedLost?'Camera offline':alarm?ack?'Acknowledged':alarm==='intrusion'?'Entry detected':'Check camera':armed?'Armed':'Disarmed';
+  const pairing=phase==='pair'||!data&&tab!=='Lab';
+  function activity(rows:Item[]){
+    return <section className="panel activity">
+      <div className="spread"><h2>{tab==='Home'?'Recent activity':'Incidents'}</h2>{tab==='Home'&&<button className="link" onClick={()=>choose('Activity')}>See all</button>}</div>
+      {!rows.length&&<p>No camera incidents recorded.</p>}
+      {rows.map(i=><button className="row" key={i.incidentId} onClick={()=>open(i.incidentId)}>
+        <span className={'symbol '+(i.acknowledgedAt?'mint':i.severity==='high'?'urgent':'lav')}><Icon name={i.acknowledgedAt?'Shield':i.severity==='high'?'Entry':'Video'}/></span>
+        <span><b>{title(i)}</b><small>{i.sourceKind==='replay'?'Replay · ':''}{i.acknowledgedAt?'Acknowledged':i.relatedIncidentId?'Linked to entry':i.severity==='fault'?'Camera fault':'Review'}{i.createdAt?' · '+time(i.createdAt):''}</small></span>
+        <Icon name="Arrow"/></button>)}
+    </section>;
+  }
+  return <div className="shell">
+    <header><Brand/>{data&&<button className="sos" disabled={!online} onClick={()=>open('sos')}><Icon name="SOS"/> SOS</button>}</header>
+    {offline&&<div role="alert" className="banner">Hub offline · {last.current?'Last update '+time(last.current):'Waiting to reconnect'}. Live controls paused.</div>}
+    {notice&&online&&tab!=='Lab'&&<button className="banner" onClick={()=>notify('')}>{notice} <Icon name="Close"/></button>}
+    {tab!=='Home'&&online&&alarm&&active&&<button className="banner" onClick={()=>open(active.incidentId)}>{active.sourceKind==='live'?'Live alert':'Replay'} · {title(active)} <Icon name="Arrow"/></button>}
+    {error&&!sheet&&<p role="alert">{error}</p>}
+    {pairing?<main className="welcome panel">
+      <span className="symbol"><Icon name="Shield"/></span>
+      <h1>{offline?'Hub offline':phase==='loading'?'Checking the hub…':'Connect your home'}</h1>
+      {phase==='pair'&&<form onSubmit={e=>{
+        e.preventDefault();const code=new FormData(e.currentTarget).get('code');e.currentTarget.reset();void act({action:'pair',code},'Browser connected');
+      }}><p>On the laptop, open <b>Home app & browser access</b> and choose <b>Show browser code</b>.</p>
+      <label>Six-digit browser code<input name="code" autoComplete="one-time-code" inputMode="numeric" maxLength={6} pattern="[0-9]{6}" required/></label>
+      <button className="main-action" disabled={busy}>Connect to hub</button></form>}
+      {offline&&<><button onClick={()=>refresh.current()}>Retry connection</button><button onClick={()=>choose('Lab')}>Open offline lab</button></>}
+      <small>Smart Home Security and Emergency Alert System</small>
+    </main>:<main>
+    {tab==='Home'&&data&&watch&&<>
+      <div className="section-title"><div className="eyeline"><span className={'dot '+(online?'':'down')}/>{online?'Hub online':'Last known state'}{f?.fixture||watch.events[0]?.observation?.sourceKind==='replay'?' · Test replay':''}</div>
+        <h1>{status}</h1><p>{offline?'Reconnect before taking action.':armed?watch.directional?'Watching for inward crossings':modeNames[watch.mode]+' watch is active.':video?'Check the entrance and arm when ready.':'Monitoring is off.'}</p></div>
+      {alarm&&active&&<button className="banner" onClick={()=>open(active.incidentId)}>{title(active)} · Review <Icon name="Arrow"/></button>}
+      <div className="columns"><section className="panel camera">
+        <div className="spread"><h2>{watch.input==='rtsp'||f?.connected?'Entrance camera':armed?modeNames[watch.mode]+' camera':'Camera'}</h2>
+          <span className="badge">{!online?'Offline':video?f?.healthy?'Video ready':'Analysis paused':armed?watch.feedLost?'Interrupted':'Events only':'Standby'}</span></div>
+        {video?<div className={'picture'+(armed?' locked':'')}><img alt="Current entrance camera frame" src={'data:image/bmp;base64,'+f!.bitmap}/>
+          <GateEditor gate={f?.gate??gate} change={edit} locked={armed} points={f?.points}/></div>:
+          <div className="no-video"><Icon name="Video"/><b>{offline?'Video unavailable':watch.feedLost?'Camera disconnected':armed?'Private camera':'No camera streaming'}</b>
+            <small>{armed?'Check the source device for video.':'Open Set up camera on Windows.'}</small></div>}
+        {video&&<><div className="spread"><small>{f?.points.length} detected</small><small>Frame · {time(f!.frameAt)}</small></div>
+          {!armed&&<><p>Point the line toward the shaded zone. Drag the dots to adjust.</p><GateTools gate={gate} change={edit} locked={false}/></>}</>}
+        {armed&&watch.background?<button disabled={!online} onClick={()=>open('disarm')}>Disarm watch</button>:
+          !armed&&video?<button disabled={!online||!f?.healthy||!validGate(gate)} className="main-action" onClick={()=>open('arm')}>Arm entrance</button>:
+          armed&&<small>Disarm on the camera device.</small>}
+      </section>
+      <div className="stack">
+        <button className="panel row power" onClick={()=>choose('Hub')}><span className="symbol"><Icon name="Power"/></span><span><b>Windows hub</b><small>{online?supply[data.power.mode]:'Connection lost'}</small></span><Icon name="Arrow"/></button>
+        {activity(data.incidents.slice(0,3))}
+      </div></div>
+    </>}
+    {tab==='Activity'&&data&&<><div className="section-title"><h1>Activity</h1><p>Up to 30 recent camera incidents on this hub.</p></div>{activity(data.incidents)}</>}
+    {tab==='Hub'&&data&&<><div className="section-title"><h1>Windows hub</h1><p>Local processing · {online?'Online':'Offline'}</p></div>
+      <div className="columns"><section className="panel"><h2>Laptop power</h2><h3>{online?supply[data.power.mode]:'Unknown'}</h3>
+        <p>This measures the laptop supply only. A charger change cannot establish a household outage.</p>
+        {data.power.events.map(e=><div className="spread log" key={e.at}><b>{supply[e.mode]}</b><small>{new Date(e.at).toLocaleString()}</small></div>)}</section>
+        <section className="panel"><h2>This browser</h2><p>For quick access, use Install app in Chrome or Share and Add to Home Screen in Safari. Install before pairing if the home screen uses a separate session.</p>
+        <p>Browser alerts update while open. Use the native Android receiver for background notifications.</p>
+        <button disabled={!online} onClick={()=>open('logout')}>Disconnect this browser</button></section></div></>}
+    {tab==='Lab'&&<Lab/>}
+    <nav>{tabs.map(t=><button key={t} disabled={!data&&t!=='Lab'&&t!=='Home'} aria-pressed={t===tab} onClick={()=>{choose(t);window.scrollTo(0,0);}}><Icon name={t}/>{t}</button>)}</nav>
+    </main>}
+    <dialog ref={dialog} onCancel={close} aria-label="Home controls">
+      <div className="spread"><h2>{sheet==='sos'?'Emergency alert':sheet==='logout'?'Disconnect browser?':selected?'Incident details':sheet==='arm'?'Arm entrance':'Disarm watch'}</h2><button className="icon" aria-label="Close" onClick={close}><Icon name="Close"/></button></div>
+      {error&&<p role="alert">{error}</p>}
+      {sheet==='sos'?<>
+        <p>Send an SOS to the linked Android receiver. Silent keeps the hub quiet. Loud also sounds the hub for 20 seconds. No emergency services are contacted.</p>
+        {(['silent','loud','stop'] as const).map(mode=><button key={mode} disabled={busy||!online} className={mode==='loud'?'sos':''} onClick={()=>void act({action:'sos',mode},mode==='stop'?'Hub sound stopped':'SOS requested')}>{mode==='silent'?'Silent SOS':mode==='loud'?'Loud SOS':'Stop hub sound'}</button>)}
+      </>:sheet==='logout'?<button disabled={busy||!online} onClick={()=>void act({action:'logout'},'')}>Confirm disconnect</button>:
+      selected?<Detail item={selected} data={data!} disabled={busy||!online} ack={()=>void act({action:'ack',id:sheet},'Acknowledged · Monitoring unchanged')}/>:
+      (sheet==='arm'||sheet==='disarm')&&<form onSubmit={e=>{
+        e.preventDefault();const pin=new FormData(e.currentTarget).get('pin');e.currentTarget.reset();
+        void act(sheet==='arm'?{action:'arm',pin,gate,sound}:{action:'disarm',pin,id:watch?.id},sheet==='arm'?'Entrance armed':'Watch disarmed');
+      }}><label>{sheet==='arm'?'Set a six-digit PIN':'Watch PIN'}<input type="password" autoComplete="off" inputMode="numeric" name="pin" required maxLength={6} pattern="[0-9]{6}"/></label>
+        {sheet==='arm'&&<label><input type="checkbox" checked={sound} onChange={e=>ring(e.target.checked)}/> Play a sound on the hub</label>}
+        <button disabled={busy||!online} className="main-action">Confirm {sheet}</button></form>}
+    </dialog>
+  </div>;
+}
+function Detail({item,data,disabled,ack}:{item:Item;data:HomeData;disabled:boolean;ack:()=>void}){
+  const events=data.watch.events.filter(e=>e.observation&&item.relatedEventIds.includes(e.observation.eventId)).reverse();
+  return <><span className="badge">{item.sourceKind==='replay'?'Replay':'Camera'} · {item.severity}</span>
+    <h3>{title(item)}</h3><p>{item.kind&&describeEvent(item.kind).reason}</p>
+    {item.relatedIncidentId&&<p className="amber">Visibility changed soon after an entry on this camera.</p>}
+    {events.map(e=><div key={e.observation!.eventId} className="log"><small>{time(e.at)} · {watchLabels[e.kind]}</small>
+      {e.observation?.direction&&<b>Track {e.observation.trackId} · Inward · {Math.round(e.observation.confidence!*100)}% person confidence</b>}</div>)}
+    <p>{item.evidenceCount?'Encrypted evidence on the hub':'No linked snapshot'}</p><h2>Delivery</h2>
+    {item.deliveryAttempts.length===0&&<p>No confirmed delivery recorded.</p>}
+    {item.deliveryAttempts.map((a,n)=><small key={n}>{time(a.at)} · {a.channel==='home'?'Home browser':a.channel} · {a.result==='accepted'?'Service accepted':a.result==='received'?'Device received':a.result}</small>)}
+    {item.acknowledgedAt?<p className="mint">Acknowledged · {time(item.acknowledgedAt)}</p>:<button className="main-action" disabled={disabled} onClick={ack}>Acknowledge</button>}
+    <small>Acknowledging keeps the watch active.</small></>;
+}
+createRoot(document.getElementById('root')!).render(<App/>);
+if('serviceWorker' in navigator)void navigator.serviceWorker.register('/home/sw.js',{scope:'/home/'}).catch(()=>undefined);

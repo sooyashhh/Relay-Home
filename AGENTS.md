@@ -38,3 +38,5 @@ npm.cmd run test:gate checks synthetic tracks in the foreground and tray. npm.cm
 Run node_modules\.bin\tsx.cmd --test tests/response.test.ts for the Session 2 decision and delivery table.
 
 Home API tests require OpenSSL on PATH for a temporary loopback certificate. Never use fixture keys for real access.
+
+npm.cmd run build builds both the original web app and the PWA. Run npm.cmd run test:home for temporary loopback HTTPS and isolated Chrome profiles. Screenshots are in .relay-cache/pwa.

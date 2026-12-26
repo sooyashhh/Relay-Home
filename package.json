@@ -9,7 +9,8 @@
   "scripts": {
     "start": "tsx apps/server/src/main.ts",
     "start:remote": "tsx apps/server/src/remote.ts",
-    "build": "vite build apps/web",
+    "build": "vite build apps/web && vite build apps/web/home --config apps/web/home/vite.config.ts",
+    "test:home": "tsx scripts/home-check.ts",
     "test": "tsx --test tests/*.test.ts",
     "typecheck": "tsc --noEmit && tsc --noEmit -p apps/android",
     "lint": "eslint apps packages scripts tests --max-warnings=0",

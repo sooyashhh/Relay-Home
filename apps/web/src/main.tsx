@@ -36,6 +36,7 @@ import './home.css';
 import './studio.css';
 import './recordings.css';
 import {SecurityHome,desktop} from './SecurityHome';
+import {BrowserAccess} from './BrowserAccess';
 
 const role: Role = location.pathname === '/examiner' ? 'examiner' : 'viewer';
 const key = 'relay-session-' + role;
@@ -930,7 +931,7 @@ function App() {
   useEffect(()=>{if(interrupted||!token||camera)setInspect(false);},[interrupted,token,camera]);
   const examiner=snap&&token&&<Examiner expanded={inspect} snap={snap} token={token} online={online} clients={clients} control={control} dark={dark} />;
   const start=()=>{setHome(true);setCamera(false);setInspect(false);};
-  if(home&&token&&watch&&snap)return <SecurityHome dark={dark} toggle={()=>setDark(!dark)}
+  if(home&&token&&watch&&snap)return <SecurityHome token={token} dark={dark} toggle={()=>setDark(!dark)}
       camera={()=>{setCamera(true);setHome(false);}} simulate={()=>{location.hash='entry-drills';setHome(false);}}
       online={online} watch={watch}/>;
   return (
@@ -972,8 +973,9 @@ function App() {
           {status || 'Connecting to the laptop…'}
         </p>
       ) : role==='examiner'&&camera&&watch ? (
-        <Watch watch={watch} online={online} send={data=>api('watch',token,data)}
+        <><Watch watch={watch} online={online} send={data=>api('watch',token,data)}
           cameraApi={data=>api('watch/camera',token,data)} linkPhone={()=>api('watch/link',token,{})} />
+          <BrowserAccess token={token}/></>
       ) : role === 'examiner' ? (
         inspect?null:examiner
       ) : (

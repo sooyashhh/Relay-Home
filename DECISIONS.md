@@ -18,3 +18,5 @@ Keep the session restart record short. The complete pre-phase HANDOFF.md from co
 Default visibility window 30 s. Preserve alarm and camera ownership on acknowledgement. Retry transient ntfy responses after 1.5 and 5 seconds, at most three attempts per event. No replay or simulated dispatch.
 
 HTTPS on a private address requires explicit owner setup with a trusted certificate. Use RELAY_HOME_BIND, RELAY_HOME_HOST, RELAY_HOME_CERT and RELAY_HOME_KEY. No certificate installation or new physical pairing during development. Paired browser sessions expire after 30 days.
+
+A separate Vite entry for the homeowner UI keeps simulation assets outside the PWA. Shared React controls and TypeScript models stay in the existing web workspace. Electrical lab uses 128 samples/cycle over four cycles, strict timer thresholds and manual safe reset.

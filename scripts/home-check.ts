@@ -1,0 +1,92 @@
+import {chromium,expect} from '@playwright/test';
+import {createHash,X509Certificate} from 'node:crypto';
+import {mkdir,readFile} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {homeFixture} from './home-fixture';
+import {defaultGate} from '@relay/core';
+
+async function run(){
+  const dir=resolve('.relay-cache/pwa');
+  await mkdir(dir,{recursive:true});
+  const {host,origin,admin,close,cert}=await homeFixture();
+  const spki=createHash('sha256').update(new X509Certificate(cert).publicKey.export({format:'der',type:'spki'})).digest('base64');
+  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--ignore-certificate-errors-spki-list='+spki]});
+  try{
+    const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+    const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
+    const click=(name:string)=>p.getByRole('button',{name,exact:true}).click({timeout:7000});
+    const shot=async(name:string,width=390)=>{
+      await p.setViewportSize({width,height:width===390?844:768});
+      await expect.poll(()=>p.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+      await p.screenshot({path:join(dir,name+'.png'),fullPage:true});
+    };
+    await p.goto(origin+'/home/');
+    await expect(p.getByRole('heading',{name:'Connect your home'})).toBeVisible();
+    await expect.poll(()=>p.evaluate(async()=>!!(await navigator.serviceWorker.getRegistration())?.active)).toBe(true);
+    await shot('connect');
+    const {code}=await (await admin('issue')).json();
+    await p.getByLabel('Six-digit browser code').fill(code);await click('Connect to hub');
+    await expect(p.getByRole('heading',{name:'Disarmed'})).toBeVisible();
+    const outsider=await browser.newPage();await outsider.goto(origin+'/home/');
+    await expect(outsider.getByRole('heading',{name:'Connect your home'})).toBeVisible();await outsider.close();
+    const radio=host.radio;
+    const alarms:string[]=[];
+    radio.home.setAlarm(mode=>{alarms.push(mode);return 'Test receiver';});
+    const t=Date.now();await radio.home.samplePower('ac',t);await radio.home.samplePower('ac',t+3001);
+    const image=(await readFile(resolve('apps/web/home/public/icon-512.png'))).toString('base64');
+    // Deliberately use a non-camera graphic. Real decoding and inference are
+    // verified separately in test:rtsp, including a real preview bitmap.
+    let seq=0;
+    radio.registerCamera(async body=>{
+      const c=body as {action:string;pin:string};
+      if(c.action==='arm')return radio.desktop({action:'arm',mode:'motion',pin:c.pin,directional:true,input:'rtsp'});
+      return {ready:true,healthy:true,seq:++seq,frameAt:Date.now(),points:[],fixture:true,
+        gate:radio.read().id?defaultGate:undefined,connected:true,bitmap:image};
+    });
+    await expect(p.getByText('AC connected')).toBeVisible();
+    await click('Arm entrance');await p.getByLabel('Set a six-digit PIN').fill('264818');await click('Confirm arm');
+    await expect(p.getByRole('heading',{name:'Armed',exact:true})).toBeVisible();
+    await expect.poll(()=>radio.read().id).toBeTruthy();
+    const id=radio.read().id;
+    const pulse={action:'pulse',id,percent:0,signal:'intrusion',crossing:{trackId:8,ordinal:1,confidence:.94}};
+    await radio.desktop(pulse);await radio.desktop(pulse);
+    const heartbeat=setInterval(()=>void radio.desktop({action:'pulse',id,percent:0,signal:null,fresh:true}).catch(()=>{}),750);
+    try{
+      await expect(p.getByRole('heading',{name:'Entry detected'})).toBeVisible();
+      await p.locator('.activity .row').first().click();await shot('incident');
+      await click('Acknowledge');await expect(p.getByRole('heading',{name:'Acknowledged'})).toBeVisible();
+      expect(radio.read().id).toBe(id);
+      await click('SOS');await click('Silent SOS');await expect.poll(()=>alarms).toEqual(['silent']);
+      await click('Lab');await click('Run entry & overload drill');
+      await expect(p.getByText('Simulated · Overcurrent trip')).toBeVisible();
+      await expect(p.getByText('Tripped · Overcurrent')).toBeVisible();
+      await expect(p.getByText(/Replay · One inward/)).toBeVisible();
+      await shot('lab');await shot('lab-wide',1366);
+      await click('Restore normal load');await click('Reset breaker');
+      await expect(p.getByText('Closed',{exact:true})).toBeVisible();
+      expect((await radio.incidents()).length).toBe(1);expect(alarms).toEqual(['silent']);
+      await click('Home');await click('Disarm watch');await p.getByLabel('Watch PIN').fill('264818');await click('Confirm disarm');
+      await expect.poll(()=>radio.read().id).toBeNull();
+    }finally{clearInterval(heartbeat);}
+    radio.registerCamera(undefined);
+    await expect(p.getByText('No camera streaming')).toBeVisible();
+    await p.locator('button.banner').first().click();
+    await shot('desktop',1366);await shot('mobile');
+    const cache=await p.evaluate(async()=>Promise.all((await caches.keys()).map(async name=>
+      (await (await caches.open(name)).keys()).map(r=>new URL(r.url).pathname))));
+    expect(cache.flat()).toContain('/home/');
+    expect(cache.flat().every(path=>/^\/home\/(assets\/[^/]+|manifest\.webmanifest|icon-\d+\.png)?$/.test(path))).toBe(true);
+    await p.context().setOffline(true);
+    await expect(p.getByRole('heading',{name:'Hub offline'})).toBeVisible();
+    await expect(p.getByRole('button',{name:'SOS'})).toBeDisabled();
+    await p.reload();await expect(p.getByRole('button',{name:'Open offline lab'})).toBeVisible();
+    await expect(p.getByText('Person entered the protected area')).toHaveCount(0);
+    await click('Open offline lab');await expect(p.getByText('Simulation only')).toBeVisible();
+    await p.context().setOffline(false);await click('Home');
+    await expect(p.getByRole('heading',{name:'Disarmed'})).toBeVisible();
+    await admin('revoke');await expect(p.getByRole('heading',{name:'Connect your home'})).toBeVisible();
+    expect(errors).toEqual([]);
+    console.log('PASS HTTPS PWA, two profiles, controls, SOS stub, incident, lab, offline reload, cache isolation, reconnect, revoke');
+  }finally{await browser.close();await close();}
+}
+run().catch(e=>{console.error(e);process.exitCode=1;});
