@@ -1,0 +1,54 @@
+.history-heading,.history-run,.archive-strip,.recording-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:16px
+}
+main .history{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.history-heading h2{margin:0}
+.history-heading span,.history-run small,.recording-meta span,.record-id{color:var(--muted);font-size:.84rem}
+.history-run{border-top:1px solid var(--line);padding:8px 0}
+.history-heading{margin-bottom:12px}
+main .history-run>button:first-child{min-width:0;flex:1;text-align:left;padding:8px;background:transparent;border:none;color:var(--darkink)}
+main .history-run>button:first-child:hover{background:var(--base)}
+.history-run small,.record-id{display:block;font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere;margin:4px 0}
+main .history-run .history-3d,.archive-strip button,.recording-meta button,main button.resume-review{
+  display:flex;align-items:center;justify-content:center;gap:7px;background:var(--tint);color:var(--accent);
+  font-size:.88rem;border:1px solid transparent;min-height:39px;font-weight:620
+}
+main .history-run .history-3d:hover,.archive-strip button:hover,.recording-meta button:hover,
+main button.resume-review:hover{border-color:var(--accent)}
+main button.resume-review{margin:0 0 12px}
+.archive-strip,.recording-meta{font-size:.92rem;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 16px;margin-bottom:16px}
+.recording-meta{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+.archive-strip b{color:var(--accent)}
+.tour-top strong code{font-size:.87rem;letter-spacing:.01em;margin:0;color:var(--muted)}
+.tour .recorded .demo-map.stage{height:clamp(305px,51vh,660px)}
+.recorded .replay-bar button{font-size:1.25rem;line-height:1}
+.recorded .replay-bar select{border:1px solid var(--line);border-radius:8px;color:var(--accent);background:var(--base);padding:7px 6px;font-weight:640}
+.recorded .demo-outcome small{font-size:.75rem;color:inherit}
+[data-theme=dark] .recorded .stage .scene-alarm{background:#913718;color:#fff7f0;border-color:#ffc29d}
+[data-theme=dark] .recording-log button:not(:hover,[aria-current=step]){background:transparent}
+.recording-log h3{font-size:1rem;margin:16px 0 7px;font-weight:640}
+.recording-log button{background:none;width:100%;text-align:left;display:grid;grid-template-columns:45px 1fr;align-items:center;
+  border-radius:8px;border:none;padding:7px 8px;min-height:37px;font-size:.88rem;font-weight:500;color:var(--darkink)}
+.recording-log button:hover:enabled,.recording-log button[aria-current=step]{background:var(--tint);color:var(--accent)}
+.recording-log time{color:var(--muted);font-weight:600}
+.recording-log details{padding:10px 0;border-block:1px solid var(--line);margin:9px 0;font-size:.88rem}
+.recording-log summary{color:var(--accent);font-weight:620;cursor:pointer}
+.recording-log .record-id{font-size:.76rem;margin:12px 0 0}
+@media(min-width:981px){
+ .tour .recorded .observation{max-height:calc(96dvh - 106px);overflow-y:auto}
+}
+@media(max-width:650px){
+ .tour-top strong code{font-size:.74rem}
+ .tour-top strong{gap:4px}
+ .tour .recorded .demo-map.stage{height:clamp(270px,76vw,362px)}
+ .recorded .replay-bar{gap:5px}
+ .recording-meta,.archive-strip,main .history{padding:8px 10px}
+ .recording-meta,.archive-strip,.history-run{gap:7px;font-size:.82rem}
+ .recording-meta span,.history-run small{font-size:.73rem}
+ .recording-meta button,.archive-strip button,main .history-run .history-3d{font-size:.8rem;flex-shrink:0;padding:7px 9px}
+ .history-run>button{font-size:.88rem}
+ .history-heading h2{font-size:1.12rem}
+ .history-heading{margin:5px 3px 10px}
+ .recorded .demo-caption>span{display:block;grid-row:2;grid-column:1 / -1;text-align:left;font-size:.77rem}
+ .recorded .demo-caption{row-gap:0}
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "runId": "a1506da0-2415-4d07-8cf7-b6e87ccd9a55",
+    "pose": "Seated",
+    "reduce": false,
+    "frames": 54
+  },
+  {
+    "runId": "e9b411c6-ee1a-479f-8196-2148a1982c82",
+    "pose": "Seated",
+    "reduce": true,
+    "frames": 7
+  },
+  {
+    "runId": "9e657408-f014-4573-9d5b-ab68467b2e2b",
+    "pose": "Horizontal",
+    "reduce": true,
+    "frames": 7
+  }
+]

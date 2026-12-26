@@ -1,0 +1,57 @@
+{
+  "version": "entry-v1",
+  "sourceSha256": "66bf102da694f9c070fba66bca2172a72521ae7b98ee02f90a8d5cf485c8794b",
+  "seeds": [
+    8000,
+    8059
+  ],
+  "subjects": {
+    "train": 36,
+    "validation": 12,
+    "test": 12
+  },
+  "windows": {
+    "train": 1728,
+    "validation": 576,
+    "test": 576
+  },
+  "observationsPerTrial": 20,
+  "eligible": 539,
+  "excluded": 37,
+  "excludedPositives": 9,
+  "positive": 167,
+  "prevalence": 0.3098330241187384,
+  "coverage": 0.9357638888888888,
+  "metrics": {
+    "fixed": {
+      "tp": 52,
+      "tn": 262,
+      "fp": 110,
+      "fn": 115,
+      "accuracy": 0.5825602968460112,
+      "precision": 0.32098765432098764,
+      "recall": 0.31137724550898205,
+      "f1": 0.3161094224924012
+    },
+    "personalized": {
+      "tp": 148,
+      "tn": 349,
+      "fp": 23,
+      "fn": 19,
+      "accuracy": 0.922077922077922,
+      "precision": 0.8654970760233918,
+      "recall": 0.8862275449101796,
+      "f1": 0.8757396449704142
+    },
+    "withoutRoutine": {
+      "tp": 167,
+      "tn": 0,
+      "fp": 372,
+      "fn": 0,
+      "accuracy": 0.3098330241187384,
+      "precision": 0.3098330241187384,
+      "recall": 1.0,
+      "f1": 0.4730878186968839
+    }
+  }
+}

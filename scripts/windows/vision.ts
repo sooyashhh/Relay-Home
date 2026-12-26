@@ -1,0 +1,47 @@
+import {fork,type ChildProcess} from 'node:child_process';
+import {resolve} from 'node:path';
+import type {VisionReply,VisionRequest} from '../../packages/core/src/camera-sample';
+import {watchLabels} from '../../packages/core/src/watch';
+
+export const noVision:VisionReply={signal:'visionLost',detail:watchLabels.visionLost};
+export function localVision(){
+  let child:ChildProcess|undefined,idle:NodeJS.Timeout|undefined;
+  let running=false;
+  function close(){
+    clearTimeout(idle);
+    const p=child;child=undefined;
+    if(p)p.kill();
+  }
+  async function inspect(request:VisionRequest):Promise<VisionReply>{
+    const lost=request.action==='sample'?noVision:{error:'Family profiles unavailable. Please try again.'};
+    if(running)return request.action==='sample'?{}:{error:'Wait for the current camera sample, then try again.'};
+    running=true;
+    clearTimeout(idle);
+    try{
+      if(!child?.connected){
+        child=fork(resolve('vision.cjs'),[],{windowsHide:true,stdio:['ignore','ignore','ignore','ipc']});
+        child.on('error',()=>{ /* The active request reports unavailable. */ });
+      }
+      const p=child;
+      return await new Promise<VisionReply>(resolveReply=>{
+        const timeout=setTimeout(failed,8000);
+        function receive(reply:VisionReply){
+          clearTimeout(timeout);
+          p.off('message',receive);p.off('exit',failed);p.off('error',failed);
+          resolveReply(reply);
+        }
+        function failed(){
+          if(child===p)close();
+          receive(lost);
+        }
+        p.once('message',receive);p.once('exit',failed);p.once('error',failed);
+        p.send(request,error=>{if(error&&child===p)failed();});
+      });
+    }catch{close();return lost;}
+    finally{
+      running=false;
+      idle=setTimeout(close,15000);idle.unref();
+    }
+  }
+  return {inspect,close};
+}

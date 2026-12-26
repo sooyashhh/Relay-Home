@@ -1,0 +1,59 @@
+node_modules/
+.relay-cache/
+.relay-data/
+dist/
+.gradle/
+build/
+.cxx/
+local.properties
+*.keystore
+*.jks
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+deliverables/RelayHome-*.zip
+deliverables/RelayHome-*.zip.sha256
+deliverables/Relay Home.exe
+deliverables/Relay Home.exe.sha256
+deliverables/Relay Home Watch.exe
+deliverables/Relay Home Watch.exe.sha256
+deliverables/Relay Home Mobile.exe
+deliverables/Relay Home Mobile.exe.sha256
+deliverables/Relay Home Guard.exe
+deliverables/Relay Home Guard.exe.sha256
+deliverables/Relay Home Studio.exe
+deliverables/Relay Home Studio.exe.sha256
+deliverables/Relay Home Replay.exe
+deliverables/Relay Home Replay.exe.sha256
+deliverables/Relay Home Security.exe
+deliverables/Relay Home Security.exe.sha256
+deliverables/Relay Home 1.7.exe
+deliverables/Relay Home 1.7.exe.sha256
+deliverables/Relay Home 1.8.exe
+deliverables/Relay Home 1.8.exe.sha256
+deliverables/Relay Home 1.9.exe
+deliverables/Relay Home 1.9.exe.sha256
+deliverables/Relay Home 1.10.exe
+deliverables/Relay Home 1.10.exe.sha256
+deliverables/Relay Home 1.11.exe
+deliverables/Relay Home 1.11.exe.sha256
+deliverables/Relay Home 1.12.exe
+deliverables/Relay Home 1.12.exe.sha256
+deliverables/Relay Home 1.13.exe
+deliverables/Relay Home 1.13.exe.sha256
+deliverables/Relay Home 1.14.exe
+deliverables/Relay Home 1.14.exe.sha256
+incident-photos/
+*.sealed
+*.sealed.tmp
+family-v1.bin
+family-v1.bin.tmp
+wifi-identity.json
+paired-receiver.json
+night-check.json
+night-check.json.tmp
+*.log

@@ -1,0 +1,358 @@
+SMART HOME SECURITY AND EMERGENCY ALERT SYSTEM
+Relay Home | Windows and Android • Development build
+
+VERSION 1.14 | ONE-CLICK START
+
+Extract the entire ZIP. Double-click Start-Demo.cmd in this folder.
+It opens deliverables\Relay Home 1.14.exe on Windows x64 with Chrome
+or Edge. The first run prepares a private database. No setup commands
+are needed. If an older copy is running, disarm any watch first and choose
+Exit Relay Home in the tray before opening 1.14. Closing just the window
+can leave the older version running. Your previous shortcut may open 1.6.
+
+1. Choose Set up camera to watch a door, window or valuable.
+2. Choose Phone alerts to pair Android. On the phone install only
+   deliverables\android\RelayHome-1.14.apk and tap Pair over
+   Wi-Fi. Both devices must be on the same trusted home network.
+3. Choose Open simulation for the 3D demo. This opens the resident
+   dashboard separately. Keep the examiner window off the projector.
+
+EXISTING HOME CAMERAS
+
+Windows | Set up camera > Use an installed camera or recorder.
+Select a video capture input or a dedicated CCTV viewer window.
+The recorder's monitor alone is not a video input. Keep a shared
+viewer window visible. Windows tray mode
+requires a uniquely named camera input. Add a second live view is
+view-only. Only the main input has detection and snapshot controls.
+
+Android | Set up camera > Find a connected camera or recorder.
+Android must expose the source as an external Camera2 input. Pick it,
+then preview before arming. There is no direct RTSP, ONVIF or vendor
+login. Do not put camera credentials in the pairing screen.
+
+DVR or NVR grid | Choose 2 x 2, 3 x 3 or 4 x 4. Pick the numbered
+tile by counting across the screen, starting at the top left.
+Windows shows Recorder layout after opening the preview. On Android
+choose the layout after selecting an external input, before Preview lens.
+Only ONE selected tile is monitored. Confirm the enlarged picture.
+Use a full, fixed grid with equal cells and no toolbars or rotation.
+
+Internet alerts | Optional and initially off. Use ntfy on the receiving
+phone. On the camera device open Internet alerts and Create random topic.
+Subscribe to that exact topic on ntfy.sh, then tap I've subscribed.
+Keep the topic secret. Anyone with it can read or publish messages.
+New camera warnings send only "Please check the app." No images,
+names, locations or emergency requests. Service acceptance does not
+confirm delivery. See evidence/entry/recorder-alerts.md for details.
+
+Private VPN | If both devices already use the same Tailscale
+network, choose Pair Android > Get alerts away from home > Pair
+through Tailscale. Keep both devices connected. This is optional.
+It replaces the home Wi-Fi route and requires pairing again.
+
+Fall alerts | Optional, experimental. Use one full-body view. It can
+miss a fall or mistake lying down for one. No automatic calls.
+Examiner review | Windows > Activity > Walk through camera activity.
+On Android, open Recent camera activity and tap any entry.
+See evidence/entry/installed-cameras.md for limits and guidance.
+
+LIVE WATCH | WINDOWS AND ANDROID
+
+1. Open Set up camera. Frame a door, window, valuable or entrance.
+2. Pick Home, Away or Night. Away is the default. Home delays only
+   unclear person alerts for eight seconds. Night flags shorter stays.
+   Select Detect people for lingering and repeat visit warnings.
+3. Encrypted snapshots start Off. If everyone concerned consents,
+   choose Restricted incidents only. This covers suspected camera
+   tampering, replay and repeated entry attempts.
+   The last 20 stills stay on the camera device. Open Snapshots to
+   review or delete a still. Neither camera shares images over Wi-Fi.
+4. Arm using the six-digit watch PIN. Choose the Windows tray or
+   Android background watch to keep monitoring after leaving the screen.
+
+EMERGENCY SOS | CAMERA CAN BE OFF
+
+Use Emergency SOS on the home or watch screen. Alarm and send
+requests 20 seconds of local sound. Silent SOS is quiet only on
+the device sending the request. The other device can make noise.
+Stop SOS tone stops local sound. It cannot retract a request.
+
+Both actions request help over your paired Wi-Fi or private VPN route.
+Without pairing there is no remote delivery. Check the receipt text.
+An app receipt does not mean a person saw the message. No calls,
+SMS, medical response or police dispatch are provided by Relay Home.
+See evidence\entry\live-protection.md for details and limitations.
+
+PEOPLE AND FAMILY | WORKS INDEPENDENTLY ON EACH DEVICE
+
+1. Windows users choose Set up camera and enable the laptop webcam.
+   Android users choose Set up camera, select the lens and tap Preview lens.
+2. Detect people checks the entire view. Turn it off if you only want
+   motion, entry or object changes in the box. Recognition is optional.
+3. With permission, enable Match family faces. Existing profiles
+   are checked automatically. No head turns are needed in a watch.
+   To enroll someone, tap Add family member. Enter a nickname.
+   Stand alone in even light and look straight into the lens.
+   Follow three random prompts. Turn your nose or tilt your head
+   gently toward the named side, hold until the prompt changes,
+   then look straight again. Keep both eyes visible. After the last
+   step, stay centred and choose Save with permission when ready.
+   Do this separately on each device. To delete a profile, choose
+   Remove beside the name while disarmed and confirm.
+4. Aim the camera and arm as described below. Preview alone does
+   not send alarms. Names stay on the device that saved the profile.
+   Use the two 1.14 builds together if you pair later.
+
+PHOTO AND VIDEO REPLAY PROTECTION
+
+The camera checks for photo or video replay and compares four
+fresh observations. Family matching also runs in the Windows tray
+or Android background watch. Keep the camera steady and well lit.
+A possible match is logged quietly. New profiles still require the
+three enrollment prompts. Nobody needs to repeat them for a visit.
+For activity, select Family in the Windows activity list or under
+Recent camera activity on the phone. History omits nicknames.
+Person alerts can still occur if the evidence is uncertain.
+Independent area and tampering alerts remain active.
+
+A possible family match never approves entry. An unmatched face
+can be an enrolled person under different conditions. A covered face
+or a back view can still generate a person alert. Groups need review.
+People seen outside the watched box can also trigger alerts.
+Screens, photos and lookalikes can fool a camera. Do not rely on
+this build for access control, emergency dispatch or sole protection.
+Read evidence\entry\automatic-family.md for limits and field checks.
+
+LIVE ENTRY PROTECTION | NO PAIRING NEEDED
+
+Laptop
+1. Choose Set up camera, then Laptop webcam and Enable camera.
+2. Choose Door or Window. With the opening closed, place the box over
+   it and include space on both sides of the expected movement path.
+   Keep the laptop still. The grid helps you frame the crossing.
+3. For background monitoring, tick Keep watching in the Windows tray.
+   Choose a six-digit PIN, arm, and keep the laptop awake and powered.
+
+Android
+1. Install deliverables\android\RelayHome-1.14.apk on the phone.
+2. Choose Set up camera, then Door or Window. Centre the opening,
+   select the lens and use Preview lens to help aim.
+3. Enter a six-digit PIN and choose Start background watch. Leave
+   Share with laptop off to monitor independently. Wait for Watch armed
+   before locking the screen. Keep the phone steady and powered.
+4. Use Manage watch to disarm. Recent camera activity shows the last
+   20 background camera events stored locally on this phone.
+
+Expected visitor
+In Door mode, first confirm the person yourself. On the device running
+the camera, enter the watch PIN and choose Allow one visitor. The next
+detected crossing within 30 seconds is logged as expected. A later
+crossing or another kind of warning can still trigger an alert.
+A family suggestion is not proof of identity. No door is unlocked.
+
+A camera sees visual changes. It cannot confirm damage, tell whether a
+lock is secure, count people reliably or establish theft. People walking
+together may look like one crossing. Lighting, shadows and camera motion
+can cause false alerts or missed events. See evidence\entry\live-camera.md.
+This development build has not been exercised on either device.
+
+TEST THE CONNECTION
+
+After pairing, lock the phone. On Windows choose Phone connected,
+then Send test alert.
+Check for the labeled test notification. Windows shows the time until
+Android reports the notification. It cannot tell if you heard it.
+
+Overnight check measures phone contact for eight hours. Start it after
+pairing. Keep the laptop plugged in with the lid open, leave Wi-Fi on
+and keep the phone powered. The app requests that Windows stay awake.
+You may close the window and leave Relay Home in the tray. Reopen the
+shortcut for results. A gap over 15 seconds prevents a clean pass.
+This check does not arm a camera or test real movement overnight.
+See evidence\security\checks.md for the phone test checklist.
+
+ENTRY SCENARIOS | START HERE FOR THE 3D DEMONSTRATION
+
+1. Choose Open simulation. Select Visitor at the door. Wait for the
+   bell, then choose whether the resident has confirmed a relative.
+   The drill uses a manual decision. Approval admits one person.
+2. Try Forced front door. A single vibration is a review. Two impacts
+   in four sample times raise a warning before anyone crosses. Watch
+   the latch change, followed by the door and the occupancy count.
+3. In Window entry or Broken glass, inspect the window. Compare the
+   readings with A knock and departure or Contact failure.
+4. Pause drill or Choose next event to take over. The actions are
+   virtual. Each advances the simulation one second. Finish drill,
+   then use the timeline to replay or branch before the first warning.
+5. Other drills opens the older smoke, power and shelf exercises.
+
+These cases use simulated door, lock, glass and movement readings.
+Live cameras can also detect people and suggest a family match.
+It cannot verify a relative or measure actual glass or lock damage.
+1.14 is a development build. Functionality has not been retested.
+
+INTERACTIVE 3D | ORIGINAL FREE PLAY
+
+1. In Incident studio, leave the time at 02:00 and choose Free play.
+   Click the door, choose Walk in and click the orange parcel. You can
+   also use Open door and Take parcel under the model.
+2. Press +1 s twice. The third missing reading triggers a simulated
+   warning on the resident screen. Compare the entry model with the
+   clock rule. Check the measured screen receipt below the evidence.
+3. Close door and Return parcel to see recovery. Finish free play.
+4. Select First sign, then Start new run from #3. Take the parcel and
+   return it immediately. Check that the warning stays quiet this time.
+5. Switch to Power. Compare Outage and Fault, then Restore. Select
+   Smoke, tap the stove and advance one second. Try Clear air.
+6. Finish free play, then Return to routine. To run the guided drill
+   instead, choose Smoke, Entry or Power and click Start demo.
+
+Each action advances one simulated second. Free play ends after 20
+observations. The original recording stays in history. Review with
+the slider, then Exit replay to continue. The resident can inspect
+in 3D but cannot inject a reading. The 3D apartment is a simulation.
+The camera is separate and stays off until you explicitly enable it.
+
+INVESTIGATE A SAVED INCIDENT
+
+1. On the resident screen select Run history. Find the earlier run
+   with a warning and choose 3D replay. Start at the first reading.
+2. Press play. Choose 0.5x, 1x or 2x. Pause after the alert and select
+   Parcel removed in the event list. The warning disappears because
+   the detector had not yet seen enough readings.
+3. Step forward to the warning. Back to plan keeps the same reading.
+   Use Inspect in 3D to reopen it. Choose Return to live to leave.
+4. Start another incident from the examiner window during a replay.
+   The new warning takes priority. Resume saved replay takes you back.
+
+The history is a silent simulation replay. No camera video is saved
+in it. See evidence\replay\checks.md, evidence\studio\checks.md and
+evidence\continuous\checks.md for verification and limitations.
+
+CONTINUOUS LAPTOP WATCH
+
+1. Choose Set up camera, then Enable camera.
+2. Choose Door, Window, Valuable or Entrance. Position the box. Use only a scene
+   you may monitor. Keep the subject steady while the watch starts.
+3. Tick Keep watching in the Windows tray BEFORE arming, enter a new
+   six-digit PIN and arm. Wait for Windows tray watch and Watch armed.
+4. Both dashboard windows can now close. Double-click the Relay Home
+   shortcut or tray icon to return. Enter the PIN and Disarm watch.
+   Exiting the tray, shutting the lid, sleep or power loss can stop it.
+
+STARTUP AND EXIT
+
+Right-click the tray icon and select Start at Windows sign-in once
+to enable it on that computer. A check mark means enabled. Click again
+to disable. Keep the EXE at the same location. Sign-in starts the hub
+in the tray. Open the controls to rearm the camera after restarting.
+Use Exit Relay Home to stop the hub after disarming.
+
+ANDROID 1.14 | CONTINUOUS MODE
+
+Install deliverables\android\RelayHome-1.14.apk on an ARM64
+Android phone. This is a locally signed development build. Prior APKs
+are included for reproducing earlier versions.
+
+Phone only | Tap Set up camera. Choose a lens and Preview lens. Centre
+the subject. Choose Valuable or Entrance, enter a six-digit PIN and
+Start background watch. Allow notifications and camera access. Wait
+for Watch armed. Leave the phone steady and powered. You can then lock
+the phone or swipe the app away. Tap the ongoing notification or open
+Manage watch to disarm. Camera access must be rearmed after reboot.
+
+Wi-Fi alerts | No cable or USB debugging required
+1. Use the same trusted private network on both devices. On Windows
+   choose Phone alerts and then Show pairing code.
+2. On the phone tap Pair over Wi-Fi. Enter the laptop
+   IP shown on Windows, then Check laptop.
+3. Compare ALL identity groups. If they match, type the Wi-Fi code
+   and tap Match and pair within five minutes. Allow notifications.
+4. Wait for Connected. Arm the laptop watch. The phone listener
+   continues when the interface closes and can resume after reboot.
+5. To use the phone as the sensor instead, disarm the laptop camera.
+   Open Set up camera > Link Android camera. On the paired phone tap
+   Set up camera. Enable Share with laptop and enter the separate
+   camera code. Arm the background watch on Android. Only watch
+   events reach Windows.
+
+Use one Wi-Fi receiver. Pairing another replaces it. If the laptop
+address changes, forget the old link and pair again. Disable Wi-Fi
+and forget phone in the tray revokes access. A private network must
+allow the connection to TCP 4318. Internet alerts are separate.
+A force-stop, restricted battery mode, network outage or power failure
+can prevent alerts. This prototype cannot guarantee 24/7 coverage.
+
+3D HOME AND OPTIONAL CAMERA WATCH
+
+Choose 3D home, then Explore in 3D. Drag to orbit and scroll to zoom.
+Tap a sensor or room to focus it. Use the four-corner button to reset.
+On machines without WebGL, use the fixed view or Floor plan.
+
+For foreground camera monitoring, use Theft watch in the private window.
+It starts off. Choose Enable camera and grant browser permission only
+for an area you may monitor. Choose Valuable or Entrance. Move the box,
+adjust its size, set a six-digit PIN and press Arm watch. Leave the
+window open and visible. Disarm with that PIN before closing.
+
+The camera detects changes or motion. It cannot establish theft.
+Lighting can cause warnings. Stills are saved only if you opt in.
+Monitoring ends when the app closes. Read README.md for limitations.
+
+ANDROID 1.14 | FOREGROUND AND USB OPTIONS
+
+Tap Open simulation first to reach the USB viewer and Phone camera.
+
+PHONE ONLY | No cable or pairing needed
+Open Phone camera. Choose a lens, enable the camera and allow access.
+Keep Link to laptop off. Tap the preview to position the box, set a
+six-digit PIN and arm. Keep this screen open and the phone steady.
+Use Disarm watch with the same PIN to finish. Stop interrupts the feed.
+
+LINK TO WINDOWS | Optional USB setup
+On a trusted PC with Android SDK Platform-Tools, connect one unlocked
+phone by data cable and authorize USB debugging. Right-click Relay Home
+in the taskbar notification area and choose Connect Android by USB.
+Use the endpoint shown in the dialog. Keep the cable attached.
+
+* Receive laptop alerts on Android. Enter the viewer code under Pair
+  resident device, tap Pair device, then Enable alerts. Allow notifications.
+  Keep the app connected. Arm Theft watch on the laptop.
+* Use Android as the camera. Select Theft watch > Link Android camera
+  on Windows. On the phone, open Phone camera and enable Link to laptop.
+  Enter the separate camera code and endpoint. Arm and disarm on the
+  phone. The preview stays there. Windows shows events and feed faults.
+
+Codes last five minutes. Reconnect for a fresh session before four
+hours. USB camera mode requires the foreground app.
+Disarm before disconnecting. Turn off USB debugging after use.
+
+DEVELOPER SETUP FOR THE SOURCE ZIP ONLY
+
+1. Extract the entire ZIP to a short folder such as C:\RelayHome.
+   Keep the files together. Do not run inside the ZIP.
+2. Have Chrome, Node.js 22 with npm and MongoDB Server 8.2 installed.
+   Start the MongoDB service. Port 4317 must be free for the demo.
+3. Double-click Start-Demo.cmd. Choose Y on first use to install the
+   locked packages. You need internet for that step. Rehearse once
+   before the viva. The web build is included.
+4. Leave the console open. Show the resident dashboard on a projector
+   or place it beside the private examiner window. Keep both visible.
+   Optional sound is enabled on the resident dashboard.
+5. Hand the examiner the controls. Pick Smoke and Start demo.
+   At observation 8, ask "Will a second reading of 44 trigger it?"
+   Send 44. After the drill ends, select Try another choice.
+   Press + once and send 45. Compare the kitchen, explanation and
+   measured render receipt. Select Watch recovery.
+6. Select Return to routine. Try Entry or Power on the apartment.
+   All trials opens the original controls. Type quit in the console
+   and press Enter to close the launcher.
+
+The home, sensors and emergency contacts are simulated. The detection,
+storage, client updates and render receipts run locally. No real calls
+or messages are made. Android is optional.
+
+Read README.md for setup and deliverables/report/security-viva.md
+for the demonstration. The APK is in deliverables/android. The report,
+paper and slides are in the other deliverables subfolders.

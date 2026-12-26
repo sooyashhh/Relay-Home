@@ -1,0 +1,60 @@
+{
+  "name": "relay-home",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "tsx apps/server/src/main.ts",
+    "start:remote": "tsx apps/server/src/remote.ts",
+    "build": "vite build apps/web",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p apps/android",
+    "lint": "eslint apps packages scripts tests --max-warnings=0",
+    "test:browser": "tsx scripts/browser-check.ts",
+    "test:viva": "tsx scripts/rehearse.ts",
+    "test:hands": "tsx scripts/hands-check.ts",
+    "test:studio": "tsx scripts/studio-check.ts",
+    "test:objects": "tsx scripts/studio-objects.ts",
+    "test:recording": "tsx scripts/recording-check.ts",
+    "test:watch": "tsx scripts/watch-check.ts",
+    "test:mobile": "tsx scripts/mobile-check.ts",
+    "test:continuous": "tsx scripts/continuous-check.ts",
+    "test:standalone": "tsx scripts/standalone-check.ts",
+    "test:tray": "tsx scripts/tray-check.ts",
+    "test:hands:android": "tsx scripts/device-check.ts --hands",
+    "demo:proof": "tsx scripts/alert-proof.ts",
+    "demo:live": "tsx scripts/live-demo.ts",
+    "build:windows": "node scripts/windows/build.mjs",
+    "test:windows": "node scripts/windows/verify.mjs",
+    "test:launch": "node scripts/check-launch.mjs",
+    "test:hazards": "tsx scripts/hazard-check.ts",
+    "test:motion": "tsx scripts/motion-check.ts",
+    "test:poses": "tsx scripts/device-check.ts --poses",
+    "ml:generate": "tsx ml/generate.ts",
+    "report:tables": "tsx scripts/report-tables.ts",
+    "report:freeze": "npm run report:tables && tsx --test tests/entry-model.test.ts && tsx scripts/freeze-results.ts",
+    "test:device": "tsx scripts/device-check.ts",
+    "test:fresh": "tsx scripts/device-check.ts --fresh",
+    "test:offline": "tsx scripts/device-check.ts --offline",
+    "android:bundle": "npm run bundle -w @relay/android"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "@types/express": "5.0.5",
+    "@types/node": "22.19.1",
+    "@types/react": "19.1.17",
+    "@types/react-dom": "19.1.11",
+    "@types/three": "0.181.0",
+    "eslint": "9.39.1",
+    "globals": "16.5.0",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.48.0"
+  },
+  "dependencies": {
+    "onnxruntime-node": "1.20.1"
+  }
+}

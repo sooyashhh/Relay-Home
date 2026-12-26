@@ -1,0 +1,9 @@
+{
+  "apkSha256": "00c23815c016c44cff8cba7408178884f07d2b62bf6455bca284f3c015c2211c",
+  "runId": "3ac363ce-b1de-49fa-b39c-b651cce9bca8",
+  "incident": "d4079cd4-7cb3-437d-b099-1cdcaf5d5fc2",
+  "detection": 9,
+  "appearance": true,
+  "cacheUnchanged": true,
+  "soundsUnchanged": true
+}

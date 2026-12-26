@@ -1,0 +1,58 @@
+{
+  "transport": "AOSP virtual LAN 10.0.2.2, guest WAN blocked, Chrome loopback only",
+  "browser": "158.0.8127.108",
+  "apkSha256": "00c23815c016c44cff8cba7408178884f07d2b62bf6455bca284f3c015c2211c",
+  "runId": "a1ff85f4-29b7-4e66-bbd5-1d0c4c244b45",
+  "incident": "591cee94-7297-4b0e-857e-266ce13777c2",
+  "records": [
+    {
+      "id": "ab746b41-1d93-4862-8e26-2b9908e9a9f3",
+      "runId": "a1ff85f4-29b7-4e66-bbd5-1d0c4c244b45",
+      "incidentId": "591cee94-7297-4b0e-857e-266ce13777c2",
+      "display": "Android app",
+      "onsetSeq": 8,
+      "firstChangeSeq": 6,
+      "detectedSeq": 9,
+      "detectionDelayMs": 3000,
+      "intervalMs": 1000,
+      "dispatchedAt": "2026-12-15T13:08:38.956Z",
+      "acknowledgedAt": "2026-12-15T13:08:39.214Z",
+      "roundTripMs": 258.61769999999524,
+      "trial": "kitchen-smoke"
+    },
+    {
+      "id": "b326ef84-2e47-4980-970a-57525dc38f49",
+      "runId": "a1ff85f4-29b7-4e66-bbd5-1d0c4c244b45",
+      "incidentId": "591cee94-7297-4b0e-857e-266ce13777c2",
+      "display": "Web dashboard",
+      "onsetSeq": 8,
+      "firstChangeSeq": 6,
+      "detectedSeq": 9,
+      "detectionDelayMs": 3000,
+      "intervalMs": 1000,
+      "dispatchedAt": "2026-12-15T13:08:38.957Z",
+      "acknowledgedAt": "2026-12-15T13:08:39.380Z",
+      "roundTripMs": 422.96519999999873,
+      "trial": "kitchen-smoke"
+    }
+  ],
+  "before": 9,
+  "restored": 12,
+  "contacts": [
+    {
+      "id": "591cee94-7297-4b0e-857e-266ce13777c2/inbox",
+      "seq": 9,
+      "channel": "Family inbox",
+      "recipient": "Mira",
+      "state": "Delivered"
+    },
+    {
+      "id": "591cee94-7297-4b0e-857e-266ce13777c2/call",
+      "seq": 9,
+      "channel": "Simulated call",
+      "recipient": "Dev",
+      "state": "Ringing"
+    }
+  ],
+  "soundRows": 1
+}

@@ -1,0 +1,10 @@
+
+> relay-home@0.1.0 test:viva
+> tsx scripts/rehearse.ts --timed --familiar
+
+21.2 s | Entry completed with the private label withheld
+25.2 s | Reveal and replay across observations 6 and 7
+60.2 s | Inspected a false alert from the frozen experiment
+105.1 s | Paused with one smoke warning and its evidence
+146.2 s | Verified power, replay ID and return to routine
+PASS | familiar-entry | 158.0.8127.108 | timed

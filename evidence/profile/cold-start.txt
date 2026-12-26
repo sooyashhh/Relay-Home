@@ -1,0 +1,20 @@
+Applications Graphics Acceleration Info:
+Uptime: 172721 Realtime: 172721
+
+** Graphics info for pid 2517 [org.relayhome.demo] **
+
+Stats since: 166566306623ns
+Total frames rendered: 24
+Janky frames: 10 (41.67%)
+Janky frames (legacy): 15 (62.50%)
+50th percentile: 27ms
+90th percentile: 200ms
+95th percentile: 250ms
+99th percentile: 250ms
+Number Missed Vsync: 2
+Number High input latency: 20
+Number Slow UI thread: 7
+Number Slow bitmap uploads: 2
+Number Slow issue draw commands: 10
+Number Frame deadline missed: 10
+Number Frame deadline missed (legacy): 9

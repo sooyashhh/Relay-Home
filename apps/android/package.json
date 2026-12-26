@@ -1,0 +1,22 @@
+{
+  "name": "@relay/android",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "bundle": "react-native bundle --platform android --dev false --entry-file index.js --bundle-output ../../.relay-cache/android.bundle --assets-dest ../../.relay-cache/android-assets"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "socket.io-client": "4.8.1"
+  },
+  "devDependencies": {
+    "@babel/core": "7.28.5",
+    "@babel/runtime": "7.28.4",
+    "@react-native/babel-preset": "0.81.5",
+    "@react-native/metro-config": "0.81.5",
+    "@react-native/typescript-config": "0.81.5",
+    "@react-native-community/cli": "20.0.0",
+    "@react-native-community/cli-platform-android": "20.0.0"
+  }
+}

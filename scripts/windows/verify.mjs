@@ -1,0 +1,69 @@
+import { strict as assert } from 'node:assert';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { createHash } from 'node:crypto';
+import { copyFile, mkdir, mkdtemp, readFile, stat } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { createServer } from 'node:net';
+
+const app = resolve('deliverables/Relay Home 1.14.exe');
+const dir = await mkdtemp(join(tmpdir(),'Relay Home check '));
+const exe = join(dir,'Relay Home.exe');
+const data = join(dir,'check data');
+await copyFile(app,exe);
+const hash = createHash('sha256').update(await readFile(exe)).digest('hex');
+assert.equal(hash,(await readFile(app+'.sha256','utf8')).trim());
+console.log('Testing only the EXE in',dir);
+const env = {...process.env};
+for (const name in env) {
+  if (/^(path|node_path|node_options)$/i.test(name)) delete env[name];
+}
+env.Path = join(process.env.WINDIR,'System32');
+const log = () => readFile(join(data,'launcher.log'),'utf8');
+const started = Date.now();
+const busy = createServer();
+try {
+  busy.listen(4317,'127.0.0.1');
+  await once(busy,'listening');
+} catch (error) {
+  if (error.code!=='EADDRINUSE') throw error;
+}
+try {
+  for (const edge of [false, true]) {
+    const child = spawn(exe,['--check',...(edge?['--edge']:[])],{env,cwd:dir,windowsHide:true});
+    const [code] = await once(child,'exit');
+    const lines = await log();
+    console.log(lines.trim().split(/\r?\n/).slice(-9).join('\n'));
+    assert.equal(code,0);
+    assert.equal((lines.match(/PASS paired/g)??[]).length,edge?2:1);
+    assert.equal((lines.match(/PASS security home/g)??[]).length,edge?2:1);
+    assert.equal((lines.match(/PASS saved incident replay/g)??[]).length,edge?2:1);
+    assert.match(lines,edge?/BROWSER msedge/:/BROWSER chrome/);
+    const mongoLog = await readFile(join(data,'mongo.log'),'utf8');
+    assert.match(mongoLog,/mongod shutdown complete/);
+    assert.match(mongoLog,/Node\.js v22\./);
+    assert.equal((await stat(join(data,'database','mongod.lock'))).size,0);
+    if(edge) {
+      assert.match(lines,/Using prepared runtime/);
+      assert.match(lines,/RESTORED /);
+    }
+  }
+  await mkdir('.relay-cache/one-click',{recursive:true});
+  await copyFile(join(data,'check.png'),'.relay-cache/one-click/check.png');
+  for(const theme of ['light','dark'])for(const width of [1366,390]){
+    const name='home-'+theme+'-'+width+'.png';
+    await copyFile(join(data,name),join('.relay-cache/one-click',name));
+  }
+  const startup=spawn(exe,['--check','--auto'],{env,cwd:dir,windowsHide:true});
+  const [startupCode]=await once(startup,'exit');
+  const startupLog=await log();
+  console.log(startupLog.trim().split(/\r?\n/).slice(-6).join('\n'));
+  assert.equal(startupCode,0);
+  assert.match(startupLog,/Tray ready/);
+  assert.match(startupLog,/PASS automatic startup/);
+  assert.equal((await stat(join(data,'database','mongod.lock'))).size,0);
+  console.log('PASS | fresh and repeat, busy port, bundled Node and MongoDB, both browsers, persistence and shutdown',Date.now()-started,'ms');
+} finally {
+  if (busy.listening) busy.close();
+}

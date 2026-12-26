@@ -1,0 +1,13 @@
+{
+  "name": "@relay/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@relay/core": "0.1.0",
+    "express": "5.1.0",
+    "mongoose": "8.20.1",
+    "socket.io": "4.8.1",
+    "zod": "4.1.13"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "sha256": "00c23815c016c44cff8cba7408178884f07d2b62bf6455bca284f3c015c2211c",
+  "serial": "emulator-5580",
+  "size": "Physical size: 720x1600",
+  "android": "15",
+  "abi": "x86_64",
+  "installedBefore": false,
+  "metroReverse": false,
+  "firstScreen": "Pair resident device"
+}

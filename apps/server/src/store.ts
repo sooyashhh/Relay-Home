@@ -1,0 +1,135 @@
+import mongoose from 'mongoose';
+import type { Delivery, WatchEvent } from '@relay/core';
+import type { PrivateRun } from './simulation.js';
+export async function openStore(uri: string) {
+  const db = await mongoose
+    .createConnection(uri, { serverSelectionTimeoutMS: 5000 })
+    .asPromise();
+  const schema = new mongoose.Schema(
+    {
+      _id: { type: String, required: true },
+      state: { type: mongoose.Schema.Types.Mixed, required: true },
+      createdAt: { type: Date, required: true },
+      outbox: {
+        origin: String,
+        next: Date,
+        attempts: Number,
+      },
+      syncedAt: Date,
+    },
+    { versionKey: false },
+  );
+  const runs = db.model('Run', schema);
+  const audits = db.collection('audit');
+  const watches = db.collection<WatchEvent>('watch_events');
+  const deliveries = db.collection<Delivery>('deliveries');
+  await deliveries.createIndex({ runId: 1, id: 1 }, { unique: true });
+  return {
+    async watchEvents(): Promise<WatchEvent[]> {
+      return watches.find({}, { projection: { _id: 0 } }).sort({ _id: -1 }).limit(30).toArray();
+    },
+    async recordWatch(event: WatchEvent) {
+      await watches.insertOne({...event});
+    },
+    async dispatch(record: Delivery) {
+      await deliveries.insertOne({ ...record });
+    },
+    async acknowledge(
+      runId: string,
+      id: string,
+      acknowledgedAt: string,
+      roundTripMs: number,
+    ) {
+      await deliveries.updateOne(
+        { runId, id, roundTripMs: null },
+        { $set: { acknowledgedAt, roundTripMs } },
+      );
+    },
+    async traces(runId: string) {
+      return deliveries
+        .find({ runId }, { projection: { _id: 0 } })
+        .sort({ dispatchedAt: 1 })
+        .toArray();
+    },
+    async save(run: PrivateRun, origin?: string) {
+      // Commit the completion and pending upload in one MongoDB document.
+      const enqueue = origin && run.snapshot.status === 'ended';
+      await runs.updateOne(
+        { _id: run.snapshot.runId },
+        {
+          $set: {
+            state: run,
+            ...(enqueue
+              ? { outbox: { origin, next: new Date(), attempts: 0 } }
+              : {}),
+          },
+          $setOnInsert: { createdAt: new Date() },
+        },
+        { upsert: true },
+      );
+    },
+    due(origin: string) {
+      return runs
+        .find({ 'outbox.origin': origin, 'outbox.next': { $lte: new Date() } })
+        .sort({ 'outbox.next': 1 })
+        .limit(4)
+        .lean()
+        .exec();
+    },
+    queued(origin: string) {
+      return runs.countDocuments({ 'outbox.origin': origin }).exec();
+    },
+    async delivered(id: string, origin: string) {
+      await runs.updateOne(
+        { _id: id, 'outbox.origin': origin },
+        { $unset: { outbox: 1 }, $set: { syncedAt: new Date() } },
+      );
+    },
+    async retry(id: string, origin: string) {
+      const row = await runs
+        .findOne({ _id: id, 'outbox.origin': origin }, { outbox: 1 })
+        .lean();
+      const attempts = row?.outbox?.attempts ?? 0;
+      const next = new Date(Date.now() + Math.min(30000, 1000 * 2 ** attempts));
+      await runs.updateOne(
+        { _id: id, 'outbox.origin': origin },
+        { $inc: { 'outbox.attempts': 1 }, $set: { 'outbox.next': next } },
+      );
+    },
+    async latest(): Promise<PrivateRun | null> {
+      const doc = await runs.findOne().sort({ createdAt: -1, _id: -1 }).lean();
+      return doc?.state ?? null;
+    },
+    async load(id: string): Promise<PrivateRun | null> {
+      return (await runs.findById(id).lean())?.state ?? null;
+    },
+    async history() {
+      const docs = await runs
+        .find(
+          { 'state.trial': { $ne: null } },
+          {
+            'state.snapshot.status': 1,
+            'state.snapshot.incidents': 1,
+            createdAt: 1,
+          },
+        )
+        .sort({ createdAt: -1 })
+        .limit(60)
+        .lean();
+      return docs.map((d) => ({
+        runId: d._id,
+        createdAt: d.createdAt,
+        status: d.state.snapshot.status,
+        incidents: d.state.snapshot.incidents.length,
+      }));
+    },
+    async audit(role: string, action: string, result: string) {
+      await audits.insertOne({ at: new Date(), role, action, result });
+    },
+    async healthy() {
+      await db.db!.admin().ping();
+    },
+    close: () => db.close(),
+  };
+}
+export type Store = Awaited<ReturnType<typeof openStore>>;

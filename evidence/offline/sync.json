@@ -1,0 +1,29 @@
+{
+  "receiver": "local second process",
+  "runId": "3ac363ce-b1de-49fa-b39c-b651cce9bca8",
+  "incident": "d4079cd4-7cb3-437d-b099-1cdcaf5d5fc2",
+  "queuedDuringOutage": 1,
+  "restartsAfterSync": 2,
+  "enabled": true,
+  "queued": 0,
+  "runs": [
+    {
+      "runId": "3ac363ce-b1de-49fa-b39c-b651cce9bca8",
+      "status": "ended",
+      "incidents": 1,
+      "syncedAt": "2026-12-13T17:51:02.246Z"
+    },
+    {
+      "runId": "87f63435-916c-4acf-8b22-b6c92c32cef2",
+      "status": "ended",
+      "incidents": 0,
+      "syncedAt": "2026-12-13T17:48:57.134Z"
+    },
+    {
+      "runId": "23f9e6d2-0241-4c38-9f58-2bb94622975f",
+      "status": "ended",
+      "incidents": 0,
+      "syncedAt": "2026-12-13T17:48:42.223Z"
+    }
+  ]
+}
