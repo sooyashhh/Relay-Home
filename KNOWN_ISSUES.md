@@ -7,3 +7,5 @@
 - Existing Vite build warns about chunk size. Android Kotlin changes need a native compilation check.
 
 Android debug compilation now passes. Native device testing is still pending. RTSP requires FFmpeg on PATH and a compatible source. RTSP traffic may be unencrypted. Use a trusted private network and a dedicated view-only account.
+
+The real model fixture is a stationary public-domain still. Pass-by and entry sequences use synthetic coordinates in an isolated replay service. A physical moving subject is pending. An unrelated untracked installer appeared in the root during work. Leave it and untracked APKs alone.

@@ -20,3 +20,5 @@ The latest homeowner direction applies across all sessions in [the project brief
 
 
 Progress • Headless RTSP transport, CPU detector, independent outage, authenticated control and native Android compilation passed. Shared browser controls and close-window verification next.
+
+Shared RTSP editor, arming, close-window continuity and replayed incident UI verified. Next extend direction controls to other compatible Windows sensors.

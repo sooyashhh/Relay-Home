@@ -43,7 +43,7 @@ function Activity({events,full,more}:{events:WatchState['events'];full:boolean;m
   const [review,select]=useState<{sequence:WatchState['events'];step:number}>();
   const event=review?.sequence[review.step];
   const [category,filter]=useState<'all'|'alerts'|'family'>('all');
-  const isAlert=(event:WatchState['events'][number])=>!['armed','disarmed','expected','familySeen'].includes(event.kind);
+  const isAlert=(event:WatchState['events'][number])=>!['armed','disarmed','expected','familySeen','recovered'].includes(event.kind);
   const list=!full?events.slice(0,1):category==='alerts'?events.filter(isAlert):
     category==='family'?events.filter(e=>e.kind==='familySeen'):events;
   return <section className="security-log" aria-label="Camera history">
@@ -78,9 +78,9 @@ function Activity({events,full,more}:{events:WatchState['events'];full:boolean;m
         <div><strong>{full&&category==='alerts'?'No camera alerts':full&&category==='family'?'No family matches':'No activity yet'}</strong>
           <p>{full&&category==='family'?'Matching is optional. Names stay out of history.':full&&category==='alerts'?'Switch to All to see when monitoring started and stopped.':'When you start a watch, its events will appear here.'}</p></div>
       </div>}
-      {list.map(e=><div className="event-row" key={e.id+e.kind+e.at}>
+      {list.map(e=><div className="event-row" key={e.observation?.eventId??e.id+e.kind+e.at}>
         <span className={'rh-symbol'+(isAlert(e)?' attention':'')}><Icon name={isAlert(e)?'alert':e.source==='phone'?'phone':'laptop'} size={22}/></span>
-        <div><strong>{watchLabels[e.kind]}</strong><p>{e.source==='phone'?'Android':'Laptop'} · {modeNames[e.mode]}</p></div>
+        <div><strong>{watchLabels[e.kind]}</strong><p>{e.observation?.sourceId==='laptop-rtsp'?'Network camera':e.source==='phone'?'Android':'Laptop'} · {modeNames[e.mode]}</p></div>
         <time dateTime={e.at}>{new Date(e.at).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'medium'})}</time>
       </div>)}
     </div>

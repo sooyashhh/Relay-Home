@@ -3,11 +3,12 @@ import {setTimeout as wait} from 'node:timers/promises';
 import {resolve,join} from 'node:path';
 import {writeFile} from 'node:fs/promises';
 import {build} from 'esbuild';
-import {expect} from '@playwright/test';
+import {chromium,expect} from '@playwright/test';
+import {pairWindow} from './demo-session';
 import {testService} from './test-service';
 import {networkCamera} from './windows/rtsp';
 import {localVision} from './windows/vision';
-import {defaultGate} from '@relay/core';
+import {defaultGate,gateTracker} from '@relay/core';
 
 const cwd=resolve('.relay-cache/rtsp27'),worker=join(cwd,'vision.cjs');
 const address='rtsp://127.0.0.1:18558/fixture';
@@ -72,6 +73,75 @@ async function run(){
     expect((await request('watch',token,{action:'disarm',id,pin})).ok).toBe(true);
     expect((await send({action:'read'})).connected).toBe(false);
     console.log('PASS no UI, still scene, single fault, alert, independent Mongo incident, reconnect, PIN disarm');
+    if(process.argv.includes('--browser')){
+      const browser=await chromium.launch({headless:true,channel:'chrome',args:['--enable-unsafe-swiftshader']});
+      try{
+        const page=await pairWindow(browser,host,'examiner',true);
+        const errors:string[]=[];
+        page.on('pageerror',e=>errors.push(e.message));
+        const click=(name:string)=>page.getByRole('button',{name,exact:true}).click();
+        await click('Theft watch');
+        await page.getByRole('button',{name:/Network camera or recorder/}).click();
+        await page.setViewportSize({width:390,height:844});
+        await expect(page.locator('header .appearance')).toBeHidden();
+        await page.screenshot({path:join(cwd,'setup.png')});
+        await expect(page.locator('.nw-setup code')).toHaveCSS('display','inline');
+        await page.getByLabel('RTSP address').fill(address);
+        await click('Test connection');
+        await expect(page.getByText('1 detected',{exact:true})).toBeVisible({timeout:30000});
+        const shot=async(name:string,width:number)=>{
+          await page.setViewportSize({width,height:width===390?844:768});
+          await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+          await page.screenshot({path:join(cwd,name+'.png'),fullPage:true});
+        };
+        await shot('mobile',390);
+        await page.getByLabel('Line endpoint 1').press('ArrowRight');
+        await click('Zone');
+        const corner=await page.getByLabel('Zone corner 2').boundingBox();
+        if(!corner)throw Error('Missing corner');
+        await page.mouse.move(corner.x+22,corner.y+22);await page.mouse.down();
+        await page.mouse.move(corner.x+2,corner.y+32,{steps:5});await page.mouse.up();
+        await shot('desktop',1366);
+        await page.locator('input[name=pin]').fill(pin);
+        await click('Arm entrance');
+        await expect(page.getByText('Armed',{exact:true})).toBeVisible();
+        const setup=await send({action:'read'});
+        expect(setup.gate.a.x).toBeCloseTo(.48);
+        expect(setup.gate.area[1].x).toBeLessThan(.91);
+        await page.close();
+        const active=host.radio.read().id;
+        await wait(7200);
+        expect(host.radio.read().id).toBe(active);
+        expect(host.radio.read().feedLost).toBe(false);
+        const reopened=await pairWindow(browser,host,'examiner',true);
+        await expect(reopened.getByText('1 detected',{exact:true})).toBeVisible({timeout:15000});
+        await reopened.setViewportSize({width:390,height:844});
+        await reopened.screenshot({path:join(cwd,'armed.png'),fullPage:true});
+        // Separate labelled replay, never interpreted as an ONNX result.
+        const track=gateTracker(setup.gate);
+        const replay=async(xs:number[],start:number)=>{
+          for(const [index,x] of xs.entries()){
+            for(const crossing of track([{x,y:.65,confidence:.89}],start+index*250)){
+              const pulse={action:'pulse',id:active,signal:'intrusion',percent:0,crossing};
+              await host.radio.desktop(pulse);await host.radio.desktop(pulse);
+            }
+          }
+        };
+        await replay([.21,.24,.27,.31,.36],0);
+        expect(host.radio.read().alarm).toBeNull();
+        await replay([.39,.44,.53,.62,.69],1250);
+        await expect(reopened.getByText(/crossed inward and stayed inside/)).toHaveCount(1);
+        const records=await (await request('watch/incidents',token)).json();
+        expect(records.filter((i:{severity:string})=>i.severity==='high')).toHaveLength(1);
+        await reopened.screenshot({path:join(cwd,'incident.png'),fullPage:true});
+        console.log('PASS separate synthetic track → one explained replay incident persisted and rendered');
+        await reopened.locator('input[name=pin]').fill(pin);
+        await reopened.getByRole('button',{name:'Disarm watch'}).click();
+        await expect.poll(()=>host.radio.read().id).toBeNull();
+        expect(errors).toEqual([]);
+        console.log('PASS browser phone + desktop, line keyboard, zone drag, background continuity and PIN disarm');
+      }finally{await browser.close();}
+    }
   }finally{
     camera.close();engine.close();publisher?.kill();server.kill();await host.close();
   }

@@ -6,3 +6,5 @@ After fixing types in Windows and Android, npm.cmd run typecheck and npm.cmd run
 npm.cmd test passed 48/48 including TLS loopback and synthetic crossing tests. npm.cmd run typecheck and npm.cmd run lint passed. See .relay-cache/gate27-*.log. No physical phone or camera tested.
 
 Root .\scripts\build-android.ps1 passed (153063792 byte debug APK). .\scripts\rtsp-fixture.ps1 and npm.cmd run test:rtsp passed after correcting a false visionLost on the first reconnected frame. 13 s still H.264, CPU score 0.92588, one fault and local tone callback, Mongo linkage, fresh recovery, PIN stop. Logs .relay-cache/rtsp2.log, android27.log. npm.cmd run typecheck and lint passed. No real camera, recipients or physical pairing.
+
+npm.cmd run build and npm.cmd run test:rtsp -- --browser passed. Checked 390×844 and 1366×768 screenshots, keyboard and pointer changes, armed without tabs for 7.2 s, reopen, one explained synthetic entry persisted despite duplicate pulse and PIN disarm. See .relay-cache/rtsp-ui2.log. Corrected inline channel help and redundant header controls. Recheck final mobile header selector.

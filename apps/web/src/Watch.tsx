@@ -1,4 +1,5 @@
 import {Icon} from './HomeTour';
+import {NetworkWatch,type CameraApi} from './NetworkWatch';
 import {PeoplePanel,TrayPrompt,analyse} from './PeoplePanel';
 import {ProtectionSettings,Safety,safety} from './Safety';
 import {Companion,InstalledInput,requestFeed,type Input} from './CameraInputs';
@@ -23,7 +24,8 @@ export function tone(ctx: AudioContext) {
   }
 }
 
-export function Watch({watch,online,send,linkPhone}:{
+export function Watch({watch,online,send,linkPhone,cameraApi}:{
+  cameraApi:CameraApi;
   linkPhone:()=>Promise<{code:string}>;
   watch:WatchState; online:boolean; send:(data:object)=>Promise<WatchState>;
 }) {
@@ -34,6 +36,7 @@ export function Watch({watch,online,send,linkPhone}:{
   const lastFrame=useRef(0);
   const [preview,setPreview]=useState(false), [busy,setBusy]=useState(false);
   const [cameraCode,setCameraCode]=useState('');
+  const [network,setNetwork]=useState(false);
   const [keep,setKeep]=useState(false);
   const [fallWatch,checkFalls]=useState(false);
   const [input,setInput]=useState<Input>({kind:'device',id:''});
@@ -225,6 +228,8 @@ export function Watch({watch,online,send,linkPhone}:{
     setZone({x:clamp(x),y:clamp(y),width,height:width});
   }
   const setup=!armed&&!preview;
+  if(armed?watch.input==='rtsp':network)return <NetworkWatch watch={watch} online={online}
+    api={cameraApi} send={send} back={()=>setNetwork(false)}/>;
   return <main className={'guard'+(setup?' source-choice':'')}>
     <div className="guard-title"><div><span className="eyebrow">Private camera</span>
       <h1>{setup?cameraCode?'Link your Android camera':'Choose a camera':armed?'Theft watch':'Set up your watch'}</h1></div><strong className={armed&&(alarm||failed)?'danger':''} role="status">{status}</strong></div>
@@ -291,7 +296,12 @@ export function Watch({watch,online,send,linkPhone}:{
             </button>
           </div>}
         </div>
-        {setup&&!cameraCode&&<InstalledInput open={open} busy={busy||!online}/>}
+        {setup&&!cameraCode&&<>
+          <button className="nw-open" onClick={()=>setNetwork(true)} disabled={busy||!online}>
+            <Icon name="laptop" size={24}/><span>Network camera or recorder<small>RTSP · Keep watching on the Windows hub</small></span><Icon name="arrow"/>
+          </button>
+          <InstalledInput open={open} busy={busy||!online}/>
+        </>}
         {!setup&&<div className="guard-foot">{tray?<b>Windows · {status}</b>:remote?<b>{watch.feedLost?'Camera offline':'Android · '+status}</b>:armed?<b>Changed pixels · {percent}%</b>:<span>{preview?'Click a location or use arrow keys to move the box.':'Camera off'}</span>}
           {preview&&<button onClick={()=>{stop();if(!armed){setPin('');setKeep(false);}}} disabled={busy}>Stop camera</button>}</div>}
         {tray&&id&&analyse&&<TrayPrompt id={id}/>}

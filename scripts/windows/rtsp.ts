@@ -152,7 +152,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       requested=now;
       const ready=!!image&&now-frameAt<1500;
       const healthy=ready&&now-checkedAt<1800;
-      return {connected:!!address,ready,healthy,seq,analyzed,frameAt,gate:armedGate,
+      return {connected:!!address,ready,healthy,seq,analyzed,frameAt,gate:armedGate,fixture,
         points:healthy?points:[],issue:failed?'Watch service unavailable':problem,
         bitmap:ready&&c.after!==seq?image?.toString('base64'):undefined};
     }

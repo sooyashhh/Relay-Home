@@ -38,6 +38,6 @@ export async function pairWindow(browser: Browser, host: {
   await page.goto(host.url + (role==='viewer' ? '/' : '/examiner#hands-on'));
   await page.getByLabel('Pairing code').fill(host.code(role));
   await page.getByRole('button',{name:'Pair device'}).click();
-  await page.locator('.plan[aria-busy="false"] canvas, main.guard .guard-title, main.security-home').first().waitFor({timeout:45000});
+  await page.locator('.plan[aria-busy="false"] canvas, main.guard .guard-title, main.security-home, main.network-watch').first().waitFor({timeout:45000});
   return page;
 }

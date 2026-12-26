@@ -973,7 +973,7 @@ function App() {
         </p>
       ) : role==='examiner'&&camera&&watch ? (
         <Watch watch={watch} online={online} send={data=>api('watch',token,data)}
-          linkPhone={()=>api('watch/link',token,{})} />
+          cameraApi={data=>api('watch/camera',token,data)} linkPhone={()=>api('watch/link',token,{})} />
       ) : role === 'examiner' ? (
         inspect?null:examiner
       ) : (

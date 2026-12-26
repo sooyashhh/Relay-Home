@@ -8,3 +8,5 @@
 - Maintain eight root memory files and frequent local Git checkpoints. No release, remote writes or messages during this development phase.
 
 Use external FFmpeg on PATH with no extra production listener. Limit manual RTSP to private numeric IPv4 on trusted networks and a channel address supplied by the owner. Credentials stay in memory until stopped. No persistent camera login or automatic rearm after hub restart. ONVIF deferred until an authorized recorder is available. See THIRD_PARTY_NOTICES.md.
+
+RTSP starts with a directional entrance watch. Put the white line across the threshold and aim its arrow into the shaded polygon. Keep person confidence separate from intent. Do not equate a responsive viewport with a paired mobile browser.

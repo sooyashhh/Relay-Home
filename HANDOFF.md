@@ -4,11 +4,11 @@
 
 C:\Users\Suyashhh\Documents\ChatGPT\CPR. Started on 8f76e06, preserve public 1.14 and untracked deliverables/android APKs. Local Git checkpoints only. See AGENTS.md, Relay-Home-Codex.md and root memory files. The earlier test hold is lifted. Physical pairing is deferred. Single developer. Shared mobile-first web/PWA, headless Windows AI hub and native Android. Historical instructions below are superseded where they conflict.
 
-Checkpoint “Run a headless RTSP watch through the local Windows worker”. Baseline 5a2b98e and gate service ca2c08a. See ARCHITECTURE.md for routes and setup.
+Checkpoint “Share a responsive camera setup and gate editor across web clients”. Headless RTSP worker cf7e5a6. In-progress PeoplePanel.tsx adds gate callbacks for the next slice.
 
-Root .\scripts\build-android.ps1 passed (153063792 byte debug APK). .\scripts\rtsp-fixture.ps1 and npm.cmd run test:rtsp passed after correcting a false visionLost on the first reconnected frame. 13 s still H.264, CPU score 0.92588, one fault and local tone callback, Mongo linkage, fresh recovery, PIN stop. Logs .relay-cache/rtsp2.log, android27.log. npm.cmd run typecheck and lint passed. No real camera, recipients or physical pairing.
+npm.cmd run build and npm.cmd run test:rtsp -- --browser passed. Checked 390×844 and 1366×768 screenshots, keyboard and pointer changes, armed without tabs for 7.2 s, reopen, one explained synthetic entry persisted despite duplicate pulse and PIN disarm. See .relay-cache/rtsp-ui2.log. Corrected inline channel help and redundant header controls. Recheck final mobile header selector.
 
-Next • Add apps/web/src/NetworkWatch.tsx and GateEditor for shared web preview, touch and keyboard polygon and line controls. Check Playwright at 390×844 and 1366×768 via scripts/rtsp-check.ts. Extend compatible foreground sources.
+Next • Wire PeoplePanel callbacks to Watch.tsx and scripts/windows/background.ts. Test with npm.cmd run test:watch and test:tray after rebuild, repeat RTSP browser test and verify Windows candidate.
 
 ## Archived handover follows
 
