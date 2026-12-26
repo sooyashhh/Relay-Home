@@ -41,3 +41,5 @@ Home captures the watch ID when the PIN sheet opens. It invalidates the dialog i
 The [examiner guide](evidence/entry/examiner.md) diagrams the hub, browser and independent camera, power and laboratory transitions. The isolated preview uses the same runtime and data contracts as Session 2.
 
 The separate tracking study supplies the same foot positions and optional box heights to both trackers. Expected track IDs derive from initial observation order. All inputs are synthetic.
+
+RTSP, foreground and tray gateTracker inputs include normalized detection height. Minimum-cost one-to-one assignment considers predicted position, displacement, age and log scale. Up to 12 observations and 64 recent tracks. Face cap remains two. Fast approaches may interpolate crossing time after two outside samples.

@@ -132,7 +132,7 @@ export function background(radio:Radio,origin:string,channel:string,fixture?:str
             const interactive=requested>0&&performance.now()-requested<1800;
             const result=raw?await engine.inspect({action:'sample',session:id,mode:vision,raw,interactive,profile,fallWatch}):noVision;
             if(track&&size&&result.bodies&&Date.now()-now<1200&&capture===browser&&radio.read().id===id){
-              for(const crossing of track(feet(result.bodies,size[0],size[1]),now)){
+              for(const crossing of track(feet(result.bodies,size[0],size[1],true),now)){
                 await radio.desktop({action:'pulse',id,percent:0,signal:'intrusion',crossing,observedAt:now});
                 if(sound)console.log('TONE');
               }

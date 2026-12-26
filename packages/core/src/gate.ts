@@ -1,5 +1,7 @@
+import {associate} from './association';
+
 export type Point={x:number;y:number};
-export type Foot=Point & {confidence:number};
+export type Foot=Point & {confidence:number;height?:number};
 export type Gate={a:Point;b:Point;area:Point[]};
 export type Crossing={trackId:number;ordinal:number;confidence:number};
 export const defaultGate:Gate={
@@ -34,9 +36,10 @@ function through(g:Gate,p:Point,q:Point){
 
 // YOLOX uses a 416 square with padding on the bottom or right. Use the
 // displayed, already rotated and cropped tile dimensions, never the CSS box.
-export function feet(boxes:{x:number;y:number;h:number;score:number}[],w:number,h:number):Foot[]{
+export function feet(boxes:{x:number;y:number;h:number;score:number}[],w:number,h:number,withHeight=false):Foot[]{
   const unit=Math.max(w,h)/416;
-  return boxes.map(b=>({x:b.x*unit/w,y:Math.min(1,(b.y+b.h/2)*unit/h),confidence:b.score}));
+  return boxes.map(b=>({x:b.x*unit/w,y:Math.min(1,(b.y+b.h/2)*unit/h),confidence:b.score,
+    ...(withHeight&&b.h>0?{height:b.h*unit/h}:{})}));
 }
 type Track={id:number;at:number;p:Foot;vx:number;vy:number;outside?:number;anchor?:Point;
   passed?:boolean;inside?:number;ordinal:number};
@@ -44,29 +47,37 @@ export function gateTracker(g:Gate){
   if(!validGate(g))throw Error('Check the entry line and protected area');
   let tracks:Track[]=[],last=-1,serial=0;
   return (points:Foot[],now:number):Crossing[]=>{
-    if(now<=last)return [];
+    if(!Number.isFinite(now)||now<=last)return [];
     last=now;
     tracks=tracks.filter(t=>now-t.at<=1250);
-    const observations=points.filter(p=>p.confidence>=.5&&p.confidence<=1&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1);
-    const matches=new Map<Foot,Track>(),taken=new Set<Track>();
-    const candidates=tracks.flatMap(t=>{
-      const dt=Math.min(500,now-t.at);
-      const prediction={x:t.p.x+dt*t.vx,y:t.p.y+dt*t.vy};
-      return observations.map(p=>({t,p,d:distance(prediction,p)}))
-        .filter(c=>c.d<=.12+dt*.00055&&distance(t.p,c.p)<=.4);
-    }).sort((a,b)=>a.d-b.d);
-    for(const {t,p} of candidates){
-      if(!matches.has(p)&&!taken.has(t)){matches.set(p,t);taken.add(t);}
-    }
+    const observations=points.filter(p=>p.confidence>=.5&&p.confidence<=1&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1).slice(0,12);
+    const costs=observations.map(p=>tracks.map(t=>{
+      const age=now-t.at,dt=Math.min(500,age);
+      const residual=distance({x:t.p.x+dt*t.vx,y:t.p.y+dt*t.vy},p);
+      const step=distance(t.p,p);
+      if(residual>.12+dt*.00055||step>.4)return Infinity;
+      // A sudden change in box scale is weak evidence of a different
+      // subject. Penalize gradual changes and reject implausible jumps.
+      const ratio=p.height&&t.p.height?Math.abs(Math.log(p.height/t.p.height)):0;
+      if(!Number.isFinite(ratio)||ratio>Math.log(1.7))return Infinity;
+      return residual+.15*step+.3*ratio+.00008*age;
+    }));
+    const matches=associate(costs,.45);
     const entries:Crossing[]=[];
-    for(const p of observations){
-      let t=matches.get(p);
+    for(const [index,p] of observations.entries()){
+      let t=tracks[matches[index]];
       if(!t){
         t={id:++serial,at:now,p,vx:0,vy:0,ordinal:0};
         tracks.push(t);
       }else{
-        t.vx=(p.x-t.p.x)/(now-t.at);
-        t.vy=(p.y-t.p.y)/(now-t.at);
+        const elapsed=now-t.at;
+        const from=side(g,t.p),to=side(g,p);
+        // A quick approach may cross between camera samples. Require two
+        // outside observations and 180 ms before the interpolated crossing.
+        if(!t.anchor&&t.outside!==undefined&&t.at>t.outside&&from<-.035&&to>0&&
+           elapsed<=350&&t.at-t.outside+elapsed*(-from)/(to-from)>=180)t.anchor=t.p;
+        t.vx=(p.x-t.p.x)/elapsed;
+        t.vy=(p.y-t.p.y)/elapsed;
         t.at=now;t.p=p;
       }
       const d=side(g,p);
@@ -89,6 +100,7 @@ export function gateTracker(g:Gate){
         t.outside=undefined;t.inside=undefined;
       }
     }
+    if(tracks.length>64)tracks=tracks.sort((a,b)=>b.at-a.at).slice(0,64);
     return entries;
   };
 }

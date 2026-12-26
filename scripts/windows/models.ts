@@ -54,10 +54,13 @@ export async function detect(rgb:Buffer,face:boolean){
     }
     offset+=side*side;
   }
+  return suppressBoxes(boxes,face);
+}
+export function suppressBoxes(boxes:Box[],face:boolean){
   const kept:Box[]=[];
   for(const box of boxes.sort((a,b)=>b.score-a.score)){
     if(!kept.some(b=>overlaps(box,b)))kept.push(box);
-    if(kept.length===2)break;
+    if(kept.length===(face?2:12))break;
   }
   return kept;
 }

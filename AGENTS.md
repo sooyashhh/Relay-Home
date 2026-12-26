@@ -52,3 +52,5 @@ Use npm.cmd run build:windows -- --preview and npm.cmd run test:windows -- --pre
 Follow [examiner walkthrough](evidence/entry/examiner.md) for fixture evidence and safe demonstration steps. Keep new academic outputs versioned separately from results-v1.json and all legacy exports.
 
 Run .\node_modules\.bin\tsx.cmd scripts/tracking-study.ts. Compare cache output to evidence/entry/tracking-baseline.csv. Do not refresh the baseline.
+
+Run .\node_modules\.bin\tsx.cmd --test tests/group-tracking.test.ts tests/gate.test.ts tests/entry-evaluation.test.ts for matching changes.

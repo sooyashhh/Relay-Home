@@ -25,3 +25,5 @@ Physical pairing remains deferred. See [hardware checks](KNOWN_ISSUES.md).
 - Verified preview restart, recovered state, browser-independent video and automatic tray startup. Added [examiner walkthrough and diagrams](evidence/entry/examiner.md). Continue from HANDOFF.md for release preparation and physical limitations.
 
 Session 3 resumed at a01e5a8. Froze independent synthetic group replay before tracker edits. Next • Implement bounded person NMS, global association and track scale continuity in scripts/windows/models.ts and packages/core/src/gate.ts. Compare after code freeze.
+
+Implemented shared multi-person association, a bounded 12-body detector and continuous-time confirmation. Next • Freeze implementation before comparing scripts/tracking-study.ts to 31da005. Check .relay-cache/s3track-*.log.

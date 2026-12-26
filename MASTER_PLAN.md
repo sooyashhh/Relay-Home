@@ -32,3 +32,5 @@ Session 1 packaging exit • The isolated Windows candidate passed fresh and res
 Follow [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for hardware dependencies and [TEST_RESULTS.md](TEST_RESULTS.md) for the scope of every claim.
 
 - [x] Audit historic labels, lab reference and freeze independent 144-case group study before modifying tracking.
+
+- [x] Retain multiple people from detector to tracker, handle opposing movement and verify scale discontinuity. Keep field calibration pending.

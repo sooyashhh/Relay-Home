@@ -73,7 +73,7 @@ export function PeoplePanel({video,mode,setMode,id,publish,busy,profile,fallWatc
         if(!raw)return;
         result=await analyse({action:'sample',session,mode,raw,profile,fallWatch});
         if(track&&!stale&&result.bodies&&performance.now()-at<1200){
-          for(const crossing of track(feet(result.bodies,w,h),at))emit.current('intrusion',crossing);
+          for(const crossing of track(feet(result.bodies,w,h,true),at))emit.current('intrusion',crossing);
         }
       }catch{result={detail:watchLabels.visionLost,signal:'visionLost'};}
       finally{pending.current=false;}

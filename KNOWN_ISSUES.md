@@ -14,3 +14,5 @@ The 320 px, 390 px and desktop checks are Chromium emulation. Verify native Safa
 The walkthrough uses recorded fixture evidence for the gate and interruption plus an interactive lab. A full physical rehearsal, further device settings work and current academic exports are pending. The earlier academic files cover different experiments.
 
 The previous person postprocessor returned at most two bodies. This limit precedes tracking. The group study supplies all observations to both versions and isolates tracker behavior.
+
+The two-body cap is now twelve. Overlapping boxes may still merge. Scale changes can break genuine tracks. Similar-size replacements can look continuous. Native Android sensor gate editing remains separate.

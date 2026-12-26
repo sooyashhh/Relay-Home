@@ -32,3 +32,5 @@ Only the watch displayed when a disarm sheet opened may be disarmed. Close the s
 Use the verified local Preview executable for the new demonstration. Keep Start-Demo.cmd tied to the published 1.14 distribution. Keep fixture logs, replay results and pending field validation explicit in academic work.
 
 27 Dec continuation. Prioritize multiple people and entry reliability, retain original model thresholds and separate baseline data from tuning tests. No physical pairing.
+
+Keep 0.5 person confirmation, 180 ms outside and 220 ms inside. Reject scale jumps beyond 1.7×, permit unmatched points, never use body scale for identity. These costs are engineering assumptions.

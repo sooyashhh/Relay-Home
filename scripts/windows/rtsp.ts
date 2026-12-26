@@ -94,7 +94,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       const reply=await engine.inspect({action:'sample',mode:'people',session,raw});
       if(generation!==token||session!==(owner||preview)||!image||Date.now()-at>1200)return;
       if(!reply.bodies)throw Error('No analysis');
-      points=feet(reply.bodies,w,h);
+      points=feet(reply.bodies,w,h,true);
       analyzed=serial;checkedAt=Date.now();
       if(!owner||!tracker)return;
       if(!dark)darkSince=0;

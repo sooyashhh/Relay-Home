@@ -2,7 +2,7 @@
 
 ## Session 3 work • 27 Dec 2026 • branch feature/relay-final
 
-Session 3 resumed at a01e5a8. Froze independent synthetic group replay before tracker edits. 10/10 restart tests passed. .\\node_modules\\.bin\\tsx.cmd scripts/tracking-study.ts checked the 360 previous decisions, 1e-8 lab reference and 144 new cases. First run imported legacy electrical model. Corrected to electrical-lab.ts. Baseline saved without tuning. Next • Implement bounded person NMS, global association and track scale continuity in scripts/windows/models.ts and packages/core/src/gate.ts. Compare after code freeze.
+Implemented shared multi-person association, a bounded 12-body detector and continuous-time confirmation. 10/10 group-tracking, gate and entry-evaluation tests passed including two-way movement, changed order, gaps, displacement and scale replacement. Next • Freeze implementation before comparing scripts/tracking-study.ts to 31da005. Check .relay-cache/s3track-*.log.
 
 ## Current checkpoint • 27 Dec 2026 IST • Session 3 in progress
 
