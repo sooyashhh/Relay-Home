@@ -2,7 +2,7 @@
 
 ## Session 2 • 27 Dec 2026 • feature/relay-final
 
-Home PWA and simulated protection lab built on the HTTPS hub at 1d1d5ed. The original electrical circuit and tests are unchanged. npm.cmd run build and npm.cmd run test:home passed. HTTPS two-profile Chrome ran at 390×844 and 1366×768. Cache only contained approved public shell files. Offline reload, revoke, PIN, SOS stub, acknowledgement and lab reset passed. Fixed a build collision with original electrical.ts by keeping both originals and using electrical-lab.ts. Verified 1150 VA, 575 W and PF 0.50 to 1e-8. Next • Add event-specific Android device receipts to AlertLink.kt and wireless.ts. Rebuild native debug APK, test TLS receipts, run full tests, package and recheck candidate.
+a267bd0 followed by Android foreground receiver delivery receipts. Paired TLS status supports idempotent event receipt updates while keeping human acknowledgement explicit. npm.cmd test passed 57/57. npm.cmd run typecheck and lint passed. .\scripts\build-android.ps1 succeeded in 1m 43s with a 153063792 byte debug APK. No device installed, paired or messaged. Next • Review running Session 2 Windows candidate and PWA RTSP browser tests in .relay-cache/s2pack-*.log and s2reg-*.log. Check both launch paths and document the setup.
 
 ## Current checkpoint • 27 Dec 2026 IST
 

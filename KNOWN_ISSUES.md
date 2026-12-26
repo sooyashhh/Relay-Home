@@ -19,3 +19,5 @@ Notification retries run in memory and expire after 60 seconds. A provider accep
 No actual charger change, Android or iPhone access tested. Browser access is opt-in. A trusted certificate for the configured hostname is required on phones.
 
 PWA testing used Chrome with a temporary certificate scoped to the fixture, simulated coordinates and an SOS stub. Native iPhone/Android installation is pending. New camera selection and RTSP credentials remain local on Windows.
+
+A dismissed or blocked Android notification may have no receipt. Physical background notification behavior and overnight monitoring remain unverified.

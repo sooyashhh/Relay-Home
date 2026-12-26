@@ -40,3 +40,5 @@ Run node_modules\.bin\tsx.cmd --test tests/response.test.ts for the Session 2 de
 Home API tests require OpenSSL on PATH for a temporary loopback certificate. Never use fixture keys for real access.
 
 npm.cmd run build builds both the original web app and the PWA. Run npm.cmd run test:home for temporary loopback HTTPS and isolated Chrome profiles. Screenshots are in .relay-cache/pwa.
+
+Android build defaults to x86_64 and arm64-v8a. Keep debug outputs inside the Gradle build tree. Do not replace release APKs.

@@ -29,3 +29,5 @@ WatchState.response is the response phase. WatchState.feedLost stays independent
 apps/server/src/homeowner.ts mounts /home on loopback and an optional private HTTPS listener. The standalone listener only mounts homeowner routes. Origin-checked JSON actions require a same-site HttpOnly device cookie. Mongo stores a digest and expiry for each grant. Local examiner can issue, cancel or revoke. Windows Forms reports power every 1.5 s via launcher stdin with 3 s debounce. Authenticated browser reads cannot renew an idle RTSP preview.
 
 apps/web/home is the shared homeowner bundle under /home/. It uses the same gate editor and core contracts. The generated service worker allows only hashed assets, the app shell, manifest and icons. No commands, frames or private data enter Cache Storage. Lab state is local and cannot call dispatch. The old simulator stays intact.
+
+Android reports only event IDs whose corresponding notifications were observed in its active notification list. The Windows listener limits batches to 12 recent laptop-origin events and deduplicates stored receipts. Earlier clients retain their previous wire format.

@@ -27,3 +27,5 @@ Session 1 packaging exit • The isolated Windows candidate passed fresh and res
 - [x] Scoped HTTPS API, origin-bound grants, revocation, local SOS control and persistent laptop power history.
 
 - [x] Installable web shell, stale state, offline lab, homeowner activity, PIN actions, SOS, power history, sampled waveforms, timed trips and isolated entry drill.
+
+- [x] Android receipt contract, loopback TLS test and debug build. Mobile pairing remains deferred.

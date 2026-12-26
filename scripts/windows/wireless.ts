@@ -60,6 +60,7 @@ export async function wireless(data:string,ip:string,radio:Radio,port=4318){
   const report=await nightReport(data);
   let last=0,supportsChecks=false,proof='',sent=0,confirmed=0;
   let emergency='',raised=0,accepted=0,received=0,incoming='',sosCapable=false;
+  const receivedEvents=new Set<string>();
   function health(){
     const now=Date.now();
     const online=enabled&&!!device&&!!last&&now>=last&&now-last<=maxGap;
@@ -92,7 +93,7 @@ export async function wireless(data:string,ip:string,radio:Radio,port=4318){
         await report.finish('interrupted');
         last=0;proof='';supportsChecks=false;confirmed=0;
         emergency=incoming='';raised=accepted=received=0;sosCapable=false;
-        device=grant;
+        device=grant;receivedEvents.clear();
         return send(200,{token});
       }
       const token=req.headers.authorization?.match(/^Bearer ([\w-]{43})$/)?.[1];
@@ -131,8 +132,17 @@ export async function wireless(data:string,ip:string,radio:Radio,port=4318){
       const events=s.events.filter(e=>(!e.observation||e.observation.sourceKind==='live')&&(Date.parse(e.at)>=since||e.id===s.id)&&
         [...watchSignals,'interrupted'].includes(e.kind))
         .map(({id,kind,source,mode,observation})=>({id,kind,source,
-          ...(observation&&['intrusion','lost'].includes(kind)?{eventId:observation.eventId}:{}),
+          ...(observation&&(body?.eventReceipts===true||['intrusion','lost'].includes(kind))?{eventId:observation.eventId}:{}),
           ...(mode==='door'||mode==='window'?{mode}:{})})).reverse();
+      if(body?.eventReceipts===true){
+        const ids=z.array(z.uuid()).max(12).parse(body.receivedEvents??[]);
+        for(const id of ids){
+          if(receivedEvents.has(id)||!events.some(e=>e.eventId===id&&e.source==='laptop'))continue;
+          await radio.delivery(id,'android','received');
+          receivedEvents.add(id);
+        }
+        for(const id of receivedEvents)if(!events.some(e=>e.eventId===id))receivedEvents.delete(id);
+      }
       return send(200,{armed:!!s.id,source:s.source,alarm:s.alarm,feedLost:s.feedLost,events,check,sos});
     }catch{return send(400);}
   });

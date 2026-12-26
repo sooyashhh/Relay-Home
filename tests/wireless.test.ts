@@ -85,6 +85,14 @@ test('Wi-Fi single-use pairing, event scope, camera consent, disarm, restart and
     const alerts=(await post('status',{},token)).body.events as unknown as {kind:string;eventId:string}[];
     assert.deepEqual(alerts.map(e=>e.kind),['changed','intrusion']);
     assert.equal(alerts[1].eventId,host.radio.read().events[0].observation?.eventId);
+    const report={eventReceipts:true,receivedEvents:[alerts[1].eventId]};
+    assert.equal((await post('status',report,token)).status,200);
+    assert.equal((await post('status',report,token)).status,200);
+    const [entry]=await host.radio.incidents();
+    assert.equal(entry.deliveryAttempts.length,1);
+    assert.equal(entry.deliveryAttempts[0].channel,'android');
+    assert.equal(entry.deliveryAttempts[0].result,'received');
+    assert.equal(entry.acknowledgedAt,null);
     await host.radio.desktop({action:'disarm',id:gate.id,pin});
     await hub.close();hub=await start();
     assert.equal(hub.health().night?.state,'interrupted');

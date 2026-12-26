@@ -11,6 +11,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import javax.net.ssl.*
 import org.json.JSONObject
+import org.json.JSONArray
 
 internal val Context.guardPrefs get() = getSharedPreferences("continuous", Context.MODE_PRIVATE)
 internal fun Context.begin(type: Class<out Service>, configure: Intent.()->Unit = {}) {
@@ -145,6 +146,7 @@ class AlertLink:Service(){
     private var lastCheck=""
     private var receipt=""
     private var sosReceipt=""
+    private val eventReceipts=linkedSetOf<String>()
     @Volatile private var closed=false
     private var started=false
     override fun onBind(i:Intent?)=null
@@ -170,10 +172,14 @@ class AlertLink:Service(){
             val hub=Hub(this,prefs.getString("ip","")!!,prefs.getString("hash","")!!)
             val request=JSONObject().put("checks",true)
             request.put("sosCapable",true)
+            request.put("eventReceipts",true)
+            val sentReceipts=eventReceipts.take(12)
+            request.put("receivedEvents",JSONArray(sentReceipts))
             if(sosReceipt.isNotEmpty())request.put("sosReceipt",sosReceipt)
             if(receipt.isNotEmpty())request.put("receipt",receipt)
             val result=hub.call("status",request,token)
             if(closed||prefs.getString("token","")!=token)return
+            eventReceipts.removeAll(sentReceipts.toSet())
             val sos=result.optString("sos","")
             if(sos.matches(Regex("[a-f0-9]{32}"))&&sos!=sosReceipt){
                 Emergency.received=System.currentTimeMillis()
@@ -199,17 +205,25 @@ class AlertLink:Service(){
             val events=result.getJSONArray("events")
             val prior=prefs.getStringSet("events",emptySet())!!.toMutableSet()
             val recent=mutableSetOf<String>()
+            val notifications=getSystemService(NotificationManager::class.java)
+            val active=notifications.activeNotifications.filter { it.id==75 }.map { it.tag }.toSet()
             for(i in 0 until events.length()){
                 val e=events.getJSONObject(i)
-                val key=e.optString("eventId",e.getString("id")+"-"+e.getString("kind"))
+                val legacy=e.getString("id")+"-"+e.getString("kind")
+                val key=if(e.getString("kind") in setOf("intrusion","lost"))e.optString("eventId",legacy) else legacy
                 recent.add(key)
+                if(e.optString("source")=="laptop"&&key in active&&e.has("eventId")){
+                    val eventId=e.getString("eventId")
+                    if(!prior.contains("receipt-"+eventId))eventReceipts.add(eventId)
+                    recent.add("receipt-"+eventId)
+                }
                 if(prior.add(key) && prefs.getString("ownWatch","")!=e.getString("id")){
                     val source=if(e.optString("source")=="phone") "Phone" else "Laptop"
                     val area=when(e.optString("mode")){"door"->" door";"window"->" window";else->""}
                     warn(key,"$source$area · "+signalLabel(e.getString("kind")))
                 }
             }
-            if(prior!=recent)prefs.edit().putStringSet("events",recent).apply()
+            if(prefs.getStringSet("events",emptySet())!=recent)prefs.edit().putStringSet("events",recent).apply()
             if(failedAt!=0L)getSystemService(NotificationManager::class.java).cancel("link",75)
             failedAt=0
             val source=if(result.optString("source")=="phone") "Phone" else "Laptop"
