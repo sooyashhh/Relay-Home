@@ -22,11 +22,11 @@ export function PeopleSettings({mode,change,preview,ink,quiet,armed='',busy=fals
     let expiry:ReturnType<typeof setTimeout>|undefined;
     const subscription=DeviceEventEmitter.addListener('relayVision',(event:Result)=>{
       if(event.session!==session)return;
-      clearTimeout(expiry);
+      if(expiry!==undefined)clearTimeout(expiry);
       show(event);
       expiry=setTimeout(()=>show({session,detail:'Waiting for a fresh camera check…',signal:'',ready:false}),3000);
     });
-    return ()=>{clearTimeout(expiry);subscription.remove();};
+    return ()=>{if(expiry!==undefined)clearTimeout(expiry);subscription.remove();};
   },[preview,mode,session]);
   async function edit(action:string,value=''){
     save(true);report('');

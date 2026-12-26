@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {BackHandler,Keyboard,NativeModules,PermissionsAndroid,Pressable,ScrollView,StyleSheet,Text,TextInput,View,DeviceEventEmitter} from 'react-native';
 import {allowNotices,Preview} from './PhoneWatch';
 import {ExternalCamera,RecorderLayout} from './ExternalCamera';
-import {fullFeed,tileName,type Tile} from '../../packages/core/src/recorder';
+import {fullFeed,tileName,type Tile} from '../../packages/core/src/tile';
 import {describeEvent} from '../../packages/core/src/incident-review';
 import {PeopleSettings,type VisionMode} from './PeopleSettings';
 import {ProtectionSettings,Safety} from './Safety';

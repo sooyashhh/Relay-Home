@@ -1,6 +1,14 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
-Updated 23 Dec 2026 IST. Deadline 4 Jan 2027. Project root C:\Users\Suyashhh\Documents\ChatGPT\CPR on main. No commits. Preserve the untracked source, original academic data, APKs, older releases and desktop rollback. One agent only.
+## Session 1 | 27 Dec 2026 IST | feature/relay-final
+
+Root C:\Users\Suyashhh\Documents\ChatGPT\CPR. Baseline 8f76e06 on main. GitHub is public. Local changes only. The new brief supersedes the old test hold. Phone pairing remains deferred. PROGRESS.md was absent. Preserve all local APKs, original v1.14 release and academic evidence.
+
+Baseline build, lint and 45 tests passed. Typecheck found missing ONNX declarations and unsupported windowsHide in fork options. Next correct scripts/windows/vision.ts and reuse onnxruntime-common declarations. Prepare a loopback MediaMTX fixture under .relay-cache. See TEST_RESULTS.md.
+
+Windows compilation now passes. Android project exposes three older type problems. Split recorder data from DOM code, preserve the React Native monotonic clock and guard timer cleanup. Next repeat npm.cmd run typecheck.
+
+Typecheck and lint now pass. A public-domain image through loopback RTSP produced a person score of 0.92588. Next implement normalized directed gate tracking, one incident per entry and explicit healthy pulses for recovery in packages/core/src and apps/server/src/watch.ts.
 
 ## Resume here | 1.14 DVR and NVR tiles plus minimal internet notifications
 

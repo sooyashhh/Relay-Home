@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {NativeModules,PermissionsAndroid,Pressable,Text,View} from 'react-native';
-import {gridSizes,tileName,type Tile} from '../../packages/core/src/recorder';
+import {gridSizes,tileName,type Tile} from '../../packages/core/src/tile';
 
 export function RecorderLayout({tile,select,disabled,ink,quiet}:{
   tile:Tile;select:(v:Tile)=>void;disabled:boolean;ink:string;quiet:string;

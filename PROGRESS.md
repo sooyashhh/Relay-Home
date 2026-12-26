@@ -1,0 +1,9 @@
+# Relay Home progress
+
+Baseline checks recorded in TEST_RESULTS.md. Next fix Windows worker types and exercise loopback RTSP decoding.
+
+27 Dec 2026. Session 1 started at 8f76e06. The public 1.14 baseline has live inputs, position-independent person alarms, region changes and a latched feed fault. First checkpoint is the baseline and recovery path. See HANDOFF.md.
+
+Windows compilation now passes. Android project exposes three older type problems. Split recorder data from DOM code, preserve the React Native monotonic clock and guard timer cleanup. Next repeat npm.cmd run typecheck.
+
+Typecheck and lint now pass. A public-domain image through loopback RTSP produced a person score of 0.92588. Next implement normalized directed gate tracking, one incident per entry and explicit healthy pulses for recovery in packages/core/src and apps/server/src/watch.ts.

@@ -9,7 +9,9 @@ import {PeopleSettings,type VisionMode} from './PeopleSettings';
 import {ProtectionSettings,Safety} from './Safety';
 import {shouldCapture,type Profile,type CaptureChoice} from '../../packages/core/src/protection';
 import {ExternalCamera,RecorderLayout} from './ExternalCamera';
-import {fullFeed,tileName,type Tile} from '../../packages/core/src/recorder';
+import {fullFeed,tileName,type Tile} from '../../packages/core/src/tile';
+// Hermes provides a monotonic clock for visitor permits.
+declare const performance:{now():number};
 const CameraSurface=requireNativeComponent<ViewProps & {front:boolean;external:string;vision:string;tileCode:number}>('RelayCamera');
 export function Preview({tile,front,external,vision,style}:{tile:Tile;front:boolean;external:string;vision:string;style:ViewProps['style']}){
   const {side,index}=tile;

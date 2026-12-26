@@ -19,7 +19,7 @@ export function localVision(){
     clearTimeout(idle);
     try{
       if(!child?.connected){
-        child=fork(resolve('vision.cjs'),[],{windowsHide:true,stdio:['ignore','ignore','ignore','ipc']});
+        child=fork(resolve('vision.cjs'),[],{stdio:['ignore','ignore','ignore','ipc']});
         child.on('error',()=>{ /* The active request reports unavailable. */ });
       }
       const p=child;
