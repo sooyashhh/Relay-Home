@@ -4,7 +4,7 @@ Updated 23 Dec 2026 IST. Deadline 4 Jan 2027. Project root C:\Users\Suyashhh\Doc
 
 ## Resume here | 1.14 DVR and NVR tiles plus minimal internet notifications
 
-The complete 1.14 ZIP is deliverables/RelayHome-Final-1-14.zip. All 535 entries matched their originals. Size 888899270 bytes. SHA-256 B34CB28D0811F5C87C56A2A24E6AB741EF5BA8198FE7C87600FE10C22D8048F2. The source baseline is commit 898b59f. GitHub publication is pending device authorization. After authorization, create the private Relay Home repository, push main and attach the ZIP, APK and checksums to release v1.14. Do not put the APKs or ZIP into Git history.
+The complete 1.14 ZIP is deliverables/RelayHome-Final-1-14.zip. All 535 entries matched their originals. Size 888899270 bytes. SHA-256 B34CB28D0811F5C87C56A2A24E6AB741EF5BA8198FE7C87600FE10C22D8048F2. The source baseline is commit 898b59f. Published main to the private repository https://github.com/sooyashhh/Relay-Home. Release https://github.com/sooyashhh/Relay-Home/releases/tag/v1.14 is published with the complete ZIP, Android APK and both checksum files. GitHub asset sizes match local files. Runtime testing and pairing remain deferred.
 
 Windows and Android development builds completed. The recorder grid supports one selected tile per watch. Optional ntfy warnings carry fixed text. See evidence/entry/recorder-alerts.md. Both platforms were built without runtime retesting or pairing. User requested GitHub publication. Prepare the complete ZIP and a source commit with APKs handled as release assets. Default to private repository visibility.
 
