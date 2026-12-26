@@ -33,7 +33,7 @@ For headless RTSP use .\scripts\rtsp-fixture.ps1 once, then npm.cmd run test:rts
 
 Run npm.cmd run build before npm.cmd run test:rtsp -- --browser. Inspect screenshots in .relay-cache/rtsp27. Never commit fixture data or unrelated installers.
 
-npm.cmd run test:gate checks synthetic tracks in the foreground and tray. npm.cmd run test:watch and npm.cmd run test:tray exercise the legacy paths. See evidence/entry/hub-camera.md for channel setup. Verify packaging with npm.cmd run test:windows -- --candidate.
+npm.cmd run test:gate checks synthetic tracks in the foreground and tray. npm.cmd run test:watch and npm.cmd run test:tray exercise the legacy paths. See evidence/entry/hub-camera.md for channel setup. Reserve --candidate for Session 1. Always specify --session2 when building the Session 2 executable to avoid overwriting 1.14.
 
 Run node_modules\.bin\tsx.cmd --test tests/response.test.ts for the Session 2 decision and delivery table.
 
@@ -42,3 +42,5 @@ Home API tests require OpenSSL on PATH for a temporary loopback certificate. Nev
 npm.cmd run build builds both the original web app and the PWA. Run npm.cmd run test:home for temporary loopback HTTPS and isolated Chrome profiles. Screenshots are in .relay-cache/pwa.
 
 Android build defaults to x86_64 and arm64-v8a. Keep debug outputs inside the Gradle build tree. Do not replace release APKs.
+
+Run npm.cmd run build:windows -- --session2 then npm.cmd run test:windows -- --session2. Routine npm.cmd run test:browser writes .relay-cache/browser-check. The explicit --refresh-assets opt-in writes historical screenshots and Android assets. Leave it off during verification.

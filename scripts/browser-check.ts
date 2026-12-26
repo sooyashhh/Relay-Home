@@ -6,6 +6,11 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import type { Role } from '@relay/core';
 
+// Routine browser checks must preserve historical evidence and packaged art.
+const output = process.argv.includes('--refresh-assets') ? '' : '.relay-cache/browser-check/';
+const evidenceDir = output + 'evidence';
+const assetDir = output + 'apps/android/assets';
+
 async function check() {
   const host = await testService();
   const browser = await chromium.launch({
@@ -33,7 +38,7 @@ async function check() {
     await expect(faculty.getByText('Web dashboard · sound off')).toBeVisible();
     await resident.getByRole('button', { name: 'Alert sound off' }).click();
     await expect(faculty.getByText('Web dashboard · sound on')).toBeVisible();
-    await mkdir('evidence', { recursive: true });
+    await mkdir(evidenceDir, { recursive: true });
     await resident
       .getByRole('button', { name: 'Engineering', exact: true })
       .click();
@@ -66,7 +71,7 @@ async function check() {
         .getByRole('button', { name: /Household model · False alerts/ })
         .click();
       await resident.screenshot({
-        path: 'evidence/benchmark.png',
+        path: evidenceDir + '/benchmark.png',
         fullPage: true,
       });
       await resident.getByRole('button', { name: 'Close engineering' }).click();
@@ -75,14 +80,14 @@ async function check() {
         'Benchmark unavailable',
       );
       await resident.getByRole('button', { name: 'Close engineering' }).click();
-      await checkEntries(resident, faculty);
+      await checkEntries(resident, faculty, undefined, evidenceDir);
       expect(errors).toEqual([]);
       console.log(
         'PASS • Rules only • no model score or benchmark • both entry trials',
       );
       return;
     }
-    await resident.screenshot({ path: 'evidence/resident-normal.png' });
+    await resident.screenshot({ path: evidenceDir + '/resident-normal.png' });
     const theme = async (mode: 'light' | 'dark') => {
       await resident
         .getByRole('button', { name: 'Use ' + mode + ' theme' })
@@ -94,7 +99,7 @@ async function check() {
     };
     const inspect = async (state: string, mode: 'light' | 'dark') => {
       if (!process.argv.includes('--appearance')) return;
-      await mkdir('evidence/desktop', { recursive: true });
+      await mkdir(evidenceDir + '/desktop', { recursive: true });
       for (const [width, height] of [
         [1920, 1080],
         [1366, 768],
@@ -112,7 +117,7 @@ async function check() {
           .toBe(width);
         await expect(canvas).toBeInViewport({ ratio: 0.95 });
         await resident.screenshot({
-          path: 'evidence/desktop/' + [width, mode, state].join('-') + '.png',
+          path: evidenceDir + '/desktop/' + [width, mode, state].join('-') + '.png',
         });
       }
     };
@@ -120,7 +125,7 @@ async function check() {
     await theme('dark');
     await inspect('normal', 'dark');
     await resident.setViewportSize({ width: 1920, height: 1080 });
-    await resident.screenshot({ path: 'evidence/web-dark-normal.png' });
+    await resident.screenshot({ path: evidenceDir + '/web-dark-normal.png' });
     await resident.setViewportSize({ width: 1366, height: 768 });
     // A fixed viewport maps scene bounds to native room touch targets.
     await resident.locator('.plan').evaluate((el) => {
@@ -132,7 +137,7 @@ async function check() {
     await resident.waitForFunction(
       () => document.querySelector('canvas')?.width === 1035,
     );
-    await mkdir('apps/android/assets', { recursive: true });
+    await mkdir(assetDir, { recursive: true });
     const rendered = () =>
       canvas.evaluate(
         (el) => (el as HTMLCanvasElement).toDataURL('image/png').split(',')[1],
@@ -142,31 +147,31 @@ async function check() {
     const day = await rendered();
     expect(day === night).toBe(false);
     await writeFile(
-      'apps/android/assets/apartment.png',
+      assetDir + '/apartment.png',
       Buffer.from(day, 'base64'),
     );
     await writeFile(
-      'apps/android/assets/apartment-night.png',
+      assetDir + '/apartment-night.png',
       Buffer.from(night, 'base64'),
     );
     await resident
       .locator('.plan')
       .evaluate((el) => (el as HTMLElement).removeAttribute('style'));
-    await checkEntries(resident, faculty);
+    await checkEntries(resident, faculty, undefined, evidenceDir);
     await faculty.getByRole('button', { name: 'Start', exact: true }).click();
     await expect(resident.getByText('Elevated smoke index')).toBeVisible({
       timeout: 30000,
     });
     await faculty.getByRole('button', { name: 'Pause', exact: true }).click();
     const incidentId = await resident.locator('.incident code').innerText();
-    await resident.screenshot({ path: 'evidence/resident-smoke.png' });
+    await resident.screenshot({ path: evidenceDir + '/resident-smoke.png' });
     await inspect('alert', 'light');
     await expect(resident.locator('.hob-effect.smoke')).toHaveCount(1);
     await expect(resident.locator('.hob-effect.moving')).toHaveCount(0);
     await theme('dark');
     await inspect('alert', 'dark');
     await resident.screenshot({
-      path: 'evidence/web-dark-smoke.png',
+      path: evidenceDir + '/web-dark-smoke.png',
       fullPage: true,
     });
     await theme('light');
@@ -182,7 +187,7 @@ async function check() {
     );
     await resident
       .locator('.trace')
-      .screenshot({ path: 'evidence/web-trace.png' });
+      .screenshot({ path: evidenceDir + '/web-trace.png' });
     await resident.getByRole('button', { name: 'Close engineering' }).click();
     await expect(
       faculty.getByRole('button', { name: 'Reveal' }),
@@ -205,13 +210,13 @@ async function check() {
     await expect(resident.locator('.event-log button')).toHaveCount(7);
     await inspect('replay', 'light');
     await resident.screenshot({
-      path: 'evidence/web-replay.png',
+      path: evidenceDir + '/web-replay.png',
       fullPage: true,
     });
     await theme('dark');
     await inspect('replay', 'dark');
     await resident.screenshot({
-      path: 'evidence/web-dark-replay.png',
+      path: evidenceDir + '/web-dark-replay.png',
       fullPage: true,
     });
     await resident
@@ -253,13 +258,13 @@ async function check() {
     await expect(resident.locator('.incident code')).toHaveText(incidentId);
     await inspect('disconnected', 'dark');
     await resident.screenshot({
-      path: 'evidence/web-dark-disconnected.png',
+      path: evidenceDir + '/web-dark-disconnected.png',
       fullPage: true,
     });
     await theme('light');
     await inspect('disconnected', 'light');
     await resident.screenshot({
-      path: 'evidence/web-offline-reload.png',
+      path: evidenceDir + '/web-offline-reload.png',
       fullPage: true,
     });
     await resident.getByRole('button', { name: 'Run history' }).click();

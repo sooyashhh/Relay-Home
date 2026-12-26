@@ -321,6 +321,24 @@ async function runWindows(host:Host,vision:ReturnType<typeof localVision>,servin
           }
         }
         await examiner.getByRole('button',{name:'Use light theme'}).click();
+        await examiner.getByRole('button',{name:'Home app & browser access'}).click();
+        await examiner.getByRole('button',{name:'Show browser code'}).click();
+        const home=await browser.newPage({viewport:{width:390,height:844}});
+        try{
+          await home.goto(host.url+'/home/');
+          await home.getByLabel('Six-digit browser code').fill(await examiner.locator('.home-access b').innerText());
+          await home.getByRole('button',{name:'Connect to hub'}).click();
+          await home.getByRole('heading',{name:'Disarmed',exact:true}).waitFor({timeout:12000});
+          await home.getByRole('button',{name:'Lab',exact:true}).click();
+          await home.getByText('575.0',{exact:true}).waitFor();
+          await examiner.getByRole('button',{name:'Close browser access'}).click();
+          await examiner.getByRole('button',{name:'Home app & browser access'}).click();
+          await examiner.getByRole('button',{name:'Revoke browser access'}).click();
+          await examiner.getByRole('button',{name:'Confirm revoke all browsers'}).click();
+          await home.getByRole('heading',{name:'Connect your home'}).waitFor({timeout:12000});
+          await examiner.getByRole('button',{name:'Close browser access'}).click();
+          console.log('PASS homeowner PWA, sampled lab and revocation');
+        }finally{await home.close();}
         await examiner.setViewportSize({width:1366,height:768});
         await examiner.getByRole('button',{name:'Pair Android',exact:true}).click();
         await examiner.getByRole('button',{name:'Cancel',exact:true}).click();

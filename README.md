@@ -1,5 +1,7 @@
 # Relay Home
 
+**Local development branch** · [Session 2 homeowner app and headless hub](evidence/entry/session-2.md). The new browser controls, sampled electrical lab and Windows candidate are separate from the published 1.14 release described below.
+
 ## One-click Windows app
 
 Extract the whole ZIP and double-click **Start-Demo.cmd**. It launches **deliverables/Relay Home 1.14.exe** on Windows x64 with Chrome or Edge. Allow the first launch to prepare its local files. If an older copy is active, disarm any watch and choose **Exit Relay Home** from its tray menu before opening 1.14. The older desktop shortcut may still open 1.6.

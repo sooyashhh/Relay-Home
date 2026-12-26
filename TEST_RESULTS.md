@@ -15,6 +15,8 @@ Windows candidate verification first passed the Chrome assertions and shut down 
 
 npm.cmd run test:windows -- --candidate passed in 58,724 ms. Fresh Chrome, restored Edge, busy port, paired test views, 3D replay, local database shutdown and automatic tray startup with no camera or windows. All three process exits were zero. Candidate SHA-256 e106cbdf806e4d045ca16059a252a7f63c0112fbfc6bf0de5f5c816bec827c57. Original 1.14 still matches 7015f31972d897e88a640cfdce13ff492df8c13597941b4e7d644304871f4186. Test logs .relay-cache/fixed27-*.log. The camera and phone checks were isolated fixtures, with no household source, phone pairing or external destination.
 
+## Session 2 checks • 27 Dec 2026
+
 7/7 restart checks and 11/11 node_modules\.bin\tsx.cmd --test tests/response.test.ts tests/watch.test.ts tests/gate.test.ts passed. npm.cmd run typecheck and lint passed. Isolated MongoDB and local retry stub only.
 
 node_modules\.bin\tsx.cmd --test tests/homeowner.test.ts passed 2/2. Real Windows Forms SystemInformation.PowerStatus.PowerLineStatus returned Online. Simulated debounce checks passed. Typecheck passed. Fixed one unused callback argument and targeted ESLint passed.
@@ -22,3 +24,7 @@ node_modules\.bin\tsx.cmd --test tests/homeowner.test.ts passed 2/2. Real Window
 npm.cmd run build and npm.cmd run test:home passed. HTTPS two-profile Chrome ran at 390×844 and 1366×768. Cache only contained approved public shell files. Offline reload, revoke, PIN, SOS stub, acknowledgement and lab reset passed. Fixed a build collision with original electrical.ts by keeping both originals and using electrical-lab.ts. Verified 1150 VA, 575 W and PF 0.50 to 1e-8.
 
 npm.cmd test passed 57/57. npm.cmd run typecheck and lint passed. .\scripts\build-android.ps1 succeeded in 1m 43s with a 153063792 byte debug APK. No device installed, paired or messaged.
+
+npm.cmd run build:windows -- --session2 and npm.cmd run test:windows -- --session2 passed. 143255040 bytes, SHA-256 690529a7da29a4f7492bac3aab65749e6d516447c4cabf27e2a914e5095f99d7. Three zero exits in 100098 ms. Fresh Chrome and restored Edge each checked PWA access, 575 W and revocation alongside the legacy 3D trial. Busy port, saved data, camera-off tray startup and clean shutdown passed. Rechecked unchanged SHA-256 values for Session 1 and 1.14. See .relay-cache/s2pack-*.log.
+
+npm.cmd run test:rtsp -- --browser passed. CPU confidence 0.92588 on the static loopback source. Separate homeowner profile saw the 416 px feed and person after setup closed. Verified 13 s stationary hold, single fault and recovery, synthetic entry and PIN stop. test:gate, test:watch, test:tray, test:launch and test:browser passed. After isolating browser captures, test:browser again passed with 14 cache files and no tracked image changes. Typecheck and lint passed. See .relay-cache/s2reg-*, s2last-* and s2isolated-*.

@@ -1,9 +1,9 @@
 # Decisions and homeowner preferences
 
-- 27 Dec 2026. Use one Windows local AI hub, existing Express, MongoDB and CPU ONNX worker. The primary homeowner app is shared responsive React for Android, iPhone and desktop, with PWA installation planned. Keep Windows one-click installation, automatic startup and tray monitoring. Preserve the existing native Android wireless receiver, camera and offline features. Avoid a second desktop-specific frontend.
+- 27 Dec 2026. Use one Windows local AI hub, existing Express, MongoDB and CPU ONNX worker. The primary homeowner app is shared responsive React for Android, iPhone and desktop, with PWA installation awaiting physical phone checks. Keep Windows one-click installation, automatic startup and tray monitoring. Preserve the existing native Android wireless receiver, camera and offline features. Avoid a second desktop-specific frontend.
 - Follow the visual, accessibility and layout requirements of Relay-Home-Codex.md Session 3 from the first new screen. Charcoal #1C1B20, raised #28272D, lavender #AB9FF2, Inter or Geist, 16–24 px corners. Prioritize the camera and clear action labels. Keep the interactive 3D and electrical simulations secondary and clearly separated from live safety features.
 - Use the existing installed DVR/NVR or a dedicated viewer, webcam, capture input, tile or Android sensor. No new hardware or paid dependency. Exact camera brand, model, channel, firmware and credentials remain private or unknown. The user deferred physical phone pairing. Use fixture tests until explicitly authorized.
-- Preserve automatic family hints with anti-spoof checks, PIN, expected visitor, loud and silent SOS, opt-in encrypted evidence for suspected tampering, replay or repeated attempts, optional minimal internet notifications and local operation. Do not infer criminal intent or clear a safety alarm from identity. Keep examiner controls hands-on and honest. See HANDOFF.md historical record and MASTER.md for prior acceptance checks.
+- Preserve automatic family hints with anti-spoof checks, PIN, expected visitor, loud and silent SOS, opt-in encrypted evidence for suspected tampering, replay or repeated attempts, optional minimal internet notifications and local operation. Do not infer criminal intent or clear a safety alarm from identity. Keep examiner controls hands-on and honest. See [archived handoff](evidence/entry/handoff-v1.14.md) and MASTER.md for prior acceptance checks.
 - A finite line, normalized foot positions, 3.5% deadband, 180 ms outside and 220 ms inside confirmation and 1.25 s maximum association gap are provisional engineering choices. Confirm with real trials. Keep independent obstruction and feed-loss reporting. Do not infer a failed camera solely from identical pixels.
 - Maintain eight root memory files and frequent local Git checkpoints. No release, remote writes or messages during this development phase.
 
@@ -11,7 +11,7 @@ Use external FFmpeg on PATH with no extra production listener. Limit manual RTSP
 
 RTSP starts with a directional entrance watch. Put the white line across the threshold and aim its arrow into the shaded polygon. Keep person confidence separate from intent. Do not equate a responsive viewport with a paired mobile browser.
 
-Directional entry defaults on for Windows Entrance with person detection. Preserve the ordinary motion mode via the checkbox. Keep capture-device tray support and the dedicated viewer foreground restriction. The existing Android sensor does not yet implement a directional editor. Keep remote users on the shared web route in the upcoming access phase.
+Directional entry defaults on for Windows Entrance with person detection. Preserve the ordinary motion mode via the checkbox. Keep capture-device tray support and the dedicated viewer foreground restriction. The existing Android sensor does not yet implement a directional editor. Keep remote users on the shared web route at /home/.
 
 Keep the session restart record short. The complete pre-phase HANDOFF.md from commit 8f76e06 is preserved byte-for-byte at [handoff-v1.14.md](evidence/entry/handoff-v1.14.md). Treat historical release status and no-test instructions as superseded. The active development brief authorizes local verification.
 
@@ -22,3 +22,5 @@ HTTPS on a private address requires explicit owner setup with a trusted certific
 A separate Vite entry for the homeowner UI keeps simulation assets outside the PWA. Shared React controls and TypeScript models stay in the existing web workspace. Electrical lab uses 128 samples/cycle over four cycles, strict timer thresholds and manual safe reset.
 
 Log a device receipt separately from ntfy service acceptance, a visible browser receipt and the homeowner's acknowledgement. No receipt is inferred from the receiver simply polling.
+
+Keep the Session 2 one-click build under the ignored cache. Preserve the original executable, Session 1 candidate, frozen screenshots and shipped Android art. See [setup and rollback](evidence/entry/session-2.md).

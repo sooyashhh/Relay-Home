@@ -7,7 +7,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createServer } from 'node:net';
 
-const app = process.argv.includes('--candidate')?resolve('.relay-cache/one-click/Relay Home candidate.exe'):resolve('deliverables/Relay Home 1.14.exe');
+const app = process.argv.includes('--session2')?resolve('.relay-cache/one-click/Relay Home Session 2.exe'):
+  process.argv.includes('--candidate')?resolve('.relay-cache/one-click/Relay Home candidate.exe'):resolve('deliverables/Relay Home 1.14.exe');
 const dir = await mkdtemp(join(tmpdir(),'Relay Home check '));
 const exe = join(dir,'Relay Home.exe');
 const data = join(dir,'check data');
@@ -36,6 +37,7 @@ try {
     const lines = await log();
     console.log(lines.trim().split(/\r?\n/).slice(-9).join('\n'));
     assert.equal(code,0);
+    if(process.argv.includes('--session2'))assert.equal((lines.match(/PASS homeowner PWA/g)??[]).length,edge?2:1);
     assert.equal((lines.match(/PASS paired/g)??[]).length,edge?2:1);
     assert.equal((lines.match(/PASS security home/g)??[]).length,edge?2:1);
     assert.equal((lines.match(/PASS saved incident replay/g)??[]).length,edge?2:1);

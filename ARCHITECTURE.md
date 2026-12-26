@@ -10,9 +10,9 @@ The existing Express watch service serializes commands, validates the owning sen
 
 WatchEvent.id remains the watch ID for compatibility. Its optional observation carries version 1, unique eventId, sourceId, watchId, ISO timestamp, sourceKind, type, health, reasonCodes and applicable trackId, zoneId, direction and confidence. Confidence is detector confidence. Unknown values are omitted. MongoDB watch_events retains observations and watch_incidents stores linked severity, evidence references, delivery attempts and acknowledgement. Empty lists or null mean there is no recorded proof. No external dispatch for replay or simulation.
 
-## Mobile access plan
+## Mobile access boundary
 
-Keep current loopback administration and native paired TLS separate. Introduce an authenticated HTTPS homeowner origin with scoped device authorization and revocation before allowing remote web views. Share the same responsive routes across browsers. Cache only versioned public shell assets in the PWA. Reconnect to the authoritative hub state before enabling controls. Show the last observation time and stale status while disconnected. Never queue arm, disarm or SOS for silent replay. Browser installation and notification support require physical platform checks.
+Keep current loopback administration and native paired TLS separate. The optional private HTTPS origin on port 4319 uses a five-minute single-use code with five attempts and revocable 30-day browser grants. Native receiver pairing is separate. Share the same responsive routes across browsers. Cache only versioned public shell assets in the PWA. Reconnect to the authoritative hub state before enabling controls. Show the last observation time and stale status while disconnected. Never queue arm, disarm or SOS for silent replay. Browser installation and notification support require physical platform checks.
 
 ## Implemented hub paths
 
@@ -31,3 +31,5 @@ apps/server/src/homeowner.ts mounts /home on loopback and an optional private HT
 apps/web/home is the shared homeowner bundle under /home/. It uses the same gate editor and core contracts. The generated service worker allows only hashed assets, the app shell, manifest and icons. No commands, frames or private data enter Cache Storage. Lab state is local and cannot call dispatch. The old simulator stays intact.
 
 Android reports only event IDs whose corresponding notifications were observed in its active notification list. The Windows listener limits batches to 12 recent laptop-origin events and deduplicates stored receipts. Earlier clients retain their previous wire format.
+
+The same Windows runtime serves both builds of the web workspace. Its isolated --check runs homeowner pairing, sampled lab and revocation before legacy checks. The RTSP browser probe uses a separate homeowner context after local setup closes.
