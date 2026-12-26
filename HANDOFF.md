@@ -4,6 +4,8 @@ Updated 23 Dec 2026 IST. Deadline 4 Jan 2027. Project root C:\Users\Suyashhh\Doc
 
 ## Resume here | 1.14 DVR and NVR tiles plus minimal internet notifications
 
+The complete 1.14 ZIP is deliverables/RelayHome-Final-1-14.zip. All 535 entries matched their originals. Size 888899270 bytes. SHA-256 B34CB28D0811F5C87C56A2A24E6AB741EF5BA8198FE7C87600FE10C22D8048F2. The source baseline is commit 898b59f. GitHub publication is pending device authorization. After authorization, create the private Relay Home repository, push main and attach the ZIP, APK and checksums to release v1.14. Do not put the APKs or ZIP into Git history.
+
 Windows and Android development builds completed. The recorder grid supports one selected tile per watch. Optional ntfy warnings carry fixed text. See evidence/entry/recorder-alerts.md. Both platforms were built without runtime retesting or pairing. User requested GitHub publication. Prepare the complete ZIP and a source commit with APKs handled as release assets. Default to private repository visibility.
 
 23 Dec 2026 IST. The user has CCTV on a DVR or NVR with a monitor showing several tiles. They prefer minimal internet notifications and requested the simplest private option. Keep all previous source options, restricted snapshots, both SOS choices, one-click Windows and the hold on testing, pairing and installation. Next add a single-tile selection shared across motion, people and stills on real recorder inputs. Then implement a default-off notification service that sends fixed text only to a random topic, with local protection and delivery status. No service activation, real alerts, camera opening or tests. Prepare a fresh build and ZIP without modifying existing releases.
