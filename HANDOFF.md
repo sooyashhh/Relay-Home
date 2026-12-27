@@ -1,10 +1,24 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
+## Active work • from a05c6aa • 27 Dec 2026 IST
+
+Local and GitHub HEAD matched a05c6aa. No prior edits or running tests to resume. First check bundled ONNX Runtime DirectML and a pinned 640-pixel YOLOX-S experiment, retaining CPU. Freeze rules before new footage. Next inspect scripts/windows/models.ts and scripts/windows/vision.ts. Keep existing archive sealed.
+
+## Mandatory review milestones • 27 Dec 2026 • carry forward across sessions
+
+1. Improve cross-environment detection, especially Grenoble, distant or small subjects, occlusions and close groups. Keep prior passing scenarios. Report misses, false positives, precision and recall by scene and direction, with untouched evaluation footage and separate low-light coverage. Do not tune on published results.
+2. Evaluate stronger compatible pretrained detectors and measure real RTX 4050 acceleration with CPU fallback. Require regression evidence before replacing a detector.
+3. Simplify secure QR pairing and minimize manual certificate installation. Retain trusted transport, explicit laptop approval, short-lived single-use invitations, persistent grants and revocation. Document platform limits.
+4. Complete automated endurance and recovery checks for application crashes, network interruptions and Windows restarts. Preserve PIN, monitoring state safety and honest notification status. Physical CCTV and phone pairing are deferred.
+5. Preserve the mobile-first Phantom-inspired shared PWA, headless local Windows AI, native Android, one-click startup and electrical protection module. Avoid unnecessary repackaging, repeated document generation or cosmetic work while these weaknesses remain.
+
+Work independently on feature/relay-final. Update all eight memory files after each meaningful milestone, checkpoint locally and push reviewed progress to this branch only. Exclude credentials, private data, temporary files and large generated binaries. Keep main and releases intact. These requirements supersede earlier local-only publication notes. Keep unresolved items open across sessions.
+
 ## Current checkpoint • Crowd tracking and CCTV • 27 Dec 2026 IST
 
 Work from the repository root C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. Resumed from 01e1613. Production tracking ffccdf4, virtual camera suite 4031a53 and ccc0479, detector trial f184281 and 07ec606, codec results 19d132c and completed endurance 35ceafa. Closing commit subject “Seal the verified Crowd build and record remaining field checks”. No build, monitoring job or migration pending. Keep unrelated untracked Opensky-0.9.18-win-x64-Setup.exe and deliverables/android/ untouched.
 
-The owner requested the feature branch on [GitHub](https://github.com/sooyashhh/Relay-Home/tree/feature/relay-final). First push and API verification at 07ec606. Only publish this reviewed checkpoint to that branch. Main 8f76e06, release and tag v1.14 unchanged. Local installers, recordings, raw detector output, databases, profiles and credentials stay out of Git. Future publication needs a new owner instruction.
+The owner requested the feature branch on [GitHub](https://github.com/sooyashhh/Relay-Home/tree/feature/relay-final). First push and API verification at 07ec606. Only publish this reviewed checkpoint to that branch. Main 8f76e06, release and tag v1.14 unchanged. Local installers, recordings, raw detector output, databases, profiles and credentials stay out of Git. The current review authorizes further reviewed feature-branch updates.
 
 Read AGENTS.md, Relay-Home-Codex.md and all eight project memory files. Inspect git status --short --branch, git log -8 --oneline, git diff, git diff --cached and git ls-remote origin refs/heads/feature/relay-final. Preserve the shared mobile-first Phantom-inspired PWA, headless Windows AI, one active homeowner watch, native Android and separate simulator. One developer. No physical camera access, pairing, enrollment, LAN discovery or real messages during development. Owner will pair later.
 

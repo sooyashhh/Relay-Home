@@ -122,3 +122,13 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 - [ ] Perform a separate supervised overnight trial and an independent labelled low-light recording test. Pairing remains deferred.
 
 - [x] Verified 52-entry local Crowd archive with unchanged optional Android debug APK. Retain branch-only source delivery, one-click Windows startup and previous releases.
+
+## Mandatory review milestones • 27 Dec 2026 • carry forward across sessions
+
+1. Improve cross-environment detection, especially Grenoble, distant or small subjects, occlusions and close groups. Keep prior passing scenarios. Report misses, false positives, precision and recall by scene and direction, with untouched evaluation footage and separate low-light coverage. Do not tune on published results.
+2. Evaluate stronger compatible pretrained detectors and measure real RTX 4050 acceleration with CPU fallback. Require regression evidence before replacing a detector.
+3. Simplify secure QR pairing and minimize manual certificate installation. Retain trusted transport, explicit laptop approval, short-lived single-use invitations, persistent grants and revocation. Document platform limits.
+4. Complete automated endurance and recovery checks for application crashes, network interruptions and Windows restarts. Preserve PIN, monitoring state safety and honest notification status. Physical CCTV and phone pairing are deferred.
+5. Preserve the mobile-first Phantom-inspired shared PWA, headless local Windows AI, native Android, one-click startup and electrical protection module. Avoid unnecessary repackaging, repeated document generation or cosmetic work while these weaknesses remain.
+
+Work independently on feature/relay-final. Update all eight memory files after each meaningful milestone, checkpoint locally and push reviewed progress to this branch only. Exclude credentials, private data, temporary files and large generated binaries. Keep main and releases intact. These requirements supersede earlier local-only publication notes. Keep unresolved items open across sessions.

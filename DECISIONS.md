@@ -100,3 +100,13 @@ Keep poor cross-site results visible. Do not use Grenoble or Lisbon as a tuning 
 27 Dec • Include the complete corrected endurance result alongside the shorter samples. Keep the first failed run documented. Endurance on recorded loops does not establish unattended household performance.
 
 27 Dec • Keep the updated Windows build local, share source and measurements on feature/relay-final, and leave the current GitHub release intact. Preserve per-scene quality checks and the pending device tests.
+
+## Mandatory review milestones • 27 Dec 2026 • carry forward across sessions
+
+1. Improve cross-environment detection, especially Grenoble, distant or small subjects, occlusions and close groups. Keep prior passing scenarios. Report misses, false positives, precision and recall by scene and direction, with untouched evaluation footage and separate low-light coverage. Do not tune on published results.
+2. Evaluate stronger compatible pretrained detectors and measure real RTX 4050 acceleration with CPU fallback. Require regression evidence before replacing a detector.
+3. Simplify secure QR pairing and minimize manual certificate installation. Retain trusted transport, explicit laptop approval, short-lived single-use invitations, persistent grants and revocation. Document platform limits.
+4. Complete automated endurance and recovery checks for application crashes, network interruptions and Windows restarts. Preserve PIN, monitoring state safety and honest notification status. Physical CCTV and phone pairing are deferred.
+5. Preserve the mobile-first Phantom-inspired shared PWA, headless local Windows AI, native Android, one-click startup and electrical protection module. Avoid unnecessary repackaging, repeated document generation or cosmetic work while these weaknesses remain.
+
+Work independently on feature/relay-final. Update all eight memory files after each meaningful milestone, checkpoint locally and push reviewed progress to this branch only. Exclude credentials, private data, temporary files and large generated binaries. Keep main and releases intact. These requirements supersede earlier local-only publication notes. Keep unresolved items open across sessions.
