@@ -157,3 +157,5 @@ Scored MOT20-01 and 03, independently verified 172 pairs. No changes to installe
 28 Dec • Implemented camera preview continuation and verified real night frames through the phone HTTPS route. Display results in evidence/entry/night-tracks.md. Shared PWA refinement and 30-minute strict GPU replay in progress.
 
 28 Dec • Applied DESIGN_SYSTEM.md to the shared PWA and refined live monitoring, offline onboarding, security controls and sheets. Verified recorded markers and uncluttered clear footage. Physical phone use deferred.
+
+28 Dec • Recounted all 200 deployed directional timelines and 12 display rows exactly. Added an unarmed night RTSP → ONNX → browser test and explicit per-model phone replay counters. Tested interruption, QR and worker recovery. Concurrent overload and passing isolated results recorded separately.

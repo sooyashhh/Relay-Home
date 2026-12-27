@@ -183,3 +183,5 @@ DESIGN_SYSTEM.md governs remaining phases. Incrementally refine monitoring, onbo
 Current-evidence continuations passed display gates. Keep improving actual event misses and substitutions in genuinely fresh scenes. Advisory gains cannot stand in for security-event gains.
 
 28 Dec • Shared PWA theme and live monitoring pass implemented. Retain immediate access to an unobstructed frame, compact control deck, keyboard access and distinct uncertain observations. Next review real Safari and Android ergonomics with consent and complete detailed reviews of secondary settings and incident flows.
+
+Keep a real production-path test for uncertain observations over both bundled RTSP and phone HTTPS, and preserve strict matching. Improve display availability on a CPU under competing workloads without reusing an old position on a new image.

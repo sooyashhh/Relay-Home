@@ -5,7 +5,8 @@ import {resolve,join} from 'node:path';
 import {mkdtemp} from 'node:fs/promises';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {execFileSync} from 'node:child_process';
+import {execFile,execFileSync} from 'node:child_process';
+import {promisify} from 'node:util';
 import {setTimeout as wait} from 'node:timers/promises';
 import {build} from 'esbuild';
 import {homeFixture} from './home-fixture';
@@ -13,6 +14,16 @@ import {localVision} from './windows/vision';
 import {networkCamera} from './windows/rtsp';
 import {incidentPhotos} from './windows/photos';
 import {defaultGate,defaultZone,fullHeightGate} from '@relay/core';
+
+// Decode the recorded samples off the HTTPS server event loop. A long
+// synchronous extraction can strand an idle keep-alive socket between cases.
+const runTool=promisify(execFile);
+async function loadReplay(folder:string,name:string,indices:number[],maxBuffer:number){
+  const {stdout}=await runTool('ffmpeg',['-v','error','-i',join(folder,name),'-an',
+    '-vf','select='+selectFrames(indices)+',scale=416:234','-fps_mode','passthrough',
+    '-pix_fmt','rgba','-f','rawvideo','pipe:1'],{maxBuffer,windowsHide:true,encoding:'buffer'});
+  return stdout;
+}
 
 export async function phoneSetup(){
   const dir=await mkdtemp(resolve('.relay-cache/phone-'));
@@ -168,15 +179,14 @@ async function run(){
     console.log('PASS controlled still translation through HTTPS, tracker and exactly one inward incident',counts);
     await action({action:'disarm',pin,id:gateWatch.id});
     if(process.argv.includes('--tracks')){
-      execFileSync('python',['scripts/personpath.py','--tracks'],{windowsHide:true});
+      await runTool('python',['scripts/personpath.py','--tracks'],{windowsHide:true});
       const folder=resolve('.relay-cache/site28/pp');
       const {indices,name}=JSON.parse(readFileSync(join(folder,'pp169.json'),'utf8')) as {indices:number[];name:string};
-      const pixels=execFileSync('ffmpeg',['-v','error','-i',join(folder,name),'-an',
-        '-vf','select='+selectFrames(indices)+',scale=416:234','-fps_mode','passthrough','-pix_fmt','rgba','-f','rawvideo','pipe:1'],
-        {maxBuffer:80000000,windowsHide:true});
+      const pixels=await loadReplay(folder,name,indices,80000000);
       const size=416*234*4;
       assert.equal(pixels.length,size*199);
       await start();
+      const initial={...counts};
       let hints=0;
       for(let i=0;i<indices.length;i++){
         const begin=performance.now();
@@ -193,20 +203,24 @@ async function run(){
         await wait(Math.max(0,200-(performance.now()-begin)));
       }
       assert.ok(hints>0);
+      const wide=counts.wide-initial.wide,base=counts.base-initial.base;
+      assert.equal(counts.unexpected,0);
+      if(process.env.RELAY_REQUIRE_M==='1'){
+        assert.ok(wide>0);assert.equal(base,0);
+      }else if(!process.env.RELAY_DIRECTIONAL_MODELS){
+        assert.ok(base>0);assert.equal(wide,0);
+      }
       assert.equal(host.radio.read().id,null);
       await action({action:'phoneStop',stream});
-      console.log('PASS night 169 HTTPS unarmed preview, no identifiers, separate tentative observations',hints);
+      console.log('PASS night 169 HTTPS unarmed preview, no identifiers, separate tentative observations',{hints,wide,base});
     }
     if(process.argv.includes('--personpath')){
       // Noncommercial integration replay only. Use real network frames,
       // no profiles, no evidence capture and no claims about handset speed.
-      execFileSync('python',['scripts/personpath.py'],{windowsHide:true});
+      await runTool('python',['scripts/personpath.py'],{windowsHide:true});
       const folder=resolve('.relay-cache/site28/pp');
       const {indices,name}=JSON.parse(readFileSync(join(folder,'pp63.json'),'utf8')) as {indices:number[];name:string};
-      const select=selectFrames(indices);
-      const samples=execFileSync('ffmpeg',['-v','error','-i',join(folder,name),'-an',
-        '-vf','select='+select+',scale=416:234','-fps_mode','passthrough','-pix_fmt','rgba','-f','rawvideo','pipe:1'],
-        {maxBuffer:32000000,windowsHide:true});
+      const samples=await loadReplay(folder,name,indices,32000000);
       const size=416*234*4;
       assert.equal(samples.length,size*75);
       const upload=async(i:number)=>{

@@ -77,6 +77,9 @@ async function run(){
     host.radio.registerCamera(async()=>({ready:true,healthy:true,seq:++seq,frameAt:Date.now(),
       points,tentative,fixture:true,connected:true,bitmap}));
     await expect(p.locator('.uncertain')).toBeVisible();
+    const first=seq;
+    // Faster than the 1100 ms idle poll. Allow local scheduling variation.
+    await expect.poll(()=>seq-first,{timeout:3000,intervals:[100]}).toBeGreaterThanOrEqual(4);
     for(const [w,h] of [[390,844],[768,1024],[1366,768],[320,700],[1024,768]])await shot('monitor-'+w,w,h);
     await p.setViewportSize({width:390,height:844});
     await expect(p.getByText(/3 detected/)).toBeVisible();

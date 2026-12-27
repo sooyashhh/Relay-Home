@@ -3,6 +3,7 @@ from collections import Counter
 import csv
 import json
 import runpy
+from pathlib import Path
 from personpath import night_clips, prepare, root
 
 night = runpy.run_path('scripts/night-audit.py')
@@ -94,6 +95,9 @@ def main():
         writer = csv.writer(out,lineterminator='\n')
         writer.writerow(['scene','method','display',*fields])
         writer.writerows(result)
+    for suffix in ('events','counts'):
+        name = f'night-tracks-{suffix}.csv'
+        assert (root/name).read_text() == (Path('evidence/entry')/name).read_text(), name + ' drift'
     def total(method, enhanced, clips):
         return sum((scores[i,method,enhanced] for i in clips),Counter())
     def precision(c):

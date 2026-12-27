@@ -180,3 +180,5 @@ MANDATORY before any frontend change in every session • read DESIGN_SYSTEM.md 
 All 50 recordings are now measured. Check 188 deployed timelines via --tracks, and the 12 new directional rows against evidence/entry/night-tracks-events.csv. No tuning on them.
 
 For camera layout changes, run npm.cmd run build, test:home, test:phone-ui, and .\node_modules\.bin\tsx.cmd scripts/monitor-layout.ts after the --tracks study. Inspect .relay-cache/monitor-layout at phone, tablet and desktop widths. Never publish these renders.
+
+Regression checks now compare all 200 live directions and archived track counts directly. Restore the pinned data before running. Run npm.cmd run test:rtsp -- --browser --bundled --night and npm.cmd run test:phone -- --coverage --tracks --personpath sequentially, retaining their full assertions. Check any concurrent stress failures separately.

@@ -86,7 +86,8 @@ for(const scene of inputs){
 if(tracks){
   assert.equal(guarded.length,13);
   writeFileSync(ppRoot+'night-tracks-events.csv',guarded.join('\n')+'\n');
-  console.log('All 188 deployed timelines match. Twelve additional directional timelines recorded.');
+  assert.deepEqual(guarded,read('evidence/entry/night-tracks-events.csv').split(/\r?\n/),'additional crossing drift');
+  console.log('All 200 deployed directional timelines match across 50 scenes.');
 }else{
 assert.equal(rows.length,boundary?189:173);
 for(const [key,stats] of Object.entries(summaries))console.log(key,stats.join(' '));

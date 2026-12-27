@@ -160,3 +160,5 @@ Do not draw interpolated boxes. Unmatched estimates expire after 600 ms. Tempora
 Amber dashed rings are advisory. Night detection improved at a cost in precision and wrong links. Reject using the extra boxes for alarms, arming checks or family classification.
 
 The live view owns the screen. Keep arming and SOS easy to reach. Show entrance calibration on request, with matching visual and focus order. Reserve a scrollable region above the mobile dock. Use a compact top navigation on large displays. No second feed, extra network font request or frontend.
+
+Do not carry a tentative observation across unmatched frames to mask CPU stalls. Keep the minimum 50 aligned RTSP observations, visible uncertainty and teardown assertions. Report throughput separately from the annotated accuracy study.

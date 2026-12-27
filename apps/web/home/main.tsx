@@ -58,6 +58,8 @@ function App(){
   const dialog=useRef<HTMLDialogElement>(null),generation=useRef(0),seen=useRef(new Set<string>());
   const scan=useRef<(nonce:string)=>void>(()=>{});
   const refresh=useRef<()=>void>(()=>{}),last=useRef(0);
+  const monitoring=useRef(tab==='Home');
+  useEffect(()=>{monitoring.current=tab==='Home';},[tab]);
   const camera=usePhoneCamera(api,!!data);
   const online=phase==='online',offline=phase==='offline';
   function close(){open('');warn('');}
@@ -77,7 +79,10 @@ function App(){
         if(!result.frame?.ready){image='';after=0;}
         else if(result.frame.bitmap){image=result.frame.bitmap;after=result.frame.seq;}
         if(result.frame)result.frame.bitmap=image;
-        if(result.frame?.phone)interval=350;
+        // A continuation can last just 600 ms. Sample the visible live view
+        // at phone cadence, without overlapping requests or caching frames.
+        const saving=(navigator as Navigator&{connection?:{saveData?:boolean}}).connection?.saveData;
+        if(result.frame?.phone||monitoring.current&&result.frame?.ready&&!saving)interval=350;
         last.current=Date.now();set(result);change('online');
         if(document.visibilityState==='visible'){
           for(const i of result.incidents.slice(0,8)){

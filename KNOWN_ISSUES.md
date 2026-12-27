@@ -142,3 +142,5 @@ Tentative continuation increases wrong links. It must remain visually distinct a
 Two new night views had 19/45 Nano and 21/45 M missed directional crossings. No alarm improvement claimed. Tentative display coverage may be lower when analysis lags the feed.
 
 Monitor UI validation uses Chrome profiles and recorded/fixture sources. Confirm iPhone safe areas, large text, real mobile rendering and camera permission lifecycle later. At short heights some controls require scrolling above the dock. Physical devices deferred.
+
+Simultaneous CPU-intensive replays and tooling can reduce fresh aligned observations. The first night RTSP stress run missed its browser marker and 50-frame target. HTTPS reset during a concurrent run. Separate runs passed. The precise reset cause and overload limit remain unproven. No claim of guaranteed capacity, home accuracy or physical testing.

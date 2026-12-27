@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {recorderFixture} from './recorder-fixture';
 import {readFile} from 'node:fs/promises';
 import {spawn} from 'node:child_process';
@@ -22,7 +23,7 @@ async function run(){
   process.env.RELAY_HOME_DATA=cwd;
   await writeFile(join(cwd,'fixture.yml'),[
     'rtspAddress: 127.0.0.1:18558','rtspTransports: [tcp]','rtmp: false','srt: false',
-    'hls: false','webrtc: false','moq: false','paths:','  fixture:','',
+    'hls: false','webrtc: false','moq: false','paths:','  fixture:','  fixture-night:','',
   ].join('\n'));
   await build({entryPoints:['scripts/windows/vision-worker.ts'],bundle:true,platform:'node',
     target:'node22',format:'cjs',external:['onnxruntime-node'],outfile:worker});
@@ -192,6 +193,67 @@ async function run(){
         await expect.poll(()=>host.radio.read().id).toBeNull();
         expect(errors).toEqual([]);
         console.log('PASS browser phone + desktop, line keyboard, zone drag, background continuity and PIN disarm');
+      }finally{await browser.close();}
+    }
+    if(process.argv.includes('--night')){
+      // Noncommercial PersonPath22 research replay. Start on a distinct
+      // path so the still fixture cannot supply a passing frame.
+      const clip=resolve('.relay-cache/site28/pp/uid_vid_00169.mp4');
+      expect(createHash('sha256').update(await readFile(clip)).digest('hex')).toBe(
+        'c43ce30dc4325c985b5bdd9c89535b5a7cdc0c9f02003e3fde6a8d5b63e72416');
+      publisher.kill();
+      const route=address+'-night';
+      publisher=spawn('ffmpeg',['-v','error','-nostdin','-stream_loop','-1','-re','-i',clip,'-an',
+        '-vf','fps=12,scale=832:468','-c:v','libx264','-preset','ultrafast','-tune','zerolatency',
+        '-crf','18','-g','12','-f','rtsp','-rtsp_transport','tcp',route],opts);
+      const browser=await chromium.launch({headless:true,channel:'chrome'});
+      try{
+        const view=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+        const errors:string[]=[];
+        view.on('pageerror',e=>errors.push(e.message));
+        const grant=await (await request('home-devices',token,{action:'issue'})).json();
+        await view.goto(host.url+'/home/');
+        await view.getByLabel('Six-digit browser code').fill(grant.code);
+        await view.getByRole('button',{name:'Connect to hub'}).click();
+        await expect(view.getByRole('heading',{name:'Disarmed'})).toBeVisible();
+        await view.getByRole('button',{name:'Browser connected'}).click();
+        expect(publisher.exitCode).toBeNull();
+        const before=host.radio.read().events.length;
+        await send({action:'connect',address:route,channel:1});
+        let after=0,peak=0,hints=0,observations=0;
+        const end=Date.now()+65000;
+        let rendered=false;
+        while(Date.now()<end){
+          const sample=await send({action:'read',after});
+          if(sample.healthy&&sample.analyzed===sample.seq&&sample.seq>after){
+            after=sample.seq;observations++;
+            expect(sample.fixture).toBe(true);
+            peak=Math.max(peak,sample.points.length);
+            expect(sample.points.length+sample.tentative.length).toBeLessThanOrEqual(12);
+            for(const p of sample.points)expect(p.confidence).toBeGreaterThanOrEqual(.48);
+            for(const p of sample.tentative){
+              expect(Object.keys(p).sort()).toEqual(['confidence','x','y']);
+              expect(p.confidence).toBeGreaterThanOrEqual(.2);
+              expect(p.confidence).toBeLessThan(.48);hints++;
+            }
+          }else if(sample.analyzed!==sample.seq||!sample.healthy)expect(sample.tentative).toEqual([]);
+          rendered||=await view.evaluate(()=>!!document.querySelector('.picture .uncertain')&&
+            !!document.querySelector('.uncertain-key')?.textContent?.includes('Uncertain track'));
+          if(rendered&&observations>=50&&peak>=3&&hints>0)break;
+          await wait(65);
+        }
+        console.log('Night 169 H.264 preview samples (timing dependent)',{observations,peak,hints,rendered});
+        expect(observations).toBeGreaterThanOrEqual(50);
+        expect(peak).toBeGreaterThanOrEqual(3);
+        expect(hints).toBeGreaterThan(0);
+        expect(rendered).toBe(true);
+        expect(host.radio.read().id).toBeNull();
+        expect(host.radio.read().events).toHaveLength(before);
+        await send({action:'stop'});
+        await expect(view.locator('.picture img,.live-backdrop,.uncertain')).toHaveCount(0);
+        expect((await send({action:'read'})).tentative).toEqual([]);
+        expect(errors).toEqual([]);
+        console.log('PASS night RTSP → decoder → ONNX → homeowner uncertainty and teardown');
       }finally{await browser.close();}
     }
   }finally{
