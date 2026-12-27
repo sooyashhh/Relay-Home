@@ -177,3 +177,5 @@ Full height is a reversible shared preset for a centre line and half-frame zone.
 Evaluate continuity in night and overlapping groups on three reserved clips. Require unchanged security inputs, no manufactured points and exact historical crossing timelines.
 
 Verify deployment separately from the clip study. Require camera upload, simultaneous virtual RTSP, browser checks and lost-session reset.
+
+DESIGN_SYSTEM.md governs remaining phases. Incrementally refine monitoring, onboarding, pairing, incidents, electrical lab, SOS and settings without delaying detection and recovery. Validate mobile, tablet and desktop.

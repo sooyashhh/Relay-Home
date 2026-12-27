@@ -4,11 +4,11 @@
 
 Repository root C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. Started from 1219d94 matching GitHub. Preserve mobile-first app, headless Windows AI, Android, electrical protection and one-click launch. Physical pairing, household CCTV, personal footage and outbound alerts deferred. Leave unrelated installer and deliverables/android alone.
 
-Previous 188 comparisons reproduced exactly including archived CSVs. python scripts/review-adapters.py confirmed 0 RTX 4050. python scripts/personpath.py --tracks verified 477 fresh test samples across PP169, 170 and 173. See evidence/entry/night-tracks.md for frozen noncommercial protocol and acceptance. Public street views only. No inference yet.
+Previous 188 comparisons reproduced exactly including archived CSVs. python scripts/review-adapters.py confirmed 0 RTX 4050. python scripts/personpath.py --tracks verified 477 fresh test samples across PP169, 170 and 173. See evidence/entry/night-tracks.md for frozen noncommercial protocol and acceptance. Public street views only. Measured under frozen code 691d70e. 188 historical timelines exact. Nano night matched 2283 vs 2113, 173 vs 124 extras. M 3225 vs 3114, 113 vs 101 extras. Wrong links also increased. Keep continuations advisory.
 
 - Freeze 97063ca. packages/core/src/person-tracks.ts and tests/person-tracks.test.ts implement current-frame continuation after two strong observations. tsx --test tests/person-tracks.test.ts passed 5/5, including ambiguous crossing, occlusion, stale, cap and source reset. Extended scripts/night-study.ts and scripts/motion-score.ts with --tracks, plus scripts/night-tracks.ts.
 
-Next • run .\node_modules\.bin\tsx.cmd scripts/night-study.ts 0 --tracks, tsx scripts/motion-score.ts --tracks, tsx scripts/night-tracks.ts and python scripts/night-tracks-audit.py. Logs .relay-cache/site28/night29*.log. Typecheck, lint and 101/101 passed before evaluation. No tuning.
+Mandatory • read DESIGN_SYSTEM.md before frontend work. Permanent user direction supersedes conflicting earlier UI preferences. Next integrate advisory track markers and the shared mobile monitoring design. Preserve actual camera, trusted pairing and all earlier watch controls. Logs .relay-cache/site28/night29*.log. Recheck all suites, rendered states and handset-width layouts.
 
 ## Previous checkpoint • Full-height detection and recovery • 28 Dec 2026 IST
 

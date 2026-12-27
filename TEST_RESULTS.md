@@ -171,3 +171,5 @@ Run 1798398942332 from 97f9344 verified by python scripts/cctv_gpu.py run-179839
 Before inference, scripts/motion-score.ts --personpath and scripts/personpath-audit.py matched both archived tables. python scripts/personpath.py --tracks verified 199, 183 and 95 samples.
 
 Before measurement 101/101 tests, typecheck and lint passed including five person-tracks cases. No carrier camera or private images.
+
+Frozen 691d70e scored 477 frames. Both models passed predeclared display gates. The 188 prior timelines matched exactly. Design validation pending.

@@ -154,3 +154,5 @@ Accept bottom inclusion only on explicit full-height Nano. Reject the same chang
 Use only current evidence for weak track continuation. Keep identities out of research, bound track lifetime and exclude tentative points from security decisions.
 
 Do not draw interpolated boxes. Unmatched estimates expire after 600 ms. Temporary labels are local to a stream and source.
+
+28 Dec • New permanent six-principle design in DESIGN_SYSTEM.md replaces conflicting earlier aesthetics. Keep one frontend and production workflows. No heavy engines or decorative redesign of the Windows hub.

@@ -136,3 +136,5 @@ The crash test injects process exits, not an actual driver failure. After repeat
 PP169 and PP170 are night streets and may share a district with PP163. No known residential night benchmark or physical camera test is implied.
 
 Severe occlusion, absence of a supporting box and lists already at capacity can still cause gaps. A tracker identifier is not a recognized person.
+
+Tentative continuation increases wrong links. It must remain visually distinct and excluded from alarm decisions. No real phone acceptance by simulated layouts.

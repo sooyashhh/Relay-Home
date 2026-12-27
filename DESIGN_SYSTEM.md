@@ -1,0 +1,46 @@
+# Relay Home design system
+
+Permanent homeowner design direction • 28 Dec 2026 IST. Every new session reads this before frontend work, together with AGENTS.md and HANDOFF.md. This supersedes conflicting visual preferences. All existing engineering, privacy, security, safety, functional and accessibility requirements remain.
+
+## Product intent
+
+Build for a homeowner checking a live entrance, investigating an alert or asking for help under stress. Feel calm, cinematic and precise. Use Phantom Wallet as the reference for hierarchy, dark surfaces and lavender emphasis. Add spatial depth through foreground controls and real camera imagery. The mobile-first responsive PWA is the primary interface across iPhone, Android and desktop. Reuse the existing React components, CSS, icons and libraries. Keep the headless Windows AI hub, Android native capabilities, electrical protection and one-click start. No new Windows frontend, separate mobile UI, heavy 3D engines or unnecessary dependencies.
+
+## Six principles
+
+1. **Visual hierarchy**. Give each screen one dominant focal point. Let scale, contrast and whitespace communicate urgency. Keep detailed settings behind explicit controls. Avoid repeated cards and dashboard clutter.
+2. **Eight-point grid**. Align content to a common gutter. Use the 4, 8, 16, 24, 32, 40, 48 and 64 px tokens for spacing. Allow fluid sizing, optical offsets, safe areas and native scene geometry.
+3. **Typography**. Use locally delivered Inter or Geist with system fallback. Express the primary protection state at 48–64 px, easing down for long translations and narrow screens. Restrained weights, clear headings, readable body and subtle secondary information. Allow wrapping, scaling and zoom.
+4. **Full-bleed immersive hero**. The live camera feed fills the monitoring surface to its edges. Overlay only essential information, using subtle atmospheric gradients to maintain contrast. Provide immediate access to the entire unobstructed frame. Keep marker and gate coordinates aligned with the uncropped image. Never substitute stock imagery or stale pixels when live video is unavailable.
+5. **Layered glass**. Float controls over content with restrained translucent panels, thin semi-transparent borders, soft shadows and subtle backdrop blur. Use a legible opaque base before progressive enhancement. Restore solid backgrounds with reduced transparency or high contrast. Do not blur the video itself.
+6. **Ambient lighting**. Midnight navy and deep charcoal form the environment. Add subtle light near active content, with soft contextual colour transitions. Reserve emergency red for critical states. Avoid neon, excessive gradients and ornamental glass.
+
+## Shared tokens
+
+| CSS token | Value | Role |
+|---|---|---|
+| --midnight | #090E1D | Canvas |
+| --charcoal | #151622 | Solid surface |
+| --lavender | #AB9FF2 | Selection and primary action |
+| --white | #F5F5FA | High emphasis text |
+| --amber | #E9AC64 | Attention and degraded coverage |
+| --critical | #FF747E | Critical alarms and emergency state only |
+| --s1 / --s2 / --s3 / --s4 | 4 / 8 / 16 / 24 px | Detail, controls, gutters, groups |
+| --s5 / --s6 / --s7 / --s8 | 32 / 40 / 48 / 64 px | Section and control rhythm |
+| --status / --heading / --body / --caption | fluid 48–64 / 24 / 16 / 14 px | Type scale |
+| --quick / --settle / --sheet | 180 / 240 / 320 ms | Interaction timing |
+
+## Component conventions
+
+- Home puts the live view first with a floating protection pill, large status and compact system health. Use minimal circular icon controls, a floating lower security panel, clear mode selector, reachable SOS and floating bottom navigation. Adapt to landscape, tablet and desktop using the same content and actions. Keep hardware and connection details secondary. Camera-off and loading states must explain the next action.
+- Use consistent minimalist line icons with accessible names. Buttons must be keyboard operable and visibly focused. Aim for 48 px touch targets, minimum 44 px. Respect safe areas and avoid fixed navigation obscuring focus or critical actions. Never rely on colour alone. Preserve PIN, consent, trust, QR approval, camera indicators and explicit alert actions.
+- Bottom sheets expand naturally. Use subtle spring easing on press, animated state changes and 180–350 ms transitions. Prefer opacity and transform. Honour reduced motion, reduced transparency and forced colours. No motion required to understand state, no continuous decorative animation. Never delay emergency actions or live analysis.
+- Apply the same system to onboarding, pairing, cameras, incidents, electrical lab, emergency response and settings. Keep real alerts, replay, practice, uncertain detection, unavailable analysis and disconnected status distinct. Preserve the lab and all established workflows. Avoid generic AI dashboards, excessive cards, decorative borders, emoji icons, oversized ornament and gratuitous gradients.
+
+## Implementation and verification
+
+Implement incrementally alongside critical engineering without interrupting active tests. Keep shared styling in apps/web/home, with shared gate components in apps/web/src. No external font calls, extra telemetry or camera caching. Check actual browser renders at 390 × 844, tablet and desktop, plus 320 px layout. Inspect text contrast, video clarity, full-frame access, loading, navigation, alerts, modes, touch targets, keyboard focus, responsive overflow, overlay placement, reduced motion, opaque fallbacks and rendering cost. Exercise real isolated camera pipeline and existing browser suites. No private imagery in Git.
+
+### Progress
+
+28 Dec • Permanent direction recorded before implementation. Next apply tokens, type and interaction rules to the shared PWA, then refine monitoring with the existing live feed. Continue detailed surface reviews across remaining flows.

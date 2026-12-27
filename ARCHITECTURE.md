@@ -155,3 +155,5 @@ cameraGateTracker wraps the baseline on live laptop, browser, RTSP and phone pat
 Night-track protocol evaluates a postprocessor of existing model output separately from gate and household classification. No new detector dependency.
 
 personTracks assigns strong boxes first using predicted centre and relative height. A weaker current observation can follow a free established track but cannot update its velocity or lifetime.
+
+DESIGN_SYSTEM.md defines one shared responsive PWA with local typography, semantic CSS tokens, full-frame camera geometry and lightweight compositing. Preserve headless Windows and native Android.
