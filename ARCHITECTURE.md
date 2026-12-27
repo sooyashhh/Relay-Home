@@ -139,3 +139,5 @@ The movement-bound experiment remains opt-in within the scoring harness. Both RT
 A shared personLimit controls model suppression, default gate capacity and coverage labels. RTSP and phone analysis hold a limited flag for three seconds from the last full result. Camera reset clears it, unavailable analysis overrides it. This status has no effect on alerts.
 
 Test-CCTV-GPU.cmd scopes overrides to the development runner. scripts/cctv_gpu.py audits the exact raw and sanitized run after cctv-report.py. Production defaults are unchanged.
+
+Every 30 s managedPhone validates the configured key pair, leaf validity, hostname and local binding. On change it drops pending invitations, closes the listener and reuses the same configured origin after valid recovery.

@@ -120,3 +120,5 @@ MOT20 stadium has 62,699 sampled person boxes. M detects only 5,169, Nano 2,825.
 The warning only indicates detection list saturation. Low-confidence, distant and obscured targets can be missed below capacity. A real phone, DVR, overnight GPU soak and real sign-in remain unverified. Current changes are source only.
 
 The GPU profile requires the optional pinned M cache and selected DirectML adapter. A valid ordinary CCTV report alone cannot establish uninterrupted model use or overnight stability.
+
+Managed listener polls at 30 s intervals. A DNS outage on an auto-resolved address or incomplete renewal can temporarily close access. Reopen pending invitations after recovery. Physical adapter and reboot tests remain.

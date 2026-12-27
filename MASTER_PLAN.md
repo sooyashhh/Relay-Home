@@ -161,3 +161,5 @@ The fixed association bound failed on unseen dense scenes. Keep production behav
 Coverage warning shipped in source for Wi-Fi cameras and RTSP. Pending longer DirectML endurance and fresh home-scale night and occlusion data. Do not promote experimental crops or motion bounds.
 
 Endurance gate • Require all four channels to finish on DirectML plus directional M, with continuous paired samples and retained incident history. Keep CPU regression separate.
+
+Managed HTTPS continuous recovery implemented. Keep physical first trust, DHCP loss and actual device timing as separate acceptance checks.

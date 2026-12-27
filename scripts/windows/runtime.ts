@@ -204,7 +204,7 @@ async function show(host:Host) {
   }
   // Windows may start Relay Home before DHCP is ready. Retry only the saved adapter.
   const retry=setInterval(()=>{
-    if(managed&&!managed.origin)void managed.restore().catch(()=>undefined);
+    if(managed)void managed.restore().catch(()=>undefined);
     if(local?.needsRestore)void host.radio.home.retryLan(local.restore).catch(()=>undefined);
   },30000);
   try{await runWindows(host,vision,photos,network,()=>!!managed||!!mobile||!!local?.origin||!!local?.needsRestore);}

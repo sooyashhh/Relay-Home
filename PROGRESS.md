@@ -135,3 +135,5 @@ Scored MOT20-01 and 03, independently verified 172 pairs. No changes to installe
 27 Dec • Implemented and verified crowded view and unavailable analysis messaging for PWA and NetworkWatch. Above-video warning is visible at 390 px and desktop. Camera alert and power behavior unchanged. Source only, previous installers unchanged.
 
 28 Dec 2026 • Added repeatable offline GPU endurance profile and eight audit controls. Explicit equivalent run already underway, see HANDOFF.
+
+28 Dec • Fixed managed HTTPS becoming stale after first bind. Verified certificate rollover, stop on mismatch and same-origin reconnect with an existing device grant.

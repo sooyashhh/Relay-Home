@@ -158,3 +158,5 @@ All 43 clips now regression-only. Run scripts/motion-score.ts via tsx then pytho
 Coverage regression • npm.cmd run build, npm.cmd run test:home, then npm.cmd run test:phone -- --coverage using the pinned MOT17 cache and default CPU. Browser fixtures use only isolated data. Keep real footage, grants and test screenshots out of Git.
 
 Use Test-CCTV-GPU.cmd with the pinned model and cached fixtures for a strict 30-minute offline run. Check adapter index first. Never run a second replay on occupied ports.
+
+Managed HTTPS • exercise the active-link renewal, invalid key and revocation path with .\node_modules\.bin\tsx.cmd scripts/managed-phone-check.ts as well as npm.cmd run test:qr -- --wifi.
