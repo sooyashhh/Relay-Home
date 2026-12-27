@@ -1,5 +1,9 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
+## Session 3 work • 27 Dec 2026 • branch feature/relay-final
+
+WiFi edition now embeds the SHA-checked shared FFmpeg runtime, while preserving older releases. 27 Dec • restart 13/13, python scripts/windows/decoder.py, npm.cmd run build and npm.cmd run test:rtsp -- --browser --bundled passed. Loopback discovery through DPAPI save 4005 ms. H.264 image, ONNX, interruption, restart, browser continuity, UI and PIN passed. Developer FFmpeg published the fixture only. Next • Implement scripts/windows/lan.ts opt-in local Wi-Fi HTTPS and BrowserAccess onboarding. Verify portable launch later.
+
 ## Current checkpoint • 27 Dec 2026 IST • Session 3 software complete
 
 Root C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. This run resumed a01e5a8. Latest production changes 8eafab3. Academic export and packaging scripts 0de00ba. Closing checkpoint “Record verified Session 3 archive and owner-deferred field acceptance”. No test process, migration, device approval or external publication is pending. Leave Opensky-0.9.18-win-x64-Setup.exe and deliverables/android/ untracked and untouched.

@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createServer, type AddressInfo } from 'node:net';
@@ -166,7 +166,14 @@ async function verify(host:Host, viewer:Page, examiner:Page) {
 
 async function show(host:Host) {
   const vision=localVision();
-  const network=networkCamera(host.radio,vision,()=>console.log('TONE'));
+  const decoder=resolve('decoder/ffmpeg.exe');
+  if(check){
+    const frame=execFileSync(decoder,['-v','error','-f','lavfi','-i','color=size=32x32','-frames:v','1',
+      '-f','image2pipe','-vcodec','bmp','pipe:1'],{windowsHide:true,timeout:15000});
+    if(frame.toString('ascii',0,2)!=='BM'||frame.length!==frame.readUInt32LE(2))throw Error('Decoder check failed');
+    console.log('PASS bundled decoder');
+  }
+  const network=networkCamera(host.radio,vision,()=>console.log('TONE'),false,undefined,decoder);
   let mobile=check?undefined:await startHomeListener(host.radio.home).catch(()=>{console.log('STATUS Mobile HTTPS configuration unavailable');return undefined;});
   const preference=join(data,'phone-link.json');
   if(!check&&!mobile){

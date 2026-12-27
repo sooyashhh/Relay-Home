@@ -88,6 +88,8 @@ internal static class Launcher {
             string path = Path.Combine(root, "runtime-" + id);
             string marker = Path.Combine(path, "ready");
             if (File.Exists(marker) && File.Exists(Path.Combine(path,"node.exe")) &&
+                File.Exists(Path.Combine(path,"decoder","ffmpeg.exe")) &&
+                Directory.GetFiles(Path.Combine(path,"decoder"),"*.dll").Length == 7 &&
                 File.Exists(Path.Combine(path,"mongodb","mongod.exe")) && File.Exists(Path.Combine(path,"demo.cjs"))) {
                 Log("Using prepared runtime " + id);
                 return path;

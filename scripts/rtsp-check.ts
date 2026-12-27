@@ -30,7 +30,8 @@ async function run(){
   const engine=localVision(worker);
   let tones=0;
   const recorder=await recorderFixture(address);
-  const camera=networkCamera(host.radio,engine,()=>{tones++;},true,recorder.port);
+  const camera=networkCamera(host.radio,engine,()=>{tones++;},true,recorder.port,
+    process.argv.includes('--bundled')?resolve('.relay-cache/one-click/decoder/ffmpeg.exe'):'ffmpeg');
   const server=spawn(join(cwd,'mediamtx.exe'),['fixture.yml'],opts);
   server.on('error',()=>console.error('Run scripts/rtsp-fixture.ps1 first'));
   let publisher:ReturnType<typeof publish>|undefined;

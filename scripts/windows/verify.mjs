@@ -7,7 +7,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createServer } from 'node:net';
 
-const app = process.argv.includes('--session3')?resolve('.relay-cache/one-click/Relay Home Session 3.exe'):
+const app = process.argv.includes('--lan')?resolve('.relay-cache/one-click/Relay Home WiFi.exe'):
+  process.argv.includes('--session3')?resolve('.relay-cache/one-click/Relay Home Session 3.exe'):
   process.argv.includes('--preview')?resolve('.relay-cache/one-click/Relay Home Preview.exe'):
   process.argv.includes('--session2')?resolve('.relay-cache/one-click/Relay Home Session 2.exe'):
   process.argv.includes('--candidate')?resolve('.relay-cache/one-click/Relay Home candidate.exe'):resolve('deliverables/Relay Home 1.14.exe');
@@ -39,7 +40,8 @@ try {
     const lines = await log();
     console.log(lines.trim().split(/\r?\n/).slice(-9).join('\n'));
     assert.equal(code,0);
-    if(process.argv.includes('--session3')||process.argv.includes('--session2')||process.argv.includes('--preview'))assert.equal((lines.match(/PASS homeowner PWA/g)??[]).length,edge?2:1);
+    if(process.argv.includes('--lan'))assert.equal((lines.match(/PASS bundled decoder/g)??[]).length,edge?2:1);
+    if(process.argv.includes('--lan')||process.argv.includes('--session3')||process.argv.includes('--session2')||process.argv.includes('--preview'))assert.equal((lines.match(/PASS homeowner PWA/g)??[]).length,edge?2:1);
     assert.equal((lines.match(/PASS paired/g)??[]).length,edge?2:1);
     assert.equal((lines.match(/PASS security home/g)??[]).length,edge?2:1);
     assert.equal((lines.match(/PASS saved incident replay/g)??[]).length,edge?2:1);

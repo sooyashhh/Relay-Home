@@ -1,12 +1,15 @@
 """Allowlist only the Windows demo runtime, model files, web build and notices."""
 from pathlib import Path
 from sys import argv
+from decoder import prepare
 from zipfile import ZipFile, ZIP_DEFLATED
 
 archive, node, license_path, mongo = map(Path, argv[1:])
 root = archive.parent
 
 with ZipFile(archive, 'w', ZIP_DEFLATED, compresslevel=5) as package:
+    for path in prepare(root):
+        package.write(path, 'decoder/' + path.name)
     package.write(node, 'node.exe')
     package.write(license_path, 'NODE-LICENSE.txt')
     package.write(mongo / 'bin/mongod.exe', 'mongodb/mongod.exe')

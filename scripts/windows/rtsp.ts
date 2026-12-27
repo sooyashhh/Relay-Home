@@ -52,7 +52,7 @@ function pixels(bmp:Buffer){
   return {w,h,raw:rgba.toString('base64'),dark:mean<12||mean>246||squares/(w*h)-mean*mean<13};
 }
 
-export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVision>,'inspect'>,tone:()=>void,fixture=false,probePort?:number){
+export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVision>,'inspect'>,tone:()=>void,fixture=false,probePort?:number,decoder='ffmpeg'){
   const setup=recorder(globalThis.process.env.RELAY_HOME_DATA??'.relay-data',probePort);
   let process:ChildProcess|undefined,address='',generation=0,seq=0;
   let image:Buffer|undefined,frameAt=0,requested=0,attempt=0,retryAt=0,started=0;
@@ -68,7 +68,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
     queue=[];seen.clear();failed=false;
   }
   function decode(){
-    const proc=spawn('ffmpeg',['-hide_banner','-loglevel','error','-protocol_whitelist','tcp,pipe,rtsp,rtp',
+    const proc=spawn(decoder,['-hide_banner','-loglevel','error','-protocol_whitelist','tcp,pipe,rtsp,rtp',
       '-f','concat','-safe','0','-i','pipe:0','-map','0:v:0','-an','-vf',
       'fps=6,scale=416:416:force_original_aspect_ratio=decrease','-c:v','bmp','-pix_fmt','bgr24',
       '-f','image2pipe','pipe:1'],{windowsHide:true,stdio:['pipe','pipe','ignore']});
@@ -87,7 +87,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
         seq++;frameAt=Date.now();attempt=0;problem='';
       }
     });
-    proc.on('error',()=>{if(process===proc)problem='FFmpeg unavailable on the Windows hub.';});
+    proc.on('error',()=>{if(process===proc)problem='Video tools missing. Reopen the original Windows app to repair it.';});
     proc.on('close',()=>{
       if(process!==proc)return;
       process=undefined;image=undefined;points=[];checkedAt=0;

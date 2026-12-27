@@ -89,3 +89,18 @@ MIT License, as follows:
     LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
     OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
     WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## Windows WiFi edition • FFmpeg shared decoder
+
+This software uses libraries from the FFmpeg project under LGPL v2.1 or later.
+Copyright 2000–2026 the FFmpeg developers. The unmodified ffmpeg.exe and seven
+shared DLLs run as a separate process. See decoder/LICENSE.txt in the extracted
+runtime for the license. The shared files may be replaced with compatible builds.
+No FFplay or FFprobe binaries are bundled.
+
+- [Exact Windows x64 LGPL shared archive](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-26-12-40/ffmpeg-n8.1.4-49-gaa9f7a5289-win64-lgpl-shared-8.1.zip)
+- SHA-256 fb5cfaaae79a99030c4f906d8b58b6107213960c9cedafc9a9ab60fc9aeeacab
+- [FFmpeg upstream source at aa9f7a5289](https://github.com/FFmpeg/FFmpeg/tree/aa9f7a5289)
+- [Build scripts and releases](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-26-12-40)
+- For configuration run the bundled ffmpeg.exe with -buildconf. Before redistributing outside the local project, review all linked components and provide corresponding source and build materials as required. See [FFmpeg licensing](https://ffmpeg.org/legal.html).
+

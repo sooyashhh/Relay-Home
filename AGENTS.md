@@ -64,3 +64,5 @@ Use .\node_modules\.bin\tsx.cmd scripts/group-inference.ts after the RTSP fixtur
 Authoring uses scripts/session3-docs.py with python-docx, Windows Word export and scripts/session3-slides.mjs with the local presentation runtime as in scripts/build-viva.ps1. Render and inspect every page. Run .\node_modules\.bin\tsx.cmd scripts/evidence-check.ts for isolated Windows snapshot retention. python scripts/session3-archive.py NAME creates a new local bundle only.
 
 The verified ZIP is a local ignored artifact. To rebuild after a change use a new suffix, for example python scripts/session3-archive.py Session-3-review2. The packager refuses to replace an archive. Check current output hashes and retain the rollback build.
+
+Use --lan for build:windows and test:windows. Keep all previous binaries. Prepare the pinned camera tools with python scripts/windows/decoder.py before test:rtsp -- --browser --bundled.

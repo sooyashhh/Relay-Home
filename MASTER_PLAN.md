@@ -49,3 +49,5 @@ Follow [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for hardware dependencies and [TEST_RE
 
 - [x] Verified 25-entry local ZIP, one-click executable, explicit debug APK labelling, setup, studies, results and rollback. No remote publish.
 - [ ] Owner-supervised device, recorder, power and endurance acceptance. Follow [HANDOFF.md](HANDOFF.md).
+
+Owner update • keep the one-click hub, ship the decoder offline and support phone QR on home Wi-Fi without a VPN. Field pairing later.

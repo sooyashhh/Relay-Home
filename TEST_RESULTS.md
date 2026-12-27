@@ -52,3 +52,5 @@ Final Android debug build succeeded in 63 s (153063792 bytes). scripts/evidence-
 ## Session 3 local archive
 
 python scripts/session3-archive.py passed 25-entry membership, CRC and per-entry SHA-256 checks. deliverables/RelayHome-Session-3.zip is 303033432 bytes. SHA-256 1553fe8a3c5d7bfbb88324e4844297056b7b72d9b533f5ac73f4cca33bf102c1. Rechecked the unchanged Preview, Session 2 and 1.14 executables. No device or externally delivered message was used. Visual review covered 320 px dialog fit, 390×844 phone, 1366×768 desktop, device help and 3D practice. Scripts verified actual browser actions. No physical Safari run.
+
+27 Dec • restart 13/13, python scripts/windows/decoder.py, npm.cmd run build and npm.cmd run test:rtsp -- --browser --bundled passed. Loopback discovery through DPAPI save 4005 ms. H.264 image, ONNX, interruption, restart, browser continuity, UI and PIN passed. Developer FFmpeg published the fixture only.

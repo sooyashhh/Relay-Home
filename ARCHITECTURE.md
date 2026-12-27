@@ -53,3 +53,5 @@ The PWA uses React.lazy to reuse Plan on the secondary practice route. The servi
 Versioned academic outputs use separate scripts and the archived CSV inputs. results.json retains normalized file hashes. Packaging allowlists only the reviewed runtime, debug APK, public test data and guides. No database, credentials, snapshots, certificates or face profiles are copied.
 
 The release bundle is independent of the source checkout. It contains the self-extracting Windows executable and a separately labelled Android debug build. The Windows runtime still depends on Chrome or Edge and needs separately installed FFmpeg for network video. No browser-origin credentials or database are shipped.
+
+Windows WiFi edition • build-time allowlist in decoder.py verifies the upstream archive. Runtime selects decoder/ffmpeg.exe by absolute path, credentials remain on stdin.

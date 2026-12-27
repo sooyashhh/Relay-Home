@@ -44,3 +44,5 @@ Keep offline electrical lab and 3D floor plan interactive but separate from live
 The engineering report, research paper and seven-slide viva deck are separate review drafts. Prior academic outputs, Preview, Session 2 and 1.14 remain unchanged. The optional native debug APK is for later local testing.
 
 27 Dec 2026. Deliver Session 3 as a verified local archive. Preserve original release files and do not change the legacy launcher target. Physical acceptance is deliberately deferred. Keep security claims limited to measured fixture outcomes.
+
+Use shared LGPL x64 FFmpeg pinned by SHA-256. No separate installer, machine PATH mutation or runtime download. Preserve older archives.

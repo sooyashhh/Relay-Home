@@ -98,7 +98,7 @@ export function NetworkWatch({watch,online,api,send,back}:{
       const url=address.current!.value.trim();address.current!.value='';
       void run(async()=>{await api({action:'connect',address:url,channel});connect(true);});
     }}>
-      <p>Use a private RTSP address from your camera or recorder on trusted Wi-Fi. The hub needs FFmpeg.</p>
+      <p>Use a private RTSP address from your camera or recorder on trusted Wi-Fi. The Windows WiFi edition includes the video tools.</p>
       <label>RTSP address<input ref={address} required autoComplete="off" type="password" maxLength={1024} placeholder="rtsp://…"/></label>
       <label>Channel<input type="number" name="channel" min="1" max="256" defaultValue="1" required/></label>
       <p>Use <code>{'{channel}'}</code> in the address to switch recorder channels. A fixed address selects its own stream.</p>

@@ -39,3 +39,5 @@ Completed secondary PWA Hub device and install settings, sound choice, desktop s
 ## Session 3 local handover
 
 8eafab3 is the application checkpoint. 0de00ba provides verified exports and archive tooling. The 25-entry ZIP passed membership, CRC and per-file hash verification. All changes are local. Follow the current HANDOFF.md for physical acceptance. Earlier Next entries above record the order of completed milestones.
+
+WiFi edition now embeds the SHA-checked shared FFmpeg runtime, while preserving older releases. Next • Implement scripts/windows/lan.ts opt-in local Wi-Fi HTTPS and BrowserAccess onboarding. Verify portable launch later.
