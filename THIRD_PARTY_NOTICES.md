@@ -130,3 +130,5 @@ Review experiment only • [MEGVII YOLOX-S and YOLOX-M ONNX 0.1.1rc0](https://gi
 ### MOT20 research data
 
 [MOTChallenge team and contributors](https://motchallenge.net/data/MOT20/), training views MOT20-01 and MOT20-03. Noncommercial [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) research only. Derived measurements retain those terms. [Protocol](evidence/entry/motion-study.md). No footage or raw labels in product or Git.
+
+Inter variable Latin, unmodified from @fontsource-variable/inter 6.0.1. Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter). SIL Open Font License 1.1. See apps/web/home/public/assets/Inter-OFL.txt, served with the local PWA at /home/assets/Inter-OFL.txt.

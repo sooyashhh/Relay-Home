@@ -51,6 +51,7 @@ async function run(){
       await expect(p.getByText('Video ready')).toBeVisible({timeout:20000});
       await shot(p,'preview');
       if(label==='iPhone'){
+        await button('Edit entrance').click();
         await button('Full height').click();
         await expect(button('Full height')).toHaveAttribute('aria-pressed','true');
         await shot(p,'height-mobile');

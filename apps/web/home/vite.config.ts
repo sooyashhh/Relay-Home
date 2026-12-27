@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 export default defineConfig({base:'/home/',build:{outDir:'../dist/home',emptyOutDir:true},
   plugins:[{name:'home-shell',enforce:'post',generateBundle(_,bundle){
-    const fixed=['manifest.webmanifest','icon-192.png','icon-512.png'];
+    const fixed=['assets/Inter-OFL.txt','manifest.webmanifest','icon-192.png','icon-512.png'];
     const files=['',...fixed,...Object.keys(bundle).filter(n=>n.startsWith('assets/'))].map(n=>'/home/'+n);
     const hash=createHash('sha256').update('shell-2').update(JSON.stringify(files)).update(readFileSync(join(__dirname,'index.html')));
     for(const file of fixed)hash.update(readFileSync(join(__dirname,'public',file)));

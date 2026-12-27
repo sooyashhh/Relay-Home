@@ -175,3 +175,5 @@ Before measurement 101/101 tests, typecheck and lint passed including five perso
 Frozen 691d70e scored 477 frames. Both models passed predeclared display gates. The 188 prior timelines matched exactly. Design validation pending.
 
 Frozen fresh night recall Nano 29.3% to 31.7% and M 43.2% to 44.7%. Correct night links rose by 170 and 119, wrong links by 37 and 20. HTTPS test passed. 101/101, typecheck, lint, build passed before layout revision.
+
+28 Dec PWA • build, test:home, test:phone-ui passed. Repaired an initial 320 px control overlay and licence-cache allowlist failure. Added strict cached WOFF2 and OFL assertions. scripts/monitor-layout.ts checked Chrome layouts at 320×700, 390×844, 768×1024, 1024×768 and 1366×768, 44 px minimum visible button/summary/select bounds, keyboard, opaque high contrast, reduced motion, portrait ratio, clear view and local requests. 59 local requestAnimationFrame intervals p50/p95 7.0/7.1 ms during a replay still. No device performance claim.

@@ -44,3 +44,5 @@ Implement incrementally alongside critical engineering without interrupting acti
 ### Progress
 
 28 Dec • Permanent direction recorded before implementation. Next apply tokens, type and interaction rules to the shared PWA, then refine monitoring with the existing live feed. Continue detailed surface reviews across remaining flows.
+
+28 Dec • Delivered local Inter, shared palette, typography, motion, opaque fallback, navigation and sheets across the PWA. The monitoring surface uses the current frame behind the status and an uncut foreground, clear-view control, amber tentative key, mode selector and entrance editor. CSS reserves space for the mobile dock. Reviewed renders at 320, 390, 768 and 1366 px, including a night frame with three confirmed markers and one uncertain marker. Automated intermediate 1024 px check passed. Reproduce with npm.cmd run build then .\node_modules\.bin\tsx.cmd scripts/monitor-layout.ts after evidence/entry/night-tracks.md. Keep outputs local. Further work includes enlarged type, physical Safari/Android and deeper secondary flows.

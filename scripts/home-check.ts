@@ -73,6 +73,7 @@ async function run(){
     people=0;
     await expect(p.getByText('No person detected',{exact:true})).toBeVisible();
     console.log('PASS full list, retained warning, paused analysis and normal recovery');
+    await click('Edit entrance');
     const tips=p.getByText('Check camera placement',{exact:true});
     await tips.focus();await p.keyboard.press('Enter');
     await expect(p.getByText(/Include the approach/)).toBeVisible();
@@ -147,6 +148,8 @@ async function run(){
     const cache=await p.evaluate(async()=>Promise.all((await caches.keys()).map(async name=>
       (await (await caches.open(name)).keys()).map(r=>new URL(r.url).pathname))));
     expect(cache.flat()).toContain('/home/');
+    expect(cache.flat()).toContain('/home/assets/Inter-OFL.txt');
+    expect(cache.flat().some(path=>path.endsWith('.woff2'))).toBe(true);
     expect(cache.flat().every(path=>/^\/home\/(assets\/[^/]+|manifest\.webmanifest|icon-\d+\.png)?$/.test(path))).toBe(true);
     await p.context().setOffline(true);
     await expect(p.getByRole('heading',{name:'Hub offline'})).toBeVisible();

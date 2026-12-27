@@ -8,9 +8,11 @@ Previous 188 comparisons reproduced exactly including archived CSVs. python scri
 
 - Freeze 97063ca. packages/core/src/person-tracks.ts and tests/person-tracks.test.ts implement current-frame continuation after two strong observations. tsx --test tests/person-tracks.test.ts passed 5/5, including ambiguous crossing, occlusion, stale, cap and source reset. Extended scripts/night-study.ts and scripts/motion-score.ts with --tracks, plus scripts/night-tracks.ts.
 
-- Post-integration run .\Test-CCTV-GPU.cmd on adapter 0 started 02:45 IST. Isolated 1800 s run-1798406140648, .relay-cache/review/track29-gpu.log. Never duplicate while active or overwrite MediaMTX. npm.cmd run test:phone -- --coverage --tracks --personpath passed (57 tentative sightings on recorded 169 over HTTPS, no IDs, 4 full height entries on 63). Build, typecheck, lint and 101/101 passed. Uncommitted PWA work in progress, read DESIGN_SYSTEM.md first.
+- Post-integration run .\Test-CCTV-GPU.cmd on adapter 0 started 02:45 IST. Isolated 1800 s run-1798406140648, .relay-cache/review/track29-gpu.log. Never duplicate while active or overwrite MediaMTX. npm.cmd run test:phone -- --coverage --tracks --personpath passed (57 tentative sightings on recorded 169 over HTTPS, no IDs, 4 full height entries on 63). Build, typecheck, lint and 101/101 passed.
 
-Next • scripts/monitor-layout.ts after npm.cmd run build. First captures at 390, 768 and 1366 px revealed bottom nav covering lower settings and ambiguous tentative-only count. Improve full-bleed camera stage, controls, clear mode and contrast then recheck screenshots in .relay-cache/monitor-layout. Finish browser and strict GPU checks.
+PWA monitor • apps/web/home, apps/web/src/NetworkWatch.tsx and scripts/monitor-layout.ts. Locally served Inter + licence, cinematic live backdrop, clear uncut view, collapsible entrance tools and separate uncertain state. Reserved the mobile dock and aligned keyboard order after inspecting the 320 px overlap. Moved Inter licence under assets after the first cache check rejected a root licence. npm.cmd run build, test:home and test:phone-ui passed including offline isolation and camera release. .\node_modules\.bin\tsx.cmd scripts/monitor-layout.ts passed at 320/390/768/1024/1366. Pinned frame and Nano results from recorded 169. See DESIGN_SYSTEM.md and .relay-cache/monitor-layout. No footage committed.
+
+Next • finish reviewing the new 200-timeline and count assertions plus per-model checks in scripts/phone-check.ts. Add a loopback night RTSP regression in scripts/rtsp-check.ts and verify GPU summary. No concurrent reuse of test ports.
 
 ## Previous checkpoint • Full-height detection and recovery • 28 Dec 2026 IST
 

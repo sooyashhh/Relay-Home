@@ -178,3 +178,5 @@ Night-track run order • tsx scripts/night-study.ts 0 --tracks, tsx scripts/mot
 MANDATORY before any frontend change in every session • read DESIGN_SYSTEM.md in full. Preserve its permanent mobile-first, Phantom-inspired cinematic spatial direction, tokens, conventions and rendered QA. It supersedes conflicting earlier visual preferences. Keep all functional and engineering requirements and update design progress at each UI milestone.
 
 All 50 recordings are now measured. Check 188 deployed timelines via --tracks, and the 12 new directional rows against evidence/entry/night-tracks-events.csv. No tuning on them.
+
+For camera layout changes, run npm.cmd run build, test:home, test:phone-ui, and .\node_modules\.bin\tsx.cmd scripts/monitor-layout.ts after the --tracks study. Inspect .relay-cache/monitor-layout at phone, tablet and desktop widths. Never publish these renders.

@@ -61,6 +61,7 @@ export function NetworkWatch({watch,online,api,send,back}:{
     });
   }
   const phone=watch.input==='wifi';
+  const uncertain=ready&&(!phone||watch.directional)&&!!frame?.tentative?.length;
   const recent=watch.events.filter(e=>e.observation?.sourceId===(phone?'laptop-wifi':'laptop-rtsp')).slice(0,5);
   return <main className="network-watch">
     <div className="nw-heading"><div><small>Windows hub {frame?.fixture?'· Test replay':''}</small><h1>{phone?'Phone camera':'Entrance camera'}</h1></div>
@@ -114,9 +115,9 @@ export function NetworkWatch({watch,online,api,send,back}:{
           {(!phone||watch.directional)&&<GateEditor gate={gate} change={setGate} locked={armed||pending} points={frame.points} tentative={frame.tentative}/>}
         </div>:<div className="nw-blank" role="status"><b>{armed?'Monitoring interrupted':'Waiting for video'}</b>
           <p>{problem||'The hub is checking the stream and will reconnect automatically.'}</p></div>}
-        <div className="nw-caption"><span>{viewing?coverage.label:'No fresh video'}</span>
+        <div className="nw-caption"><span>{!viewing?'No fresh video':uncertain&&!frame?.points.length?'No confirmed person':coverage.label}</span>
           {frame?.frameAt?<time>Last frame · {new Date(frame.frameAt).toLocaleTimeString()}</time>:null}</div>
-        {!!frame?.tentative?.length&&viewing&&<small>Amber ring · Uncertain track</small>}
+        {uncertain&&<small>Amber ring · Uncertain track</small>}
         {coverage.warning&&<p role="status">{coverage.warning}</p>}
       </section>
       <form className="nw-actions" onSubmit={e=>{

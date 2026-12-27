@@ -181,3 +181,5 @@ Verify deployment separately from the clip study. Require camera upload, simulta
 DESIGN_SYSTEM.md governs remaining phases. Incrementally refine monitoring, onboarding, pairing, incidents, electrical lab, SOS and settings without delaying detection and recovery. Validate mobile, tablet and desktop.
 
 Current-evidence continuations passed display gates. Keep improving actual event misses and substitutions in genuinely fresh scenes. Advisory gains cannot stand in for security-event gains.
+
+28 Dec • Shared PWA theme and live monitoring pass implemented. Retain immediate access to an unobstructed frame, compact control deck, keyboard access and distinct uncertain observations. Next review real Safari and Android ergonomics with consent and complete detailed reviews of secondary settings and incident flows.

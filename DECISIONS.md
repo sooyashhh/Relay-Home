@@ -158,3 +158,5 @@ Do not draw interpolated boxes. Unmatched estimates expire after 600 ms. Tempora
 28 Dec • New permanent six-principle design in DESIGN_SYSTEM.md replaces conflicting earlier aesthetics. Keep one frontend and production workflows. No heavy engines or decorative redesign of the Windows hub.
 
 Amber dashed rings are advisory. Night detection improved at a cost in precision and wrong links. Reject using the extra boxes for alarms, arming checks or family classification.
+
+The live view owns the screen. Keep arming and SOS easy to reach. Show entrance calibration on request, with matching visual and focus order. Reserve a scrollable region above the mobile dock. Use a compact top navigation on large displays. No second feed, extra network font request or frontend.

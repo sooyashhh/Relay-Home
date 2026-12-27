@@ -140,3 +140,5 @@ Severe occlusion, absence of a supporting box and lists already at capacity can 
 Tentative continuation increases wrong links. It must remain visually distinct and excluded from alarm decisions. No real phone acceptance by simulated layouts.
 
 Two new night views had 19/45 Nano and 21/45 M missed directional crossings. No alarm improvement claimed. Tentative display coverage may be lower when analysis lags the feed.
+
+Monitor UI validation uses Chrome profiles and recorded/fixture sources. Confirm iPhone safe areas, large text, real mobile rendering and camera permission lifecycle later. At short heights some controls require scrolling above the dock. Physical devices deferred.

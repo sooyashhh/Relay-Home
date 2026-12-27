@@ -12,6 +12,7 @@ import './style.css';
 
 const Practice=React.lazy(()=>import('./Practice'));
 const paths={
+  Focus:'M3 9V4h5M16 4h5v5m0 6v5h-5M8 20H3v-5M8 12h8',
   Home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM9 21v-7h6v7',
   Activity:'M2 12h5l3-8 4 16 3-8h5',
   Hub:'M4 4h16v7H4zM4 14h16v6H4zM7 7.5h1M7 17h1',
@@ -44,6 +45,9 @@ function Brand(){return <strong className="brand"><img src="/home/icon-192.png" 
 const invitation=/^#join=([a-f0-9]{64})$/.exec(location.hash)?.[1];
 if(invitation)history.replaceState(null,'',location.pathname);
 function App(){
+  const [aspect,setAspect]=useState(1);
+  const [editing,editZone]=useState(false);
+  const [clearView,setClearView]=useState(false);
   const [practice,showPractice]=useState(false);
   const [approval,setApproval]=useState(invitation?'Connecting…':'');
   const [tab,choose]=useState<typeof tabs[number]>('Home'),[sheet,open]=useState<Sheet>('');
@@ -144,7 +148,14 @@ function App(){
       open('');notify('Camera status changed. Review it before arming.');
     }
   },[sheet,watch?.id,armed,f?.healthy,f?.ready,f?.phone,own]);
+  useEffect(()=>{
+    document.querySelector('.shell')?.scrollTo(0,0);
+    window.scrollTo(0,0);
+  },[tab]);
   const video=online&&f?.ready&&!!f.bitmap;
+  useEffect(()=>{if(!video||tab!=='Home'||alarm)setClearView(false);},[video,tab,alarm]);
+  useEffect(()=>{if(!video||armed||!directed||tab!=='Home')editZone(false);},[armed,video,directed,tab]);
+  const tentative=!!(video&&directed&&f?.tentative?.length);
   const coverage=cameraCoverage(f?.points.length??0,!!f?.healthy,f?.limited);
   const status=offline?'Hub offline':watch?.feedLost?'Camera offline':alarm?ack?'Acknowledged':alarm==='intrusion'?'Entry detected':'Check camera':armed?'Armed':'Disarmed';
   const pairing=phase==='pair'||!data&&tab!=='Lab';
@@ -162,8 +173,9 @@ function App(){
     <h1>Approve on your laptop</h1><h2 role="status">{approval}</h2>
     <p>Check that both numbers match, then choose Approve device on your laptop. Keep this screen open.</p>
     <button onClick={()=>location.reload()}>Cancel</button></main></div>;
-  return <div className={'shell'+(pairing?'':' connected')}>
+  return <div className={'shell'+(pairing?'':' connected')+(tab==='Home'&&data?' monitoring':'')+(alarm&&!ack?' critical':'')}>
     {camera.source}
+    {tab==='Home'&&video&&!clearView&&<div aria-hidden="true" className="live-backdrop" style={{backgroundImage:'url(data:image/bmp;base64,'+f!.bitmap+')'}}/>}
     <header><Brand/>{data&&<button className="sos" disabled={!online} onClick={()=>open('sos')}><Icon name="SOS"/> SOS</button>}</header>
     {camera.stream&&<div className="camera-on"><span><i className="dot"/> {armed?'Camera on · Stopping triggers a fault':'Camera on · Keep this screen open'}</span>{camera.stop}</div>}
     {camera.error&&<p role="alert">{camera.error}</p>}
@@ -185,39 +197,52 @@ function App(){
       <small>Smart Home Security and Emergency Alert System</small>
     </main>:<main>
     {tab==='Home'&&data&&watch&&<>
-      <div className="section-title"><div className="eyeline"><span className={'dot '+(online?'':'down')}/>{online?'Hub online':'Last known state'}{f?.fixture||watch.events[0]?.observation?.sourceKind==='replay'?' · Test replay':''}</div>
-        <h1>{status}</h1><p>{offline?'Reconnect before taking action.':armed?watch.directional?'Watching for inward crossings':modeNames[watch.mode]+' watch is active.':video?f?.phone?own?'Choose what to protect, then arm the watch.':'Set up the watch on the camera phone.':'Check the entrance and arm when ready.':'Monitoring is off.'}</p></div>
+      <div className="section-title protection"><div className="eyeline"><span className={'dot '+(online?'':'down')}/>{online?'Hub online':'Last known state'}{f?.fixture||watch.events[0]?.observation?.sourceKind==='replay'?' · Test replay':''}</div>
+        <h1 key={status} aria-live="polite">{status}</h1><p>{offline?'Reconnect before taking action.':armed?watch.directional?'Watching for inward crossings':modeNames[watch.mode]+' watch is active.':video?f?.phone?own?'Choose what to protect, then arm the watch.':'Set up the watch on the camera phone.':'Check the entrance and arm when ready.':'Monitoring is off.'}</p></div>
       {alarm&&active&&<button className="banner" onClick={()=>open(active.incidentId)}>{title(active)} · Review <Icon name="Arrow"/></button>}
-      <div className="columns"><section className="panel camera">
-        <div className="spread"><h2>{f?.phone?'Phone camera':watch.input==='rtsp'||f?.connected?'Entrance camera':armed?modeNames[watch.mode]+' camera':'Camera'}</h2>
-          <span className="badge">{!online?'Offline':video?f?.healthy?coverage.warning?'Crowded view':'Video ready':'Analysis paused':armed?watch.feedLost?'Interrupted':'Events only':'Standby'}</span></div>
+      <div className={'monitor-grid'+(video?' streaming':' standby')+(clearView?' clear-view':'')+(editing?' editing':'')}>
+      <section className="camera">
+        <div className="camera-stage" style={video?{'--frame-ratio':aspect} as React.CSSProperties:undefined}>
+        <div className="spread camera-heading"><h2><Icon name="Video"/>{f?.phone?'Phone camera':watch.input==='rtsp'||f?.connected?'Entrance camera':armed?modeNames[watch.mode]+' camera':'Camera'}</h2>
+          <span className="badge">{!online?'Offline':video?f?.healthy?coverage.warning?'Crowded view':'Video ready':'Analysis paused':armed?watch.feedLost?'Interrupted':'Events only':'Standby'}</span>
+          {video&&<button className="focus-toggle" aria-label={clearView?'Show camera overlays':'Hide camera overlays'} aria-pressed={clearView}
+            onClick={()=>setClearView(!clearView)} title={clearView?'Show overlays':'View clear footage'}><Icon name="Focus"/></button>}</div>
         {video&&coverage.warning&&<small role="status" className="coverage-note">{coverage.warning}</small>}
-        {video?<div className={'picture'+(armed||!directed?' locked':'')}><img alt={f?.phone?'Live phone camera':'Current entrance camera frame'} src={'data:image/bmp;base64,'+f!.bitmap}/>
-          {directed?<GateEditor gate={f?.gate??gate} change={edit} locked={armed} points={f?.points}/>:
-            f?.phone&&(armed||own)&&<Area zone={f.zone??camera.zone} move={armed?undefined:camera.move}/>}</div>:
+        {video?<div className={'picture'+(armed||!directed||clearView||!editing?' locked':'')}><img onLoad={e=>{const img=e.currentTarget;setAspect(img.naturalWidth/img.naturalHeight);}} alt={f?.phone?'Live phone camera':'Current entrance camera frame'} src={'data:image/bmp;base64,'+f!.bitmap}/>
+          {!clearView&&(directed?<GateEditor gate={f?.gate??gate} change={edit} locked={armed||!editing} points={f?.points} tentative={f?.tentative}/>:
+            f?.phone&&(armed||own)&&<Area zone={f.zone??camera.zone} move={armed?undefined:camera.move}/>)}</div>:
           data.canPublish&&!camera.stream&&online&&(!armed&&!f?.connected||f?.mine)?
             <div className="phone-launch"><div className="symbol"><Icon name="Video"/></div>
             <h2>{f?.mine?'Resume sharing':'Watch from this phone'}</h2>{camera.launch(!!f?.mine,online)}</div>:
           <div className="no-video"><Icon name="Video"/><b>{offline?'Video unavailable':camera.stream?'Waiting for fresh frames':watch.feedLost?'Camera disconnected':armed?'Private camera':'No camera streaming'}</b>
             <small>{camera.stream?'Keep this tab open.':armed?'Check the source device for video.':'Open Set up camera on Windows.'}</small></div>}
-        {video&&<><div className="spread"><small>{coverage.warning?'Detection limit reached':coverage.label}</small><small>Frame · {time(f!.frameAt)}</small></div>
+        {video&&<div className="frame-readout">
+          <small className={tentative&&!clearView?'uncertain-key':''}>{coverage.warning?'Detection limit reached':tentative&&!f?.points.length?'No confirmed person':coverage.label}
+            {tentative&&!clearView&&<span> · Uncertain track</span>}</small><small>Frame · {time(f!.frameAt)}</small></div>}
+        </div>
+        <div className="control-deck">
+        {video&&<>
+          {clearView&&<button onClick={()=>setClearView(false)}>Restore camera overlays</button>}
           {f?.healthy&&f.phone&&f.detail&&f.detail!=='No person detected'&&<small>{f.detail}</small>}
           {f?.phone&&!own&&!armed&&<small>Only the camera phone can start this watch.</small>}
-          {!armed&&own&&camera.options}
           {!armed&&(!f?.phone||own)&&<><div className="switcher" role="group" aria-label="Entrance alarm">
             <button aria-pressed={sound} onClick={()=>ring(true)}>Hub siren</button>
             <button aria-pressed={!sound} onClick={()=>ring(false)}>Quiet hub</button></div>
-            {directed&&<><p>Drag the dots across the doorway. Aim the arrow into the shaded area.</p>
+            <button disabled={!online||!f?.healthy||!!directed&&!validGate(gate)} className="main-action" onClick={()=>open('arm')}><Icon name="Shield"/>{directed?'Arm entrance':'Arm watch'}</button>
+            {directed&&!clearView&&<button className="edit-zone" aria-pressed={editing} onClick={()=>editZone(!editing)}>
+              <Icon name="Entry"/>{editing?'Finish editing':'Edit entrance'}<Icon name="Arrow"/></button>}
+            {directed&&!clearView&&editing&&<><GateTools gate={gate} change={edit} locked={false}/>
             <details className="placement"><summary>Check camera placement</summary>
-              <p>Include the approach and the floor on both sides of the line. Watch the foot marker as someone walks through. If they first appear inside, the camera can miss the entry.</p>
-            </details><GateTools gate={gate} change={edit} locked={false}/></>}</>}</>}
+              <p>Include the approach and the floor on both sides of the line. Drag the dots across the doorway and aim the arrow into the shaded area. Watch the foot marker as someone walks through. If they first appear inside, the camera can miss the entry.</p>
+            </details></>}</>}</>}
+        {video&&!armed&&own&&camera.options}
         {armed&&own&&watch.mode==='door'&&!alarm&&!watch.feedLost&&<>{watch.allowUntil?<small>One visitor allowed for up to 30 seconds.</small>:
           !watch.events.some(e=>e.id===watch.id&&e.kind==='expected')&&<button onClick={()=>{disarmTarget.current=watch.id;open('visitor');}}>Allow one visitor</button>}</>}
-        {armed&&watch.background?<button disabled={!online} onClick={()=>{disarmTarget.current=watch.id;open('disarm');}}>Disarm watch</button>:
-          !armed&&video&&(!f?.phone||own)?<button disabled={!online||!f?.healthy||!!directed&&!validGate(gate)} className="main-action" onClick={()=>open('arm')}>{directed?'Arm entrance':'Arm watch'}</button>:
+        {armed&&watch.background?<button className="disarm-control" disabled={!online} onClick={()=>{disarmTarget.current=watch.id;open('disarm');}}>Disarm watch</button>:
           armed&&<small>Disarm on the camera device.</small>}
+        </div>
       </section>
-      <div className="stack">
+      <div className="stack health">
         <button className="panel row power" onClick={()=>choose('Hub')}><span className="symbol"><Icon name="Power"/></span><span><b>Windows hub</b><small>{online?supply[data.power.mode]:'Connection lost'}</small></span><Icon name="Arrow"/></button>
         {activity(data.incidents.slice(0,3))}
       </div></div>
@@ -244,7 +269,7 @@ function App(){
       <button aria-pressed={practice} onClick={()=>showPractice(true)}>3D home</button></div>
       <div hidden={practice}><Lab/></div>
       {practice&&<React.Suspense fallback={<p>Opening practice home…</p>}><Practice/></React.Suspense>}</>}
-    <nav aria-label="Main navigation">{tabs.map(t=><button key={t} disabled={!data&&t!=='Lab'&&t!=='Home'} aria-pressed={t===tab} onClick={()=>{choose(t);window.scrollTo(0,0);}}><Icon name={t}/>{t}</button>)}</nav>
+    <nav aria-label="Main navigation">{tabs.map(t=><button key={t} disabled={!data&&t!=='Lab'&&t!=='Home'} aria-pressed={t===tab} onClick={()=>choose(t)}><Icon name={t}/>{t}</button>)}</nav>
     </main>}
     <dialog ref={dialog} onCancel={close} aria-labelledby="sheet-title">
       <div className="spread"><h2 id="sheet-title">{sheet==='sos'?'Emergency alert':sheet==='logout'?'Disconnect browser?':sheet==='visitor'?'Allow one visitor':sheet==='arm'?directed?'Arm entrance':'Arm watch':sheet==='disarm'?'Disarm watch':'Incident details'}</h2><button className="icon" aria-label="Close" onClick={close}><Icon name="Close"/></button></div>
