@@ -141,3 +141,5 @@ A shared personLimit controls model suppression, default gate capacity and cover
 Test-CCTV-GPU.cmd scopes overrides to the development runner. scripts/cctv_gpu.py audits the exact raw and sanitized run after cctv-report.py. Production defaults are unchanged.
 
 Every 30 s managedPhone validates the configured key pair, leaf validity, hostname and local binding. On change it drops pending invitations, closes the listener and reuses the same configured origin after valid recovery.
+
+scripts/personpath.py verifies pinned archive ranges and selects exact source indices at the annotation cadence. No input or dependency enters the shipping app.

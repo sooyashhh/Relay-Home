@@ -160,3 +160,5 @@ Coverage regression • npm.cmd run build, npm.cmd run test:home, then npm.cmd r
 Use Test-CCTV-GPU.cmd with the pinned model and cached fixtures for a strict 30-minute offline run. Check adapter index first. Never run a second replay on occupied ports.
 
 Managed HTTPS • exercise the active-link renewal, invalid key and revocation path with .\node_modules\.bin\tsx.cmd scripts/managed-phone-check.ts as well as npm.cmd run test:qr -- --wifi.
+
+PersonPath22 • scripts/personpath.py --fetch only for the noncommercial research protocol in evidence/entry/personpath.md. No biometric use. Keep media, labels and box caches ignored.

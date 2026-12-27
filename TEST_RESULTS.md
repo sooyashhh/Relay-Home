@@ -157,3 +157,5 @@ MOT20 567 new samples. Nano baseline 18 correct / 26 extra / 58 missed, bounded 
 28 Dec • python scripts/cctv-report-test.py 18/18. Short recorded GPU control passes at 60 seconds and fails at 1800. Test-CCTV-GPU.cmd -Adapter 31 correctly exited 1 before starting replay on this machine.
 
 28 Dec • managed-phone-check.ts passed loopback TLS renewal, wrong key, reconnect, revocation and shutdown. Typecheck, lint, 95/95 unit, build, test:qr -- --wifi passed. Simulated iPhone/Android scan to approval 7.76/8.10 s excluding first trust. Practice chunk warning remains.
+
+python scripts/personpath.py passed. 75 + 153 + 141 + 87 = 456 time-aligned samples. No model output used to select scenes.

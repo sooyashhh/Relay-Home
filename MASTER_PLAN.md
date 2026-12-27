@@ -163,3 +163,5 @@ Coverage warning shipped in source for Wi-Fi cameras and RTSP. Pending longer Di
 Endurance gate • Require all four channels to finish on DirectML plus directional M, with continuous paired samples and retained incident history. Keep CPU regression separate.
 
 Managed HTTPS continuous recovery implemented. Keep physical first trust, DHCP loss and actual device timing as separate acceptance checks.
+
+Study 4 new public views with aligned annotations. Verify the full-height gate hypothesis independently against 43 earlier views. Residential validation remains separate.

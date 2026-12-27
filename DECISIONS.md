@@ -140,3 +140,5 @@ At capacity, display an advisory instead of implying an exact headcount. Never r
 Require positive incident linkage on both replay channels, reject a missing pair of ten-second samples and require final coverage through worker shutdown for GPU endurance claims.
 
 No listener churn for an unchanged heartbeat. Invalid TLS or a missing managed address closes access on recheck. Never issue LAN credentials as a fallback for a managed origin.
+
+Test full-height gate treatment of clipped feet only in replay. Retain per-direction loss and extra-event vetoes from the earlier studies.
