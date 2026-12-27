@@ -69,3 +69,5 @@ dcc1477 • Added a separately tested reference and comparison harness. Rejected
 4ab069f followed by corrected gate endpoint transitions and interruption handling. Tests now cover mirrored curved crossings, line contact, bypass, rapid reversals and empty feed boundaries. The 144 earlier study rows are unchanged.
 
 8f8fdbd • Recorded 930 evaluation samples from 4646 frames after freezing the method. Verified independent event counts and all three study file hashes. Typecheck, lint, 78 tests, browser, gate, bundled recorder and one-click Windows checks passed. Next seal the separate Phone-Tracking archive.
+
+02d0494 • Sealed [Phone Tracking ZIP](deliverables/RelayHome-Phone-Tracking.zip). Confirmed archived EXE equals the executable under test and all 495 extracted runtime files equal the payload. Previous APK unchanged. No outstanding local build processes. Next owner-approved trial is physical phone onboarding and a supervised entry check.

@@ -69,7 +69,7 @@ Reserve --lan for the previous WiFi build. For the Phone Camera build always use
 
 Use npm.cmd run test:qr -- --wifi for the isolated Windows certificate + browser flow. Never install test roots or include them with deliverables.
 
-A standalone pairing test uses generated YUV frames only. No physical camera permissions for automated tests. Keep --lan as the current build flag.
+A standalone pairing test uses generated YUV frames only. No physical camera permissions for automated tests. Use --lan only for the earlier WiFi build.
 
 For the WiFi archive, run python scripts/session3-archive.py WiFi. Use WiFi-review2 or another new WiFi- suffix for subsequent exports. Verify source and payload immediately before export.
 
@@ -92,3 +92,5 @@ Score with .\node_modules\.bin\tsx.cmd scripts/run-caviar.ts development. Use --
 After gate changes run .\node_modules\.bin\tsx.cmd --test tests/caviar.test.ts tests/group-tracking.test.ts tests/gate.test.ts tests/entry-evaluation.test.ts and compare scripts/tracking-study.ts output to evidence/entry/tracking-session3.csv with normalized line endings.
 
 Use [recorded-video protocol](evidence/entry/caviar-study.md) for reproduction. The development and evaluation tables are frozen at 8f8fdbd. Run python scripts/session3-archive.py Phone-Tracking for the first tracker release. The previous Phone EXE is backed up at .relay-cache/rollback-71e3563.
+
+Keep deliverables/RelayHome-Phone-Tracking.zip sealed. Use a Phone-Tracking- suffix for a subsequent release. Verify that the archived EXE matches the isolated test copy. See .relay-cache/g27-bytes.log.

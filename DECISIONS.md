@@ -72,3 +72,5 @@ Keep the full field of view. The experimental central half-width and half-height
 Do not bridge a known camera loss as a brief occlusion. Keep 1250 ms association for an unseen person on a live feed. Freeze the production tracker and full-view method at the endpoint-fix commit before opening held-out labels.
 
 Keep the 8f8fdbd measurements separate from earlier synthetic trials and academic drafts. The per-clip event CSVs are immutable release evidence. Select fresh data for future changes. Keep the Windows EXE filename unchanged within the versioned ZIP.
+
+Keep the verified release local. Preserve the earlier Phone archive and binary for rollback. A successful receiver overnight test alone cannot close the camera endurance milestone.

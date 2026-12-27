@@ -81,3 +81,5 @@ CAVIAR reference events use full-rate contiguous manual IDs from x ≤ 0.45 thro
 gateTracker measures dwell outside the jitter band and tests the exact observed segment moving from the line or outside to inside. A new inward crossing replaces a tentative intersection. The Windows network and phone source calls interrupt() on loss. It clears track continuity and preserves the ID sequence used by server deduplication.
 
 The Phone-Tracking archive includes three frozen CSVs, research notes and input fingerprints. Only aggregate event times and counts leave the local study cache. The one-click runtime contains the same tracker for all directional video paths and no research inputs.
+
+Overnight check in scripts/windows/night-check.ts monitors authenticated native Android polls for eight hours with a 15 s maximum gap. It does not measure camera availability, notifications or accuracy. A camera soak needs separate feed-state observations.

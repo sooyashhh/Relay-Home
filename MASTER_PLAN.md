@@ -85,3 +85,6 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 - [x] Use observed steps around both gate endpoints. End pending tracks on an explicit hub feed interruption while preserving per-watch crossing IDs.
 
 - [x] Verify full-view tracking on four held-out recorded clips with CPU inference. See [study](evidence/entry/caviar-study.md). Keep physical household validation open.
+
+- [x] Package the tracker update separately. Verify the one-click runtime, previous optional APK and recorded-video evidence.
+- [ ] Verify native receiver check-ins and camera endurance separately. Preserve the armed source during a supervised camera test and record feed faults independently.
