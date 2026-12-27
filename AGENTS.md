@@ -106,3 +106,5 @@ Use python scripts/crowd-audit.py after all 3 split replays and both archived --
 27 Dec • Test-CCTV.cmd belongs only in the development tree. Use isolated replay databases and loopback MediaMTX. Only approved public developer endpoints, no private cameras. Preserve separate verdicts for local, remote, labelled, synthetic and physical tests.
 
 27 Dec • Keep crowd-boxes.csv and the three labelled splits frozen. Use fresh scenes for the next detector experiment. Report box overlap separately from crossing times.
+
+27 Dec • Run python scripts/detector-study.py in an ordinary development checkout only. No production model writes. Keep .relay-cache/detector-check out of Git and product packaging.

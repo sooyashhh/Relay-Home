@@ -68,3 +68,5 @@ Final cross-site results did not improve the known close-count limitation. Greno
 27 Dec • Wowza RTSP SETUP returned 403. No video verified there. Leone25 pattern reached inference. Five-minute checks and simulated controller time cannot establish overnight reliability. Dim loop is derived, night is unlabelled. No physical DVR, mobile delivery or paired-device result.
 
 27 Dec • Poor lobby coverage limits tracking. 12/1407 manual boxes matched and just 2/366 overlapping labels. A strong detection is needed to begin an approach. The current system is unsuitable as a reliable people counter.
+
+27 Dec • An additional recording from a known camera is not an independent site. Elapsed detector experiment times include FFmpeg startup, concurrent endurance load and file reads. Treat them as indicative only.

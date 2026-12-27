@@ -83,3 +83,5 @@ ffccdf4 • Completed independent Grenoble validation and per-direction regressi
 27 Dec • Added Test-CCTV.cmd and npm CCTV entry, dual-codec concurrent replay, delay and restart, remote preview, night and presence checks, accelerated watch policy tests and reports. See evidence/entry/cctv-suite.md. One-click release validation passed. Archive pending.
 
 27 Dec • Repeated event and frame audits. All historical scene-direction counts retained. See evidence/entry/crowd-study.md and crowd-boxes.csv for the diagnosis of missed groups. No changes after opening the holdout.
+
+27 Dec • Second Test-CCTV.cmd -Offline repeat passed in 300.02 s. Started extended local 1800 s run. Pinned six new Grenoble clips for a fixed detector comparison before scoring.

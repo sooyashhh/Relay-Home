@@ -2,7 +2,7 @@
 
 ## Active continuation • 27 Dec 2026 IST • from 01e1613
 
-From 01e1613. Tracker ffccdf4, recorded study 8e1b265, virtual suite 4031a53. python scripts/crowd-audit.py passed historical direction checks. python scripts/crowd-box-audit.py reproduced the same CSV across 4344 samples. Five fresh Grenoble clips had only 2/366 overlapping labels matched. Do not tune on them. First corrected five-minute replay passed, repeat in .relay-cache/crowd/run-1798366750740. Next check its summary and export with python scripts/session3-archive.py Phone-Tracking-Crowd before independent SHA-256 check. Leave private devices and publication deferred.
+From 01e1613. ffccdf4 tracker, 8e1b265 crossing study, 4031a53 virtual suite, 99845a1 overlap. Two corrected 5-min runs passed. .\Test-CCTV.cmd -Offline 1800 s run in .relay-cache/crowd/run-1798367117460 (endurance.log), launched ~15:55 IST. Independent development-only comparison of YOLOX Tiny vs Nano same 416 CPU path, no tuning. Six previously unused CAVIAR Walk1–3, Fight_RunAway1–2 and Fight_Chase clips at a known site. Compare unchanged scores on prior recordings, reject any per-scene lost matches or additional extras. scripts/detector-* and ignored cache only. No real devices. Next archive after testing.
 
 ## Current checkpoint • Phone Tracking • 27 Dec 2026 IST
 
