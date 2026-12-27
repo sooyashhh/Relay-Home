@@ -116,3 +116,5 @@ Review • S and M use existing .48 body threshold and .50 crossing confirmation
 Review • Never rearm or restore camera access following a crash. Notify the owner that monitoring was interrupted. Do not restart after intended exit, user cancellation or a first launch configuration error. Never kill processes by global name.
 
 Keep first trust separate from device approval. Prefer pretrusted private DNS deployments where available, retain independent local issuer for ordinary networks and fail closed on incomplete explicit configuration.
+
+Exclude S after four regressing scene-directions and dual confirmation after no measurable gain. Evaluate opt-in M for directional crossing only. More false boxes make it unsuitable for replacing general person and family logic.

@@ -1,0 +1,5 @@
+split,scene,direction,method,nano_tp,other_tp,nano_fp,other_fp
+evaluation,TwoEnterShop2front,right,s,5,4,0,0
+evaluation,TwoEnterShop2front,left,s,4,2,0,0
+grenoble,LeftBag,left,s,0,0,0,1
+lisbon,OneStopMoveEnter1front,right,s,4,3,0,0

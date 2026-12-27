@@ -139,3 +139,5 @@ Work independently on feature/relay-final. Update all eight memory files after e
 - [x] Supervise a ready hub, guard against restart loops, close private descendants after a crash and verify disarmed recovery. Check actual Windows reboot separately with owner.
 
 Reduce repeat onboarding by retaining HTTPS identity across transient outages. See evidence/entry/secure-onboarding.md for first-trust alternatives and remaining usability checks.
+
+M gained 19 crossings but lost frame precision. Next validate isolated directional inference in both live input paths. Keep general signals unchanged. Further gains need new environments, small targets, occlusion and night labels.

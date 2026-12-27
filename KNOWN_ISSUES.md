@@ -98,3 +98,5 @@ Review • GPU availability and adapter order vary. Device 0 applies to this lap
 Review • Launcher supervision requires the tray parent to survive. Windows policy can deny job assignment, in which case descendant cleanup cannot be guaranteed. No real reboot or active home watch was exercised. A restart remains disarmed.
 
 QR limits and setup paths are in evidence/entry/secure-onboarding.md. First-time private trust on unmanaged phones, real Wi-Fi and DNS, public certificate renewal and physical pairing remain unverified. A changed DHCP address can require fresh setup.
+
+M missed five new Grenoble crossings, including both close events. Only 280/1290 small and 13/48 overlapping Grenoble person boxes matched, with 243 extra boxes overall. All review recordings are spent as unseen data. Require fresh environments and labelled low light.

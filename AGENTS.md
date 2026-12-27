@@ -136,3 +136,5 @@ Review • python scripts/review-adapters.py identifies DirectML index. python s
 Review • powershell.exe -NoProfile -NonInteractive -File scripts/recovery-check.ps1 compiles Launcher.cs with an isolated test entry and starts its own Node and local MongoDB 8.2 binaries. Never target the installed service or the owner data folder.
 
 Keep QR tests isolated. Run npm.cmd run test:qr -- --wifi and tsx scripts/managed-phone-check.ts after listener changes. Never alter machine trust for tests.
+
+All 39 recordings in evidence/entry/review-study.md are now regression data. Reserve fresh sequences before the next model decision. Recheck every matched timestamp and scene-direction, not just totals.

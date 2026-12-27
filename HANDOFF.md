@@ -2,7 +2,7 @@
 
 ## Active work • from a05c6aa • 27 Dec 2026 IST
 
-80b2448 isolated crash recovery passed. Trusted-host retry and saved Wi-Fi outage recovery implemented. npm.cmd run test:qr -- --wifi passed iPhone and Android profiles, scripts/managed-phone-check.ts passed, typecheck/lint/87 tests/build passed. Run scripts/recovery-check.ps1 again against the updated runtime. RTX 4050 sweep remains in progress. Next run scripts/review-score.ts and scripts/review-audit.py on all 39 clips before model decisions. No phone, physical CCTV or trust-store changes.
+d84192d QR and crash recovery verified. 0a2fd34 frozen sweep and independent audit complete. M kept 75/75 previous reference matches plus 19, but poor frame precision. See evidence/entry/review-study.md. DirectML Nano 180 s offline replay underway. Next implement opt-in pinned M for RTSP and PWA directional paths only in scripts/windows/vision-worker.ts and rtsp.ts. Keep Nano general alerts and CPU fallback, interrupt tracker on model change. Verify both using Test-CCTV.cmd -Offline, test:phone and regression suite.
 
 ## Mandatory review milestones • 27 Dec 2026 • carry forward across sessions
 

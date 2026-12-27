@@ -1,0 +1,7 @@
+split,method,tp,fp,fn,overlap_hits,overlap_labels,small_hits,small_labels
+grenoble,nano,107,11,1255,1,48,81,1290
+grenoble,s,179,76,1183,3,48,138,1290
+grenoble,m,345,243,1017,13,48,280,1290
+lisbon,nano,744,177,1341,155,505,143,899
+lisbon,s,1112,114,973,248,505,276,899
+lisbon,m,1197,451,888,285,505,298,899
