@@ -6,7 +6,9 @@ Repository root C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. 
 
 Previous 188 comparisons reproduced exactly including archived CSVs. python scripts/review-adapters.py confirmed 0 RTX 4050. python scripts/personpath.py --tracks verified 477 fresh test samples across PP169, 170 and 173. See evidence/entry/night-tracks.md for frozen noncommercial protocol and acceptance. Public street views only. No inference yet.
 
-Next • implement bounded one-to-one continuation in packages/core/src/person-tracks.ts. Extend scripts/night-study.ts and scripts/motion-score.ts with --tracks to capture current evidence, prove all original events unchanged and report missed, extra, overlap and linked boxes. Require synthetic tests before new inference.
+- Freeze 97063ca. packages/core/src/person-tracks.ts and tests/person-tracks.test.ts implement current-frame continuation after two strong observations. tsx --test tests/person-tracks.test.ts passed 5/5, including ambiguous crossing, occlusion, stale, cap and source reset. Extended scripts/night-study.ts and scripts/motion-score.ts with --tracks, plus scripts/night-tracks.ts.
+
+Next • run .\node_modules\.bin\tsx.cmd scripts/night-study.ts 0 --tracks, tsx scripts/motion-score.ts --tracks, tsx scripts/night-tracks.ts and python scripts/night-tracks-audit.py. Logs .relay-cache/site28/night29*.log. Typecheck, lint and 101/101 passed before evaluation. No tuning.
 
 ## Previous checkpoint • Full-height detection and recovery • 28 Dec 2026 IST
 

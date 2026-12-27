@@ -10,14 +10,15 @@ import {feet,trackingFeet,gateTracker} from '../packages/core/src/gate';
 import {reference,matchTimes,type Label} from './caviar-study';
 import {mergeCrops,tileSize,offsets} from './night-tiles';
 
-const personpath=process.argv.includes('--personpath');
+const tracks=process.argv.includes('--tracks');
+const personpath=tracks||process.argv.includes('--personpath');
 const root=personpath?'.relay-cache/site28/pp/':'.relay-cache/night-review/';
 const motion=process.argv.includes('--motion');
 assert.ok(!(personpath&&motion));
 const pairOnly=motion||personpath;
 const methods=['nano','m','tiles'] as const;
-type Frame={nano:Box[];support:Box[];m:Box[];tiles:Box[];ms:number[]};
-const scenes=personpath?['pp63','pp158','pp163','pp205']:motion?['MOT20-01','MOT20-03']:['MOT17-04-DPM','MOT17-09-DPM'];
+type Frame={nano:Box[];support:Box[];m:Box[];mSupport?:Box[];tiles:Box[];ms:number[]};
+const scenes=tracks?['pp169','pp170','pp173']:personpath?['pp63','pp158','pp163','pp205']:motion?['MOT20-01','MOT20-03']:['MOT17-04-DPM','MOT17-09-DPM'];
 const rows=['scene,direction,method,reference_ms,observed_ms,tp,fp,fn,close_hits,close_labels,lost_nano,lost_m'];
 const speed=['scene,method,samples,first_ms,p50_ms,p95_ms'];
 function score(scene:string,data:Frame[],truth:Label[][]){
@@ -56,7 +57,7 @@ async function run(){
   assert.ok(cached||Number.isInteger(adapter)&&adapter>=0&&adapter<32);
   assert.equal(createHash('sha256').update(readFileSync('apps/vision/person.onnx')).digest('hex'),
     'c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d');
-  execFileSync('python',personpath?['scripts/personpath.py']:['scripts/review-inputs.py',motion?'--motion':'--night'],
+  execFileSync('python',personpath?['scripts/personpath.py',...(tracks?['--tracks']:[])]:['scripts/review-inputs.py',motion?'--motion':'--night'],
     {windowsHide:true,stdio:'inherit'});
   const model=cached?undefined:widePerson('.relay-cache/review','m',adapter);
   let checked=false;
@@ -79,13 +80,13 @@ async function run(){
         assert.equal(bytes.length,size*count);
         const detect=async(left=0,width=416)=>{
           const input=wideInput(frame,left,width);
-          try{return (await model.infer(input)).bodies;}finally{input.dispose();}
+          try{return await model.infer(input);}finally{input.dispose();}
         };
         for(let i=0;i<bytes.length;i+=size){
           bytes.copy(frame,0,i,i+size);
           const start=performance.now(),nano=personBoxes(await proposals(frame,false));
-          const gpu=performance.now(),m=await detect(),full=performance.now();
-          const tiles=pairOnly?[]:mergeCrops(m,[await detect(offsets[0],tileSize),await detect(offsets[1],tileSize)]);
+          const gpu=performance.now(),wide=await detect(),m=wide.bodies,full=performance.now();
+          const tiles=pairOnly?[]:mergeCrops(m,[(await detect(offsets[0],tileSize)).bodies,(await detect(offsets[1],tileSize)).bodies]);
           const ms=pairOnly?[gpu-start,full-gpu]:[gpu-start,full-gpu,performance.now()-gpu];
           assert.equal(personProvider().provider,'cpu');assert.equal(model.status.provider,'dml');
           if(!checked){
@@ -93,7 +94,7 @@ async function run(){
             assert.ok(procs.split('\n').some(s=>s.startsWith(process.pid+',')&&s.includes('RTX 4050')));
             checked=true;console.log('Confirmed RTX 4050 process');
           }
-          data.push({nano:nano.bodies,support:nano.support,m,tiles,ms});
+          data.push({nano:nano.bodies,support:nano.support,m,...(tracks?{mSupport:wide.support}:{}),tiles,ms});
         }
         writeFileSync(file,JSON.stringify(data));
       }

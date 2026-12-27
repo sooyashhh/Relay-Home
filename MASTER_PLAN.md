@@ -175,3 +175,5 @@ Repeated unexpected GPU sample process failure now has an independent supervisor
 Full height is a reversible shared preset for a centre line and half-frame zone. Nano gains four matches with no regressions. Keep M original. Next require untouched licensed residential night and partially obscured approaches before a detector change.
 
 Evaluate continuity in night and overlapping groups on three reserved clips. Require unchanged security inputs, no manufactured points and exact historical crossing timelines.
+
+Verify deployment separately from the clip study. Require camera upload, simultaneous virtual RTSP, browser checks and lost-session reset.

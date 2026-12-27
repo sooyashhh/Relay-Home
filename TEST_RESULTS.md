@@ -169,3 +169,5 @@ Run 1798398942332 from 97f9344 verified by python scripts/cctv_gpu.py run-179839
 28 Dec • See evidence/entry/personpath.md. Nano 37/9/30 correct/extra/missed vs 33/10/34 before. M unchanged 35/9/32. 96/96, typecheck, lint, build, test:home, bundled RTSP browser, phone --coverage --personpath and phone-ui passed. Verified 390/1366 px views. Post-fix 60 s GPU run had 829 replies and 15 linked events.
 
 Before inference, scripts/motion-score.ts --personpath and scripts/personpath-audit.py matched both archived tables. python scripts/personpath.py --tracks verified 199, 183 and 95 samples.
+
+Before measurement 101/101 tests, typecheck and lint passed including five person-tracks cases. No carrier camera or private images.

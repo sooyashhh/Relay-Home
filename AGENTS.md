@@ -172,3 +172,5 @@ The 97f9344 GPU endurance run is complete. Evidence in evidence/entry/gpu-soak.m
 All 47 scenes now regression-only. See evidence/entry/personpath.md. Preserve all 188 deployed timelines using Nano edge and M original. Verify with tsx scripts/motion-score.ts --personpath and python scripts/personpath-audit.py. Run test:phone -- --coverage --personpath for the isolated upload path.
 
 Night tracking • PP169, 170, 173 reserved for evidence/entry/night-tracks.md. Keep raw observations, tracks and labels in ignored cache. No tuning after measurement.
+
+Night-track run order • tsx scripts/night-study.ts 0 --tracks, tsx scripts/motion-score.ts --tracks, tsx scripts/night-tracks.ts then python scripts/night-tracks-audit.py. Use verified DXGI index.

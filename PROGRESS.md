@@ -149,3 +149,5 @@ Scored MOT20-01 and 03, independently verified 172 pairs. No changes to installe
 28 Dec • PersonPath22 study complete. Implemented Full height and verified the selected paths over 188 comparisons. Recorded HTTPS test generated four entry events. Post-change virtual camera and browser checks passed. No new installer.
 
 28 Dec • Reproduced 188 comparisons from 1219d94. Froze distinct night and close-group recordings with 477 test frames.
+
+28 Dec • Implemented and froze the continuation logic and independent scorer before testing three new clips. Integration depends on acceptance.

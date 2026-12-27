@@ -6,26 +6,29 @@ import {reference,matchTimes,type Label,type Direction} from './caviar-study';
 import type {Box} from './windows/models';
 
 const root='.relay-cache/night-review/';
-const boundary=process.argv.includes('--personpath'),ppRoot='.relay-cache/site28/pp/';
+const tracks=process.argv.includes('--tracks');
+const boundary=tracks||process.argv.includes('--personpath'),ppRoot='.relay-cache/site28/pp/';
 const rows=['scene,direction,method,reference_ms,original_ms,bounded_ms,tp,fp,fn,bounded_tp,bounded_fp,bounded_fn,close,close_original,close_bounded,lost,gained'
   .replaceAll('bounded',boundary?'edge':'bounded')];
 type Frame={nano:Box[];m:Box[];support:Box[]};
 const read=(file:string)=>readFileSync(file,'utf8').trim();
 const prior=new Map<string,string[]>();
-for(const name of boundary?['motion-events']:['review-crossings','night-events']){
+for(const name of tracks?['personpath-events']:boundary?['motion-events']:['review-crossings','night-events']){
   for(const line of read('evidence/entry/'+name+'.csv').split(/\r?\n/).slice(1)){
     const row=line.split(',').slice(name==='review-crossings'?1:0);
     if(row[2]!=='m'&&row[2]!=='nano')continue;
     const key=row.slice(0,3).join('/');
     assert.ok(!prior.has(key));
+    if(tracks&&row[2]==='nano')row[4]=row[5];
     prior.set(key,row);
   }
 }
-assert.equal(prior.size,boundary?172:164);
+assert.equal(prior.size,tracks?188:boundary?172:164);
 const scenes=new Set([...prior.keys()].map(k=>k.split('/')[0]));
-assert.equal(scenes.size,boundary?43:41);
+assert.equal(scenes.size,tracks?47:boundary?43:41);
 const methods=['nano','m'] as const;
-const inputs=new Set([...scenes,...(boundary?['pp63','pp158','pp163','pp205']:['MOT20-01','MOT20-03'])]);
+const inputs=new Set([...scenes,...(tracks?['pp169','pp170','pp173']:boundary?['pp63','pp158','pp163','pp205']:['MOT20-01','MOT20-03'])]);
+const guarded=['scene,direction,method,reference_ms,live_ms,tp,fp,fn,close,close_hits'];
 const summaries:Record<string,number[]>={};
 for(const scene of inputs){
   const mot=scene.startsWith('MOT'),pp=scene.startsWith('pp'),fresh=!scenes.has(scene);
@@ -55,6 +58,11 @@ for(const scene of inputs){
       const hits=matchTimes(truth,obs),tp=hits.filter(v=>v>=0).length;
       return {obs:obs.join('|'),hits,tp,fp:obs.length-tp,fn:truth.length-tp,close:hits.filter((v,i)=>v>=0&&close[i]).length};
     });
+    if(tracks){
+      if(!fresh)assert.equal(live.obs,known![4],scene+' '+method+' '+direction+' deployed drift');
+      else guarded.push([scene,direction,method,truth.join('|'),live.obs,live.tp,live.fp,live.fn,close.filter(Boolean).length,live.close].join(','));
+      return;
+    }
     if(boundary){
       assert.equal(live.obs,method==='nano'?candidate.obs:base.obs,scene+' live drift');
       if(method==='nano'){
@@ -75,6 +83,12 @@ for(const scene of inputs){
   }
   for(const method of methods)for(const direction of ['left','right'] as const)compare(direction,method);
 }
+if(tracks){
+  assert.equal(guarded.length,13);
+  writeFileSync(ppRoot+'night-tracks-events.csv',guarded.join('\n')+'\n');
+  console.log('All 188 deployed timelines match. Twelve additional directional timelines recorded.');
+}else{
 assert.equal(rows.length,boundary?189:173);
 for(const [key,stats] of Object.entries(summaries))console.log(key,stats.join(' '));
 writeFileSync(boundary?ppRoot+'personpath-events.csv':root+'motion-events.csv',rows.join('\n')+'\n');
+}
