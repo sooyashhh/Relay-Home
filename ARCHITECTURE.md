@@ -169,3 +169,5 @@ The foreground network camera requests updates after 350 ms while visible on Hom
 The development-only CPU contention runner starts independent RTSP and HTTPS loopback hubs, samples their Windows process tree and requires 20 s of shared night-video time. --slow-worker adds a response-time floor only after actual CPU inference.
 
 Academic priority • Prefer the existing PWA and protected Windows hub. Evaluate local residential video with an isolated offline replay path. Never upload the hall recording or let recorded observations trigger emergency actions.
+
+CPU test profile reuses person.onnx with 60 recorded 416-plane inputs at 165 ms cadence and paired thread counts. No new application dependencies.

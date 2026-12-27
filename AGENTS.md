@@ -203,3 +203,5 @@ Regression checks now compare all 200 live directions and archived track counts 
 Use evidence/entry/night-tracks-soak.md as the latest 30-minute comparison. Run the strict M phone command in HANDOFF.md separately from CPU tests. Record any changes in entry counts. Do not conflate temporary marker visibility, alarm accuracy and physical security.
 
 Use tsx scripts/cpu-load.ts with and without --slow-worker, separately from other port 18558 jobs. Measure real outputs, never count delayed injection as native throughput.
+
+Use only the frozen protocol in evidence/entry/low-light.md for PP157, 195, 196, 222. Use tsx scripts/cpu-profile.ts for the isolated inference tradeoff. Avoid further crowd comparisons at the expense of residential evaluation.

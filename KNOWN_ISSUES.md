@@ -150,3 +150,5 @@ Run-1798406140648 covers 30 minutes with independent virtual hubs. Overnight sin
 When worker latency exceeds the interval between decoded frames, checking only the newest image drops most tentative markers. Controlled 200 ms run failed the 50-frame gate.
 
 Academic deadline before 8 January 2027. Legacy three-minute demo and earlier report/paper/decks predate latest tracking work. Need ten-minute route, reproducible residential protocol, approved footage for offline backup, current figures and updated viva defence. Preserve authentic mode labels.
+
+The two lit street views may share a district with existing recordings. Split and source limitations are documented in evidence/entry/low-light.md. Indoor residential performance is unknown.

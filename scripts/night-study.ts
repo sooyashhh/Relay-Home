@@ -10,7 +10,8 @@ import {feet,trackingFeet,gateTracker} from '../packages/core/src/gate';
 import {reference,matchTimes,type Label} from './caviar-study';
 import {mergeCrops,tileSize,offsets} from './night-tiles';
 
-const tracks=process.argv.includes('--tracks');
+const low=process.argv.includes('--low-light');
+const tracks=low||process.argv.includes('--tracks');
 const personpath=tracks||process.argv.includes('--personpath');
 const root=personpath?'.relay-cache/site28/pp/':'.relay-cache/night-review/';
 const motion=process.argv.includes('--motion');
@@ -18,7 +19,7 @@ assert.ok(!(personpath&&motion));
 const pairOnly=motion||personpath;
 const methods=['nano','m','tiles'] as const;
 type Frame={nano:Box[];support:Box[];m:Box[];mSupport?:Box[];tiles:Box[];ms:number[]};
-const scenes=tracks?['pp169','pp170','pp173']:personpath?['pp63','pp158','pp163','pp205']:motion?['MOT20-01','MOT20-03']:['MOT17-04-DPM','MOT17-09-DPM'];
+const scenes=low?['pp157','pp195','pp196','pp222']:tracks?['pp169','pp170','pp173']:personpath?['pp63','pp158','pp163','pp205']:motion?['MOT20-01','MOT20-03']:['MOT17-04-DPM','MOT17-09-DPM'];
 const rows=['scene,direction,method,reference_ms,observed_ms,tp,fp,fn,close_hits,close_labels,lost_nano,lost_m'];
 const speed=['scene,method,samples,first_ms,p50_ms,p95_ms'];
 function score(scene:string,data:Frame[],truth:Label[][]){
@@ -57,7 +58,7 @@ async function run(){
   assert.ok(cached||Number.isInteger(adapter)&&adapter>=0&&adapter<32);
   assert.equal(createHash('sha256').update(readFileSync('apps/vision/person.onnx')).digest('hex'),
     'c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d');
-  execFileSync('python',personpath?['scripts/personpath.py',...(tracks?['--tracks']:[])]:['scripts/review-inputs.py',motion?'--motion':'--night'],
+  execFileSync('python',personpath?['scripts/personpath.py',...(low?['--low-light']:tracks?['--tracks']:[])]:['scripts/review-inputs.py',motion?'--motion':'--night'],
     {windowsHide:true,stdio:'inherit'});
   const model=cached?undefined:widePerson('.relay-cache/review','m',adapter);
   let checked=false;

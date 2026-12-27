@@ -180,3 +180,5 @@ Scored MOT20-01 and 03, independently verified 172 pairs. No changes to installe
 28 Dec • Pushed reviewed source through be37889 to feature/relay-final. Final browser, theft watch, responsive monitoring, 30-minute GPU run and HTTPS CPU/M checks passed. See evidence/entry/night-tracks.md, night-tracks-soak.md and the current HANDOFF.md. Main and release tags preserved.
 
 28 Dec • Resumed e3e468b. Reproduced the stale preview problem with a controlled delay. Earlier natural concurrent checks only overlapped briefly. Strict phone replay still passed.
+
+Pinned four unmeasured PersonPath22 recordings at 408 labelled grid samples, with two night streets, one dusk square and a dim interior. One-thread comparison in progress.

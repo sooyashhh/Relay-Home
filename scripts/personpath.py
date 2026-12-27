@@ -24,6 +24,14 @@ night_clips = {
 }
 
 
+low_light = {
+    157: (9575500793, 25015110, 'f3386a87368c0be78caf7b1c8d75f4d28fbf0335e22e0960d3365b263b56f4cb'),
+    195: (10656739002, 15824167, 'e8d1a8a20834edcf787455fea36eed882b87e417b331b616cce3eee8760a2bb5'),
+    196: (10672563216, 6640157, '56b2d60889ae83575ac2088242fd059b6023c1a03e76680d3e3bee9b60f9c56d'),
+    222: (11810902013, 7766775, '17cbe951d648c46b6689bea621fcd7609f42147d8882ee4c3a40905a462684bf'),
+}
+
+
 def checked(name, size, digest, start=None):
     path = root/name
     if not path.exists():
@@ -52,12 +60,13 @@ def checked(name, size, digest, start=None):
 def prepare(selection=clips):
     root.mkdir(exist_ok=True, parents=True)
     split = checked('splits.json', 6888, '2b5ab59119be4c979f1fa97522410ddbf3a60b954ec8e434e2c0402499a46b8c')
-    test = json.loads(split.read_bytes())['test']
+    groups = json.loads(split.read_bytes())
     archive = checked('anno_amodal.zip', 11246947, '14156a6f9736bcbc149cfb66ff355423e1c40e06ad6f0fbfdb6ad4687d5dd04f')
     with ZipFile(archive) as z:
         for key, (offset, size, digest) in selection.items():
             name = f'uid_vid_{key:05d}.mp4'
-            assert name in test
+            group = 'train' if selection is low_light and key in (157, 195, 196) else 'test'
+            assert name in groups[group]
             checked(name, size, digest, offset)
             data = json.loads(z.read('anno_amodal_2022/'+name+'.json'))
             meta = data['metadata']
@@ -87,4 +96,4 @@ def prepare(selection=clips):
 
 
 if __name__ == '__main__':
-    prepare(night_clips if '--tracks' in sys.argv else clips)
+    prepare(low_light if '--low-light' in sys.argv else night_clips if '--tracks' in sys.argv else clips)

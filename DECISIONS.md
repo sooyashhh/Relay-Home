@@ -183,3 +183,5 @@ Do not carry a tentative observation across unmatched frames to mask CPU stalls.
 Retain the opt-in M path. Night display recall was higher on M but the 63 integration replay produced two entry events on M and four on Nano. Treat this as a difference in one timed run. Prefer the frozen annotated comparison for model selection.
 
 Keep the original 50-observation and rendered-marker gates under contention. A deterministic 200 ms minimum reply time exercises a worker slower than the 6 Hz decoder without changing observations.
+
+Allow one small test of existing simultaneous Nano and M outputs on four unseen views, with no new model or inference. No extension to alarm inputs. Prioritize residential evidence next.

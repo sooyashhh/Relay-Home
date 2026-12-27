@@ -189,3 +189,5 @@ Final PWA rerun • 50 aligned RTSP samples, peak nine confirmed, 22 tentative m
 Pre-fix delayed stress on e3e468b • 9 eligible reads out of 814, peak six confirmed, two tentative, no browser marker. HTTPS passed all 199 night calls. Peak process tree 1957 MiB. Raw run cpu-1798408402297. No prior ECONNRESET reproduced.
 
 28 Dec • Controlled 200 ms worker delay rerun with overlapping real CPU replays passed 192 aligned observations in 45.02 s, 69 tentative and visible UI. First 50 at 13.714 s. No residential footage received or scored.
+
+python scripts/personpath.py --low-light verified sizes and SHA for 408 fresh grid samples. tsx scripts/cpu-profile.ts showed identical boxes and scores for those 60 separate PP169 regression frames, median of two CPU totals 2226.5 ms for one thread vs 4422 ms for two. One-thread p95 latency 49.5–51.4 ms vs 28.4–38.7 ms.
