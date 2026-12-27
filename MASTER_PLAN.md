@@ -109,3 +109,5 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 27 Dec • Fixed model experiment. Compare Nano and Tiny at 416 using recorded 5 Hz frames, prior regressions and six fresh Grenoble sequences. Require no lost prior matches or extra alerts per scene and direction before any replacement consideration.
 
 27 Dec • Resource collection now uses Windows process counters with a test-tree scope. Check sample completeness, progress and working-set trends as well as incident links in longer tests.
+
+27 Dec • Add a third-site image check at fixed thresholds using View 1 of the i.c.sens dataset. Evaluate spatial overlap and manual occlusion independently. A sparse frame check does not validate trajectories.

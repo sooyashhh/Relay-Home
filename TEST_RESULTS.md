@@ -113,3 +113,5 @@ Grenoble final 5 clips, 717 samples, TP/FP/FN 1/0/10 both versions. Precision 10
 27 Dec • Repeated 300 s virtual test run-1798366750740 passed. 27 + 33 linked replay intrusions, 6.73 s recovery, 518–654 MiB. python scripts/caviar.py crowd-fresh validated all six XML sequences and pinned inputs. Detector scoring pending.
 
 27 Dec • Test-CCTV.cmd run-1798367117460 stopped at 461315 ms when the Get-CimInstance call exceeded its timeout. A direct Win32 parent and known-child sample took 167 ms. python scripts/cctv-report-test.py passed 7/7. Both archived 300 s reports passed new checks. Failed reports rejected. The initial public smoke lacks a CPU rate and is excluded from endurance evidence. npm.cmd run typecheck, lint and 21/21 focused tests passed. Full suite 84/84.
+
+27 Dec • ffprobe -count_frames found 612, 1056, 1380, 552, 552 and 432 frames for the six additional Grenoble sequences. Each XML has one fewer. Walk2 produced 211 labelled samples after excluding the extra frame. Hannover HTTPS range and ZIP checks in progress.

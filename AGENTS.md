@@ -110,3 +110,5 @@ Use python scripts/crowd-audit.py after all 3 split replays and both archived --
 27 Dec • Run python scripts/detector-study.py in an ordinary development checkout only. No production model writes. Keep .relay-cache/detector-check out of Git and product packaging.
 
 27 Dec • python scripts/cctv-report-test.py verifies the report writer using saved evidence and deliberate errors. Reproduce prolonged runs with RELAY_CCTV_SECONDS=1800 in the development checkout. Do not present interrupted reports as results.
+
+27 Dec • Optional third-site noncommercial research requires Python 3.10+, Pillow, FFmpeg and the study model cache. python scripts/hannover-check.py fetches bounded ranges and verifies them, then python scripts/hannover-score.py runs both frozen detectors. Never release these images or labels.

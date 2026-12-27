@@ -51,6 +51,12 @@ async function infer(name:string,total:number){
     assert.equal((await done)[0],0);
     assert.equal(used,0);
     const data=crowd||model?boxes:frames;
+    // All six pinned fresh MPEGs decode to exactly XML length + 1.
+    // The final unlabelled frame is sampled only at multiples of five.
+    if(fresh){
+      assert.equal(data.length,Math.ceil((total+1)/5),name+' decoded sample count');
+      if(total%5===0)data.pop();
+    }
     assert.equal(data.length,Math.ceil(total/5),name+' sampled frame count');
     console.log(name,data.length,'CPU samples');
     return data;

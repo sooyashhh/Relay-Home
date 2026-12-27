@@ -72,3 +72,5 @@ Final cross-site results did not improve the known close-count limitation. Greno
 27 Dec • An additional recording from a known camera is not an independent site. Elapsed detector experiment times include FFmpeg startup, concurrent endurance load and file reads. Treat them as indicative only.
 
 27 Dec • Initial long run aborted during Windows resource sampling. Its earlier fresh frames do not constitute a pass. The report now checks fresh and advancing frames about every ten seconds. Subinterval faults need the continuous incident log.
+
+27 Dec • Hannover frame labels cover whole bodies, including occluded portions. Category coding is ambiguous, so include all marked boxes. No distinction between cyclists and pedestrians, no unique-person counting or crossing conclusions on this sparse set.

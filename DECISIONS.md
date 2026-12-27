@@ -90,3 +90,5 @@ Keep poor cross-site results visible. Do not use Grenoble or Lisbon as a tuning 
 27 Dec • Preselect official YOLOX Tiny 0.1.1rc0 as the sole challenger, with the same input dimensions, CPU settings, unchanged gate timing, proposal cutoff and suppression. Use new Walk1–3, Fight_RunAway1–2 and Fight_Chase as confirmation on a known site. No tuning.
 
 27 Dec • Keep CPU samples mandatory. The original 60 s public smoke test predates stable-process CPU rates. Use it only as a source connectivity check. Never substitute zero for missing resource measurements.
+
+27 Dec • Before scoring, select floor(kN/5), k from 1 through 4 for all ten View 1 left sequences. Compare all manual person boxes including occlusion, with no identity analysis. Retain fixed thresholds and all clips. Noncommercial research only.

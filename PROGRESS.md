@@ -87,3 +87,5 @@ ffccdf4 • Completed independent Grenoble validation and per-direction regressi
 27 Dec • Second Test-CCTV.cmd -Offline repeat passed in 300.02 s. Started extended local 1800 s run. Pinned six new Grenoble clips for a fixed detector comparison before scoring.
 
 27 Dec • Reconciled the nine root documents and Git history at 0b98ab9. Replaced stalled WMI sampling during the 1800 s trial. Added timed freshness and analysis progress checks to the report, plus seven regression tests. Extended trial restarted.
+
+27 Dec • Pinned the external Hannover image study with four evenly spaced frames from each of ten sequences. Six additional Grenoble clips have an unlabelled final decoded frame. Exclude just that last sample when present at 5 Hz and check the exact decoded count.

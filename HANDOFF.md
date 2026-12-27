@@ -2,7 +2,7 @@
 
 ## Active continuation • 27 Dec 2026 IST • from 01e1613
 
-Resume at 0b98ab9 on feature/relay-final, production ffccdf4 unchanged. Two 300 s local replays and 7/7 report checks passed. WMI timeout fixed, native dependency-free process sample checks running in run-1798367740941. 1800 s test began 16:05 IST, see .relay-cache/crowd/endurance2.log. Inspect summary after 16:36 IST. Detector comparison still active, see .relay-cache/detector-check/study.log. Run python scripts/detector-audit.py after both models finish, review per-direction deltas before packaging. Never publish or pair.
+Production ffccdf4 unchanged. Resource monitoring 1800 s rerun-1798367740941 and 0b98ab9 model comparison active. Third-site research in .relay-cache/icsens. Use scripts/hannover-check.py then scripts/hannover-score.py. Four fixed samples per left sequence (floor kN/5, k 1–4) across all 10 sequences, count all labelled people including obscured, at fixed .50 confidence and .50 IoU and .10 overlap. No tracking claims from sparse samples. No household access. Next review elapsed trial report, python scripts/detector-audit.py and archive.
 
 ## Current checkpoint • Phone Tracking • 27 Dec 2026 IST
 
