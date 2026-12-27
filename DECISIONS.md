@@ -80,3 +80,5 @@ User prioritizes tracking closely spaced people, fresh footage and honest errors
 Joint assignment for weaker hints preserves continuity while two subjects overlap. Preserve .50 strong confirmation and all original dwell limits. No alert without strong confirmation. No further tuning after this checkpoint. Keep the baseline on identical raw proposals filtered at the old threshold.
 
 9bc8c35 lost an archived detection. Reject it even though it improved aggregate new counts. Preserve the independent strong path. Keep all overlap and confidence thresholds frozen. Treat Lisbon as previously seen for the revised candidate. Reserve all five Grenoble Meet recordings for a fresh location check.
+
+Keep poor cross-site results visible. Do not use Grenoble or Lisbon as a tuning set or extrapolate to installed cameras. Require stronger independent detection evidence in the next model experiment.

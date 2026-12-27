@@ -100,3 +100,5 @@ Crowd verification starts with python scripts/caviar.py crowd-dev, .\node_module
 Run tests/crowd.test.ts alongside the tracking tests. Use scripts/caviar-inference.ts and scripts/run-caviar.ts with development or evaluation and --regression for archived footage without changing the original cache.
 
 Run python scripts/caviar.py crowd-lobby followed by scripts/caviar-inference.ts crowd-lobby and scripts/crowd-study.ts crowd-lobby via local tsx. Keep the raw proposal JSON ignored.
+
+Use python scripts/crowd-audit.py after all 3 split replays and both archived --regression runs. Keep pinned CAVIAR evidence and raw .relay-cache files separate. Never present a timing pair as a physical identity.

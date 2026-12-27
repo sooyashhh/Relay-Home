@@ -103,3 +103,5 @@ python scripts/session3-archive.py Phone-Tracking verified exactly 31 entries, C
 18/18 targeted tests including weak-only rejection, gaps, group reassociation, ordering and independent suppression. 144 synthetic rows unchanged. .relay-cache/crowd/unit.log and crowd-dev-events.csv. Development results only.
 
 First attempt on 8 Lisbon clips TP/FP/FN 24/3/7 vs original 23/4/8. Close 3/6 both. Archived evaluation declined to 12/17. Reconciled paths now 14/17, previous development 9/13. New Lisbon counts unchanged after fallback. 19/19 targeted checks and 144 unchanged rows. Save split boundaries before evaluating Grenoble.
+
+Grenoble final 5 clips, 717 samples, TP/FP/FN 1/0/10 both versions. Precision 100% on one report, recall 9.09%, 0/4 close. Eight new Lisbon comparison clips candidate TP/FP/FN 24/3/7 and 3/6 close. See evidence/entry/crowd-study.md. python scripts/crowd-audit.py passed. Prior sets preserved by clip and direction. npm.cmd test 82/82, typecheck, lint and build passed. Full tests use fixtures only.

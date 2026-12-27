@@ -98,3 +98,6 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 
 - [x] Reject the first candidate after an archived regression. Retain original strong-only association and compare against the assisted one.
 - [ ] Verify on the reserved five Grenoble lobby scenes from the independent INRIA collection.
+
+- [x] [Recorded group study](evidence/entry/crowd-study.md) on 13 new comparison clips plus 4 new development clips. The close subset did not improve on untouched sites. Tracker-only recovery is incomplete.
+- [ ] Validate an independently licensed stronger person detector on new sites before relying on crowd counts.

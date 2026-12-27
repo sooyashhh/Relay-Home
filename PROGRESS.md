@@ -77,3 +77,5 @@ dcc1477 • Added a separately tested reference and comparison harness. Rejected
 b94bd3b • Development candidate 10/11 matches, zero extras, 3/4 close vs 8/11, one extra, 2/4 close before. Worker, foreground, tray, Wi-Fi and RTSP all use the bounded support path. Next run held-out footage and full regression while building the MediaMTX suite.
 
 9bc8c35 first attempt preserved in crowd-first-attempt.csv. Added independent fallback and regression test. Corrected candidate archived evaluation 14/17 vs 13/17 with no extra alerts. Preparing cross-location study. MediaMTX smoke passed and five-minute soak running.
+
+ffccdf4 • Completed independent Grenoble validation and per-direction regression audit. 22 of 717 samples had any ≥.50 detection, compared with 627 containing at least one manual annotation. Only 1 of 11 crossings matched. First 300 s test highlighted a reporting issue with the last-30 event window. Fixed using periodic collection. Rerun pending in soak3.log.

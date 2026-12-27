@@ -2,7 +2,7 @@
 
 ## Active continuation • 27 Dec 2026 IST • from 01e1613
 
-Candidate revision • 19/19, 144 unchanged, prior CPU evaluation 14/17, previous study files untouched. Freeze reconciled tracker for Grenoble. Run python scripts/caviar.py crowd-lobby then scripts/caviar-inference.ts and scripts/crowd-study.ts crowd-lobby. One-click MediaMTX 300 s simultaneous run in .relay-cache/crowd/soak2.log. Verify final build and package versioned Phone-Tracking-Crowd ZIP. Hardware deferred.
+ffccdf4 • See evidence/entry/crowd-study.md. Frozen results audited with python scripts/crowd-audit.py. Earlier release backup verified at .relay-cache/rollback-01e1613. Remaining tasks are isolated CCTV suite verification (.relay-cache/crowd/soak3.log), final regression and --phone checks (.relay-cache/crowd/release-*), packaging Phone-Tracking-Crowd with new evidence. No physical tests.
 
 ## Current checkpoint • Phone Tracking • 27 Dec 2026 IST
 

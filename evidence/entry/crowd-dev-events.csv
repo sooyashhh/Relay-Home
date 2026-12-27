@@ -1,0 +1,17 @@
+scene,direction,method,truth_ms,observed_ms,matches,misses,extra,close_matches,close_misses
+TwoLeaveShop1front,right,baseline,,,0,0,0,0,0
+TwoLeaveShop1front,left,baseline,2640|46760,3400|47600,2,0,0,0,0
+OneShopOneWait1front,right,baseline,18960|19840|29680,20200|30600,2,1,0,1,1
+OneShopOneWait1front,left,baseline,45800,46600,1,0,0,0,0
+OneLeaveShopReenter1front,right,baseline,,,0,0,0,0,0
+OneLeaveShopReenter1front,left,baseline,,,0,0,0,0,0
+WalkByShop1front,right,baseline,34280|66120|88520,34800|67000|90200,2,1,1,0,0
+WalkByShop1front,left,baseline,76720|76840,77400,1,1,0,1,1
+TwoLeaveShop1front,right,candidate,,,0,0,0,0,0
+TwoLeaveShop1front,left,candidate,2640|46760,3400|47600,2,0,0,0,0
+OneShopOneWait1front,right,candidate,18960|19840|29680,20200|20800|30600,3,0,0,2,0
+OneShopOneWait1front,left,candidate,45800,46600,1,0,0,0,0
+OneLeaveShopReenter1front,right,candidate,,,0,0,0,0,0
+OneLeaveShopReenter1front,left,candidate,,,0,0,0,0,0
+WalkByShop1front,right,candidate,34280|66120|88520,34800|67000|89800,3,0,0,0,0
+WalkByShop1front,left,candidate,76720|76840,77400,1,1,0,1,1

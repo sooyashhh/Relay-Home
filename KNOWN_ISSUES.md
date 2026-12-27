@@ -62,3 +62,5 @@ Temporal proximity cannot prove spatial overlap or identity. Public RTSP may be 
 A single merged detection cannot establish multiple people. Weak observations can maintain a previously confirmed approach only during short occlusions. No accurate headcount guarantee.
 
 The Lisbon close subset is only six events. Cross-hypothesis reconciliation pairs by time, so ambiguous groups can still merge. Never claim identities or guaranteed counts.
+
+Final cross-site results did not improve the known close-count limitation. Grenoble source files have one extra decoded frame beyond XML length, with equal 5 Hz sample counts. Never equate lack of detections with a clear entrance.
