@@ -104,3 +104,5 @@ Run python scripts/caviar.py crowd-lobby followed by scripts/caviar-inference.ts
 Use python scripts/crowd-audit.py after all 3 split replays and both archived --regression runs. Keep pinned CAVIAR evidence and raw .relay-cache files separate. Never present a timing pair as a physical identity.
 
 27 Dec • Test-CCTV.cmd belongs only in the development tree. Use isolated replay databases and loopback MediaMTX. Only approved public developer endpoints, no private cameras. Preserve separate verdicts for local, remote, labelled, synthetic and physical tests.
+
+27 Dec • Keep crowd-boxes.csv and the three labelled splits frozen. Use fresh scenes for the next detector experiment. Report box overlap separately from crossing times.

@@ -84,3 +84,5 @@ Joint assignment for weaker hints preserves continuity while two subjects overla
 Keep poor cross-site results visible. Do not use Grenoble or Lisbon as a tuning set or extrapolate to installed cameras. Require stronger independent detection evidence in the next model experiment.
 
 27 Dec • Use a private loopback test relay for explicitly permitted RTSP developer streams. Do not relax production local address checks or send alerts externally. Separate simultaneous replay hubs keep the one-watch invariant. Count every replay incident by ID, including events that expire from the recent list.
+
+27 Dec • Evaluate box overlap at reference IoU ≥ 0.10 and match at IoU ≥ 0.50 as a post-hoc diagnostic. Report independently of same-direction close crossing timing. Never use the lobby as another unseen test.

@@ -93,3 +93,5 @@ The same bounded trackPaths function evaluates strong-only and assisted assignme
 scripts/crowd-audit.py independently counts interval matches with two sorted lists. The frozen CSVs store only virtual crossing times and counts. No images, user credentials or biometric samples are included.
 
 27 Dec • Developer-only scripts/cctv.ps1 prepares pinned MediaMTX and attributed sources. scripts/cctv-check.ts connects isolated replay hubs through the production camera API, decoder, CPU worker and MongoDB. Loopback delay relay and publisher interruption exercise liveness. Collect event links throughout the run because UI history is bounded. scripts/cctv-report.py exports scrubbed summaries.
+
+27 Dec • scripts/crowd-box-audit.py operates offline on cached proposals and hash-checked manual XML. No runtime labels, identities or scoring thresholds enter the product. Both tracker variants use identical strong boxes.

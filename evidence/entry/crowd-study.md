@@ -27,6 +27,20 @@ The 100% Grenoble precision represents a single correct report. A system that mi
 
 The original [scoring method](caviar-study.md) uses the same vertical midpoint in both directions, 5 Hz sampling, full-rate continuous manual IDs and one-to-one timing from −400 to +1600 ms. Both versions use the same raw ONNX proposals. Filtering out support boxes reproduces the original strong-only rules. No face data or label ID enters the tracker.
 
+## Frame-level overlap diagnostic
+
+Both versions use the same strong detections. This post-hoc check compares their common detector output with manual rectangles. It does not measure track identity or count unique people. A person visible in 20 samples contributes 20 labels.
+
+| Collection | Samples | TP | FP | FN | Precision | Recall | Recall on overlapping labels |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Lisbon development | 1095 | 552 | 251 | 393 | 68.74% | 58.41% | 61/162 (37.65%) |
+| Lisbon comparison | 2532 | 3006 | 459 | 1820 | 86.75% | 62.29% | 612/1111 (55.09%) |
+| Grenoble holdout | 717 | 12 | 10 | 1395 | 54.55% | 0.85% | 2/366 (0.55%) |
+
+At 5 Hz, retain up to 12 proposals scoring at least 0.50, suppressing duplicates above 0.45 intersection over union (IoU). Match in descending confidence to the highest-IoU unused annotation at IoU ≥ 0.50 in original image coordinates. Overlap means the reference rectangle has IoU ≥ 0.10 with another reference rectangle. This indicates image overlap, not actual contact. Unlabelled bystanders can count as false positives. Differences in box conventions and frame alignment also affect scores. Weak support cannot recover a track with no strong start. No parameters were changed after this audit.
+
+Run python scripts/crowd-box-audit.py after generating all three detection caches. Compare .relay-cache/crowd/crowd-boxes.csv with [per-clip results](crowd-boxes.csv).
+
 ## Reproduce in a development checkout
 
 Run python scripts/caviar.py SPLIT, then .\node_modules\.bin\tsx.cmd scripts/caviar-inference.ts SPLIT and .\node_modules\.bin\tsx.cmd scripts/crowd-study.ts SPLIT for crowd-dev, crowd-test and crowd-lobby. For the two historic splits follow the earlier protocol with --regression on the two TypeScript commands. Run python scripts/crowd-audit.py to independently recount matches and compare previous scenarios. The outputs stay in .relay-cache. Use fresh footage for further evaluation.

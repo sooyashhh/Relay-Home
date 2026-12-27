@@ -81,3 +81,5 @@ b94bd3b • Development candidate 10/11 matches, zero extras, 3/4 close vs 8/11,
 ffccdf4 • Completed independent Grenoble validation and per-direction regression audit. 22 of 717 samples had any ≥.50 detection, compared with 627 containing at least one manual annotation. Only 1 of 11 crossings matched. First 300 s test highlighted a reporting issue with the last-30 event window. Fixed using periodic collection. Rerun pending in soak3.log.
 
 27 Dec • Added Test-CCTV.cmd and npm CCTV entry, dual-codec concurrent replay, delay and restart, remote preview, night and presence checks, accelerated watch policy tests and reports. See evidence/entry/cctv-suite.md. One-click release validation passed. Archive pending.
+
+27 Dec • Repeated event and frame audits. All historical scene-direction counts retained. See evidence/entry/crowd-study.md and crowd-boxes.csv for the diagnosis of missed groups. No changes after opening the holdout.

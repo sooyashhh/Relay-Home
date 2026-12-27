@@ -2,7 +2,7 @@
 
 ## Active continuation • 27 Dec 2026 IST • from 01e1613
 
-Tracker ffccdf4 and study 8e1b265. Production checks and clean --phone build passed. Test-CCTV.cmd passed concurrent 300.17 s replay, 56 linked intrusions, delay, recovery, night, presence and accelerated 24 h policy. First run missed early incidents in the report due to the 30-row UI cap, corrected by polling. A repeat runs in .relay-cache/crowd/run-1798366750740. Next verify repeat, add frozen frame overlap measurements in scripts/crowd-box-audit.py and archive with python scripts/session3-archive.py Phone-Tracking-Crowd. No device pairing.
+From 01e1613. Tracker ffccdf4, recorded study 8e1b265, virtual suite 4031a53. python scripts/crowd-audit.py passed historical direction checks. python scripts/crowd-box-audit.py reproduced the same CSV across 4344 samples. Five fresh Grenoble clips had only 2/366 overlapping labels matched. Do not tune on them. First corrected five-minute replay passed, repeat in .relay-cache/crowd/run-1798366750740. Next check its summary and export with python scripts/session3-archive.py Phone-Tracking-Crowd before independent SHA-256 check. Leave private devices and publication deferred.
 
 ## Current checkpoint • Phone Tracking • 27 Dec 2026 IST
 
