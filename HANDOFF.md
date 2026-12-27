@@ -2,7 +2,7 @@
 
 ## Active continuation • 27 Dec 2026 IST • from 71e3563
 
-dcc1477 • Reference methods tested, development replay scored. Rejected centre crop, 7 vs 9 full-view matches of 13. Next fix packages/core/src/gate.ts gateTracker to use actual consecutive segments crossing the finite threshold, add curved-path regressions to tests/gate.test.ts, verify previous synthetic results, development split and freeze before version 2 evaluation. Hardware remains deferred.
+4ab069f followed by the gate correction and explicit interruption checkpoint. 15/15 targeted tests passed, previous 144 synthetic rows and development scores unchanged. Next run python scripts/caviar.py evaluation then .\node_modules\.bin\tsx.cmd scripts/caviar-inference.ts evaluation and scripts/run-caviar.ts evaluation. No tuning on version 2. Verify the full build, isolated regressions and package separately. Hardware remains deferred.
 
 ## Current checkpoint • Phone Camera edition • 27 Dec 2026 IST
 

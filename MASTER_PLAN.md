@@ -81,3 +81,5 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 
 - [x] Development replay and independent timing scorer. Reject the centre crop on development results.
 - [ ] Correct confirmed finite line-end errors before freezing the full-view tracker for evaluation.
+
+- [x] Use observed steps around both gate endpoints. End pending tracks on an explicit hub feed interruption while preserving per-watch crossing IDs.

@@ -26,6 +26,33 @@ test('two concurrent people, finite gate and rotated crop coordinates',()=>{
   assert.deepEqual(feet([{x:117,y:188,h:40,score:.85}],720,1280),[footWithScore(.5,.5)]);
   function footWithScore(x:number,y:number){return {x,y,confidence:.85};}
 });
+test('curved paths cross the actual finite segment, including inside the jitter band',()=>{
+  const curve=(path:number[][],mirror=false)=>{
+    const tick=gateTracker(defaultGate);
+    return path.flatMap(([x,y],i)=>tick([foot(x,mirror?1.04-y:y)],i*250));
+  };
+  // Gate endpoints at y=.16 and .88. The straight chord between the two
+  // far-side samples cuts the wrong side of the endpoint in both examples.
+  for(const mirror of [false,true]){
+    assert.deepEqual(curve([[.32,.73],[.39,.81],[.44,.90],[.48,.92],[.51,.85],[.56,.8],[.6,.76]],mirror),[]);
+    assert.equal(curve([[.32,.91],[.39,.93],[.44,.84],[.48,.83],[.51,.87],[.56,.82],[.6,.76]],mirror).length,1);
+  }
+  assert.equal(curve([[.31,.6],[.39,.6],[.46,.6],[.46,.6],[.51,.6],[.57,.6]]).length,1);
+  // A second crossing around the end cancels a tentative one in the band.
+  assert.deepEqual(curve([[.31,.8],[.39,.8],[.47,.82],[.45,.87],[.47,.94],[.52,.85],[.57,.8]]),[]);
+});
+test('an explicit interruption breaks continuity but retains unique crossing IDs',()=>{
+  const tick=gateTracker(defaultGate);
+  let now=0;
+  const walk=(xs:number[])=>xs.flatMap(x=>tick([foot(x)],now+=250)).map(c=>c.trackId);
+  assert.deepEqual(walk([.24,.32,.41]),[]);
+  tick.interrupt();
+  assert.deepEqual(walk([.51,.6,.7]),[]);
+  tick.interrupt();
+  assert.deepEqual(walk([.24,.32,.41,.51,.6,.7]),[3]);
+  tick.interrupt();
+  assert.deepEqual(walk([.24,.32,.41,.51,.6,.7]),[4]);
+});
 test('armed gate deduplicates retries, preserves faults and re-arms with independent IDs',async()=>{
   let now=0;
   const events:WatchEvent[]=[],incidents:WatchIncident[]=[];

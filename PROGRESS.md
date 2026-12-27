@@ -65,3 +65,5 @@ Camera permission denial and revocation during active PWA capture now covered, i
 27 Dec • Resumed at 71e3563. Verified existing phone and tracker checks, located eight independent recorded scenes, prepared pinned development-only footage and annotation import. The first CPU run completed 1069 samples. No production paths changed.
 
 dcc1477 • Added a separately tested reference and comparison harness. Rejected a centre crop after development-only inference. Reproduced a curved path around a finite gate endpoint being counted and an actual curved crossing missed. Next correct the geometry before evaluation.
+
+4ab069f followed by corrected gate endpoint transitions and interruption handling. Tests now cover mirrored curved crossings, line contact, bypass, rapid reversals and empty feed boundaries. The 144 earlier study rows are unchanged.

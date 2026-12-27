@@ -85,3 +85,5 @@ Development inference passed .\node_modules\.bin\tsx.cmd scripts/caviar-inferenc
 Development reference tests 3/3 passed, including mirrored direction, ID replacement, gaps, jitter, duplicates and timing extremes. Initial full-view replay • 13/13 manual-position matches with 1 extra, 9/13 CPU matches with 0 extras. Misses occur during overlapping groups. Source time delays exclude processing and delivery. Targeted ESLint passed.
 
 Development --center returned 7 matches, 6 misses, 0 extras and 920 ms median. Separate 250 ms synthetic curved paths reproduced one false alert at y=0.91 beyond the 0.88 endpoint and a miss at y=0.835 inside it. No evaluation inference run yet.
+
+Curved bypass initially failed (geometry-red.log). After fixes 15/15 tracking and reference tests passed (geometry-green.log). scripts/tracking-study.ts verified 360 historical decisions and generated 144 identical rows compared to tracking-session3.csv. Development full-view counts unaltered. No threshold tuning.

@@ -88,3 +88,5 @@ For continuing this release, check .relay-cache/pfinal-*.log and pcam-*.log. Kee
 For the offline CAVIAR study, use python scripts/caviar.py development then .\node_modules\.bin\tsx.cmd scripts/caviar-inference.ts development. Requires Python 3, FFmpeg on the developer PATH and the existing person model. Keep all raw media and per-frame data in ignored .relay-cache/caviar. Run evaluation only after freezing the method.
 
 Score with .\node_modules\.bin\tsx.cmd scripts/run-caviar.ts development. Use --center on both inference and scoring for the separate exploratory crop. Verify with .\node_modules\.bin\tsx.cmd --test tests/caviar.test.ts.
+
+After gate changes run .\node_modules\.bin\tsx.cmd --test tests/caviar.test.ts tests/group-tracking.test.ts tests/gate.test.ts tests/entry-evaluation.test.ts and compare scripts/tracking-study.ts output to evidence/entry/tracking-session3.csv with normalized line endings.

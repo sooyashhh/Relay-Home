@@ -50,3 +50,5 @@ Mobile capture runs in a visible browser, with sampled video and no audio. Devic
 CAVIAR is a public staged shopping-centre dataset. The frontal clips share a camera and may include repeated actors. Virtual crossings do not establish actual household performance or theft. Keep phone, recorder and overnight checks open.
 
 A temporal match is not an ID match. Close crossings can exchange order. Neither continuous trajectories nor physical detections can be established in a fully occluded group. Distinct clips use the same viewpoint.
+
+The finite-line defect is fixed in source after 71e3563. The sealed original Phone ZIP predates it. An unsampled arc between consecutive observations still cannot be reconstructed.

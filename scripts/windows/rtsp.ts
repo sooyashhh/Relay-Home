@@ -166,7 +166,11 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       submitted=seq;void inspect(image,seq,frameAt);
     }
     if(!owner)return;
-    if(!live){points=[];darkSince=0;if(phone){image=undefined;phone.detail=undefined;}}
+    if(!live){
+      tracker?.interrupt();
+      points=[];darkSince=0;
+      if(phone){image=undefined;phone.detail=undefined;}
+    }
     if(live&&now-Math.max(checkedAt,liveSince)>3500&&!seen.has('visionLost')){
       queue.push({signal:'visionLost'});seen.add('visionLost');
     }

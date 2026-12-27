@@ -41,12 +41,12 @@ export function feet(boxes:{x:number;y:number;h:number;score:number}[],w:number,
   return boxes.map(b=>({x:b.x*unit/w,y:Math.min(1,(b.y+b.h/2)*unit/h),confidence:b.score,
     ...(withHeight&&b.h>0?{height:b.h*unit/h}:{})}));
 }
-type Track={id:number;at:number;p:Foot;vx:number;vy:number;outside?:number;anchor?:Point;
+type Track={id:number;at:number;p:Foot;vx:number;vy:number;outside?:number;qualified?:boolean;
   passed?:boolean;inside?:number;ordinal:number};
 export function gateTracker(g:Gate){
   if(!validGate(g))throw Error('Check the entry line and protected area');
   let tracks:Track[]=[],last=-1,serial=0;
-  return (points:Foot[],now:number):Crossing[]=>{
+  function tick(points:Foot[],now:number):Crossing[]{
     if(!Number.isFinite(now)||now<=last)return [];
     last=now;
     tracks=tracks.filter(t=>now-t.at<=1250);
@@ -74,8 +74,12 @@ export function gateTracker(g:Gate){
         const from=side(g,t.p),to=side(g,p);
         // A quick approach may cross between camera samples. Require two
         // outside observations and 180 ms before the interpolated crossing.
-        if(!t.anchor&&t.outside!==undefined&&t.at>t.outside&&from<-.035&&to>0&&
-           elapsed<=350&&t.at-t.outside+elapsed*(-from)/(to-from)>=180)t.anchor=t.p;
+        if(!t.qualified&&t.outside!==undefined&&t.at>t.outside&&from<-.035&&to>0&&
+           elapsed<=350&&t.at-t.outside+elapsed*(-from)/(to-from)>=180)t.qualified=true;
+        // Dwell is measured outside the deadband, but the intersection
+        // belongs to the actual step across the line. A chord skipping
+        // near-line samples can cut a corner around either endpoint.
+        if(t.qualified&&from<=0&&to>0)t.passed=through(g,t.p,p);
         t.vx=(p.x-t.p.x)/elapsed;
         t.vy=(p.y-t.p.y)/elapsed;
         t.at=now;t.p=p;
@@ -84,17 +88,15 @@ export function gateTracker(g:Gate){
       if(d<-.035){
         t.inside=undefined;t.passed=false;
         t.outside??=now;
-        if(now-t.outside>=180)t.anchor=p;
+        if(now-t.outside>=180)t.qualified=true;
       }else if(d>.035){
         t.outside=undefined;
-        if(!t.anchor)continue;
-        if(!t.passed&&!through(g,t.anchor,p)){t.anchor=undefined;continue;}
-        t.passed=true;
+        if(!t.passed){t.qualified=false;continue;}
         if(!contains(g.area,p)){t.inside=undefined;continue;}
         t.inside??=now;
         if(now-t.inside>=220){
           entries.push({trackId:t.id,ordinal:++t.ordinal,confidence:p.confidence});
-          t.anchor=undefined;t.inside=undefined;t.passed=false;
+          t.qualified=false;t.inside=undefined;t.passed=false;
         }
       }else{
         t.outside=undefined;t.inside=undefined;
@@ -102,5 +104,8 @@ export function gateTracker(g:Gate){
     }
     if(tracks.length>64)tracks=tracks.sort((a,b)=>b.at-a.at).slice(0,64);
     return entries;
-  };
+  }
+  // Explicit feed loss is different from a person being briefly hidden.
+  // Never reuse track IDs within a watch, even after the camera returns.
+  return Object.assign(tick,{interrupt(){tracks=[];}});
 }

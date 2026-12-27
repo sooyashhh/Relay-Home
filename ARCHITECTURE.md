@@ -77,3 +77,5 @@ Release boundary • Relay Home Phone.exe hosts both the homeowner camera contro
 Development-only scripts/caviar.py verifies public input hashes and reads manual per-person boxes. scripts/caviar-inference.ts decodes one of five frames by index, uses the production 416-pixel CPU person detector and projects feet. No camera service, identity inference, Mongo or dispatch is involved.
 
 CAVIAR reference events use full-rate contiguous manual IDs from x ≤ 0.45 through 0.55 or mirrored. Only anonymous foot positions go to gateTracker at 5 Hz. Compare one-to-one events per direction from −400 to +1600 ms against their labelled midpoint times, maximizing matches before minimizing absolute delay.
+
+gateTracker measures dwell outside the jitter band and tests the exact observed segment moving from the line or outside to inside. A new inward crossing replaces a tentative intersection. The Windows network and phone source calls interrupt() on loss. It clears track continuity and preserves the ID sequence used by server deduplication.
