@@ -2,6 +2,7 @@ import {InferenceSession,Tensor} from 'onnxruntime-node';
 import {resolve} from 'node:path';
 
 import {adapter,personSession} from './person-session';
+import {personLimit} from '../../packages/core/src/gate';
 
 const person=personSession(resolve('apps/vision/person.onnx'),adapter(process.env.RELAY_PERSON_PROVIDER));
 export const personProvider=()=>person.status;
@@ -83,7 +84,7 @@ export function suppressBoxes(boxes:Box[],face:boolean){
   const kept:Box[]=[];
   for(const box of boxes.sort((a,b)=>b.score-a.score)){
     if(!kept.some(b=>overlaps(box,b)))kept.push(box);
-    if(kept.length===(face?2:12))break;
+    if(kept.length===(face?2:personLimit))break;
   }
   return kept;
 }

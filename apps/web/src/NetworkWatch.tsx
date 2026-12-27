@@ -1,10 +1,10 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {defaultGate,validGate,watchLabels,type Gate,type Foot,type WatchState} from '@relay/core';
+import {cameraCoverage,defaultGate,validGate,watchLabels,type Gate,type Foot,type WatchState} from '@relay/core';
 import {GateEditor,GateTools} from './GateEditor';
 import {Safety} from './Safety';
 
 type Frame={networks?:{name:string;address:string}[];units?:string[];channels?:string[];saved?:boolean;connected:boolean;ready:boolean;healthy:boolean;seq:number;frameAt:number;gate?:Gate;
-  points:Foot[];issue?:string;bitmap?:string;fixture?:boolean};
+  points:Foot[];limited?:boolean;issue?:string;bitmap?:string;fixture?:boolean};
 export type CameraApi=(data:object)=>Promise<Frame>;
 export function NetworkWatch({watch,online,api,send,back}:{
   watch:WatchState;online:boolean;api:CameraApi;send:(data:object)=>Promise<WatchState>;back:()=>void;
@@ -45,6 +45,7 @@ export function NetworkWatch({watch,online,api,send,back}:{
   },[connected,armed]);
   const viewing=connected&&!!frame?.ready&&online&&!offline;
   const ready=viewing&&frame?.healthy;
+  const coverage=cameraCoverage(frame?.points.length??0,!!ready,frame?.limited);
   const problem=offline||!online?'Hub offline':frame?.issue||'';
   const status=problem?'Check connection':!connected?'Setup':!viewing?'Connecting…':!ready?'Checking video…':armed?'Armed':'Preview';
   async function run(fn:()=>Promise<void>){
@@ -113,8 +114,9 @@ export function NetworkWatch({watch,online,api,send,back}:{
           {(!phone||watch.directional)&&<GateEditor gate={gate} change={setGate} locked={armed||pending} points={frame.points}/>}
         </div>:<div className="nw-blank" role="status"><b>{armed?'Monitoring interrupted':'Waiting for video'}</b>
           <p>{problem||'The hub is checking the stream and will reconnect automatically.'}</p></div>}
-        <div className="nw-caption"><span>{ready?frame?.points.length?frame.points.length+' detected':'No person detected':viewing?'Analysis unavailable':'No fresh video'}</span>
+        <div className="nw-caption"><span>{viewing?coverage.label:'No fresh video'}</span>
           {frame?.frameAt?<time>Last frame · {new Date(frame.frameAt).toLocaleTimeString()}</time>:null}</div>
+        {coverage.warning&&<p role="status">{coverage.warning}</p>}
       </section>
       <form className="nw-actions" onSubmit={e=>{
         e.preventDefault();const pin=String(new FormData(e.currentTarget).get('pin'));e.currentTarget.reset();

@@ -135,3 +135,5 @@ Crops, remapping and the 32-point option are research only. Production gateTrack
 The experimental tracker can use an image aspect ratio to compare displacement with apparent height. Omission preserves original matching. Only enable a production path after its full regression gate.
 
 The movement-bound experiment remains opt-in within the scoring harness. Both RTSP and approved phone streams keep the existing tracker and box limit.
+
+A shared personLimit controls model suppression, default gate capacity and coverage labels. RTSP and phone analysis hold a limited flag for three seconds from the last full result. Camera reset clears it, unavailable analysis overrides it. This status has no effect on alerts.

@@ -151,3 +151,5 @@ Night study 2bfc6fc protocol. RTX 4050 confirmed. Night Nano/M/crops correct 3/3
 5/5 night-study tests including replacement, near motion and occlusion passed. MOT20 validation counted 19,870 and 313,658 active labels at 25 Hz.
 
 MOT20 567 new samples. Nano baseline 18 correct / 26 extra / 58 missed, bounded 11 / 13 / 65. M baseline 27 / 23 / 49, bounded 12 / 19 / 64. Original MOT17 result files reproduced exactly. See evidence/entry/motion-study.md.
+
+27 Dec • npm.cmd run typecheck, lint, test 95/95 and build passed with existing chunk warning. test:home PWA checked normal, full, retained, paused, blocked arming and recovered states. Verified /home/ Chrome at 390×844 and 1366×768 after moving the message above the preview. test:phone-ui iPhone and Android profiles and test:rtsp -- --browser --bundled passed. test:phone -- --coverage sent a fixed MOT17-04 frame over isolated HTTPS, reached 12 CPU boxes, retained the flag at one and cleared without arming. Standard phone incident, encrypted evidence, loss, recovery, PIN and revocation checks passed.

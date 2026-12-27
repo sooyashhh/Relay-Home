@@ -131,3 +131,5 @@ Frozen night study consumed both new sequences. Scored 263 frames and independen
 Reproduced an incorrect entry when two distant stationary people replace each other. New synthetic case passed with the proposed association bound. MOT20-01 and 03 frozen.
 
 Scored MOT20-01 and 03, independently verified 172 pairs. No changes to installed detection behavior. Detection at capacity or paused can mislead homeowners, so address this next.
+
+27 Dec • Implemented and verified crowded view and unavailable analysis messaging for PWA and NetworkWatch. Above-video warning is visible at 390 px and desktop. Camera alert and power behavior unchanged. Source only, previous installers unchanged.

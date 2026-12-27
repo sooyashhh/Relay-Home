@@ -116,3 +116,5 @@ Night crowds remain difficult. Nano and M each missed 4/7 on MOT17-04, M lost tw
 Stationary replacements can resemble a single crossing. A height bound may also split actual quick tracks. Verify every earlier event before rollout.
 
 MOT20 stadium has 62,699 sampled person boxes. M detects only 5,169, Nano 2,825. Model saturation is not an exact crowd count. New scenes cannot be reused as blind tests.
+
+The warning only indicates detection list saturation. Low-confidence, distant and obscured targets can be missed below capacity. A real phone, DVR, overnight GPU soak and real sign-in remain unverified. Current changes are source only.

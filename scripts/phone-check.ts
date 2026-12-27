@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import {request} from 'node:https';
 import {resolve,join} from 'node:path';
 import {mkdtemp} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {setTimeout as wait} from 'node:timers/promises';
 import {build} from 'esbuild';
@@ -80,6 +82,29 @@ async function run(){
     const preview=(await read()).frame;
     assert(preview.phone&&!preview.mine&&preview.healthy&&preview.points.length>0);
     assert.equal(Buffer.from(preview.bitmap,'base64').toString('ascii',0,2),'BM');
+    if(process.argv.includes('--coverage')){
+      // Fixed academic replay, isolated transport only. Never archive pixels.
+      const clip=resolve('.relay-cache/night-review/MOT17-04-DPM-raw.mp4');
+      const digest=createHash('sha256').update(readFileSync(clip)).digest('hex');
+      assert.ok(readFileSync('evidence/entry/night-inputs.sha256','utf8').includes(digest+'  MOT17-04-DPM-raw.mp4'));
+      const pixels=execFileSync('ffmpeg',['-v','error','-i',clip,'-an','-vf','select=eq(n\\,24),scale=416:234',
+        '-frames:v','1','-pix_fmt','rgba','-f','rawvideo','pipe:1'],{windowsHide:true});
+      assert.equal(pixels.length,416*234*4);
+      const crowd=Buffer.alloc(frame.length,114);
+      pixels.copy(crowd);
+      await hold(crowd,1700);
+      const full=(await read()).frame;
+      assert.equal(full.points.length,12);
+      assert.equal(full.limited,true);
+      await hold(frame,1000);
+      const reduced=(await read()).frame;
+      assert.equal(reduced.points.length,1);
+      assert.equal(reduced.limited,true);
+      await hold(frame,2800);
+      assert.equal((await read()).frame.limited,false);
+      assert.equal(host.radio.read().id,null);
+      console.log('PASS real crowd through HTTPS, brief retention and clearing without arming');
+    }
     const pin='351833';
     const arm=async(mode:string)=>action({action:'phoneArm',stream,pin,mode,gate:defaultGate,directional:mode==='motion',
       zone:defaultZone,profile:'Away',family:false,fallWatch:false,pictures:'priority',sound:false});

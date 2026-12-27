@@ -157,3 +157,5 @@ The two-view night experiment is complete. Crops improved small-person recall bu
 Test a synthetic replacement safeguard on 41 known recordings and two independent MOT20 scenes. Keep all existing image and alert thresholds fixed.
 
 The fixed association bound failed on unseen dense scenes. Keep production behavior. Surface limited detection coverage to homeowners, then prioritize avoiding identity swaps without discarding true crossings.
+
+Coverage warning shipped in source for Wi-Fi cameras and RTSP. Pending longer DirectML endurance and fresh home-scale night and occlusion data. Do not promote experimental crops or motion bounds.

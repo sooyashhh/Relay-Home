@@ -154,3 +154,5 @@ MOT17-04 and 09 are spent holdouts. Run tsx scripts/night-study.ts --score with 
 For the separate association experiment use python scripts/review-inputs.py --motion. Only the two named MOT20 research sequences, configuration and rule in evidence/entry/motion-study.md.
 
 All 43 clips now regression-only. Run scripts/motion-score.ts via tsx then python scripts/night-audit.py --motion. The baseline guard covers 164 pre-existing direction/model timelines.
+
+Coverage regression • npm.cmd run build, npm.cmd run test:home, then npm.cmd run test:phone -- --coverage using the pinned MOT17 cache and default CPU. Browser fixtures use only isolated data. Keep real footage, grants and test screenshots out of Git.

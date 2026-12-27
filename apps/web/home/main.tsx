@@ -3,7 +3,7 @@ import {createRoot} from 'react-dom/client';
 import type {HomeData,PowerMode} from '../../../packages/core/src/home';
 import {modeNames,watchLabels,type WatchIncident} from '../../../packages/core/src/watch';
 import {describeEvent} from '../../../packages/core/src/incident-review';
-import {defaultGate,validGate} from '../../../packages/core/src/gate';
+import {cameraCoverage,defaultGate,validGate} from '../../../packages/core/src/gate';
 import {GateEditor,GateTools} from '../src/GateEditor';
 import {Area,usePhoneCamera} from './PhoneCamera';
 import {ScanInvite} from './ScanInvite';
@@ -145,6 +145,7 @@ function App(){
     }
   },[sheet,watch?.id,armed,f?.healthy,f?.ready,f?.phone,own]);
   const video=online&&f?.ready&&!!f.bitmap;
+  const coverage=cameraCoverage(f?.points.length??0,!!f?.healthy,f?.limited);
   const status=offline?'Hub offline':watch?.feedLost?'Camera offline':alarm?ack?'Acknowledged':alarm==='intrusion'?'Entry detected':'Check camera':armed?'Armed':'Disarmed';
   const pairing=phase==='pair'||!data&&tab!=='Lab';
   function activity(rows:Item[]){
@@ -189,7 +190,8 @@ function App(){
       {alarm&&active&&<button className="banner" onClick={()=>open(active.incidentId)}>{title(active)} · Review <Icon name="Arrow"/></button>}
       <div className="columns"><section className="panel camera">
         <div className="spread"><h2>{f?.phone?'Phone camera':watch.input==='rtsp'||f?.connected?'Entrance camera':armed?modeNames[watch.mode]+' camera':'Camera'}</h2>
-          <span className="badge">{!online?'Offline':video?f?.healthy?'Video ready':'Analysis paused':armed?watch.feedLost?'Interrupted':'Events only':'Standby'}</span></div>
+          <span className="badge">{!online?'Offline':video?f?.healthy?coverage.warning?'Crowded view':'Video ready':'Analysis paused':armed?watch.feedLost?'Interrupted':'Events only':'Standby'}</span></div>
+        {video&&coverage.warning&&<small role="status" className="coverage-note">{coverage.warning}</small>}
         {video?<div className={'picture'+(armed||!directed?' locked':'')}><img alt={f?.phone?'Live phone camera':'Current entrance camera frame'} src={'data:image/bmp;base64,'+f!.bitmap}/>
           {directed?<GateEditor gate={f?.gate??gate} change={edit} locked={armed} points={f?.points}/>:
             f?.phone&&(armed||own)&&<Area zone={f.zone??camera.zone} move={armed?undefined:camera.move}/>}</div>:
@@ -198,8 +200,8 @@ function App(){
             <h2>{f?.mine?'Resume sharing':'Watch from this phone'}</h2>{camera.launch(!!f?.mine,online)}</div>:
           <div className="no-video"><Icon name="Video"/><b>{offline?'Video unavailable':camera.stream?'Waiting for fresh frames':watch.feedLost?'Camera disconnected':armed?'Private camera':'No camera streaming'}</b>
             <small>{camera.stream?'Keep this tab open.':armed?'Check the source device for video.':'Open Set up camera on Windows.'}</small></div>}
-        {video&&<><div className="spread"><small>{f?.points.length} detected</small><small>Frame · {time(f!.frameAt)}</small></div>
-          {f?.phone&&f.detail&&f.detail!=='No person detected'&&<small>{f.detail}</small>}
+        {video&&<><div className="spread"><small>{coverage.warning?'Detection limit reached':coverage.label}</small><small>Frame · {time(f!.frameAt)}</small></div>
+          {f?.healthy&&f.phone&&f.detail&&f.detail!=='No person detected'&&<small>{f.detail}</small>}
           {f?.phone&&!own&&!armed&&<small>Only the camera phone can start this watch.</small>}
           {!armed&&own&&camera.options}
           {!armed&&(!f?.phone||own)&&<><div className="switcher" role="group" aria-label="Entrance alarm">

@@ -1,4 +1,5 @@
 *{box-sizing:border-box}
+.camera .coverage-note{display:block;color:#ffda97;line-height:1.4}
 :root{color-scheme:dark;font:16px/1.45 Inter,"Segoe UI",system-ui,sans-serif;background:#1c1b20;color:#f7f6fb;--lav:#b7abfc;--muted:#bebac9;--edge:#403e48}
 body,h1,h2,h3,p{margin:0}
 body{padding:env(safe-area-inset-top) 0 calc(108px + env(safe-area-inset-bottom))}

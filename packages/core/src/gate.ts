@@ -4,6 +4,15 @@ export type Point={x:number;y:number};
 export type Foot=Point & {confidence:number;height?:number;support?:true};
 export type Gate={a:Point;b:Point;area:Point[]};
 export type Crossing={trackId:number;ordinal:number;confidence:number};
+export const personLimit=12;
+
+// A full list cannot establish a headcount. Missing analysis is not zero people.
+export function cameraCoverage(count:number,healthy:boolean,limited=false){
+  if(!healthy)return {label:'Analysis unavailable',warning:''};
+  if(limited||count>=personLimit)return {
+    label:'Crowded view',warning:'Some people may be missed. Check the live video.'};
+  return {label:count?count+' detected':'No person detected',warning:''};
+}
 export const defaultGate:Gate={
   a:{x:.46,y:.16},b:{x:.46,y:.88},
   area:[{x:.46,y:.16},{x:.92,y:.16},{x:.92,y:.88},{x:.46,y:.88}],
@@ -128,7 +137,7 @@ function trackPaths(g:Gate,limit:12|32,aspect?:number){
   return Object.assign(tick,{interrupt(){tracks=[];}});
 }
 
-export function gateTracker(g:Gate,limit:12|32=12,aspect?:number){
+export function gateTracker(g:Gate,limit:12|32=personLimit,aspect?:number){
   // A weak body proposal can redirect the global assignment during a merge.
   // Keep a strong-only hypothesis so that association cannot erase an
   // otherwise confirmed crossing. Match reports across hypotheses only,

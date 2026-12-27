@@ -7,7 +7,7 @@ import {shouldCapture} from '../../packages/core/src/protection';
 import type {incidentPhotos} from './photos';
 import {recorder} from './recorder';
 import {localIP} from './wireless';
-import {feet,trackingFeet,gateTracker,validGate,type Gate,type Foot,type Crossing} from '../../packages/core/src/gate';
+import {feet,trackingFeet,gateTracker,validGate,personLimit,type Gate,type Foot,type Crossing} from '../../packages/core/src/gate';
 import type {createService} from '../../apps/server/src/service';
 import type {localVision} from './vision';
 
@@ -62,7 +62,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
   let image:Buffer|undefined,frameAt=0,requested=0,attempt=0,retryAt=0,started=0;
   let owner='',preview='',armedGate:Gate|undefined,tracker:ReturnType<typeof gateTracker>|undefined;
   let busy=false,pending=false,sound=false,problem='',darkSince=0,lastPulse=0,analyzed=0,checkedAt=0;
-  let points:Foot[]=[],failed=false;
+  let points:Foot[]=[],failed=false,limitedUntil=0;
   let phone:{device:string;stream:string;serial:number;size?:string;gray?:Uint8Array;detail?:string;
     settings?:Omit<CameraSettings,'pin'|'stream'|'action'|'gate'>;sensor?:ReturnType<typeof detector>}|undefined;
   let queue:{signal:WatchReading;crossing?:Crossing;percent?:number;observedAt?:number;photo?:Buffer}[]=[];
@@ -76,7 +76,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
   function reset(){
     phone=undefined;liveSince=0;setup.clear();generation++;address='';process?.kill();process=undefined;
     owner='';image=undefined;tracker=undefined;armedGate=undefined;points=[];problem='';
-    frameAt=attempt=retryAt=darkSince=lastPulse=analyzed=checkedAt=0;
+    frameAt=attempt=retryAt=darkSince=lastPulse=analyzed=checkedAt=limitedUntil=0;
     queue=[];seen.clear();failed=false;
   }
   function decode(){
@@ -120,6 +120,8 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       const wide=reply.directionalBodies!==undefined;
       points=feet(reply.directionalBodies??reply.bodies,w,h,true);
       analyzed=serial;checkedAt=Date.now();
+      // Let a homeowner read the warning through momentary count fluctuations.
+      if(points.length>=personLimit)limitedUntil=checkedAt+3000;
       if(phone)phone.detail=reply.detail;
       if(!owner)return;
       if(phone){
@@ -192,7 +194,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       const healthy=ready&&now-checkedAt<1800;
       return {connected:!!address||!!phone,ready,healthy,seq,analyzed,frameAt,gate:armedGate,fixture,
         phone:!!phone,detail:healthy?phone?.detail:undefined,zone:phone?.settings?.zone,
-        points:healthy?points:[],issue:failed?'Watch service unavailable':problem,
+        points:healthy?points:[],limited:healthy&&now<limitedUntil,issue:failed?'Watch service unavailable':problem,
         bitmap:ready&&c.after!==seq?image?.toString('base64'):undefined};
     }
     if(radio.read().id)deny('Disarm the active watch first.');

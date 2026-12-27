@@ -18,7 +18,14 @@ async function run(){
     const shot=async(name:string,width=390)=>{
       await p.setViewportSize({width,height:width===390?844:768});
       await expect.poll(()=>p.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
-      await p.screenshot({path:join(dir,name+'.png'),fullPage:true});
+      const coverage=name.startsWith('crowded')||name==='paused';
+      if(name.startsWith('crowded')){
+        const warning=p.getByText('Some people may be missed. Check the live video.',{exact:true});
+        await expect(warning).toBeInViewport({ratio:1});
+        const bounds=await warning.boundingBox(),nav=await p.locator('nav').boundingBox();
+        if(width===390)expect(bounds!.y+bounds!.height).toBeLessThan(nav!.y);
+      }
+      await p.screenshot({path:join(dir,name+'.png'),fullPage:!coverage});
     };
     await p.goto(origin+'/home/');
     await expect(p.getByRole('heading',{name:'Connect your home'})).toBeVisible();
@@ -36,14 +43,36 @@ async function run(){
     const image=(await readFile(resolve('apps/web/home/public/icon-512.png'))).toString('base64');
     // Deliberately use a non-camera graphic. Real decoding and inference are
     // verified separately in test:rtsp, including a real preview bitmap.
-    let seq=0;
+    let seq=0,healthy=true,people=0,limited=false;
     radio.registerCamera(async body=>{
       const c=body as {action:string;pin:string};
       if(c.action==='arm')return radio.desktop({action:'arm',mode:'motion',pin:c.pin,directional:true,input:'rtsp'});
-      return {ready:true,healthy:true,seq:++seq,frameAt:Date.now(),points:[],fixture:true,
+      const points=Array.from({length:people},(_,i)=>({x:.14+(i%4)*.23,y:.24+Math.floor(i/4)*.26,confidence:.9}));
+      return {ready:true,healthy,limited,seq:++seq,frameAt:Date.now(),points,fixture:true,
         gate:radio.read().id?defaultGate:undefined,connected:true,bitmap:image};
     });
     await expect(p.getByText('AC connected')).toBeVisible();
+    await click('Browser connected');
+    await expect(p.getByText('No person detected',{exact:true})).toBeVisible();
+    people=12;
+    const warning=p.getByText('Some people may be missed. Check the live video.',{exact:true});
+    await expect(warning).toBeVisible();
+    await expect(p.getByText('12 detected',{exact:true})).toHaveCount(0);
+    await shot('crowded');
+    people=11;limited=true;
+    await shot('crowded-desktop',1366);
+    await expect(warning).toBeVisible();
+    healthy=false;people=0;
+    await expect(p.getByText('Analysis unavailable',{exact:true})).toBeVisible();
+    await expect(warning).toHaveCount(0);
+    await expect(p.getByText('0 detected',{exact:true})).toHaveCount(0);
+    await expect(p.getByRole('button',{name:'Arm entrance'})).toBeDisabled();
+    await shot('paused');
+    healthy=true;limited=false;people=1;
+    await expect(p.getByText('1 detected',{exact:true})).toBeVisible();
+    people=0;
+    await expect(p.getByText('No person detected',{exact:true})).toBeVisible();
+    console.log('PASS full list, retained warning, paused analysis and normal recovery');
     const tips=p.getByText('Check camera placement',{exact:true});
     await tips.focus();await p.keyboard.press('Enter');
     await expect(p.getByText(/Include the approach/)).toBeVisible();

@@ -134,3 +134,5 @@ Reject crop promotion even with 5/7 night matches. There were seven unmatched al
 Freeze a single scale-aware displacement limit before measurement. Never retrospectively optimize the margin on reviewed footage.
 
 Reject the movement-bound hypothesis for live use. The reduction in stadium extras comes at too great a loss of true events. No tuning on scored data.
+
+At capacity, display an advisory instead of implying an exact headcount. Never report zero people while analysis is paused. The warning cannot imply all crowded scenes are recognized.
