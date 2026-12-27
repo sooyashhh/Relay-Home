@@ -168,3 +168,5 @@ Run the two original night and motion scoring modes after modifying shared study
 For worker supervisor changes run .\node_modules\.bin\tsx.cmd scripts/worker-recovery-check.ts after the pinned RTSP fixture setup. It deliberately exits its own test children only.
 
 The 97f9344 GPU endurance run is complete. Evidence in evidence/entry/gpu-soak.md and gpu-soak.json. Rerun the 30-minute suite for material pipeline changes, never count this as overnight.
+
+All 47 scenes now regression-only. See evidence/entry/personpath.md. Preserve all 188 deployed timelines using Nano edge and M original. Verify with tsx scripts/motion-score.ts --personpath and python scripts/personpath-audit.py. Run test:phone -- --coverage --personpath for the isolated upload path.

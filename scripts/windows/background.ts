@@ -6,7 +6,7 @@ import {captureChoices,profiles,shouldCapture} from '../../packages/core/src/pro
 import type {incidentPhotos} from './photos';
 import {localVision,noVision} from './vision';
 import { detector, measureFrame, watchModes,presenceOnly } from '../../packages/core/src/watch';
-import {gateTracker,validGate,feet,trackingFeet} from '../../packages/core/src/gate';
+import {cameraGateTracker,validGate,feet,trackingFeet} from '../../packages/core/src/gate';
 import type { createService } from '../../apps/server/src/service';
 
 type Radio=Awaited<ReturnType<typeof createService>>['radio'];
@@ -112,7 +112,7 @@ export function background(radio:Radio,origin:string,channel:string,fixture?:str
         const base=new Uint8Array(first);
         if(measureFrame(base,base,zone).obscured)throw Error('No detail in view');
         const check=detector(base,zone,mode,profile);
-        const track=gate?gateTracker(gate):undefined;
+        const track=gate?cameraGateTracker(gate):undefined;
         const state=await radio.desktop({action:'arm',mode,pin,directional:!!track});
         const id=state.id;
         running=(tile.side>1?tileName(tile)+' · ':'')+profile+' mode · Snapshots '+(pictures==='off'?'off':'enabled')+(fallWatch?' · Fall alerts on':'');

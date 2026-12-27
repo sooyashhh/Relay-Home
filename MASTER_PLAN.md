@@ -171,3 +171,5 @@ Verifier ready for original-vs-edge replay across 47 views. Preserve all 172 est
 Repeated unexpected GPU sample process failure now has an independent supervisor fallback. Preserve actual unavailable replies, strict GPU gates and separate overnight and reboot verification.
 
 30-minute GPU replay verified. Preserve separate gates for the later crash fallback, long unattended monitoring and Windows sign-in. No physical device signoff.
+
+Full height is a reversible shared preset for a centre line and half-frame zone. Nano gains four matches with no regressions. Keep M original. Next require untouched licensed residential night and partially obscured approaches before a detector change.

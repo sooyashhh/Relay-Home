@@ -1,7 +1,7 @@
 // Same source-time reference indices for the original and scale-aware paths.
 import {readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {feet,trackingFeet,gateTracker} from '../packages/core/src/gate';
+import {feet,trackingFeet,cameraGateTracker,gateTracker} from '../packages/core/src/gate';
 import {reference,matchTimes,type Label,type Direction} from './caviar-study';
 import type {Box} from './windows/models';
 
@@ -42,8 +42,9 @@ for(const scene of inputs){
     const gate={a:{x:.5,y:right?0:1},b:{x:.5,y:right?1:0},
       area:[{x:.5,y:0},{x:edge,y:0},{x:edge,y:1},{x:.5,y:1}]};
     const close=truth.map((t,i)=>truth.some((u,j)=>i!==j&&Math.abs(t-u)<=1200));
-    const [base,candidate]=[false,true].map(experiment=>{
-      const tick=gateTracker(gate,12,experiment&&!boundary?416/h:undefined);
+    const [base,candidate,live]=(boundary?['baseline','candidate','live']:['baseline','candidate']).map(version=>{
+      const experiment=version==='candidate';
+      const tick=version==='live'?cameraGateTracker(gate):gateTracker(gate,12,experiment&&!boundary?416/h:undefined);
       const obs=frames.flatMap((frame,i)=>{
         const p=feet(frame[method],416,h,true);
         const points=method==='m'?p:trackingFeet(p,frame.support,416,h);
@@ -54,6 +55,13 @@ for(const scene of inputs){
       const hits=matchTimes(truth,obs),tp=hits.filter(v=>v>=0).length;
       return {obs:obs.join('|'),hits,tp,fp:obs.length-tp,fn:truth.length-tp,close:hits.filter((v,i)=>v>=0&&close[i]).length};
     });
+    if(boundary){
+      assert.equal(live.obs,method==='nano'?candidate.obs:base.obs,scene+' live drift');
+      if(method==='nano'){
+        assert.ok(base.hits.every((m,j)=>m<0||live.hits[j]>=0),scene+' lost reference');
+        assert.ok(live.fp<=base.fp,scene+' extra event');
+      }
+    }
     if(!fresh)assert.equal(base.obs,known![4],scene+' baseline drift');
     const lost=base.hits.filter((v,i)=>v>=0&&candidate.hits[i]<0).length;
     const gained=candidate.tp-base.tp+lost;

@@ -79,6 +79,15 @@ async function run(){
     await shot('placement',320);
     await p.keyboard.press('Enter');
     await p.setViewportSize({width:390,height:844});
+    await click('Full height');
+    await expect(p.getByRole('button',{name:'Full height'})).toHaveAttribute('aria-pressed','true');
+    await shot('height-mobile');
+    await shot('height-desktop',1366);
+    await click('Flip direction');
+    await expect(p.locator('.gate-overlay polygon')).toHaveAttribute('points','50,0 0,0 0,100 50,100');
+    await click('Reset');
+    await expect(p.getByRole('button',{name:'Full height'})).toHaveAttribute('aria-pressed','false');
+    await p.setViewportSize({width:390,height:844});
     await click('Quiet hub');
     await click('Arm entrance');
     await expect(p.getByLabel('Play a sound on the hub')).not.toBeChecked();

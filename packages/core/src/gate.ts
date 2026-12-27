@@ -17,6 +17,16 @@ export const defaultGate:Gate={
   a:{x:.46,y:.16},b:{x:.46,y:.88},
   area:[{x:.46,y:.16},{x:.92,y:.16},{x:.92,y:.88},{x:.46,y:.88}],
 };
+export function fullHeightGate(right=true):Gate{
+  const edge=right?1:0;
+  return {a:{x:.5,y:right?0:1},b:{x:.5,y:right?1:0},
+    area:[{x:.5,y:0},{x:edge,y:0},{x:edge,y:1},{x:.5,y:1}]};
+}
+export function isFullHeight(g:Gate){
+  const preset=fullHeightGate(g.a.y<g.b.y);
+  const expected=[preset.a,preset.b,...preset.area];
+  return g.area.length===4&&[g.a,g.b,...g.area].every((p,i)=>p.x===expected[i].x&&p.y===expected[i].y);
+}
 const distance=(a:Point,b:Point)=>Math.hypot(b.x-a.x,b.y-a.y);
 function side({a,b}:Gate,p:Point){
   return ((p.x-a.x)*(b.y-a.y)-(p.y-a.y)*(b.x-a.x))/distance(a,b);
@@ -167,4 +177,17 @@ export function gateTracker(g:Gate,limit:12|32=personLimit,aspect?:number){
     direct.interrupt();assisted.interrupt();waiting[0].length=waiting[1].length=0;
   }
   return Object.assign(tick,{interrupt});
+}
+
+// Keep the research baseline reproducible. Only the explicit full-frame
+// preset includes Nano's clipped feet on the last row. A hand-drawn zone
+// must never expand, and the wide model regressed under this rule.
+export function cameraGateTracker(g:Gate){
+  const track=gateTracker(g);
+  if(!isFullHeight(g))return track;
+  const tick=(points:Foot[],now:number,detector:'nano'|'wide'='nano')=>{
+    const inside=detector==='wide'?points:points.map(p=>p.y===1?{...p,y:1-Number.EPSILON}:p);
+    return track(inside,now,detector);
+  };
+  return Object.assign(tick,{interrupt:track.interrupt});
 }

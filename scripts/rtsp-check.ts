@@ -123,6 +123,15 @@ async function run(){
           await page.screenshot({path:join(cwd,name+'.png'),fullPage:true});
         };
         await shot('mobile',390);
+        await click('Full height');
+        await expect(page.locator('.gate-overlay polygon')).toHaveAttribute('points','50,0 100,0 100,100 50,100');
+        await shot('height-mobile',390);
+        await shot('height-desktop',1366);
+        await click('Flip direction');
+        await expect(page.locator('.gate-overlay polygon')).toHaveAttribute('points','50,0 0,0 0,100 50,100');
+        await click('Full height');
+        await expect(page.getByRole('button',{name:'Full height'})).toHaveAttribute('aria-pressed','false');
+        await page.setViewportSize({width:390,height:844});
         await page.getByLabel('Line endpoint 1').press('ArrowRight');
         await click('Zone');
         const corner=await page.getByLabel('Zone corner 2').boundingBox();

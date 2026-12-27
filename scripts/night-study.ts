@@ -1,3 +1,4 @@
+import {selectFrames} from './annotated-frames';
 // Frozen MOT17 comparison. Never load weights, recordings or labels in the PWA.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -70,10 +71,7 @@ async function run(){
       const file=root+scene+'.frames';
       const data:Frame[]=model?[]:JSON.parse(readFileSync(file,'utf8'));
       if(model){
-        // Group sums to stay below FFmpeg's expression nesting limit.
-        const select=grid?Array.from({length:Math.ceil(count/16)},(_,j)=>
-          '('+grid.indices.slice(j*16,j*16+16).map(i=>'eq(n\\,'+i+')').join('+')+')').join('+'):
-          'not(mod(n\\,'+step+'))';
+        const select=grid?selectFrames(grid.indices):'not(mod(n\\,'+step+'))';
         const bytes=execFileSync('ffmpeg',['-nostdin','-v','error','-i',root+(grid?.name??scene+'-raw.mp4'),'-an',
           '-vf','select='+select+',scale=416:'+height,'-fps_mode','passthrough','-pix_fmt','rgba','-f','rawvideo','pipe:1'],
           {windowsHide:true,maxBuffer:260000000});

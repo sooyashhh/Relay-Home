@@ -27,7 +27,7 @@ main.network-watch{display:block;max-width:1160px;margin:auto;padding:26px 4vw 5
 .network-watch button,.gate-tools button,.gate-switch button{
   min-height:44px;border:none;border-radius:24px;background:#3a3842;color:#f7f6fb;padding:10px 16px;font-weight:600;cursor:pointer
 }
-.network-watch button.nw-primary,.gate-switch button[aria-pressed=true]{background:#ab9ff2;color:#1c1929}
+.network-watch button.nw-primary,.gate-switch button[aria-pressed=true],.gate-tools button[aria-pressed=true]{background:#ab9ff2;color:#1c1929}
 .network-watch button:disabled{opacity:.5;cursor:default}
 .network-watch :is(input,button):focus-visible,.gate-overlay button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .network-watch :is(p[role=alert],small[role=alert]){color:#ffb6b6}
@@ -54,6 +54,8 @@ main.network-watch{display:block;max-width:1160px;margin:auto;padding:26px 4vw 5
 .gate-feed .gate-switch button{font-size:.86rem}
 .gate-feed .gate-point{z-index:1}
 .gate-switch button,.gate-tools button{font-size:.87rem;white-space:nowrap}
+.gate-tools button{padding-inline:12px}
+@media(max-width:420px){.gate-tools{gap:6px}.gate-tools button{padding-inline:9px;font-size:.82rem}}
 .gate-overlay button.gate-point{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;min-height:44px;border:0;padding:0;touch-action:none;cursor:grab;background:transparent;display:grid;place-items:center}
 .gate-point:before{content:"";width:17px;height:17px;border-radius:50%;border:3px solid white;background:#7562d0;box-shadow:0 1px 5px #141224}
 .gate-arrow,.gate-overlay i{position:absolute;pointer-events:none}

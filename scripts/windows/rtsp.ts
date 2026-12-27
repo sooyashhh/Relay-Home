@@ -7,7 +7,7 @@ import {shouldCapture} from '../../packages/core/src/protection';
 import type {incidentPhotos} from './photos';
 import {recorder} from './recorder';
 import {localIP} from './wireless';
-import {feet,trackingFeet,gateTracker,validGate,personLimit,type Gate,type Foot,type Crossing} from '../../packages/core/src/gate';
+import {feet,trackingFeet,cameraGateTracker,validGate,personLimit,type Gate,type Foot,type Crossing} from '../../packages/core/src/gate';
 import type {createService} from '../../apps/server/src/service';
 import type {localVision} from './vision';
 
@@ -60,7 +60,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
   const setup=recorder(globalThis.process.env.RELAY_HOME_DATA??'.relay-data',probePort);
   let process:ChildProcess|undefined,address='',generation=0,seq=0;
   let image:Buffer|undefined,frameAt=0,requested=0,attempt=0,retryAt=0,started=0;
-  let owner='',preview='',armedGate:Gate|undefined,tracker:ReturnType<typeof gateTracker>|undefined;
+  let owner='',preview='',armedGate:Gate|undefined,tracker:ReturnType<typeof cameraGateTracker>|undefined;
   let busy=false,pending=false,sound=false,problem='',darkSince=0,lastPulse=0,analyzed=0,checkedAt=0;
   let points:Foot[]=[],failed=false,limitedUntil=0;
   let phone:{device:string;stream:string;serial:number;size?:string;gray?:Uint8Array;detail?:string;
@@ -228,7 +228,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
     arming=true;
     try{
       const result=await radio.desktop({action:'arm',pin:c.pin,mode:'motion',directional:true,input:'rtsp'});
-      owner=result.id!;armedGate=c.gate;tracker=gateTracker(c.gate);sound=c.sound;
+      owner=result.id!;armedGate=c.gate;tracker=cameraGateTracker(c.gate);sound=c.sound;
       return {id:owner};
     }finally{arming=false;}
   }
@@ -269,7 +269,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
         owner=next.id!;sound=c.sound;phone.sensor=sensor;
         phone.settings={mode:c.mode,profile:c.profile,zone:c.zone,family:c.family,pictures:c.pictures,
           fallWatch:c.fallWatch,directional:c.directional,sound};
-        if(c.directional&&line.success){armedGate=line.data;tracker=gateTracker(line.data);}
+        if(c.directional&&line.success){armedGate=line.data;tracker=cameraGateTracker(line.data);}
         return {id:owner};
       }finally{arming=false;}
     },

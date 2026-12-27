@@ -149,3 +149,5 @@ scripts/personpath.py verifies pinned archive ranges and selects exact source in
 localVision tracks consecutive hard sample failures across worker replacements. After two, child-only CPU overrides last for that supervisor lifetime. A successful analysis resets the pre-fallback count. Intentional close does not count.
 
 Half-hour measurements cover two simultaneous isolated production pipelines, separate publishers and private databases. Resource values are combined process working sets and CPU intervals, not VRAM or per-model power.
+
+cameraGateTracker wraps the baseline on live laptop, browser, RTSP and phone paths. Explicit full-height geometry moves clamped Nano feet one epsilon inside the image. No changes to other zones, confidence, dwell or M. Shared GateTools flips the preset and restores previous geometry.

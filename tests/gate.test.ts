@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {defaultGate,feet,gateTracker,validGate,type WatchEvent,type WatchIncident} from '@relay/core';
+import {cameraGateTracker,defaultGate,fullHeightGate,feet,gateTracker,validGate,type WatchEvent,type WatchIncident} from '@relay/core';
 import {createWatch} from '../apps/server/src/watch';
 
 const foot=(x:number,y=.6)=>({x,y,confidence:.91});
@@ -84,4 +84,26 @@ test('armed gate deduplicates retries, preserves faults and re-arms with indepen
   assert.equal(incidents[0].relatedEventIds[0],events[1].observation?.eventId);
   assert.equal(events[1].observation?.sourceKind,'replay');
   assert.equal(events[1].observation?.direction,'inward');
+});
+
+test('full-height Nano includes clipped feet only inside the explicit preset',()=>{
+  for(const right of [true,false]){
+    const g=fullHeightGate(right);
+    assert.ok(validGate(g));
+    const xs=[.22,.31,.4,.52,.59,.65,.72].map(x=>right?x:1-x);
+    const path=(mode:'nano'|'wide',gate=g,cut=false)=>{
+      const track=cameraGateTracker(gate);
+      return xs.flatMap((x,i)=>{
+        if(cut&&i===3)track.interrupt();
+        const point=foot(x,1),hits=track([point],i*200,mode);
+        assert.equal(point.y,1);
+        return hits;
+      });
+    };
+    assert.equal(path('nano').length,1);
+    assert.equal(path('wide').length,0);
+    assert.equal(path('nano',g,true).length,0);
+    assert.equal(path('nano',{...g,area:g.area.map(p=>({...p,y:p.y*.99}))}).length,0);
+    assert.equal(path('nano',defaultGate).length,0);
+  }
 });

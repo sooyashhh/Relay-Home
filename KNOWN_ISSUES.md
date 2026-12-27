@@ -130,3 +130,5 @@ A decoded frame count alone does not establish detection quality. The new archiv
 The crash test injects process exits, not an actual driver failure. After repeated exits the local supervisor stays on Nano until recreated. The optional M path stays disabled for that interval.
 
 30-minute replay passed on original 97f9344. Cold simultaneous previews reached 5.55 s. The samples do not exclude stalls between ticks or demonstrate overnight GPU operation.
+
+47 clips spent. On night street 163 Nano still missed 15/28 with 9 extras. Severe occlusion 1/164 Nano and 0/164 M box matches. Full height changes which part of the image is protected. Use only when an entire half-frame is appropriate. Real household footage remains unverified.

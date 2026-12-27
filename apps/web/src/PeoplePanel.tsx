@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {cameraSample,type VisionMode,type VisionReply,type VisionRequest} from '../../../packages/core/src/camera-sample';
-import {feet,trackingFeet,gateTracker,watchLabels,type Crossing,type Gate} from '@relay/core';
+import {feet,trackingFeet,cameraGateTracker,watchLabels,type Crossing,type Gate} from '@relay/core';
 import type {Profile,PatternAlert} from '../../../packages/core/src/protection';
 import {tileSource,type Tile} from '../../../packages/core/src/recorder';
 
@@ -52,7 +52,7 @@ export function PeoplePanel({video,mode,setMode,id,publish,busy,profile,fallWatc
     const expire=()=>{if(!stale)read({detail:'Waiting for a fresh camera check…'});};
     document.addEventListener('visibilitychange',expire);
     const sent=new Set<string>();
-    const track=gate&&id?gateTracker(gate):undefined;
+    const track=gate&&id?cameraGateTracker(gate):undefined;
     if(!id&&mode==='family'){
       changing.current=true;
       void analyse({action:'list',session}).then(r=>{

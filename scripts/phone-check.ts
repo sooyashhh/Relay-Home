@@ -1,3 +1,4 @@
+import {selectFrames} from './annotated-frames';
 import assert from 'node:assert/strict';
 import {request} from 'node:https';
 import {resolve,join} from 'node:path';
@@ -11,7 +12,7 @@ import {homeFixture} from './home-fixture';
 import {localVision} from './windows/vision';
 import {networkCamera} from './windows/rtsp';
 import {incidentPhotos} from './windows/photos';
-import {defaultGate,defaultZone} from '@relay/core';
+import {defaultGate,defaultZone,fullHeightGate} from '@relay/core';
 
 export async function phoneSetup(){
   const dir=await mkdtemp(resolve('.relay-cache/phone-'));
@@ -50,9 +51,9 @@ async function run(){
       '-vf','scale=416:416:force_original_aspect_ratio=decrease,pad=416:416:0:0:gray','-f','rawvideo','-pix_fmt','rgba','pipe:1'],{windowsHide:true});
     const black=Buffer.alloc(frame.length);
     let stream='',seq=0;
-    const post=(data:Buffer,who=cookie,n=++seq,key=stream,site=origin)=>new Promise<number>((ok,fail)=>{
+    const post=(data:Buffer,who=cookie,n=++seq,key=stream,site=origin,height=416)=>new Promise<number>((ok,fail)=>{
       const req=request(origin+'/home/frame',{method:'POST',ca:cert,headers:{Origin:site,Cookie:who,'X-Relay-Home':'1',
-        'Content-Type':'application/octet-stream','X-Relay-Stream':key,'X-Relay-Seq':n,'X-Relay-Width':'416','X-Relay-Height':'416'}},res=>{
+        'Content-Type':'application/octet-stream','X-Relay-Stream':key,'X-Relay-Seq':n,'X-Relay-Width':'416','X-Relay-Height':String(height)}},res=>{
         res.resume();res.on('end',()=>ok(res.statusCode!));
       });
       req.on('error',fail);req.end(data);
@@ -166,6 +167,37 @@ async function run(){
     else if(!process.env.RELAY_DIRECTIONAL_MODELS){assert.ok(counts.base>0);assert.equal(counts.wide,0);}
     console.log('PASS controlled still translation through HTTPS, tracker and exactly one inward incident',counts);
     await action({action:'disarm',pin,id:gateWatch.id});
+    if(process.argv.includes('--personpath')){
+      // Noncommercial integration replay only. Use real network frames,
+      // no profiles, no evidence capture and no claims about handset speed.
+      execFileSync('python',['scripts/personpath.py'],{windowsHide:true});
+      const folder=resolve('.relay-cache/site28/pp');
+      const {indices,name}=JSON.parse(readFileSync(join(folder,'pp63.json'),'utf8')) as {indices:number[];name:string};
+      const select=selectFrames(indices);
+      const samples=execFileSync('ffmpeg',['-v','error','-i',join(folder,name),'-an',
+        '-vf','select='+select+',scale=416:234','-fps_mode','passthrough','-pix_fmt','rgba','-f','rawvideo','pipe:1'],
+        {maxBuffer:32000000,windowsHide:true});
+      const size=416*234*4;
+      assert.equal(samples.length,size*75);
+      const upload=async(i:number)=>{
+        assert.equal(await post(samples.subarray(i*size,(i+1)*size),cookie,++seq,stream,origin,234),204);
+      };
+      await start();
+      for(let i=0;i<7;i++){await upload(0);await wait(200);}
+      const gate=fullHeightGate();
+      const watch=await action({action:'phoneArm',stream,pin,mode:'motion',gate,directional:true,
+        zone:defaultZone,profile:'Away',family:false,fallWatch:false,pictures:'off',sound:false});
+      assert.deepEqual((await read()).frame.gate,gate);
+      for(let i=0;i<indices.length;i++){await upload(i);await wait(200);}
+      await wait(450);
+      const events=host.radio.read().events.filter(e=>e.id===watch.id);
+      assert.ok(!events.some(e=>e.kind==='lost'||e.kind==='visionLost'));
+      const entries=events.filter(e=>e.kind==='intrusion');
+      assert.ok(entries.length>0);
+      assert.ok(entries.every(e=>e.observation?.sourceKind==='replay'&&e.observation.sourceId==='laptop-wifi'));
+      await action({action:'disarm',pin,id:watch.id});
+      console.log('PASS full-height PersonPath22 63 via HTTPS',entries.length,'entry events');
+    }
     await start();
     await admin('revoke');
     assert.equal(await post(frame),401);

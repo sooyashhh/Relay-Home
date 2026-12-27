@@ -50,6 +50,11 @@ async function run(){
       await expect(laptop.getByRole('button',{name:'Arm entrance'})).toHaveCount(0);
       await expect(p.getByText('Video ready')).toBeVisible({timeout:20000});
       await shot(p,'preview');
+      if(label==='iPhone'){
+        await button('Full height').click();
+        await expect(button('Full height')).toHaveAttribute('aria-pressed','true');
+        await shot(p,'height-mobile');
+      }
       if(label==='Android'){
         await p.getByLabel('Watch for').selectOption('door');
         await p.getByRole('button',{name:'Move watched area'}).click();
@@ -68,6 +73,8 @@ async function run(){
       await shot(laptop,'viewer');
       await shot(p,'armed');
       if(label==='iPhone'){
+        await expect(laptop.locator('.gate-overlay polygon')).toHaveAttribute('points','50,0 100,0 100,100 50,100');
+        await shot(laptop,'height-desktop');
         await button('Stop sharing').click();
         await expect.poll(()=>host.radio.read().feedLost).toBe(true);
         await button('Resume camera').click();

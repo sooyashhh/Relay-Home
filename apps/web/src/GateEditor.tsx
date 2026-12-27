@@ -1,12 +1,18 @@
 import React,{useRef,useState} from 'react';
-import {defaultGate,validGate,type Gate,type Point} from '@relay/core';
+import {defaultGate,fullHeightGate,isFullHeight,validGate,type Gate,type Point} from '@relay/core';
 import './gate.css';
 
 type Editor={gate:Gate;change:(g:Gate)=>void;locked:boolean};
 export function GateTools({gate,change,locked}:Editor){
+  const previous=useRef<Gate>(defaultGate);
   if(locked)return null;
+  const full=isFullHeight(gate),right=gate.a.y<gate.b.y;
   return <div className="gate-tools">
-    <button type="button" onClick={()=>change({...gate,a:gate.b,b:gate.a})}>Flip direction</button>
+    <button type="button" onClick={()=>change(full?fullHeightGate(!right):{...gate,a:gate.b,b:gate.a})}>Flip direction</button>
+    <button type="button" aria-pressed={full} onClick={()=>{
+      if(full)change(previous.current);
+      else{previous.current=gate;change(fullHeightGate(right));}
+    }}>Full height</button>
     <button type="button" onClick={()=>change(defaultGate)}>Reset</button>
     {!validGate(gate)&&<small role="alert">Keep the corners in order and point the arrow into the shaded area.</small>}
   </div>;
@@ -35,7 +41,7 @@ export function GateEditor({gate,change,locked,points=[]}:Editor&{points?:Point[
       </div>
       {(polygon?area:[a,b]).map((p,index)=><button type="button" className="gate-point" key={index}
         aria-label={(polygon?'Zone corner ':'Line endpoint ')+(index+1)}
-        style={{left:p.x*100+'%',top:p.y*100+'%'}}
+        style={{left:'clamp(11px,'+p.x*100+'%,100% - 11px)',top:'clamp(11px,'+p.y*100+'%,100% - 11px)'}}
         onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);}}
         onPointerMove={e=>{
           if(!e.currentTarget.hasPointerCapture(e.pointerId))return;
