@@ -153,3 +153,5 @@ Scored MOT20-01 and 03, independently verified 172 pairs. No changes to installe
 28 Dec • Implemented and froze the continuation logic and independent scorer before testing three new clips. Integration depends on acceptance.
 
 28 Dec • Recorded the permanent design system alongside ongoing night evaluation. Implement shared monitoring and check real renders next.
+
+28 Dec • Implemented camera preview continuation and verified real night frames through the phone HTTPS route. Display results in evidence/entry/night-tracks.md. Shared PWA refinement and 30-minute strict GPU replay in progress.

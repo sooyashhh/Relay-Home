@@ -11,3 +11,30 @@ A weak observation by itself must never create a track, trigger an alarm or coun
 For each detector compare the existing display threshold with the same track assignment including continuations. Match in descending confidence order at IoU ≥0.5 against visible people using the prior amodal person protocol. Compare extra and missed boxes, overlapping people (reference IoU ≥0.1), small subjects (height ≤48 scaled pixels) and correct same-person links across adjacent labelled frames. A link requires matched boxes with the same reference and temporary tracker number at both times. Report wrong links separately. This is local temporal association, not identity recognition. No adjusting thresholds on the footage.
 
 Require positive aggregate gains in night matches and correct links, positive gains for overlapping people, no loss of baseline boxes and at most two percentage points of aggregate precision loss. Retain every previous matched crossing and forbid additional extras per direction. Compare all 188 earlier deployed timelines exactly (Nano edge, M original), then independently recount both directions on the three new views.
+
+## Measured at 691d70e
+
+Replayed all 477 samples. The source sample matched the annotated index, with a confirmed RTX 4050 process and per-frame DirectML M and CPU Nano checks. See [per-scene counts](night-tracks-counts.csv) and [entry events](night-tracks-events.csv). Results below include tentative displays. The control uses the same one-to-one assignment on strong observations alone.
+
+| Two night clips | Matched | Extra | Missed | Precision | Recall | Correct links | Wrong links |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Nano control | 2,113 | 124 | 5,097 | 94.5% | 29.3% | 1,606 | 168 |
+| Nano with continuation | 2,283 | 173 | 4,927 | 93.0% | 31.7% | 1,776 | 205 |
+| M control | 3,114 | 101 | 4,096 | 96.9% | 43.2% | 2,575 | 174 |
+| M with continuation | 3,225 | 113 | 3,985 | 96.6% | 44.7% | 2,694 | 194 |
+
+Across all three scenes Nano gained 194 correct displayed observations and 57 extras. M gained 123 and 16. Aggregate precision moved from 92.7% to 91.5% and from 96.8% to 96.5%. Of 5,714 overlapping labels, Nano matched 1,843 vs 1,727 and M 2,442 vs 2,370. Correct adjacent links ending in an overlap rose from 1,272 to 1,370 and 1,882 to 1,956 respectively. Wrong links overall also rose, 179 to 220 and 196 to 217. These counts use frame annotations. One pedestrian may contribute many observations. There is no persistent personal identity.
+
+**Decision.** Show uncertain continuations separately in camera monitoring. Keep the alarm paths unchanged. On the two night videos Nano matched 26 of 45 crossings with 12 extras and 19 misses. M matched 24 with 8 extras and 21 misses. The day comparison was 13/2/1 and 11/1/3 correct/extra/missed. All 188 earlier directional timelines matched exactly. The change does not improve these intrusion counts. Distant and severely obscured people remain hard to detect. All 50 recordings are now regression data.
+
+Run the pinned inputs step above. Restore the older study caches and verified directional weights per personpath.md. From the repository root on this laptop run the following commands.
+
+```powershell
+.\node_modules\.bin\tsx.cmd scripts/night-study.ts 0 --tracks
+.\node_modules\.bin\tsx.cmd scripts/motion-score.ts --tracks
+.\node_modules\.bin\tsx.cmd scripts/night-tracks.ts
+python scripts/night-tracks-audit.py
+npm.cmd run test:phone -- --coverage --tracks --personpath
+```
+
+The last command uses private loopback HTTPS and the same production camera worker with an unarmed replay and an isolated viewer. One run sampled 57 tentative markers on 169. Viewer timing varies. This tests transport, strong/weak separation and non-disclosure of temporary labels. It does not measure physical devices.

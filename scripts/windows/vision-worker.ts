@@ -135,7 +135,10 @@ async function respond(request:VisionRequest){
     if(request.action==='sample'){
       reply.bodies=positions;reply.support=weak;
       reply.personBackend=personProvider().provider;
-      if(request.directional)reply.directionalBodies=await directional(request.raw!,personProvider().device);
+      if(request.directional){
+        const wide=await directional(request.raw!,personProvider().device);
+        if(wide){reply.directionalBodies=wide.bodies;reply.directionalSupport=wide.support;}
+      }
     }
     if(request.action==='sample'&&!request.session.startsWith('preview-')){
       const result=visits.observe(reply.signal,!!reply.empty,performance.now(),request.profile??'Away');

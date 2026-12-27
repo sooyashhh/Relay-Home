@@ -60,6 +60,7 @@ main.network-watch{display:block;max-width:1160px;margin:auto;padding:26px 4vw 5
 .gate-point:before{content:"";width:17px;height:17px;border-radius:50%;border:3px solid white;background:#7562d0;box-shadow:0 1px 5px #141224}
 .gate-arrow,.gate-overlay i{position:absolute;pointer-events:none}
 .gate-arrow{background:#fff;color:#211d2d;border-radius:50%;width:32px;height:32px;font:700 23px/29px "Segoe UI",sans-serif;text-align:center}
+.gate-overlay i.uncertain{width:16px;height:16px;background:#15162290;border:2px dashed #e9ac64;box-shadow:0 0 0 1px #090e1d}
 .gate-overlay i{width:12px;height:12px;border-radius:50%;background:#58e3ba;border:2px solid #172923;transform:translate(-50%,-50%)}
 @media(min-width:860px){.nw-grid{grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr)}}
 @media(max-width:540px){

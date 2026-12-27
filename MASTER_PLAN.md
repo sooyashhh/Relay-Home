@@ -179,3 +179,5 @@ Evaluate continuity in night and overlapping groups on three reserved clips. Req
 Verify deployment separately from the clip study. Require camera upload, simultaneous virtual RTSP, browser checks and lost-session reset.
 
 DESIGN_SYSTEM.md governs remaining phases. Incrementally refine monitoring, onboarding, pairing, incidents, electrical lab, SOS and settings without delaying detection and recovery. Validate mobile, tablet and desktop.
+
+Current-evidence continuations passed display gates. Keep improving actual event misses and substitutions in genuinely fresh scenes. Advisory gains cannot stand in for security-event gains.

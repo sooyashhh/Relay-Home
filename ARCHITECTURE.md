@@ -157,3 +157,5 @@ Night-track protocol evaluates a postprocessor of existing model output separate
 personTracks assigns strong boxes first using predicted centre and relative height. A weaker current observation can follow a free established track but cannot update its velocity or lifetime.
 
 DESIGN_SYSTEM.md defines one shared responsive PWA with local typography, semantic CSS tokens, full-frame camera geometry and lightweight compositing. Preserve headless Windows and native Android.
+
+Hub previews return a separate tentative array only for current healthy frames. No temporary track labels, storage, extra inference, counts or alert changes. Source changes and interruptions clear association.

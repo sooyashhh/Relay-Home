@@ -167,6 +167,36 @@ async function run(){
     else if(!process.env.RELAY_DIRECTIONAL_MODELS){assert.ok(counts.base>0);assert.equal(counts.wide,0);}
     console.log('PASS controlled still translation through HTTPS, tracker and exactly one inward incident',counts);
     await action({action:'disarm',pin,id:gateWatch.id});
+    if(process.argv.includes('--tracks')){
+      execFileSync('python',['scripts/personpath.py','--tracks'],{windowsHide:true});
+      const folder=resolve('.relay-cache/site28/pp');
+      const {indices,name}=JSON.parse(readFileSync(join(folder,'pp169.json'),'utf8')) as {indices:number[];name:string};
+      const pixels=execFileSync('ffmpeg',['-v','error','-i',join(folder,name),'-an',
+        '-vf','select='+selectFrames(indices)+',scale=416:234','-fps_mode','passthrough','-pix_fmt','rgba','-f','rawvideo','pipe:1'],
+        {maxBuffer:80000000,windowsHide:true});
+      const size=416*234*4;
+      assert.equal(pixels.length,size*199);
+      await start();
+      let hints=0;
+      for(let i=0;i<indices.length;i++){
+        const begin=performance.now();
+        assert.equal(await post(pixels.subarray(i*size,(i+1)*size),cookie,++seq,stream,origin,234),204);
+        await wait(145);
+        const view=(await read()).frame;
+        for(const p of view.tentative??[]){
+          assert.ok(view.healthy&&p.confidence>=.2&&p.confidence<.48);
+          assert.ok(!('track' in p));
+          hints++;
+        }
+        assert.ok(view.points.every((p:{confidence:number})=>p.confidence>=.48));
+        assert.ok(view.points.length+(view.tentative?.length??0)<=12);
+        await wait(Math.max(0,200-(performance.now()-begin)));
+      }
+      assert.ok(hints>0);
+      assert.equal(host.radio.read().id,null);
+      await action({action:'phoneStop',stream});
+      console.log('PASS night 169 HTTPS unarmed preview, no identifiers, separate tentative observations',hints);
+    }
     if(process.argv.includes('--personpath')){
       // Noncommercial integration replay only. Use real network frames,
       // no profiles, no evidence capture and no claims about handset speed.

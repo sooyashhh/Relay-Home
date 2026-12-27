@@ -176,3 +176,5 @@ Night tracking • PP169, 170, 173 reserved for evidence/entry/night-tracks.md. 
 Night-track run order • tsx scripts/night-study.ts 0 --tracks, tsx scripts/motion-score.ts --tracks, tsx scripts/night-tracks.ts then python scripts/night-tracks-audit.py. Use verified DXGI index.
 
 MANDATORY before any frontend change in every session • read DESIGN_SYSTEM.md in full. Preserve its permanent mobile-first, Phantom-inspired cinematic spatial direction, tokens, conventions and rendered QA. It supersedes conflicting earlier visual preferences. Keep all functional and engineering requirements and update design progress at each UI milestone.
+
+All 50 recordings are now measured. Check 188 deployed timelines via --tracks, and the 12 new directional rows against evidence/entry/night-tracks-events.csv. No tuning on them.

@@ -5,6 +5,7 @@ import {phoneBitmap,phoneCommand,capturePhone,type CameraSettings} from './phone
 import {detector,measureFrame,presenceOnly,type WatchReading} from '../../packages/core/src/watch';
 import {shouldCapture} from '../../packages/core/src/protection';
 import type {incidentPhotos} from './photos';
+import {personTracks} from '../../packages/core/src/person-tracks';
 import {recorder} from './recorder';
 import {localIP} from './wireless';
 import {feet,trackingFeet,cameraGateTracker,validGate,personLimit,type Gate,type Foot,type Crossing} from '../../packages/core/src/gate';
@@ -62,6 +63,9 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
   let image:Buffer|undefined,frameAt=0,requested=0,attempt=0,retryAt=0,started=0;
   let owner='',preview='',armedGate:Gate|undefined,tracker:ReturnType<typeof cameraGateTracker>|undefined;
   let busy=false,pending=false,sound=false,problem='',darkSince=0,lastPulse=0,analyzed=0,checkedAt=0;
+  const display=personTracks();
+  let tentative:Foot[]=[];
+  function clearDisplay(){display.clear();tentative=[];}
   let points:Foot[]=[],failed=false,limitedUntil=0;
   let phone:{device:string;stream:string;serial:number;size?:string;gray?:Uint8Array;detail?:string;
     settings?:Omit<CameraSettings,'pin'|'stream'|'action'|'gate'>;sensor?:ReturnType<typeof detector>}|undefined;
@@ -74,7 +78,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
   }
   const seen=new Set<string>();
   function reset(){
-    phone=undefined;liveSince=0;setup.clear();generation++;address='';process?.kill();process=undefined;
+    clearDisplay();phone=undefined;liveSince=0;setup.clear();generation++;address='';process?.kill();process=undefined;
     owner='';image=undefined;tracker=undefined;armedGate=undefined;points=[];problem='';
     frameAt=attempt=retryAt=darkSince=lastPulse=analyzed=checkedAt=limitedUntil=0;
     queue=[];seen.clear();failed=false;
@@ -102,7 +106,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
     proc.on('error',()=>{if(process===proc)problem='Video tools missing. Reopen the original Windows app to repair it.';});
     proc.on('close',()=>{
       if(process!==proc)return;
-      process=undefined;image=undefined;points=[];checkedAt=0;
+      clearDisplay();process=undefined;image=undefined;points=[];checkedAt=0;
       problem||='Stream unavailable. Check the channel and camera login. Retrying…';
       retryAt=Date.now()+Math.min(12000,1000*2**attempt++);
     });
@@ -119,6 +123,11 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       if(!reply.bodies)throw Error('No analysis');
       const wide=reply.directionalBodies!==undefined;
       points=feet(reply.directionalBodies??reply.bodies,w,h,true);
+      // Advisory only. Alarms consume the untouched bodies/support below.
+      const key=[session,wide?'wide':'nano',reply.personBackend,w,h,phone?.stream].join('/');
+      const tracked=display.update(reply.directionalBodies??reply.bodies,
+        (wide?reply.directionalSupport:reply.support)??[],at,key);
+      tentative=feet(tracked.filter(p=>p.tentative),w,h);
       analyzed=serial;checkedAt=Date.now();
       // Let a homeowner read the warning through momentary count fluctuations.
       if(points.length>=personLimit)limitedUntil=checkedAt+3000;
@@ -137,7 +146,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       }
       const paths=wide?points:trackingFeet(points,reply.support,w,h);
       for(const crossing of tracker(paths,at,wide?'wide':'nano'))queue.push({signal:'intrusion',crossing});
-    }catch{if(generation===token)checkedAt=0;}
+    }catch{if(generation===token){checkedAt=0;clearDisplay();}}
     finally{busy=false;}
   }
   async function pulse(now:number,live:boolean){
@@ -171,7 +180,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
     }
     if(!owner)return;
     if(!live){
-      tracker?.interrupt();
+      clearDisplay();tracker?.interrupt();
       points=[];darkSince=0;
       if(phone){image=undefined;phone.detail=undefined;}
     }
@@ -194,7 +203,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       const healthy=ready&&now-checkedAt<1800;
       return {connected:!!address||!!phone,ready,healthy,seq,analyzed,frameAt,gate:armedGate,fixture,
         phone:!!phone,detail:healthy?phone?.detail:undefined,zone:phone?.settings?.zone,
-        points:healthy?points:[],limited:healthy&&now<limitedUntil,issue:failed?'Watch service unavailable':problem,
+        tentative:healthy&&analyzed===seq?tentative:[],points:healthy?points:[],limited:healthy&&now<limitedUntil,issue:failed?'Watch service unavailable':problem,
         bitmap:ready&&c.after!==seq?image?.toString('base64'):undefined};
     }
     if(radio.read().id)deny('Disarm the active watch first.');
@@ -244,7 +253,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
         if(address||radio.read().id&&!owner||phone&&(phone.device!==device||phone.stream&&now-requested<3000))
           deny('Another camera is in use. Stop it before sharing.');
         if(!phone){reset();phone={device,stream:'',serial:0};preview='preview-wifi-'+randomUUID();}
-        phone.stream=randomUUID();phone.serial=0;requested=now;
+        clearDisplay();phone.stream=randomUUID();phone.serial=0;requested=now;
         return {stream:phone.stream};
       }
       if(!phone||phone.device!==device||c.stream!==phone.stream)deny('Start sharing again from the camera phone.');

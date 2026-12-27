@@ -17,7 +17,7 @@ export function GateTools({gate,change,locked}:Editor){
     {!validGate(gate)&&<small role="alert">Keep the corners in order and point the arrow into the shaded area.</small>}
   </div>;
 }
-export function GateEditor({gate,change,locked,points=[]}:Editor&{points?:Point[]}){
+export function GateEditor({gate,change,locked,points=[],tentative=[]}:Editor&{points?:Point[];tentative?:Point[]}){
   const box=useRef<HTMLDivElement>(null);
   const [polygon,editArea]=useState(false);
   const {a,b,area}=gate;
@@ -33,6 +33,7 @@ export function GateEditor({gate,change,locked,points=[]}:Editor&{points?:Point[
       <line x1={a.x*100} x2={b.x*100} y1={a.y*100} y2={b.y*100} stroke="#fff" strokeWidth="3" vectorEffect="non-scaling-stroke"/>
     </svg>
     <span className="gate-arrow" aria-hidden="true" style={{left:(a.x+b.x)*50+'%',top:(a.y+b.y)*50+'%',transform:'translate(-50%,-50%) rotate('+angle+'rad)'}}>→</span>
+    {tentative.map((p,i)=><i key={'weak'+i} className="uncertain" aria-hidden="true" style={{left:p.x*100+'%',top:p.y*100+'%'}}/>)}
     {points.map((p,i)=><i key={i} style={{left:p.x*100+'%',top:p.y*100+'%'}}/>)}
     {!locked&&<>
       <div className="gate-switch">

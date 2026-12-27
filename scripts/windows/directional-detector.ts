@@ -12,8 +12,9 @@ export function directionalDetector(folder?:string){
       model??=widePerson(folder!,'m',device);
       const input=wideInput(Buffer.from(raw,'base64'));
       try{
+        const strip=({x,y,h,score}:{x:number;y:number;h:number;score:number})=>({x,y,h,score});
         const result=await model.infer(input);
-        return result.bodies.map(({x,y,h,score})=>({x,y,h,score}));
+        return {bodies:result.bodies.map(strip),support:result.support.map(strip)};
       }finally{input.dispose();}
     }catch{
       disabled=true;

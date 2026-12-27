@@ -173,3 +173,5 @@ Before inference, scripts/motion-score.ts --personpath and scripts/personpath-au
 Before measurement 101/101 tests, typecheck and lint passed including five person-tracks cases. No carrier camera or private images.
 
 Frozen 691d70e scored 477 frames. Both models passed predeclared display gates. The 188 prior timelines matched exactly. Design validation pending.
+
+Frozen fresh night recall Nano 29.3% to 31.7% and M 43.2% to 44.7%. Correct night links rose by 170 and 119, wrong links by 37 and 20. HTTPS test passed. 101/101, typecheck, lint, build passed before layout revision.
