@@ -39,3 +39,5 @@ Follow [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for hardware dependencies and [TEST_RE
 - [ ] Confirm under 60 seconds on phones and under two minutes for compatible cameras. Test actual hardware later per owner.
 
 - [x] ONVIF local selection, preview, explicit encrypted save, reopen and forget. Advanced RTSP remains available.
+
+- [x] Responsive Hub and Settings, live source health and sound, secondary 3D practice, install instructions, camera guard, real CPU four-position capacity fixture and Session 3 package.

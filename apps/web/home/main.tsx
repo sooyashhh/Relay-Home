@@ -8,6 +8,7 @@ import {GateEditor,GateTools} from '../src/GateEditor';
 import {Lab} from './Lab';
 import './style.css';
 
+const Practice=React.lazy(()=>import('./Practice'));
 const paths={
   Home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM9 21v-7h6v7',
   Activity:'M2 12h5l3-8 4 16 3-8h5',
@@ -39,6 +40,7 @@ function Brand(){return <strong className="brand"><img src="/home/icon-192.png" 
 const invitation=/^#join=([a-f0-9]{64})$/.exec(location.hash)?.[1];
 if(invitation)history.replaceState(null,'',location.pathname);
 function App(){
+  const [practice,showPractice]=useState(false);
   const [approval,setApproval]=useState(invitation?'Connecting…':'');
   const [tab,choose]=useState<typeof tabs[number]>('Home'),[sheet,open]=useState<Sheet>('');
   const [data,set]=useState<HomeData>(),[phase,change]=useState<'loading'|'pair'|'online'|'offline'>('loading');
@@ -147,7 +149,7 @@ function App(){
     <h1>Approve on your laptop</h1><h2 role="status">{approval}</h2>
     <p>Check that both numbers match, then choose Approve device on your laptop. Keep this screen open.</p>
     <button onClick={()=>location.reload()}>Cancel</button></main></div>;
-  return <div className="shell">
+  return <div className={'shell'+(pairing?'':' connected')}>
     <header><Brand/>{data&&<button className="sos" disabled={!online} onClick={()=>open('sos')}><Icon name="SOS"/> SOS</button>}</header>
     {offline&&<div role="alert" className="banner">Hub offline · {last.current?'Last update '+time(last.current):'Waiting to reconnect'}. Live controls paused.</div>}
     {notice&&online&&tab!=='Lab'&&<button className="banner" onClick={()=>notify('')}>{notice} <Icon name="Close"/></button>}
@@ -177,7 +179,10 @@ function App(){
           <div className="no-video"><Icon name="Video"/><b>{offline?'Video unavailable':watch.feedLost?'Camera disconnected':armed?'Private camera':'No camera streaming'}</b>
             <small>{armed?'Check the source device for video.':'Open Set up camera on Windows.'}</small></div>}
         {video&&<><div className="spread"><small>{f?.points.length} detected</small><small>Frame · {time(f!.frameAt)}</small></div>
-          {!armed&&<><p>Drag the dots across the doorway. Aim the arrow into the shaded area.</p>
+          {!armed&&<><div className="switcher" role="group" aria-label="Entrance alarm">
+            <button aria-pressed={sound} onClick={()=>ring(true)}>Hub siren</button>
+            <button aria-pressed={!sound} onClick={()=>ring(false)}>Quiet hub</button></div>
+            <p>Drag the dots across the doorway. Aim the arrow into the shaded area.</p>
             <details className="placement"><summary>Check camera placement</summary>
               <p>Include the approach and the floor on both sides of the line. Watch the foot marker as someone walks through. If they first appear inside, the camera can miss the entry.</p>
             </details><GateTools gate={gate} change={edit} locked={false}/></>}</>}
@@ -192,14 +197,27 @@ function App(){
     </>}
     {tab==='Activity'&&data&&<><div className="section-title"><h1>Activity</h1><p>Up to 30 recent camera incidents on this hub.</p></div>{activity(data.incidents)}</>}
     {tab==='Hub'&&data&&<><div className="section-title"><h1>Windows hub</h1><p>Local processing · {online?'Online':'Offline'}</p></div>
-      <div className="columns"><section className="panel"><h2>Laptop power</h2><h3>{online?supply[data.power.mode]:'Unknown'}</h3>
+      <div className="columns"><div className="stack"><section className="panel"><h2>Devices</h2>
+        <div className="spread log"><b>Windows hub</b><small>{online?'Connected':'Offline'}</small></div>
+        <div className="spread log"><b>{watch?.source==='phone'?'Phone camera':watch?.input==='rtsp'||f?.connected?'Network camera':'Camera'}</b>
+          <small>{!online?'Unknown':watch?.feedLost?'Video lost':armed?'Watching':video?'Preview':'Off'}</small></div>
+        <p>To add a recorder, choose Set up camera on the laptop. To remove a phone, open Home app & browser access there.</p></section>
+        <section className="panel"><h2>Laptop power</h2><h3>{online?supply[data.power.mode]:'Unknown'}</h3>
         <p>This measures the laptop supply only. A charger change cannot establish a household outage.</p>
-        {data.power.events.map(e=><div className="spread log" key={e.at}><b>{supply[e.mode]}</b><small>{new Date(e.at).toLocaleString()}</small></div>)}</section>
-        <section className="panel"><h2>This browser</h2><p>For quick access, use Install app in Chrome or Share and Add to Home Screen in Safari. Install before pairing if the home screen uses a separate session.</p>
+        {data.power.events.map(e=><div className="spread log" key={e.at}><b>{supply[e.mode]}</b><small>{new Date(e.at).toLocaleString()}</small></div>)}</section></div>
+        <section className="panel"><h2>Settings</h2>
+        <details className="placement"><summary>Install on iPhone</summary>
+        <p>In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if offered and tap Add. Open Relay Home from its icon. If asked to connect again, request a browser code from the laptop.</p></details>
+        <details className="placement"><summary>Install on Android</summary><p>Open the Chrome menu. Choose Add to Home screen, then Install. Keep the native Android receiver for alerts while this app is closed.</p></details>
+        <details className="placement"><summary>Connection help</summary><p>Keep the laptop awake and both devices on the same private network. If you use Tailscale, reconnect it on both devices. Keep this page open to retry automatically. Never continue past a certificate warning.</p></details>
         <p>Browser alerts update while open. Use the native Android receiver for background notifications.</p>
         <button disabled={!online} onClick={()=>open('logout')}>Disconnect this browser</button></section></div></>}
-    {tab==='Lab'&&<Lab/>}
-    <nav>{tabs.map(t=><button key={t} disabled={!data&&t!=='Lab'&&t!=='Home'} aria-pressed={t===tab} onClick={()=>{choose(t);window.scrollTo(0,0);}}><Icon name={t}/>{t}</button>)}</nav>
+    {tab==='Lab'&&<><div className="switcher study" role="group" aria-label="Practice tools">
+      <button aria-pressed={!practice} onClick={()=>showPractice(false)}>Electrical lab</button>
+      <button aria-pressed={practice} onClick={()=>showPractice(true)}>3D home</button></div>
+      <div hidden={practice}><Lab/></div>
+      {practice&&<React.Suspense fallback={<p>Opening practice home…</p>}><Practice/></React.Suspense>}</>}
+    <nav aria-label="Main navigation">{tabs.map(t=><button key={t} disabled={!data&&t!=='Lab'&&t!=='Home'} aria-pressed={t===tab} onClick={()=>{choose(t);window.scrollTo(0,0);}}><Icon name={t}/>{t}</button>)}</nav>
     </main>}
     <dialog ref={dialog} onCancel={close} aria-labelledby="sheet-title">
       <div className="spread"><h2 id="sheet-title">{sheet==='sos'?'Emergency alert':sheet==='logout'?'Disconnect browser?':sheet==='arm'?'Arm entrance':sheet==='disarm'?'Disarm watch':'Incident details'}</h2><button className="icon" aria-label="Close" onClick={close}><Icon name="Close"/></button></div>

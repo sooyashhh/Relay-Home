@@ -47,3 +47,5 @@ RTSP, foreground and tray gateTracker inputs include normalized detection height
 BrowserAccess generates QR in the local console. A 256-bit URL fragment is removed immediately, consumed once and bound to an in-memory claimant proof. Match displayed digits and approve locally within 90 s. Grants use the existing browser cookie and Mongo expiry. Removing a grant denies subsequent API calls. A trusted HTTPS endpoint can use private LAN or opt-in Tailscale CLI setup.
 
 Camera setup remains on the loopback examiner. User-selected interface sends one WS-Discovery probe. Response IDs and IPs are checked. Media1 capabilities, profiles and stream lookup use a UsernameToken digest. The preview address stays in memory unless the operator chooses encrypted CurrentUser DPAPI storage. One saved stream can be reopened or forgotten.
+
+The PWA uses React.lazy to reuse Plan on the secondary practice route. The service worker stores its static assets only. Hub settings display device status and install steps. The sound selector controls the actual arm request.

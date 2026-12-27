@@ -99,3 +99,25 @@ dialog::backdrop{background:#0d0b12ba}
  .camera h2{font-size:1.04rem}
  .camera .badge{padding-inline:9px}
 }
+
+.switcher{display:flex;gap:4px;border-radius:26px;background:#17161b;padding:4px}
+.switcher button{flex:1;padding:9px 12px;background:transparent;font-size:.91rem;color:#c4c0cc}
+.switcher [aria-pressed=true],.practice [aria-pressed=true]{background:#463e60;color:#e8e1ff}
+.study{max-width:340px;margin:20px 0}
+.practice{max-width:850px}
+.practice .plan{height:clamp(220px,min(72vw,55vh),520px);overflow:hidden;position:relative;border-radius:14px;background:#211f26}
+.practice .roomNav{display:flex;flex-wrap:wrap;gap:7px}
+.practice .roomNav button{font-size:.88rem;padding:9px 14px}
+.placement summary{min-height:46px}
+@media(min-width:900px){
+ .connected{width:min(1330px,100%);padding-left:225px;position:relative;min-height:100vh}
+ .connected nav{position:fixed;top:105px;left:max(24px,calc(50% - 640px));transform:none;width:165px;flex-direction:column;align-items:stretch;gap:8px}
+ .connected nav button{justify-content:flex-start;flex:initial;padding:14px 20px;gap:14px}
+ .connected header{height:78px}
+ .connected .section-title{padding-top:25px}
+}
+@media(prefers-reduced-motion:no-preference){
+ button{transition:background-color .14s ease,transform .14s ease}
+ dialog[open]{animation:arrive .16s ease-out}
+ @keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}

@@ -58,3 +58,5 @@ Run .\node_modules\.bin\tsx.cmd --test tests/group-tracking.test.ts tests/gate.t
 Run npm.cmd run test:qr after build. Use --session3 for build:windows and test:windows. Never capture QR codes, names or credentials in artifacts.
 
 Run npm.cmd run test:rtsp -- --browser with the fixture to test recorder discovery and DPAPI recall. The test uses loopback UDP and a temporary HTTP recorder, never the household LAN.
+
+Use .\node_modules\.bin\tsx.cmd scripts/group-inference.ts after the RTSP fixture is available. It runs real CPU inference on a repeated still.

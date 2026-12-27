@@ -57,9 +57,10 @@ export function BrowserAccess({token}:{token:string}){
           <button disabled={busy} onClick={()=>void request('enable')}>Enable private phone access</button></>}</>}
       {!info.until&&<><p><a href="/home/" target="_blank" rel="noopener noreferrer">Open home app on this laptop</a></p>
         {info.code?<p>Enter this once within five minutes. <b>{info.code}</b></p>:<button disabled={busy} onClick={()=>void request('issue')}>Show browser code</button>}</>}
-      <h3>Authorized devices ({info.count})</h3>
+      <h3 style={{color:'#f7f6fb'}}>Authorized devices ({info.count})</h3>
       {info.devices.map(d=><div key={d.id}>{d.label} · {new Date(d.created).toLocaleString()}
         <button disabled={busy} onClick={()=>confirm===d.id?void request('forget',d.id):ask(d.id)}>{confirm===d.id?'Confirm removal':'Remove device'}</button></div>)}
+      <button disabled={busy} onClick={()=>void request('status')}>Refresh devices</button>
       {info.count>0&&<button disabled={busy} onClick={()=>confirm==='all'?void request('revoke'):ask('all')}>{confirm==='all'?'Confirm revoke all browsers':'Revoke browser access'}</button>}
       <p>Access lasts 30 days. Remove lost phones here.</p>
     </div>}

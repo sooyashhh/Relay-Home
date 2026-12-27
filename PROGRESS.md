@@ -31,3 +31,5 @@ Implemented shared multi-person association, a bounded 12-body detector and cont
 Tracking results frozen. Added laptop-approved PWA QR sessions with per-device management and an optional Tailscale HTTPS path. Next • Finish local-only WS-Discovery in scripts/windows/recorder.ts, wire rtsp.ts and NetworkWatch.tsx, verify discovery, preview and deletion with loopback and Windows DPAPI.
 
 Added guided Windows camera setup with a recorder channel picker, protected single-camera save and the existing manual input under Advanced. Next • Finish PWA secondary routes and check final builds. Preserve older builds. Generate versioned academic drafts with frozen counts.
+
+Completed secondary PWA Hub device and install settings, sound choice, desktop sidebar and interactive practice using existing Plan. Verified Session 3 Windows build. Next • Complete versioned editable deck and documentation, archive the verified build for easy access. Draft Word and PDF outputs in deliverables/session-3 passed six-page visual review.

@@ -10,7 +10,7 @@ async function run(){
   await mkdir(dir,{recursive:true});
   const {host,origin,admin,close,cert}=await homeFixture();
   const spki=createHash('sha256').update(new X509Certificate(cert).publicKey.export({format:'der',type:'spki'})).digest('base64');
-  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--ignore-certificate-errors-spki-list='+spki]});
+  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader','--ignore-certificate-errors-spki-list='+spki]});
   try{
     const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
     const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
@@ -50,7 +50,9 @@ async function run(){
     await shot('placement',320);
     await p.keyboard.press('Enter');
     await p.setViewportSize({width:390,height:844});
+    await click('Quiet hub');
     await click('Arm entrance');
+    await expect(p.getByLabel('Play a sound on the hub')).not.toBeChecked();
     await expect(p.getByRole('dialog',{name:'Arm entrance'})).toBeVisible();
     await p.keyboard.press('Escape');
     await expect(p.getByRole('button',{name:'Arm entrance',exact:true})).toBeFocused();
@@ -80,6 +82,17 @@ async function run(){
       await click('Restore normal load');await click('Reset breaker');
       await expect(p.getByText('Closed',{exact:true})).toBeVisible();
       expect((await radio.incidents()).length).toBe(1);expect(alarms).toEqual(['silent']);
+      await click('3D home');
+      await expect(p.locator('.practice .plan[aria-busy="false"] canvas')).toBeVisible({timeout:20000});
+      await click('Kitchen');await click('Check Kitchen');
+      await expect(p.getByText(/Look for the exterior door/)).toBeVisible();
+      await click('Living & dining');await click('Check Living & dining');
+      await expect(p.getByText(/Correct. The entrance/)).toBeVisible();
+      await shot('practice',1366);await click('Night view');await shot('practice-phone');
+      await click('Electrical lab');await click('Hub');
+      await p.getByText('Install on iPhone').click();
+      await expect(p.getByText(/In Safari, tap Share/)).toBeVisible();
+      await shot('devices');
       await click('Home');await click('Disarm watch');await p.getByLabel('Watch PIN').fill('264818');await click('Confirm disarm');
       await expect.poll(()=>radio.read().id).toBeNull();
     }finally{clearInterval(heartbeat);}

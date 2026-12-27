@@ -2,7 +2,7 @@
 
 ## Session 3 work • 27 Dec 2026 • branch feature/relay-final
 
-Added guided Windows camera setup with a recorder channel picker, protected single-camera save and the existing manual input under Advanced. npm.cmd run test:rtsp -- --browser passed discovery through DPAPI save in 3309 ms on a loopback test recorder. Real H.264 decoding, CPU detection, recall, deletion and manual fallback passed. Corrected the select locator after the first nested-label lookup timed out. New QR test also reopens the Mongo database and restores HTTPS on the same origin before revocation. Next • Finish PWA secondary routes and check final builds. Preserve older builds. Generate versioned academic drafts with frozen counts.
+Completed secondary PWA Hub device and install settings, sound choice, desktop sidebar and interactive practice using existing Plan. Verified Session 3 Windows build. 67/67 automated tests. npm.cmd run build, typecheck, lint, test:gate, test:watch, test:tray, test:launch, test:browser, test:home, test:qr and both --session3 Windows commands passed. 148986368 bytes, SHA-256 70b20b4fed6679180db8f4b06392967da236b62be48a1a86bdaf239afc716cee. Chrome, Edge and tray exited zero in 68575 ms total. QR 6290/4637 ms in final emulated run. Real ONNX on four copies of a still returned four quadrants 0.897/0.890/0.858/0.855, no motion proof. Logs .relay-cache/final3-*, s3bundle-* and last3tests.log. Next • Complete versioned editable deck and documentation, archive the verified build for easy access. Draft Word and PDF outputs in deliverables/session-3 passed six-page visual review.
 
 ## Current checkpoint • 27 Dec 2026 IST • Session 3 in progress
 
