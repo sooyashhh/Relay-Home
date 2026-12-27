@@ -58,3 +58,5 @@ Keep phone trust a local owner action. No public release, changes to Windows cer
 Owner requests front and rear web camera publishing on both iPhone and Android. Keep the phone awake in the foreground. Same Home PWA, with no new cloud service or independent inference stack. The Windows hub owns detection. Ordinary presence stays quiet in directional mode.
 
 The selected watch mode determines which events trigger. A door visitor permission covers only one qualifying passage. Family hints, encrypted restricted photos and possible fall warnings are optional. A lost stream remains a fault until restored or PIN-disarmed.
+
+Keep the previous WiFi edition intact. Use Relay Home Phone.exe for this version. The older Android debug APK stays optional, independent from the web camera. No second desktop product.

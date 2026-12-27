@@ -10,7 +10,7 @@ import {describeEvent} from '../../../packages/core/src/incident-review';
 type Action='status'|'simulation'|'pair'|'pairPrivate'|'forget'|'test'|'night'|'stop'|'cancel';
 type Report={start:number;last:number;polls:number;gaps:number;maxGapMs:number;state:'running'|'interrupted'|'stopped'|'complete'};
 type Connection={
-  enabled:boolean;reconnecting?:boolean;
+  enabled:boolean;reconnecting?:boolean;phonePreview?:{bitmap?:string};
   pair?:{ip:string;code:string;fingerprint:string;until:number};
   health?:{paired:boolean;online:boolean;last:number;overlay?:boolean;checks:boolean;night:Report|null;saveError:boolean;
     test:'idle'|'waiting'|'expired'|'confirmed';delay:number|null};
@@ -120,9 +120,9 @@ export function SecurityHome({camera,simulate,toggle,dark,watch,online,token}:{
       finally{reading=false;}
     };
     void read();
-    const timer=setInterval(read,1500);
+    const timer=setInterval(read,state?.phonePreview?400:1500);
     return ()=>{live=false;clearInterval(timer);};
-  },[]);
+  },[!!state?.phonePreview]);
   function open(next:Sheet|null){error('');setSheet(next);}
   async function run(action:Action,next:Sheet|null=null){
     working(true);error('');++seq.current;
@@ -153,7 +153,11 @@ export function SecurityHome({camera,simulate,toggle,dark,watch,online,token}:{
     <main className="security-home">
       <Safety/>
       {!activity&&<>
-        <section className="camera-action">
+        {state?.phonePreview?<section className="sharing-preview">
+          <div><small>Wi-Fi camera · Disarmed</small><h1>Phone preview</h1>
+          <p>Position your phone, then choose a watch and arm it on the phone.</p></div>
+          {online&&state.phonePreview.bitmap?<img alt="Phone camera preview" src={'data:image/bmp;base64,'+state.phonePreview.bitmap}/>:<p>Waiting for fresh video…</p>}
+        </section>:<section className="camera-action">
           <HouseView/>
           <div className="security-content">
             <div className="eyebrow">Home security</div>
@@ -161,7 +165,7 @@ export function SecurityHome({camera,simulate,toggle,dark,watch,online,token}:{
             <p>{online?'Watch a door, window or valuable with an installed camera, laptop or phone.':'Reopen Relay Home to reconnect to the laptop.'}</p>
             <button disabled={!online||busy} onClick={camera}>Set up camera <Icon name="arrow"/></button>
           </div>
-        </section>
+        </section>}
         <div className="home-choices">
           <button className="home-choice" disabled={!canPair}
             aria-label={pair?'View pairing code':h?.paired?'Manage phone alerts':'Pair Android'}

@@ -1,6 +1,8 @@
 # Relay Home
 
-**Windows WiFi edition** · Extract the local RelayHome-WiFi.zip and open **Relay Home WiFi.exe**. The [current homeowner guide](deliverables/wifi/START-HERE.md) covers the one-time phone certificate, home Wi-Fi QR approval, device removal and included CCTV decoder. The native receiver is optional. Physical phone and recorder tests are pending.
+**Phone Camera edition** · Extract RelayHome-Phone.zip and double-click **Relay Home Phone.exe**. Pair an iPhone or Android browser over trusted home Wi-Fi, then choose **Use this phone as a camera**. Keep the camera page visible and unlocked. Windows handles detection. See the [setup and safe test guide](deliverables/phone/START-HERE.md). Physical device acceptance is pending.
+
+**Earlier Windows WiFi edition** · Extract the local RelayHome-WiFi.zip and open **Relay Home WiFi.exe**. The [current homeowner guide](deliverables/wifi/START-HERE.md) covers the one-time phone certificate, home Wi-Fi QR approval, device removal and included CCTV decoder. The native receiver is optional. Physical phone and recorder tests are pending.
 
 **Earlier Session 3 local build** · On the development laptop, open `.relay-cache\one-click\Relay Home Session 3.exe`. Follow the [homeowner guide](deliverables/session-3/START-HERE.md) for QR approval and CCTV setup. See [examiner walkthrough](evidence/entry/examiner.md), [controlled comparisons](evidence/entry/session-3-results.md) and [draft academic files](deliverables/session-3/). The published 1.14 release below is separate.
 

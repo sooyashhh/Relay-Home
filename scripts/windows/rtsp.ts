@@ -272,7 +272,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       const size=w+'x'+h;
       if(owner&&phone.size!==size)deny('Return the phone to its original orientation or disarm.');
       const now=Date.now();
-      if(now-frameAt<90)return;
+      if(now-frameAt<90){phone.serial=serial;return;}
       const frame=phoneBitmap(w,h,rgba);
       if(!frame)deny('Invalid camera frame');
       phone.size=size;phone.gray=frame.gray;phone.serial=serial;
@@ -285,5 +285,6 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
   });
   const timer=setInterval(tick,100);
   radio.registerCamera(handle);
-  return {close:()=>{clearInterval(timer);radio.home.setPhone();radio.registerCamera(undefined);reset();}};
+  return {phonePreview:()=>phone&&!owner?{bitmap:image&&Date.now()-frameAt<1500?image.toString('base64'):undefined}:undefined,
+    close:()=>{clearInterval(timer);radio.home.setPhone();radio.registerCamera(undefined);reset();}};
 }

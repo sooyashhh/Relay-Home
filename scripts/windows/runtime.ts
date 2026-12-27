@@ -8,6 +8,7 @@ import { setTimeout as wait } from 'node:timers/promises';
 import { mongo } from 'mongoose';
 import { chromium, type Browser, type Page } from 'playwright-core';
 import { localSession, pairWindow } from '../demo-session';
+import {checkPhone} from './phone-check';
 import {connectUsb} from './usb';
 import {interfaces,privateAdapter,wireless} from './wireless';
 import {background} from './background';
@@ -203,11 +204,12 @@ async function show(host:Host) {
   const retry=setInterval(()=>{
     if(local?.needsRestore)void host.radio.home.retryLan(local.restore).catch(()=>undefined);
   },30000);
-  try{await runWindows(host,vision,photos,()=>!!mobile||!!local?.origin||!!local?.needsRestore);}
+  try{await runWindows(host,vision,photos,network,()=>!!mobile||!!local?.origin||!!local?.needsRestore);}
   finally{clearInterval(retry);network.close();vision.close();await local?.close();await mobile?.close();}
 }
 
-async function runWindows(host:Host,vision:ReturnType<typeof localVision>,photos:ReturnType<typeof incidentPhotos>,serving:()=>boolean){
+async function runWindows(host:Host,vision:ReturnType<typeof localVision>,photos:ReturnType<typeof incidentPhotos>,
+  network:ReturnType<typeof networkCamera>,serving:()=>boolean){
   let browser:Browser|undefined,viewer:Page|undefined,examiner:Page|undefined;
   let camera:ReturnType<typeof background>|undefined;
   const internet=await internetAlerts(data,host.radio.delivery);
@@ -315,7 +317,7 @@ async function runWindows(host:Host,vision:ReturnType<typeof localVision>,photos
       }else if(action!=='status')throw Error('Unknown action');
       const health=wifi?.health();
       if(pairInfo&&!wifi?.pairing())pairInfo=undefined;
-      return {enabled:!!wifi,health,pair:pairInfo,reconnecting:retryNetwork};
+      return {enabled:!!wifi,health,pair:pairInfo,reconnecting:retryNetwork,phonePreview:network.phonePreview()};
     });
   }
   async function views(){
@@ -358,6 +360,7 @@ async function runWindows(host:Host,vision:ReturnType<typeof localVision>,photos
         await examiner.getByRole('button',{name:'Home app & browser access'}).click();
         await examiner.getByRole('button',{name:'Enable home Wi-Fi'}).click();
         await examiner.getByRole('button',{name:'Show QR code'}).waitFor({timeout:35000});
+        await checkPhone(host,examiner,data);
         await examiner.getByText('Manage Wi-Fi access').click();
         await examiner.getByRole('button',{name:'Turn off Wi-Fi access'}).click();
         await examiner.getByRole('button',{name:'Confirm turn off'}).click();

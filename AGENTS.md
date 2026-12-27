@@ -78,3 +78,5 @@ For the current release use deliverables/wifi/START-HERE.md. The archived Sessio
 For browser phone-source tests prepare the same controlled RTSP image and decoder, then npm.cmd run test:phone. Always use isolated replay storage and synthetic video.
 
 Run npm.cmd run build then npm.cmd run test:phone-ui for generated camera to approved viewer. Check .relay-cache/phone-*.png. Do not use an actual phone without authorization.
+
+Current distribution uses npm.cmd run build:windows -- --phone and npm.cmd run test:windows -- --phone. Never omit --phone or overwrite earlier --lan builds. Run python scripts/session3-archive.py Phone for the initial archive, Phone-review2 for later builds.

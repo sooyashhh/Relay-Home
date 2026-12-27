@@ -8,7 +8,8 @@ import { createHash } from 'node:crypto';
 if (process.platform!=='win32'||process.arch!=='x64') throw Error('Use Windows x64');
 const cache = resolve('.relay-cache/one-click');
 mkdirSync(cache,{recursive:true});
-const out = process.argv.includes('--lan')?join(cache,'Relay Home WiFi.exe'):
+const out = process.argv.includes('--phone')?join(cache,'Relay Home Phone.exe'):
+  process.argv.includes('--lan')?join(cache,'Relay Home WiFi.exe'):
   process.argv.includes('--session3')?join(cache,'Relay Home Session 3.exe'):
   process.argv.includes('--preview')?join(cache,'Relay Home Preview.exe'):
   process.argv.includes('--session2')?join(cache,'Relay Home Session 2.exe'):

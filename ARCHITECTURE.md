@@ -67,3 +67,5 @@ The packaged hub extracts a hash-versioned runtime under the user profile. The v
 An approved remote browser claims a Wi-Fi input through /home/api. POST /home/frame accepts only origin-checked, device-bound, sequenced RGBA up to 416 × 416. The hub constructs its own BMP, 96 × 54 luminance baseline and 416-square inference sample. Frames are transient. One watch and existing event/incident paths are retained. Optional evidence uses the shared Windows encrypted photo store.
 
 PhoneCamera.tsx requests video only on explicit launch. One upload in flight at a time, maximum target five samples per second. A fresh hub preview is displayed to the sender and authorized viewers. Only the source can arm this stream. Backgrounding releases the physical capture. Reopening requires a deliberate resume.
+
+While disarmed the existing local setup window obtains a short-lived preview through its authenticated Windows binding. After arming it uses NetworkWatch and the same single watch service as CCTV. The Windows package self-check connects over loopback with a fresh issuer and one synthetic image.

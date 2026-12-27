@@ -9,13 +9,17 @@ folder=Path('deliverables/session-3')
 name=sys.argv[1] if len(sys.argv)>1 else 'Session-3'
 assert name.replace('-','').isalnum()
 dest=Path('deliverables')/('RelayHome-'+name+'.zip')
-wifi=name=='WiFi' or name.startswith('WiFi-')
-app=Path('.relay-cache/one-click')/('Relay Home WiFi.exe' if wifi else 'Relay Home Session 3.exe')
+phone=name=='Phone' or name.startswith('Phone-')
+wifi=phone or name=='WiFi' or name.startswith('WiFi-')
+app=Path('.relay-cache/one-click')/('Relay Home Phone.exe' if phone else 'Relay Home WiFi.exe' if wifi else 'Relay Home Session 3.exe')
 apk=Path('apps/android/android/app/build/outputs/apk/debug/app-debug.apk')
 files={app.name:app,app.name+'.sha256':Path(str(app)+'.sha256'),
-       'Optional Android/Relay Home debug.apk':apk,'START HERE.txt':Path('deliverables/wifi/START-HERE.md') if wifi else folder/'START-HERE.md'}
+       'Optional Android/Relay Home debug.apk':apk,'START HERE.txt':Path('deliverables/phone/START-HERE.md') if phone else Path('deliverables/wifi/START-HERE.md') if wifi else folder/'START-HERE.md'}
 if wifi:
     with ZipFile(app.parent/'payload.zip') as payload:
+        if phone:
+            assert b'phoneStart' in payload.read('demo.cjs')
+            assert any(b'Use this phone as a camera' in payload.read(p) for p in payload.namelist() if p.startswith('apps/web/dist/home/assets/index-') and p.endswith('.js'))
         assert payload.read('notices.txt')==(app.parent/'notices.txt').read_bytes()
         assert b'jsqr 1.4.0' in payload.read('notices.txt')
         assert any(p.startswith('apps/web/dist/home/assets/jsQR-') for p in payload.namelist())

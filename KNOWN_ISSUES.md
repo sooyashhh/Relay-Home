@@ -40,3 +40,5 @@ Use only the included Windows WiFi executable for the current dependency-free de
 Wi-Fi phone publishing needs the PWA in the foreground and adequate local bandwidth. The phone sends sampled video, without audio. Physical mobile cameras and alert delivery remain unverified.
 
 Fixtures use desktop Chromium with phone user agents and a controlled video source. The movement replay translates a still and exercises CPU detection without proving real gait or physical platform support.
+
+Use the [Phone Camera guide](deliverables/phone/START-HERE.md) or START HERE.txt in the current ZIP. Set the desired lens before arming and leave its orientation fixed. Losing the source browser requires PIN disarm and fresh setup. The hub remains responsible for alerts during a feed interruption.
