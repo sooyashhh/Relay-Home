@@ -118,3 +118,5 @@ Use python scripts/crowd-audit.py after all 3 split replays and both archived --
 27 Dec • After Test-CCTV.cmd use .\node_modules\.bin\tsx.cmd scripts/cctv-codec-study.ts for a separate 6 Hz source-time comparison. Compare .relay-cache/crowd/cctv-codec.csv to the archived rows. Encoded hashes depend on encoder versions.
 
 27 Dec • Recheck the final 1800 s evidence with python scripts/cctv-report.py run-1798367740941 in this checkout. See evidence/entry/cctv-endurance.md and cctv-endurance.json on fresh clones. Preserve the verified release ZIP.
+
+27 Dec • Sealed RelayHome-Phone-Tracking-Crowd.zip. Use a fresh Phone-Tracking-Crowd- suffix for future archives. GitHub contains only reviewed source, memory and evidence. Keep current local binaries for rollback.

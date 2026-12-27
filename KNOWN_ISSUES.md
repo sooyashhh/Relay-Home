@@ -80,3 +80,5 @@ Final cross-site results did not improve the known close-count limitation. Greno
 27 Dec • Even the same encoded frames can yield different group counts as sampling phase changes. One close person was missed in two of five offsets. Retain the full comparison and avoid claims of complete overlap handling.
 
 27 Dec • The 30-minute virtual rerun passed. It excludes overnight and physical receiver tests. Short stalls between 10 s samples could go unseen. Night video proves decoder and worker operation only. The two streams share one original excerpt.
+
+27 Dec • The updated ZIP is an ignored local file. The GitHub v1.14 release remains the earlier product. Initial trust, physical recorder compatibility, phone receipt and overnight acceptance are still open. See HANDOFF.md.

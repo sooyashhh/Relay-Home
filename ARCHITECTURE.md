@@ -107,3 +107,5 @@ scripts/crowd-audit.py independently counts interval matches with two sorted lis
 27 Dec • The codec study runs offline on the exact encoded test files. It uses source time and the bundled decoder, 6 Hz sampling and production detector/association. Live RTSP independently verifies transport, worker, incident storage and recovery.
 
 27 Dec • The local Crowd archive includes detector and camera reports. Development tooling, raw footage, databases and test models stay outside the one-click runtime. Simultaneous RTSP tests use independent replay hubs. One active camera per homeowner hub remains the design.
+
+27 Dec • The 52-member allowlist adds sanitized performance reports and paired offline comparisons. The tested executable is unchanged by the developer-only studies and still uses Nano. Prior Phone Tracking release remains available separately.

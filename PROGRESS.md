@@ -95,3 +95,5 @@ ffccdf4 • Completed independent Grenoble validation and per-direction regressi
 27 Dec • Pushed and verified 07ec606 on feature/relay-final only. Added sampling sensitivity analysis with five fixed start offsets and a matching hash on repeat. See evidence/entry/cctv-suite.md.
 
 27 Dec • 19d132c followed by completed 1800.16 s concurrent test. Full report at evidence/entry/cctv-endurance.md. All 344 replay intrusions linked to incidents. .relay-cache/crowd/endurance2.log exited zero. Fixture stopped. Next seal and upload the source checkpoint only.
+
+27 Dec • 35ceafa followed by sealed local RelayHome-Phone-Tracking-Crowd.zip, checked executable equality, unchanged Android APK, guide and independent SHA-256. Remote target feature/relay-final only. Next steps in HANDOFF.md.

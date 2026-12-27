@@ -120,3 +120,5 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 
 - [x] Verify 30 minutes of concurrent loopback replay, interruption and recovery, followed by loitering and night checks.
 - [ ] Perform a separate supervised overnight trial and an independent labelled low-light recording test. Pairing remains deferred.
+
+- [x] Verified 52-entry local Crowd archive with unchanged optional Android debug APK. Retain branch-only source delivery, one-click Windows startup and previous releases.

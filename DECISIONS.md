@@ -98,3 +98,5 @@ Keep poor cross-site results visible. Do not use Grenoble or Lisbon as a tuning 
 27 Dec • Keep source-time accuracy separate from wall-clock replay throughput. Record every starting offset. Repetitions of one excerpt are correlated and cannot stand in for independent scenes.
 
 27 Dec • Include the complete corrected endurance result alongside the shorter samples. Keep the first failed run documented. Endurance on recorded loops does not establish unattended household performance.
+
+27 Dec • Keep the updated Windows build local, share source and measurements on feature/relay-final, and leave the current GitHub release intact. Preserve per-scene quality checks and the pending device tests.
