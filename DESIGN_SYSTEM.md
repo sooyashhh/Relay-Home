@@ -50,3 +50,5 @@ Implement incrementally alongside critical engineering without interrupting acti
 28 Dec • Visible monitoring requests fresh RTSP preview at the established 350 ms phone interval. Retain lower traffic on other tabs, in background and with data saver. Check for at least four loopback updates in three seconds. No prediction or marker carried across unmatched frames.
 
 28 Dec • Final cadence check, rendered night RTSP stream, homeowner camera release, QR approval, emergency sheet, electrical lab and 3D drill verified in Chrome. The GPU test measures the worker separately. Keep the preview labelled as sampled footage and uncertain tracks separate from alerts.
+
+28 Dec • Lab > Recording uses the shared gate overlay, compact source label, frame stepping and event list. Preserve central video visibility at 390 px, separate local file choices and the unobstructed toggle. Browser checks at 320, 390, 768 and 1366 px.

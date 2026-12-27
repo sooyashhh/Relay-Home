@@ -92,7 +92,7 @@ export async function homeowner(store:Store,actions:Actions){
       if(remote?(!origin||!req.secure||'https://'+host!==origin):
         (!loopback(req.socket.remoteAddress)||! /^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host)))return res.sendStatus(403);
       res.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cache-Control':'no-store',
-        'Content-Security-Policy':"default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"});
+        'Content-Security-Policy':"default-src 'self'; connect-src 'self'; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"});
       next();
     });
     // Authenticate before allocating a frame. Only the hub interprets pixel data.

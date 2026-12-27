@@ -189,3 +189,5 @@ Allow one small test of existing simultaneous Nano and M outputs on four unseen 
 Trade CPU inference latency for lower contention, subject to identical recorded outputs, dual-stream tests and the alert regressions. Never superimpose a previous result on newer pixels.
 
 The second view contributes only uncertain observations supported by the two models already running on optional M. No change to alarm eligibility or CPU-only detection decisions. No detector replacement based on academic street views.
+
+28 Dec • Keep public regression, private residential evaluation, live alarms and virtual circuit results separate. Use one-to-one ordered entry matches from 400 ms early through 1600 ms late. Blank labels mean unscored, explicit none means an independently verified negative clip. Subsequent setup changes are exploratory.

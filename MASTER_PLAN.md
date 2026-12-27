@@ -212,3 +212,5 @@ One bounded low-light experiment then prioritize preparation for the residential
 CPU preview starvation resolved in the bounded concurrent test. Maintain the existing 6 Hz decoder and real alarm path. Next verify GPU stability and prioritize private hall evaluation.
 
 Low-light experiment complete. Stop comparing crowded benchmarks. Focus next on residential intrusions, electrical depth, live and offline demonstration reliability and current assessment materials.
+
+28 Dec • Prepared Review-Hall.cmd and the shared Lab recording viewer. Remaining acceptance requires actual authorized residential material, independent labels, a held-out result and an offline rehearsal. Public duration fixtures do not satisfy it.

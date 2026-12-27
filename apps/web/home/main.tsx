@@ -10,6 +10,7 @@ import {ScanInvite} from './ScanInvite';
 import {Lab} from './Lab';
 import './style.css';
 
+const Recorded=React.lazy(()=>import('./Recorded'));
 const Practice=React.lazy(()=>import('./Practice'));
 const paths={
   Focus:'M3 9V4h5M16 4h5v5m0 6v5h-5M8 20H3v-5M8 12h8',
@@ -48,7 +49,7 @@ function App(){
   const [aspect,setAspect]=useState(1);
   const [editing,editZone]=useState(false);
   const [clearView,setClearView]=useState(false);
-  const [practice,showPractice]=useState(false);
+  const [tool,pickTool]=useState<'electrical'|'home'|'recording'>('electrical');
   const [approval,setApproval]=useState(invitation?'Connecting…':'');
   const [tab,choose]=useState<typeof tabs[number]>('Home'),[sheet,open]=useState<Sheet>('');
   const [data,set]=useState<HomeData>(),[phase,change]=useState<'loading'|'pair'|'online'|'offline'>('loading');
@@ -270,10 +271,12 @@ function App(){
         <p>Browser alerts update while open. Use the native Android receiver for background notifications.</p>
         <button disabled={!online} onClick={()=>open('logout')}>Disconnect this browser</button></section></div></>}
     {tab==='Lab'&&<><div className="switcher study" role="group" aria-label="Practice tools">
-      <button aria-pressed={!practice} onClick={()=>showPractice(false)}>Electrical lab</button>
-      <button aria-pressed={practice} onClick={()=>showPractice(true)}>3D home</button></div>
-      <div hidden={practice}><Lab/></div>
-      {practice&&<React.Suspense fallback={<p>Opening practice home…</p>}><Practice/></React.Suspense>}</>}
+      <button aria-pressed={tool==='electrical'} onClick={()=>pickTool('electrical')}>Electrical lab</button>
+      <button aria-pressed={tool==='home'} onClick={()=>pickTool('home')}>3D home</button>
+      <button aria-pressed={tool==='recording'} onClick={()=>pickTool('recording')}>Recording</button></div>
+      <div hidden={tool!=='electrical'}><Lab/></div>
+      {tool==='recording'&&<React.Suspense fallback={<p>Opening local review…</p>}><Recorded/></React.Suspense>}
+      {tool==='home'&&<React.Suspense fallback={<p>Opening practice home…</p>}><Practice/></React.Suspense>}</>}
     <nav aria-label="Main navigation">{tabs.map(t=><button key={t} disabled={!data&&t!=='Lab'&&t!=='Home'} aria-pressed={t===tab} onClick={()=>choose(t)}><Icon name={t}/>{t}</button>)}</nav>
     </main>}
     <dialog ref={dialog} onCancel={close} aria-labelledby="sheet-title">

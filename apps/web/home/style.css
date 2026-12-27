@@ -313,3 +313,28 @@ dialog::backdrop{background:#02040cc9}
  .live-backdrop{display:none}
  .streaming .camera-stage,.streaming .camera-heading .focus-toggle{background:var(--midnight)}
 }
+.study{max-width:448px;margin:16px 0}
+.study button{font-size:var(--caption);padding:8px}
+.recorded .intake{max-width:540px}
+.recorded input[type=file][hidden]{display:none}
+.review-grid{align-items:start}
+.review-grid textarea{display:block;width:100%;font:inherit;font-weight:400;color:var(--white);padding:8px 16px;margin-top:8px;background:var(--midnight);border-radius:16px;border:1px solid var(--edge)}
+.review-grid button{min-width:0}
+.review-grid .twins button{font-size:var(--caption);padding-inline:4px}
+.review-grid .twins .main-action{flex:1.5}
+.review-grid input[type=range]{height:44px;margin:0}
+.review-grid .decision{gap:4px}
+.review-film{position:relative;background:#040711;width:100%;margin:auto}
+.review-film video{width:100%;height:100%;display:block}
+.review-film.placing{margin-top:56px}
+.review-grid .event-list{display:grid;gap:8px;max-height:232px;overflow:auto}
+.review-grid .event-list button{justify-content:space-between;font-variant-numeric:tabular-nums;border-radius:16px}
+.review-grid button[aria-pressed=true]{background:#443c6a;color:var(--white)}
+.review-grid .gate-tools button{flex:auto;min-height:44px}
+.review-grid p{overflow-wrap:anywhere}
+@media(max-width:480px){.study button{font-size:.8125rem;padding:4px}.review-grid{gap:24px}}
+
+.reviewing .section-title{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:16px 0}
+.reviewing .section-title h1{font-size:1.5rem;margin:0}
+.recorded .intake{overflow-wrap:anywhere}
+@media(max-width:480px){.reviewing .section-title h1{font-size:1.125rem}}

@@ -156,3 +156,5 @@ The two lit street views may share a district with existing recordings. Split an
 One-thread Nano can take longer per frame. Latest-frame processing may skip samples under load. Native overall wall time rose in the paired comparison. No saturation or overnight claim. The older individual HTTPS reset did not recur.
 
 Low-light improvement is small. 3,727 night misses remain on two densely labelled street recordings. Additional uncertain observations cannot dispatch. No home, phone or alarm accuracy claim.
+
+28 Dec • Recording review requires the prepared development checkout, local model, FFmpeg and browser-decodable video, ideally H.264 MP4. At most 30 minutes, fixed geometry and one time base. The .relay.json file contains sensitive movement and fingerprints. No physical or residential validation. An in-flight GPU endurance sample at 101379 ms showed a preview alignment gap outside planned loss. Keep the strict verdict.

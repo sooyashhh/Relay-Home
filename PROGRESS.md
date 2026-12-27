@@ -186,3 +186,5 @@ Pinned four unmeasured PersonPath22 recordings at 408 labelled grid samples, wit
 28 Dec • Both concurrent checks passed on the one-thread pipeline. Native sampled CPU seconds down about 19% in one run. Worker response delay pressure no longer starves the preview within the tested budget.
 
 28 Dec • Evidence in evidence/entry/low-light.md. Bounded second view passed the frozen gate and is connected to the M preview only. Concurrent CPU checks passed with binary frames and a one-thread CPU profile.
+
+28 Dec • Built the offline recording intake, independent labeling, gate placement, overlays, playback, event seeking and scoring in the existing Lab. Reviewed mobile, tablet and desktop. Next check long input and address the RTSP scheduling gap.

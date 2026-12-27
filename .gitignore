@@ -48,6 +48,10 @@ deliverables/Relay Home 1.13.exe
 deliverables/Relay Home 1.13.exe.sha256
 deliverables/Relay Home 1.14.exe
 deliverables/Relay Home 1.14.exe.sha256
+*.relay.json
+*.mp4
+*.mov
+*.m4v
 incident-photos/
 *.sealed
 *.sealed.tmp

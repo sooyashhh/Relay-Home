@@ -27,7 +27,7 @@ CPU baseline 45be07c • tsx scripts/cpu-load.ts on Windows with separate real C
 
 Low light • see evidence/entry/low-light.md for 7f45bd5 protocol, 36184ac candidate, exact study commands and outcomes. All 54 scenes now spent. M gained 10 matches (2,398) on 6,125 night labels with same 468 extras and 85 wrong links. Display only. 105/105, typecheck, lint passed before final wiring. .\Test-CCTV-GPU.cmd unattended on DXGI 0 running since 03:38 IST. See .relay-cache/review/soak30.log and .relay-cache/crowd/run-1798409279222. Do not reinitialize fixtures or repeat until finished. Check python scripts/cctv_gpu.py run-1798409279222 after completion.
 
-Next • scripts/hall-review.ts on the local Windows checkout and a recorded view in apps/web/home. Stream local MP4 through existing CPU model, bind private sidecar to the selected video, score user-provided references independently and never call watch APIs. Verify on a public labelled fixture. Rehearse a 10-minute guide alongside the existing three-minute drill and add electrical teaching controls.
+Offline hall workflow • Review-Hall.cmd / scripts/hall-review.ts / Lab > Recording using a local recording + .relay.json. npm run build, test:hall (75 samples, 4 events, mismatch rejection, offline playback, scoring, no alerts), typecheck and lint passed. Next verify 900 seconds of looped public PP63 for duration only, check electrical timing, prepare a shared offline Lab route and the examiner runbook. No residential footage yet.
 
 ## Previous checkpoint • Night and close approaches • 28 Dec 2026 IST
 

@@ -175,3 +175,5 @@ CPU test profile reuses person.onnx with 60 recorded 416-plane inputs at 165 ms 
 Camera preview serves one matching analyzed frame for at most 500 ms with its timestamp. On expiry fall back to fresh video without unmatched coordinates. Preserve latest decoded sequence for FPS accounting. Private Node IPC uses advanced serialization with RGBA Buffers. Browser API stays string-only. Nano CPU uses one thread. GPU profile unchanged.
 
 secondView uses an independent in-memory Nano association. Match an unambiguous current weak M proposal to a current Nano detection with two prior matches. Clear on reset. No secondary identifier goes to the client.
+
+28 Dec • Local hall analysis runs the existing CPU Nano in a separate offline process at 5 Hz. The PWA reads selected local blobs, checks 4 MiB SHA-256 block fingerprints and applies shared directional tracking. The media CSP permits local blob playback. No recording endpoint, account, upload or incident route. Fingerprints detect wrong files, not report authenticity.

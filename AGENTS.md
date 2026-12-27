@@ -209,3 +209,5 @@ Use only the frozen protocol in evidence/entry/low-light.md for PP157, 195, 196,
 Keep rendered frame IDs separate from decodedSeq in performance reports. Re-run overlapping slow and native CPU tests when changing camera or IPC code. No preview pixel persistence.
 
 All 54 recordings through low-light.md are regression-only. Before local hall work read the permanent academic objectives. No residential media or associated per-frame data in Git.
+
+28 Dec • Keep the hall workflow local and unpaired. Obtain consent, mark true inward crossings before reveal, separate exploratory replays and never commit recordings or .relay.json observations. No real dispatch for rehearsals.

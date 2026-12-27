@@ -1,0 +1,14 @@
+$ErrorActionPreference='Stop'
+Set-Location -LiteralPath (Split-Path $PSScriptRoot)
+if (!(Test-Path -LiteralPath '.\node_modules\.bin\tsx.cmd')) { throw 'Use the prepared development checkout with dependencies installed.' }
+Add-Type -AssemblyName System.Windows.Forms
+$dialog=New-Object System.Windows.Forms.OpenFileDialog
+$dialog.Title='Choose an authorized local recording to analyze'
+$dialog.Filter='Video (*.mp4;*.mov;*.m4v)|*.mp4;*.mov;*.m4v'
+try {
+    if ($dialog.ShowDialog() -ne 'OK') { exit 0 }
+    $video=$dialog.FileName
+} finally { $dialog.Dispose() }
+& node --import tsx scripts/hall-review.ts $video
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+Write-Output 'Keep the analysis private alongside the original. Use the recorded review in the updated Home app.'
