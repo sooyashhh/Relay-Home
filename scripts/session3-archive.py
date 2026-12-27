@@ -58,7 +58,7 @@ if crowd:
               'detector-inputs.sha256','detector-counts.csv','detector-events.csv','detector-regressions.csv',
               'detector-study.md','hannover-boxes.csv',
               'crowd-dev-events.csv','crowd-test-events.csv','crowd-lobby-events.csv','crowd-study.md','crowd-boxes.csv',
-              'cctv-public.json','cctv-suite.md','cctv-performance.md','cctv-metrics.json']:
+              'cctv-codec.csv','cctv-public.json','cctv-suite.md','cctv-performance.md','cctv-metrics.json']:
         files['evidence/entry/'+f]=study/f
     metrics=json.loads((study/'cctv-metrics.json').read_text())
     assert metrics['physical'] is False and metrics['log'][-1]['event']=='passed'

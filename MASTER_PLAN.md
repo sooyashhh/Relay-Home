@@ -115,3 +115,5 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 
 - [x] Complete both fixed detector comparisons, retain release model, document per-direction regressions and update branch handoff.
 - [ ] Complete the extended 1800 s replay, package local build, verify GitHub feature branch. Physical phone and recorder checks remain deferred.
+
+- [x] Check the encoded close pair at all whole-frame offsets within one 6 Hz interval. Repeated decisions were stable per offset, but two offsets missed one person. No threshold tuning.

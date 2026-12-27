@@ -21,6 +21,22 @@ One separate RTSP loop repeats a public still to exercise the real loitering tim
 
 The accelerated 24-hour check uses one virtual tick per second and an in-memory replay sink. It is separate from elapsed camera runtime. It injects duplicate crossing commands, 12 seven-second outages and fresh pulses. It verifies 48 unique intrusions, 12 faults, 12 recoveries and the 30-record UI history bound. The live integration harness collects incident links during the test to avoid losing older evidence when that display window rolls.
 
+## Sampling sensitivity
+
+After the virtual test, run .\node_modules\.bin\tsx.cmd scripts/cctv-codec-study.ts from the repository root for a separate labelled comparison. It reads the two encoded files with the same bundled decoder and 6 Hz image size as the hub. The detector, tracking and gate logic are the release code. This is a separate source-time calculation. It excludes RTSP transport, database and mobile delivery. The live pipeline above verifies those local event links but lacks frame timestamps aligned with the annotations.
+
+The 26 s excerpt has three labelled rightward crossings at 6.96, 7.84 and 17.68 seconds. Two occur 880 ms apart. Start decoding at each whole input-frame offset shorter than one 6 Hz sample period. Compare at the preset −400 to +1600 ms source-time tolerance.
+
+| Encoded feed | Start frame | Matches | False positives | Misses | Close matches |
+|---|---:|---:|---:|---:|---:|
+| H.264 | 0 | 2 | 0 | 1 | 1/2 |
+| H.264 | 1 | 3 | 0 | 0 | 2/2 |
+| H.264 | 2 | 3 | 0 | 0 | 2/2 |
+| Dimmed HEVC | 0 | 3 | 0 | 0 | 2/2 |
+| Dimmed HEVC | 1 | 2 | 0 | 1 | 1/2 |
+
+The [five runs](cctv-codec.csv) reuse the same people. Two runs missed one of the close pair. Three detected both. No unmatched reports occurred in these five short replays. That corresponds to 100% precision in each replay and 66.7% or 100% recall depending on the start frame. These observations are correlated. Codec, brightness, sampling and resolution vary together, so the results cannot isolate a codec effect or estimate field accuracy.
+
 ## Remote developer checks and provenance
 
 Only the [Wowza official RTSP test](https://www.wowza.com/developer/rtsp-stream-test) and [Leone25 developer pattern](https://github.com/Leone25/rtsp-test-stream) are referenced, with no generic source option. A fixed video-only client republishes a successful source to the test loopback relay. It opens the actual production preview without arming. No public credentials, downloaded recordings or external alert data are sent. The production camera address check still requires local addresses. No private or randomly discovered streams are contacted.

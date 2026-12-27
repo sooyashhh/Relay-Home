@@ -2,7 +2,7 @@
 
 ## Active continuation • 27 Dec 2026 IST • from 01e1613
 
-Production ffccdf4, virtual CCTV ccc0479, fixed detector comparison 0b98ab9 and f184281. New evidence in evidence/entry/detector-study.md. Reject Tiny due to three lost per-direction matches. Typecheck, lint, 84/84 tests and build passed. User authorized pushing reviewed Git changes to origin feature/relay-final only, preserving main and releases. Verify the branch against git rev-parse HEAD. 1800 s virtual monitoring in .relay-cache/crowd/run-1798367740941 continues until ~16:36 IST. Next inspect endurance2.log, run python scripts/cctv-report.py run-1798367740941 and package python scripts/session3-archive.py Phone-Tracking-Crowd. No owner device pairing.
+Remote verified via Git and GitHub API at 07ec606 on feature/relay-final, main and v1.14 unchanged. Production ffccdf4. 5 codec sampling comparisons repeated with identical hashes, typecheck/lint and 84/84 tests passed. Extended 1800 s rerun-1798367740941 passed 1497 s at 16:30 IST. Next inspect .relay-cache/crowd/endurance2.log after the night and presence stages finish, review summary and sanitized metrics. Prepare python scripts/session3-archive.py Phone-Tracking-Crowd, verify ZIP, publish final reviewed source checkpoint to same branch. Hardware deferred.
 
 ## Current checkpoint • Phone Tracking • 27 Dec 2026 IST
 

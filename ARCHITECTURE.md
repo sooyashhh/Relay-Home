@@ -103,3 +103,5 @@ scripts/crowd-audit.py independently counts interval matches with two sorted lis
 27 Dec • The Hannover development tools process a fixed sample from a public ZIP via HTTPS byte ranges, verifying pinned directory and label digests, image CRC, dimensions and detector checksums. They call production personBoxes offline. No server or PWA changes.
 
 27 Dec • Nano stays the production detector. Shared Windows worker and normalized geometry remain unchanged. Tiny and associated model loading exist only in the offline study. See [comparison](evidence/entry/detector-study.md).
+
+27 Dec • The codec study runs offline on the exact encoded test files. It uses source time and the bundled decoder, 6 Hz sampling and production detector/association. Live RTSP independently verifies transport, worker, incident storage and recovery.

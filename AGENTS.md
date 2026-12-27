@@ -114,3 +114,5 @@ Use python scripts/crowd-audit.py after all 3 split replays and both archived --
 27 Dec • Optional third-site noncommercial research requires Python 3.10+, Pillow, FFmpeg and the study model cache. python scripts/hannover-check.py fetches bounded ranges and verifies them, then python scripts/hannover-score.py runs both frozen detectors. Never release these images or labels.
 
 27 Dec • Owner authorized this checkpoint and its completion on origin feature/relay-final only. No main, release, tag or force writes. Verify Git refs and scan outbound objects. Exclude private data, raw media, binaries, build trees and unrelated untracked files.
+
+27 Dec • After Test-CCTV.cmd use .\node_modules\.bin\tsx.cmd scripts/cctv-codec-study.ts for a separate 6 Hz source-time comparison. Compare .relay-cache/crowd/cctv-codec.csv to the archived rows. Encoded hashes depend on encoder versions.

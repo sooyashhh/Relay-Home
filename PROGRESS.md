@@ -91,3 +91,5 @@ ffccdf4 • Completed independent Grenoble validation and per-direction regressi
 27 Dec • Pinned the external Hannover image study with four evenly spaced frames from each of ten sequences. Six additional Grenoble clips have an unlabelled final decoded frame. Exclude just that last sample when present at 5 Hz and check the exact decoded count.
 
 27 Dec • 31 recordings with 7262 samples per model plus an independent 40-frame Hannover check. Tiny regressed on three previously successful scene/direction pairs. Keep Nano and publish only reviewed code and counts on feature/relay-final at owner request. See evidence/entry/detector-study.md.
+
+27 Dec • Pushed and verified 07ec606 on feature/relay-final only. Added sampling sensitivity analysis with five fixed start offsets and a matching hash on repeat. See evidence/entry/cctv-suite.md.

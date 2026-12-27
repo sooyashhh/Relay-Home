@@ -94,3 +94,5 @@ Keep poor cross-site results visible. Do not use Grenoble or Lisbon as a tuning 
 27 Dec • Before scoring, select floor(kN/5), k from 1 through 4 for all ten View 1 left sequences. Compare all manual person boxes including occlusion, with no identity analysis. Retain fixed thresholds and all clips. Noncommercial research only.
 
 27 Dec • Reject Tiny because gains in box recall do not offset lost previously matched entries. The owner explicitly requests a source and memory checkpoint on the GitHub feature branch only. Main and releases must stay unchanged.
+
+27 Dec • Keep source-time accuracy separate from wall-clock replay throughput. Record every starting offset. Repetitions of one excerpt are correlated and cannot stand in for independent scenes.
