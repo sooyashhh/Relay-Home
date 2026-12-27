@@ -1,5 +1,9 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
+## Active checkpoint • cross-site night evaluation • 27 Dec 2026 IST
+
+4d7030b baseline and origin verified. Quick gate tests passed 11/11. python scripts/review-inputs.py --night passed 1,575 frames across MOT17-04 and 09, 52,882 pedestrian annotations. Excluded 02 before inference due to separate provenance. See evidence/entry/night-study.md. Next implement and test scripts/night-study.ts and scripts/night-audit.py against the frozen protocol, then run on RTX 4050 index 0, preserve the 39-clip CSVs. No evaluation run yet. No migration or real camera.
+
 ## Current source • detection and recovery • 27 Dec 2026 IST
 
 Current source on feature/relay-final in C:\Users\Suyashhh\Documents\ChatGPT\CPR. Read this section before older packaged-build notes. No migration or test process pending. Keep unrelated Opensky installer and deliverables/android/ untouched.

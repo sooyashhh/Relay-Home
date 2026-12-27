@@ -126,3 +126,5 @@ No camera or client can supply a model path. Use explicit process settings for l
 Exercise a fresh process using the production runtime arguments and isolated storage. Do not reboot the laptop or change startup preferences as part of automated checks.
 
 Use explicit run IDs and reject collisions. Require M on every requested test sample and at least one linked intrusion for each known positive Grenoble channel. Archive only sanitized metrics. Looped intrusion counts are not accuracy measurements.
+
+Select only views with clear academic research terms and no additional external source listed. Measure visibility, overlap and small targets independently. See evidence/entry/night-study.md.

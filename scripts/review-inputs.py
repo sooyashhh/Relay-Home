@@ -4,6 +4,11 @@ import hashlib
 import json
 import urllib.request
 import xml.etree.ElementTree as ET
+import sys
+import configparser
+import subprocess
+import zipfile
+import re
 
 root = Path('.relay-cache/review')
 root.mkdir(parents=True, exist_ok=True)
@@ -17,8 +22,8 @@ weights = {'s':'c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063
            'm':'21ff6cfdeb53b013bac2249599e55f00bff3cfdfdab37ed7a4620818c1d15b3f'}
 
 
-def get(name, url, expected=None, limit=40000000):
-    path = root/name
+def get(name, url, expected=None, limit=40000000, folder=root):
+    path = folder/name
     if not path.exists():
         with urllib.request.urlopen(url,timeout=120) as response:
             blob = response.read(limit+1)
@@ -66,5 +71,62 @@ def prepare():
         (root/'review-inputs.sha256').write_text('\n'.join(found)+'\n')
 
 
+def sequence_key(name):
+    # MOT17 republishes MOT16 scenes with three detector suffixes.
+    found = re.search(r'MOT1[67]-(\d\d)(?=-|\.|$)', name, re.I)
+    if found:
+        return 'mot-'+found.group(1)
+    return re.sub(r'(front|cor)$','',Path(name).stem.lower())
+
+
+def prepare_night():
+    folder=Path('.relay-cache/night-review')
+    folder.mkdir(parents=True,exist_ok=True)
+    pins=evidence/'night-inputs.sha256'
+    names=['MOT17-04-DPM','MOT17-09-DPM']
+    old=[line.split() for p in evidence.glob('*-inputs.sha256') if p!=pins
+         for line in p.read_text(encoding='utf-8-sig').splitlines() if line.strip()]
+    keys={sequence_key(n) for n in names}
+    assert len(keys)==len(names) and keys.isdisjoint(sequence_key(pair[-1]) for pair in old)
+    sources=dict((name,digest) for digest,name in (s.split() for s in pins.read_text(encoding='utf-8-sig').splitlines()))
+    assert set(sources)=={name+'-raw.mp4' for name in names}|{'MOT17Labels.zip'}
+    assert len(set(sources.values()))==3 and set(sources.values()).isdisjoint(pair[0] for pair in old)
+    for file,digest in sources.items():
+        group='data/' if file.endswith('zip') else 'sequenceVideos/'
+        get(file,'https://motchallenge.net/'+group+file,digest,20000000,folder)
+    get('yolox_m.onnx','https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_m.onnx',
+        weights['m'],110000000)
+    with zipfile.ZipFile(folder/'MOT17Labels.zip') as archive:
+        for name,total in zip(names,[1050,525],strict=True):
+            prefix='train/'+name+'/'
+            info=configparser.ConfigParser()
+            info.read_string(archive.read(prefix+'seqinfo.ini').decode())
+            meta=info['Sequence']
+            assert meta['name']==name and [int(meta[k]) for k in ('frameRate','seqLength','imWidth','imHeight')]==[30,total,1920,1080]
+            stream=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
+                '-show_entries','stream=width,height,nb_frames,avg_frame_rate','-of','json',folder/(name+'-raw.mp4')]))['streams'][0]
+            assert (stream['width'],stream['height'],int(stream['nb_frames']),stream['avg_frame_rate'])==(960,540,total,'30/1')
+            frames=[[] for _ in range(total)]
+            seen=set()
+            for line in archive.read(prefix+'gt/gt.txt').decode().splitlines():
+                i,ident,x,y,w,h,enabled,kind,visibility=map(float,line.split(','))
+                if enabled!=1 or kind!=1:
+                    continue
+                assert 1<=i<=total and i.is_integer() and ident.is_integer() and (i,ident) not in seen
+                assert min(w,h)>0 and 0<=visibility<=1
+                seen.add((i,ident))
+                cx,cy=x-1+w/2,y-1+h/2
+                frames[int(i)-1].append(dict(id=int(ident),x=cx/1920,y=(cy+h/2)/1080,height=h/1080,
+                    rect=[v*416/1920 for v in (cx,cy,w,h)],visibility=visibility))
+            assert seen
+            (folder/(name+'.json')).write_text(json.dumps(frames,separators=(',',':')))
+            print(name,total,'frames',len(seen),'pedestrian annotations')
+
+
 if __name__=='__main__':
-    prepare()
+    if sys.argv[1:]==['--night']:
+        prepare_night()
+    elif len(sys.argv)==1:
+        prepare()
+    else:
+        raise SystemExit('Expected no arguments or --night')

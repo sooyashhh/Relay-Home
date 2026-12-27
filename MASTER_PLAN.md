@@ -149,3 +149,5 @@ Directional M integrated for network cameras and PWA uploads as an opt-in. Compl
 Sign-in command and fresh-process storage reuse verified in isolation. Real reboot and automatic login still require an owner-controlled maintenance window.
 
 Known Grenoble clips now pass through two virtual H.264 cameras to linked replay alerts. Next freeze a disjoint site with true night, occlusion and close-group labels, then verify a longer GPU soak. Phone and CCTV hardware remain deferred.
+
+Next evaluate the fixed MOT17 street and night sequences against Nano, M and an experimental dense-scene crop pass. Require held-out alert improvements without lost references or new extras before deployment.

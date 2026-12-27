@@ -127,3 +127,5 @@ Optional directionalDetector verifies pinned M bytes before ONNX loading. RTSP a
 Launcher and recovery fixture share RuntimeArgs. The fixture validates the quoted sign-in command, relaunches a new --auto process outside the installation directory and requires a clean disarmed hub with the prior database.
 
 MediaMTX regression uses separate loopback ports for Grenoble and standard checks. Each one-click run owns a unique report directory. Stop frame intake, await the last analysis and close the worker before verifying totals. Reporter rejects unanswered samples and inconsistent provider counts.
+
+Night validation reads the official training annotations and preview MP4s separately from the hub. Map the one-based 1920×1080 labels onto the hub input. No training or runtime dependency.
