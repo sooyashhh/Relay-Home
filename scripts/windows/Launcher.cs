@@ -65,7 +65,9 @@ internal static class Launcher {
     static Label status;
     static NotifyIcon tray;
     static Process runtime;
-    static bool quitting;
+    static volatile bool quitting;
+    static volatile bool ready;
+    static bool recovering;
     static string failure = "";
     static readonly object logLock = new object();
 
@@ -174,8 +176,12 @@ internal static class Launcher {
             UI(delegate { MessageBox.Show("Connect one unlocked Android phone by USB. Authorize debugging only on your trusted PC. Check Android SDK Platform-Tools and try again. The phone camera also works on its own.", "Relay Home | USB connection"); });
         } else if (line.StartsWith("STATUS ")) Status(line.Substring(7));
         else if (line == "READY") {
+            ready=true;
             Log(automatic?"Tray ready":"Security home ready");
-            UI(delegate { if (!quitting) { tray.Visible=true; splash.Hide(); if(automatic)Notify("Started at sign-in. Double-click to open and arm a camera."); } });
+            UI(delegate { if (!quitting) { tray.Visible=true; splash.Hide();
+                if(recovering) Notify("Hub restarted. Monitoring is off. Open Relay Home and arm your camera again.",true);
+                else if(automatic)Notify("Started at sign-in. Double-click to open and arm a camera.");
+            } });
         } else if (line.StartsWith("BROWSER ") || line.StartsWith("PASS ") || line.StartsWith("RESTORED ")) Log(line);
     }
     static int Run(bool edge) {
@@ -202,6 +208,8 @@ internal static class Launcher {
                     }
                 };
                 process.Start();
+                using(var job=HubJob.Attach(process)) {
+                if(!job.Attached)Log("Child process cleanup unavailable under current Windows job policy");
                 runtime=process;
                 process.BeginOutputReadLine();
                 process.BeginErrorReadLine();
@@ -210,6 +218,7 @@ internal static class Launcher {
                 runtime=null;
                 Log("Stopped " + process.ExitCode);
                 return process.ExitCode;
+                }
             }
         } catch(Exception ex) {
             failure = ex.Message;
@@ -290,9 +299,22 @@ internal static class Launcher {
                 var response=ThreadPool.RegisterWaitForSingleObject(reopen,(s,t)=>UI(delegate{Send("show");}),null,Timeout.Infinite,false);
                 int code=1;
                 splash.Shown += async delegate {
-                    code=await Task.Run(()=>Run(false));
+                    code=await Task.Run(()=>HubRecovery.Supervise(
+                        delegate { ready=false; failure=""; return Run(false); },
+                        ()=>ready,()=>quitting,
+                        delegate(int attempt) {
+                            automatic=true;
+                            recovering=true;
+                            Log("Hub interrupted. Restart attempt "+attempt);
+                            UI(delegate {
+                                Alarm(false);
+                                nightActive=false;
+                                Guard("off");
+                                Notify("Hub interrupted. Monitoring stopped. Restarting without camera access.",true);
+                            });
+                        }));
                     tray.Visible=false;
-                    if(code!=0) MessageBox.Show(splash,"Could not open Relay Home.\n\n"+failure+"\n\nDetails in "+Path.Combine(root,"launcher.log"),"Relay Home",MessageBoxButtons.OK,MessageBoxIcon.Error);
+                    if(code!=0&&!quitting) MessageBox.Show(splash,"Relay Home stopped. Monitoring is off.\n\n"+failure+"\n\nDetails in "+Path.Combine(root,"launcher.log"),"Relay Home",MessageBoxButtons.OK,MessageBoxIcon.Error);
                     splash.Close();
                 };
                 Application.Run(splash);
@@ -306,5 +328,53 @@ internal static class Launcher {
             if(!check) MessageBox.Show(ex.Message,"Relay Home",MessageBoxButtons.OK,MessageBoxIcon.Error);
             return 1;
         }
+    }
+}
+
+// A planned exit or a first-start configuration error is never a crash loop.
+internal static class HubRecovery {
+    internal static int Supervise(Func<int> launch, Func<bool> ready, Func<bool> stopping, Action<int> retry) {
+        for(int attempt=0;;attempt++) {
+            if(stopping())return 0;
+            int code=launch();
+            if(code==0||stopping()||attempt>=3||(!ready()&&attempt==0))return code;
+            retry(attempt+1);
+            for(int i=0;i<(10<<attempt)&&!stopping();i++)Thread.Sleep(100);
+        }
+    }
+}
+
+// Keep private Mongo, inference workers and decoders with their owning runtime.
+// Only this unnamed job and its descendants are affected on unexpected exit.
+internal sealed class HubJob : IDisposable {
+    [StructLayout(LayoutKind.Sequential)]
+    struct Limits {
+        public long ProcessTime, JobTime;
+        public uint Flags;
+        public UIntPtr MinSet, MaxSet;
+        public uint MaxProcesses;
+        public UIntPtr Affinity;
+        public uint Priority, Scheduling;
+        public ulong ReadOps, WriteOps, OtherOps, ReadBytes, WriteBytes, OtherBytes;
+        public UIntPtr ProcessMemory, JobMemory, PeakProcess, PeakJob;
+    }
+    [DllImport("kernel32.dll")] static extern IntPtr CreateJobObject(IntPtr attributes, string name);
+    [DllImport("kernel32.dll")] static extern bool SetInformationJobObject(IntPtr job, int kind, ref Limits info, int size);
+    [DllImport("kernel32.dll")] static extern bool AssignProcessToJobObject(IntPtr job, IntPtr process);
+    [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr handle);
+    IntPtr handle;
+    internal bool Attached {get; private set;}
+    internal static HubJob Attach(Process process) {
+        var job=new HubJob {handle=CreateJobObject(IntPtr.Zero,null)};
+        if(job.handle!=IntPtr.Zero) {
+            var limits=new Limits {Flags=0x2000};
+            job.Attached=SetInformationJobObject(job.handle,9,ref limits,Marshal.SizeOf(typeof(Limits))) &&
+                AssignProcessToJobObject(job.handle,process.Handle);
+        }
+        return job;
+    }
+    public void Dispose() {
+        if(handle!=IntPtr.Zero)CloseHandle(handle);
+        handle=IntPtr.Zero;
     }
 }

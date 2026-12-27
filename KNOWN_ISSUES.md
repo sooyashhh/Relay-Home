@@ -94,3 +94,5 @@ Final cross-site results did not improve the known close-count limitation. Greno
 Work independently on feature/relay-final. Update all eight memory files after each meaningful milestone, checkpoint locally and push reviewed progress to this branch only. Exclude credentials, private data, temporary files and large generated binaries. Keep main and releases intact. These requirements supersede earlier local-only publication notes. Keep unresolved items open across sessions.
 
 Review • GPU availability and adapter order vary. Device 0 applies to this laptop only. Fresh footage uses known locations. The extra models remain experimental until validated. No changes to archive or physical devices.
+
+Review • Launcher supervision requires the tray parent to survive. Windows policy can deny job assignment, in which case descendant cleanup cannot be guaranteed. No real reboot or active home watch was exercised. A restart remains disarmed.

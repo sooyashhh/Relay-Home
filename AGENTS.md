@@ -132,3 +132,5 @@ Use python scripts/crowd-audit.py after all 3 split replays and both archived --
 Work independently on feature/relay-final. Update all eight memory files after each meaningful milestone, checkpoint locally and push reviewed progress to this branch only. Exclude credentials, private data, temporary files and large generated binaries. Keep main and releases intact. These requirements supersede earlier local-only publication notes. Keep unresolved items open across sessions.
 
 Review • python scripts/review-adapters.py identifies DirectML index. python scripts/review-inputs.py verifies 8 new clips and two models. Prepare previous 31 caches per detector-study.md before .\node_modules\.bin\tsx.cmd scripts/review-inference.ts 0 on the tested RTX 4050. Require independent GPU process confirmation.
+
+Review • powershell.exe -NoProfile -NonInteractive -File scripts/recovery-check.ps1 compiles Launcher.cs with an isolated test entry and starts its own Node and local MongoDB 8.2 binaries. Never target the installed service or the owner data folder.

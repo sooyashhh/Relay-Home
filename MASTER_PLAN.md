@@ -135,3 +135,5 @@ Work independently on feature/relay-final. Update all eight memory files after e
 
 - [x] Freeze eight fresh videos, S/M model hashes, fixed original tracker and supplemental agreement rule before evaluation.
 - [ ] Evaluate recall, direct GPU execution and CPU fallback. No replacement with regression losses.
+
+- [x] Supervise a ready hub, guard against restart loops, close private descendants after a crash and verify disarmed recovery. Check actual Windows reboot separately with owner.

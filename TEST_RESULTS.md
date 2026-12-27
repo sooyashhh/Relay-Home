@@ -127,3 +127,5 @@ Grenoble final 5 clips, 717 samples, TP/FP/FN 1/0/10 both versions. Precision 10
 27 Dec • Resumed a05c6aa. Local and remote feature branch agree. NVIDIA reports RTX 4050 Laptop 6141 MiB. Node ONNX Runtime lists CPU and DML. Execution still to be measured.
 
 Review • DXGI index 0 NVIDIA RTX 4050. Warmup experiment with official YOLOX-S on DirectML produced 8400 rows × 85 values. Open 3267 ms, 12 inferences 265 ms including first sample. Process ID verified via nvidia-smi. Eight new CAVIAR files and labels prepared.
+
+Review • scripts/recovery-check.ps1 passed clean launch → isolated Node termination → restart → isolated Mongo termination → disarmed restart → planned quit. Verified retry cap and cancellation. Corrected compiler path separators and exclusive lockfile access in the harness. tests/recovery-gate.test.ts passed real invalid-adapter CPU fallback, pinning and recovery gates 3/3.

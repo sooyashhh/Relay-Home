@@ -518,7 +518,11 @@ async function run() {
     try {
       console.log('STATUS Preparing security home');
         await Promise.race([show(host),db.exited.then(()=>{
-          throw new Error('The private database stopped. Reopen Relay Home.');
+          // Unwind camera, listener and browser ownership even when the
+          // database is already gone. Bound stalled cleanup before restart.
+          finish();
+          setTimeout(()=>process.exit(1),12000).unref();
+          throw new Error('The private database stopped. Monitoring was interrupted.');
         })]);
     } finally { await host.close(); }
   } finally { await db.close(); }

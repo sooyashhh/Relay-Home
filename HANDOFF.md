@@ -2,7 +2,7 @@
 
 ## Active work • from a05c6aa • 27 Dec 2026 IST
 
-Review f33feb1. Frozen protocols for eight untouched CAVIAR clips (four Grenoble, four Lisbon) and 31 regressions. Score full 416 RGBA input resampled to 640 using fixed YOLOX S and M via DML device 0. Primary Nano CPU baseline, supplementary confirmations require both S and M within 400 ms after 1250 ms of no primary bodies. Retain all Nano decisions. No threshold changes after scoring. Next node_modules\.bin\tsx.cmd scripts/review-inference.ts 0 then score. Commands also in AGENTS.md. Physical testing deferred.
+0a2fd34 GPU comparison still running .relay-cache/review/gpu.log. .\scripts\recovery-check.ps1 passed a real isolated Node crash, Mongo crash, two disarmed restarts, planned stop, retry bound and cancellation. tests/recovery-gate.test.ts 3/3 passed. Next implement same-origin Wi-Fi restoration after adapter interruptions, managed TLS retry, and verify QR with npm.cmd run test:qr -- --wifi. Run scripts/review-score.ts after GPU cache completes.
 
 ## Mandatory review milestones • 27 Dec 2026 • carry forward across sessions
 

@@ -112,3 +112,5 @@ Keep poor cross-site results visible. Do not use Grenoble or Lisbon as a tuning 
 Work independently on feature/relay-final. Update all eight memory files after each meaningful milestone, checkpoint locally and push reviewed progress to this branch only. Exclude credentials, private data, temporary files and large generated binaries. Keep main and releases intact. These requirements supersede earlier local-only publication notes. Keep unresolved items open across sessions.
 
 Review • S and M use existing .48 body threshold and .50 crossing confirmation. Require both to cross within 400 ms. Suppress secondary tracker until 1250 ms after the last primary body. No primary event removed or relabelled. Do not ship a regressing model.
+
+Review • Never rearm or restore camera access following a crash. Notify the owner that monitoring was interrupted. Do not restart after intended exit, user cancellation or a first launch configuration error. Never kill processes by global name.
