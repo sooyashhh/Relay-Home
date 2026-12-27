@@ -51,7 +51,7 @@ Require a trusted direct transfer of the hub-specific root before scanning on an
 
 An installed PWA can have its own storage. Offer a local camera scan in the app and require laptop approval again. Do not restore remote access via a laptop code.
 
-Use deliverables/wifi/START-HERE.md for current setup. The WiFi build supersedes the Session 3 dependency instructions. Retain its evidence and historical binaries.
+Use deliverables/wifi/START-HERE.md for the earlier WiFi distribution and deliverables/phone/START-HERE.md for Phone Camera. The WiFi build supersedes the Session 3 dependency instructions. Retain its evidence and historical binaries.
 
 Keep phone trust a local owner action. No public release, changes to Windows certificate trust, firewall exceptions, router configuration or hardware tests during this pass.
 
@@ -60,3 +60,5 @@ Owner requests front and rear web camera publishing on both iPhone and Android. 
 The selected watch mode determines which events trigger. A door visitor permission covers only one qualifying passage. Family hints, encrypted restricted photos and possible fall warnings are optional. A lost stream remains a fault until restored or PIN-disarmed.
 
 Keep the previous WiFi edition intact. Use Relay Home Phone.exe for this version. The older Android debug APK stays optional, independent from the web camera. No second desktop product.
+
+An explicit camera permission failure leaves the watch disarmed. Stopping video while armed raises a feed fault and never substitutes for PIN disarm.

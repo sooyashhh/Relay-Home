@@ -2,7 +2,7 @@
 
 ## Session 3 work • 27 Dec 2026 • branch feature/relay-final
 
-Added pre-arm video in the Windows security home, dedicated --phone build and archive flags, a current homeowner guide and six firmware-independent phone-frame tests. 27 Dec • npm.cmd run build:windows -- --phone and npm.cmd run test:windows -- --phone passed. Restricted PATH, Chrome, restored Edge, generated HTTPS phone preview, PWA, 3D, tray camera-off and shutdown in 113893 ms. 221656576 bytes. SHA-256 78ee4e83c7c5534c7314da1ee7dad73bbd04cefb670e95cb61a50b0cc1bd9dee. npm.cmd test 67/67, followed by 6/6 new Wi-Fi frame tests. QR, browser camera, offline PWA, launch, typecheck and lint passed. Screenshots inspected for 390, 1366 and packaged preview. Next • Run final suite with the six new tests, check blocked camera permission and revocation during sharing, finish pcam regression, then python scripts/session3-archive.py Phone.
+Camera permission denial and revocation during active PWA capture now covered, including 320 px guidance and MediaStreamTrack release. Verified final package contents against the extracted Windows runtime. npm.cmd test 73/73, typecheck and lint passed. test:phone-ui passed blocked camera permission, retry, both Chromium profiles, stream restart, PIN disarm and immediate grant removal during preview. Verified frame channel and portrait padding, window/door timers and all 495 extracted files. Previous WiFi ZIP, EXE and unchanged optional APK match. See .relay-cache/pfinal-*.log. Next • Complete the remaining pcam regression logs and final npm.cmd run test:phone, export and verify python scripts/session3-archive.py Phone.
 
 ## Current checkpoint • WiFi edition • 27 Dec 2026 IST
 

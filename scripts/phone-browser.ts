@@ -5,11 +5,11 @@ import {videoSource} from './camera-fixture';
 import {phoneSetup} from './phone-check';
 
 async function run(){
-  const {cert,host,close,admin}=await phoneSetup();
+  const {origin,cert,host,close,admin}=await phoneSetup();
   const trust=createHash('sha256').update(new X509Certificate(cert).publicKey.export({format:'der',type:'spki'})).digest('base64');
   const video=await videoSource(resolve('.relay-cache'));
   const browser=await chromium.launch({channel:'chrome',headless:true,args:['--ignore-certificate-errors-spki-list='+trust,
-    '--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--use-file-for-fake-video-capture='+video]});
+    '--use-fake-device-for-media-stream','--use-file-for-fake-video-capture='+video]});
   const shot=async(p:Page,name:string)=>{
     expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     await p.screenshot({path:resolve('.relay-cache/phone-'+name+'.png'),fullPage:true});
@@ -32,6 +32,17 @@ async function run(){
       const use=button('Use this phone as a camera');
       await expect(use).toBeVisible({timeout:10000});
       if(label==='Android')await button('Front camera').click();
+      if(label==='iPhone'){
+        await p.context().grantPermissions([],{origin});
+        await use.click();
+        await expect(p.getByText(/Camera unavailable. Allow camera access/)).toBeVisible();
+        expect(host.radio.read().id).toBeNull();
+        await p.setViewportSize({width:320,height:680});
+        await shot(p,'denied');
+        await p.setViewportSize({width:390,height:844});
+        console.log('PASS denied camera access, no watch and 320 px recovery guidance');
+      }
+      await p.context().grantPermissions(['camera'],{origin});
       await shot(p,'start');
       await use.click();
       await expect(p.getByAltText('Live phone camera')).toBeVisible({timeout:15000});
@@ -67,6 +78,17 @@ async function run(){
       await button('Confirm disarm').click();
       await expect(use).toBeVisible({timeout:10000});
       await expect.poll(()=>p.evaluate(()=>document.querySelector('video')?.srcObject===null)).toBe(true);
+      if(label==='Android'){
+        await use.click();
+        await expect(p.getByAltText('Live phone camera')).toBeVisible();
+        const sensor=await p.evaluateHandle(()=>(document.querySelector('video')!.srcObject as MediaStream).getVideoTracks()[0]);
+        expect(await sensor.evaluate(track=>track.readyState)).toBe('live');
+        await admin('revoke');
+        await expect.poll(()=>sensor.evaluate(track=>track.readyState)).toBe('ended');
+        await expect(p.getByRole('heading',{name:'Connect your home'})).toBeVisible();
+        await expect(laptop.getByAltText('Live phone camera')).toHaveCount(0);
+        console.log('PASS revocation ends active capture and clears viewer');
+      }
       expect(errors).toEqual([]);
       console.log('PASS',label,'profile, camera permission, upload, approved viewer, watch and camera release');
       await p.close();

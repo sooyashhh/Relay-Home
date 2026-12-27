@@ -1,7 +1,7 @@
 # Open checks • 27 Dec 2026
 
 - The owner deferred physical pairing. Chrome profiles and the TLS simulator confirm the protocol. Android lock-screen delivery, battery restrictions, iPhone Safari and Android Chrome installation, reconnect and overnight monitoring need device trials. Browser alerts refresh while open. A blocked or dismissed Android notification can have no receipt. Service acceptance never proves delivery.
-- The [current guide](deliverables/wifi/START-HERE.md) covers direct home Wi-Fi, optional Tailscale and managed local HTTPS. In an extracted archive, use START HERE.txt. No real ntfy recipient, SOS destination, household camera or router was used. HTTPS tests used a temporary local certificate and SOS stub.
+- The [current guide](deliverables/phone/START-HERE.md) covers direct home Wi-Fi, optional Tailscale and managed local HTTPS. In an extracted archive, use START HERE.txt. No real ntfy recipient, SOS destination, household camera or router was used. HTTPS tests used a temporary local certificate and SOS stub.
 - Only AC Online was read from this laptop. Debounce, battery and unknown transitions used test inputs. Verify unplug and reconnect separately. An actual reboot and sleep/wake test remain open. The automatic tray startup check launches camera-off. Unless explicitly saved, RTSP credentials are memory-only. An operator must reopen the camera and rearm after hub restart.
 - Verify the packaged executable with a real authorized DVR/NVR and the bundled decoder. Use a dedicated read-only account on a trusted network because RTSP can be unencrypted. A failed foreground source may need reopening. Check actual orientation, firmware, clock, frozen video, occlusion, tracking swaps and recovery. Identical frames can be a stationary room. Desktop capture, single watch and native sensor limitations remain.
 - The real CPU detector saw a public-domain still through H.264. Movement decisions used labelled synthetic coordinates. No field calibration, end-to-end accuracy or latency claim. Storage limits were verified separately using test payloads. Physical capture, extended operation and independent trials remain pending.
@@ -35,10 +35,12 @@ App camera permission, iOS Safari and standalone cookie behavior still require a
 
 The busy-port check simulates an unavailable listener and calls its scheduled retry handler. Actual Windows sign-in with delayed network readiness remains a field check.
 
-Use only the included Windows WiFi executable for the current dependency-free decoder path. Keep the laptop awake. A newly started hub does not automatically rearm cameras. The historical study files in the archive are review drafts.
+Both Phone Camera and WiFi Windows builds include the decoder. Keep the laptop awake. A newly started hub does not automatically rearm cameras. The historical study files in the archive are review drafts.
 
 Wi-Fi phone publishing needs the PWA in the foreground and adequate local bandwidth. The phone sends sampled video, without audio. Physical mobile cameras and alert delivery remain unverified.
 
 Fixtures use desktop Chromium with phone user agents and a controlled video source. The movement replay translates a still and exercises CPU detection without proving real gait or physical platform support.
 
 Use the [Phone Camera guide](deliverables/phone/START-HERE.md) or START HERE.txt in the current ZIP. Set the desired lens before arming and leave its orientation fixed. Losing the source browser requires PIN disarm and fresh setup. The hub remains responsible for alerts during a feed interruption.
+
+Mobile capture runs in a visible browser, with sampled video and no audio. Device policies may ignore a preferred lens or screen wake lock. Verify lens choice, measured throughput and idle behavior with hardware.

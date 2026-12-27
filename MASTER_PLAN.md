@@ -69,3 +69,5 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 - [x] Capture and monitor from the PWA with a separate laptop viewer. Verified with browser camera fixtures. Confirm both phone platforms on hardware later.
 
 - [x] Packaged phone sharing, laptop preview, real decoder, launch and restart. Six extra tests cover portrait and landscape, door and window crossings, repeated attempts, obstruction, scene shift, movement and item timers.
+
+- [x] Permission recovery and revocation during live browser capture, new phone-frame tests and extracted runtime comparison.

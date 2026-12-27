@@ -69,3 +69,5 @@ An approved remote browser claims a Wi-Fi input through /home/api. POST /home/fr
 PhoneCamera.tsx requests video only on explicit launch. One upload in flight at a time, maximum target five samples per second. A fresh hub preview is displayed to the sender and authorized viewers. Only the source can arm this stream. Backgrounding releases the physical capture. Reopening requires a deliberate resume.
 
 While disarmed the existing local setup window obtains a short-lived preview through its authenticated Windows binding. After arming it uses NetworkWatch and the same single watch service as CCTV. The Windows package self-check connects over loopback with a fresh issuer and one synthetic image.
+
+The granting browser session and current stream identifier are checked separately. Revocation denies later uploads. The client stops its media tracks on denial, backgrounding or logout. No frame is sent to the offline cache.

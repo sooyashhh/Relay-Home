@@ -65,7 +65,7 @@ Authoring uses scripts/session3-docs.py with python-docx, Windows Word export an
 
 The verified ZIP is a local ignored artifact. To rebuild after a change use a new suffix, for example python scripts/session3-archive.py Session-3-review2. The packager refuses to replace an archive. Check current output hashes and retain the rollback build.
 
-Use --lan for build:windows and test:windows. Keep all previous binaries. Prepare the pinned camera tools with python scripts/windows/decoder.py before test:rtsp -- --browser --bundled.
+Reserve --lan for the previous WiFi build. For the Phone Camera build always use --phone. Keep all previous binaries. Prepare the pinned camera tools with python scripts/windows/decoder.py before test:rtsp -- --browser --bundled.
 
 Use npm.cmd run test:qr -- --wifi for the isolated Windows certificate + browser flow. Never install test roots or include them with deliverables.
 
@@ -73,10 +73,12 @@ A standalone pairing test uses generated YUV frames only. No physical camera per
 
 For the WiFi archive, run python scripts/session3-archive.py WiFi. Use WiFi-review2 or another new WiFi- suffix for subsequent exports. Verify source and payload immediately before export.
 
-For the current release use deliverables/wifi/START-HERE.md. The archived Session 3 documents describe earlier dependencies. Check the .zip.sha256 sidecar before transfer.
+For the earlier WiFi release use deliverables/wifi/START-HERE.md. Current setup is deliverables/phone/START-HERE.md. The archived Session 3 documents describe earlier dependencies. Check the .zip.sha256 sidecar before transfer.
 
 For browser phone-source tests prepare the same controlled RTSP image and decoder, then npm.cmd run test:phone. Always use isolated replay storage and synthetic video.
 
 Run npm.cmd run build then npm.cmd run test:phone-ui for generated camera to approved viewer. Check .relay-cache/phone-*.png. Do not use an actual phone without authorization.
 
 Current distribution uses npm.cmd run build:windows -- --phone and npm.cmd run test:windows -- --phone. Never omit --phone or overwrite earlier --lan builds. Run python scripts/session3-archive.py Phone for the initial archive, Phone-review2 for later builds.
+
+For continuing this release, check .relay-cache/pfinal-*.log and pcam-*.log. Keep previous installers and APKs unchanged.
