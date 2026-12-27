@@ -104,3 +104,5 @@ M missed five new Grenoble crossings, including both close events. Only 280/1290
 Three-minute DirectML replay covers interruption and concurrent decoding only. It cannot establish overnight endurance or Windows login recovery.
 
 One lost preview reply during overlapping GPU startup in the first M stress run. The original run lacks a per-call duration, so the cause is uncertain. DirectML cold startup and contention need ongoing coverage. M remains optional and outside released installers.
+
+A new --auto process is not a Windows reboot. Actual startup entry execution, user-session timing and recovery after power loss still need a controlled field run.

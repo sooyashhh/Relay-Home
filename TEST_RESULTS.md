@@ -139,3 +139,5 @@ Review • scripts/recovery-check.ps1 passed clean launch → isolated Node term
 27 Dec • HTTPS replay gave exactly one inward incident on CPU (86 baseline samples) and on RTX (92 M samples). First 65 s Grenoble RTSP regression passed Browse2 388 and LeftBag 382 worker checks, two and three linked intrusions respectively. First 120 s M run passed 26 linked intrusions then failed on night preview, 74/75 replies. Added startup timing and separate cold preview handling. All review CSVs reproduced exactly.
 
 After cold preview isolation, npm.cmd run typecheck, lint and test passed (90/90). Production build passed with the existing large practice bundle warning.
+
+27 Dec • recovery-check.ps1 passed with the real hub, fixture Mongo, two abnormal exits, disarmed recovery, clean quit, a separate --auto process from another working directory, unchanged WiredTiger creation time, retry cap and cancellation.

@@ -142,3 +142,5 @@ All 39 recordings in evidence/entry/review-study.md are now regression data. Res
 For DirectML replay set RELAY_CCTV_REQUIRE_DML=1 along with RELAY_PERSON_PROVIDER=dml:0 on the verified adapter. Keep CPU-only checks separate.
 
 Optional directional M requires an absolute RELAY_DIRECTIONAL_MODELS directory with pinned yolox_m.onnx, explicit DirectML selection and isolated tests. Set RELAY_REQUIRE_M=1 to fail tests on fallback. Keep replay and physical evidence separate.
+
+Run scripts/recovery-check.ps1 after changing startup arguments. The second check process uses the temporary fixture from a different working directory. It must never change the real Run key.

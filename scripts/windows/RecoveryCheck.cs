@@ -21,11 +21,15 @@ internal static class RecoveryCheck {
             throw new Exception("Use recovery-check.ps1");
         var data=Path.Combine(dir,"fixture");
         Directory.CreateDirectory(data);
+        bool fresh=args[0]=="--auto";
+        var nodePath=fresh?Environment.GetEnvironmentVariable("RELAY_FIXTURE_NODE"):args[0];
+        var storage=Path.Combine(data,"database","WiredTiger");
+        if(fresh&&(!File.Exists(storage)||String.IsNullOrEmpty(nodePath)))throw new Exception("Missing prior fixture");
         int launches=0, retries=0;
         bool ready=false;
         Func<int> start=delegate {
             launches++;ready=false;
-            var info=new ProcessStartInfo(args[0],"demo.cjs --auto");
+            var info=new ProcessStartInfo(nodePath,Launcher.RuntimeArgs(false,false,true));
             info.WorkingDirectory=dir;
             info.UseShellExecute=false;
             info.CreateNoWindow=true;
@@ -52,19 +56,38 @@ internal static class RecoveryCheck {
                 using(var db=FixtureDatabase(dir)){
                     if(!String.Equals(db.MainModule.FileName,Path.Combine(dir,"mongodb","mongod.exe"),StringComparison.OrdinalIgnoreCase))
                         throw new Exception("Unexpected DB image");
-                    if(launches==1)node.Kill();
+                    if(fresh)node.StandardInput.WriteLine("quit");
+                    else if(launches==1)node.Kill();
                     else if(launches==2)db.Kill();
                     else node.StandardInput.WriteLine("quit");
                     if(!node.WaitForExit(30000))throw new Exception("Runtime failed to exit");
                     job.Dispose();
                     if(!db.WaitForExit(10000))throw new Exception("Fixture DB survived job cleanup");
-                    if((launches<3)==(node.ExitCode==0))throw new Exception("Unexpected runtime exit");
+                    if((!fresh&&launches<3)==(node.ExitCode==0))throw new Exception("Unexpected runtime exit");
                     return node.ExitCode;
                 }
             }
         };
         int exit=HubRecovery.Supervise(start,()=>ready,()=>false,i=>{ retries++;Console.WriteLine("Restart "+i); });
+        if(fresh){
+            if(launches!=1||exit!=0||retries!=0)throw new Exception("Fresh sign-in failed");
+            Console.WriteLine("PASS fresh --auto process with previous fixture, disarmed and clean exit");
+            return 0;
+        }
         if(launches!=3||exit!=0||retries!=2)throw new Exception("Crash recovery");
+        string self=Path.Combine(dir,"check.exe");
+        if(!String.Equals(Launcher.AutoCommand,"\""+self+"\" --auto",StringComparison.OrdinalIgnoreCase))
+            throw new Exception("Invalid startup command");
+        var stamp=File.GetCreationTimeUtc(storage);
+        var login=new ProcessStartInfo(self,"--auto");
+        login.UseShellExecute=false;
+        login.CreateNoWindow=true;
+        login.WorkingDirectory=Path.GetTempPath();
+        login.EnvironmentVariables["RELAY_FIXTURE_NODE"]=nodePath;
+        using(var child=Process.Start(login)){
+            if(!child.WaitForExit(90000)||child.ExitCode!=0||stamp!=File.GetCreationTimeUtc(storage))
+                throw new Exception("Sign-in relaunch did not preserve storage");
+        }
         int calls=0;
         if(HubRecovery.Supervise(()=>{calls++;return 1;},()=>false,()=>false,i=>{})!=1||calls!=1)
             throw new Exception("Unexpected startup retry");

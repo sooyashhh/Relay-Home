@@ -24,7 +24,10 @@ internal static class Launcher {
     static bool nightActive;
     const string RunKey=@"Software\Microsoft\Windows\CurrentVersion\Run";
     const string RunName="Relay Home Guard";
-    static string AutoCommand { get { return "\""+Application.ExecutablePath+"\" --auto"; } }
+    internal static string AutoCommand { get { return "\""+Application.ExecutablePath+"\" --auto"; } }
+    internal static string RuntimeArgs(bool checkMode,bool edge,bool signIn) {
+        return "demo.cjs"+(checkMode?" --check":"")+(edge?" --edge":"")+(signIn?" --auto":"");
+    }
     [DllImport("kernel32.dll")]
     static extern uint SetThreadExecutionState(uint state);
     static void UpdatePower() {
@@ -188,7 +191,7 @@ internal static class Launcher {
         try {
             string path = Extract();
             var start = new ProcessStartInfo(Path.Combine(path,"node.exe"),
-                "demo.cjs" + (check ? " --check" : "") + (edge ? " --edge" : "") + (automatic ? " --auto" : ""));
+                RuntimeArgs(check,edge,automatic));
             start.WorkingDirectory = path;
             start.UseShellExecute = false;
             start.CreateNoWindow = true;

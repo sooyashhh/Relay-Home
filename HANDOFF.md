@@ -2,7 +2,7 @@
 
 ## Active work • from a05c6aa • 27 Dec 2026 IST
 
-a6c823c published. Directional M isolated to RTSP and Wi-Fi preview/crossings, tests and controls in evidence/entry/review-study.md. 39-clip rescore identical after tracker boundary change. CPU phone passed 86 base samples, first GPU phone passed 92 M samples, first Grenoble H.264 passed 770 samples, five linked incidents. GPU night preview lost 1/75 during concurrent startup, no confirmed cause. Added cold preview watchdog and delay logging. 120 s stress repeat and concurrent Grenoble check in progress, inspect .relay-cache/review/m2-replay.log and grenoble2.log and final suite. No repackaging.
+1e2b701 directional integration. Updated sign-in command builder and RecoveryCheck.cs. powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/recovery-check.ps1 passed fresh --auto process, unchanged fixture storage, disarmed restart and crash cap. Stress 120 s replay completed, 25 linked events, 7.87 s recovery, cold preview up to 8.664 s. Wrapper incorrectly chose concurrent Grenoble report. python scripts/cctv-report.py run-1798384115587 passed on correct data. Next verify scripts/cctv.ps1 by explicit run ID and scripts/cctv-check.ts worker drain on concurrent 60 s and Grenoble tests. Inspect .relay-cache/review/m3-replay.log and grenoble3.log, require no missing replies or entries after passed. No physical testing.
 
 ## Mandatory review milestones • 27 Dec 2026 • carry forward across sessions
 

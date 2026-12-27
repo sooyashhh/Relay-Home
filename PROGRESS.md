@@ -119,3 +119,5 @@ Scored 9,205 samples across 39 recordings. M retained 75 matched references, add
 Verified the interrupted checkpoint from its saved report. DirectML Nano replay passed 2,239 checks over four channels. No live inputs or external messages.
 
 Network and PWA line-crossing integration complete in source. CPU and GPU phone replay passed. Two Grenoble replays delivered linked events. Rechecked 39-clip CSVs byte for byte after detector-switch handling. GPU night preview stress retry in progress.
+
+Fresh-process sign-in regression passed after two abnormal exits and one normal quit. No OS reboot or owner settings changed.

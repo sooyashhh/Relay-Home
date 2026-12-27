@@ -122,3 +122,5 @@ Exclude S after four regressing scene-directions and dual confirmation after no 
 Measure backend per worker response so fallback cannot masquerade as a successful requested GPU run.
 
 No camera or client can supply a model path. Use explicit process settings for local evaluation. Keep the 1,200 ms stale frame cutoff and active 8 s watchdog. Only initial directional previews with model settings receive up to 15 s for graph setup.
+
+Exercise a fresh process using the production runtime arguments and isolated storage. Do not reboot the laptop or change startup preferences as part of automated checks.

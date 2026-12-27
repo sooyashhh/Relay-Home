@@ -145,3 +145,5 @@ M gained 19 crossings but lost frame precision. Next validate isolated direction
 DirectML Nano completed a three-minute concurrent replay. Next run the same pipeline with opt-in directional M and exercise fallback.
 
 Directional M integrated for network cameras and PWA uploads as an opt-in. Complete cold preview stress validation before considering broader use. No packaging until further accuracy and endurance evidence.
+
+Sign-in command and fresh-process storage reuse verified in isolation. Real reboot and automatic login still require an owner-controlled maintenance window.

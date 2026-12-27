@@ -123,3 +123,5 @@ The frozen evaluation compares Nano, S, M and dual confirmation against the same
 Vision replies expose the person session provider to the local replay harness. Required DirectML runs fail if any worker returns CPU or omits its backend.
 
 Optional directionalDetector verifies pinned M bytes before ONNX loading. RTSP and approved phone previews and directional watches can use M boxes alone. Nano retains presence, family, fall and support logic. An absent M reply selects Nano. An empty M array means no directional boxes. Source changes interrupt associations without recycling track IDs.
+
+Launcher and recovery fixture share RuntimeArgs. The fixture validates the quoted sign-in command, relaunches a new --auto process outside the installation directory and requires a clean disarmed hub with the prior database.
