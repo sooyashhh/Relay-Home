@@ -9,17 +9,28 @@ folder=Path('deliverables/session-3')
 name=sys.argv[1] if len(sys.argv)>1 else 'Session-3'
 assert name.replace('-','').isalnum()
 dest=Path('deliverables')/('RelayHome-'+name+'.zip')
-app=Path('.relay-cache/one-click/Relay Home Session 3.exe')
+wifi=name=='WiFi' or name.startswith('WiFi-')
+app=Path('.relay-cache/one-click')/('Relay Home WiFi.exe' if wifi else 'Relay Home Session 3.exe')
 apk=Path('apps/android/android/app/build/outputs/apk/debug/app-debug.apk')
 files={app.name:app,app.name+'.sha256':Path(str(app)+'.sha256'),
-       'Optional Android/Relay Home debug.apk':apk,'START HERE.txt':folder/'START-HERE.md'}
+       'Optional Android/Relay Home debug.apk':apk,'START HERE.txt':Path('deliverables/wifi/START-HERE.md') if wifi else folder/'START-HERE.md'}
+if wifi:
+    with ZipFile(app.parent/'payload.zip') as payload:
+        assert payload.read('notices.txt')==(app.parent/'notices.txt').read_bytes()
+        assert b'jsqr 1.4.0' in payload.read('notices.txt')
+        assert any(p.startswith('apps/web/dist/home/assets/jsQR-') for p in payload.namelist())
+        assert len([p for p in payload.namelist() if p.startswith('decoder/')])==9
+        assert payload.read('decoder/ffmpeg.exe')==(app.parent/'decoder/ffmpeg.exe').read_bytes()
+        assert not any(p.lower().endswith(('.pem','.cer','.dpapi','.pfx','.sealed','.key')) for p in payload.namelist())
+    files['Licenses/FFmpeg-LGPL-3.txt']=Path('.relay-cache/one-click/decoder/LICENSE.txt')
+    files['Licenses/Runtime notices.txt']=Path('.relay-cache/one-click/notices.txt')
 for f in ['Engineering-report.docx','Engineering-report.pdf','Research-paper.docx','Research-paper.pdf','Relay-Home-viva.pptx','results.json']:
     files['deliverables/session-3/'+f]=folder/f
 for f in ['examiner.md','hub-camera.md','session-2.md','session-3-results.md','synthetic-policy.md',
           'tracking-baseline.csv','tracking-session3.csv','synthetic-policy-trials.csv','policy-session3.csv']:
     files['evidence/entry/'+f]=Path('evidence/entry')/f
 for f in ['TEST_RESULTS.md','KNOWN_ISSUES.md','THIRD_PARTY_NOTICES.md','ARCHITECTURE.md','deliverables/session-3/START-HERE.md']:
-    files[f]=Path(f)
+    if not wifi or 'START-HERE' not in f:files[f]=Path(f)
 def digest(file):
     with file.open('rb') as h:
         d=sha256()

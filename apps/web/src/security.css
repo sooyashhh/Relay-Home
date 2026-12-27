@@ -185,7 +185,9 @@ main.guard.source-choice{max-width:1080px;padding-top:clamp(26px,6vh,70px)}
 .home-access .wifi-guide button{display:block;margin:9px 0 16px}
 .home-access button.wifi-action{background:#b8a5ff;color:#21193a;font-weight:700}
 .home-access .wifi-state{color:#9ce7cd;font-size:.86rem;font-weight:600}
-.home-access button:hover{filter:brightness(1.13)}
+.home-access button:hover:enabled{background:#51466d;color:#fff}
+.home-access button.wifi-action:hover:enabled{background:#d2c5ff;color:#21193a}
+.home-access button:focus-visible,.home-access summary:focus-visible{outline:3px solid #ad9cf6;outline-offset:3px}
 .home-access button:disabled{opacity:.65}
 .home-access [role=alert]{display:block;padding:14px;color:#fcd1bc;background:#4c2c2c;border-radius:14px}
 

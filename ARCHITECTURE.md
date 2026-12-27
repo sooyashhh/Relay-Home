@@ -12,7 +12,7 @@ WatchEvent.id remains the watch ID for compatibility. Its optional observation c
 
 ## Mobile access boundary
 
-Keep current loopback administration and native paired TLS separate. The optional private HTTPS origin on port 4319 uses a five-minute single-use code with five attempts and revocable 30-day browser grants. Native receiver pairing is separate. Share the same responsive routes across browsers. Cache only versioned public shell assets in the PWA. Reconnect to the authoritative hub state before enabling controls. Show the last observation time and stale status while disconnected. Never queue arm, disarm or SOS for silent replay. Browser installation and notification support require physical platform checks.
+Keep current loopback administration and native paired TLS separate. The optional private HTTPS origin on port 4319 uses revocable 30-day grants. The home Wi-Fi listener requires QR approval. The local laptop and legacy managed routes retain five-minute codes with five attempts. Native receiver pairing is separate. Share the same responsive routes across browsers. Cache only versioned public shell assets in the PWA. Reconnect to the authoritative hub state before enabling controls. Show the last observation time and stale status while disconnected. Never queue arm, disarm or SOS for silent replay. Browser installation and notification support require physical platform checks.
 
 ## Implemented hub paths
 
@@ -52,10 +52,12 @@ The PWA uses React.lazy to reuse Plan on the secondary practice route. The servi
 
 Versioned academic outputs use separate scripts and the archived CSV inputs. results.json retains normalized file hashes. Packaging allowlists only the reviewed runtime, debug APK, public test data and guides. No database, credentials, snapshots, certificates or face profiles are copied.
 
-The release bundle is independent of the source checkout. It contains the self-extracting Windows executable and a separately labelled Android debug build. The Windows runtime still depends on Chrome or Edge and needs separately installed FFmpeg for network video. No browser-origin credentials or database are shipped.
+The release bundle is independent of the source checkout. It contains the self-extracting Windows executable and a separately labelled Android debug build. The Windows runtime depends on Chrome or Edge. Earlier builds through Session 3 needed a separately installed FFmpeg. The WiFi edition includes the decoder. No browser-origin credentials or database are shipped.
 
 Windows WiFi edition • build-time allowlist in decoder.py verifies the upstream archive. Runtime selects decoder/ffmpeg.exe by absolute path, credentials remain on stdin.
 
 lan.ts generates a unique transient Windows CNG issuer and 365-day server certificate with IP SAN. The issuer key is discarded. Only the public .cer goes to the phone. DPAPI protects the server key. The HTTPS listener checks local subnet and matching adapter. Existing managed HTTPS and overlay remain optional. Wi-Fi rejects laptop browser codes.
 
 ScanInvite.tsx lazy loads jsQR for an explicit in-app scan. Only a same-origin /home/#join invitation is accepted. Capture stops on backgrounding, cancellation, match or timeout. The Windows hub retries unavailable saved Wi-Fi setup every 30 seconds.
+
+The WiFi package includes the lazy scanner chunk, per-component notices and the shared decoder with its LGPL v3 license. The release allowlist excludes generated keys, profiles and certificate files.

@@ -45,3 +45,5 @@ WiFi edition now embeds the SHA-checked shared FFmpeg runtime, while preserving 
 Home Wi-Fi QR works on isolated loopback without an overlay. Explicit enable, offline certificate, signed IP, Windows-protected restore, QR-only access for Wi-Fi and removal. Next • Harden startup and switching, run packaged launch with PATH stripped, finish tests and WiFi ZIP.
 
 After 1c69a5a • preserved in-progress scanner, delayed Wi-Fi restore, packaged HTTPS self-check, switching from optional overlay. All nine project documents and working diff reviewed after resume. Next • Fix laptop hover contrast in security.css, add targeted assertion and correct jsQR runtime notice. Finish recorder/tray tests and package a fresh WiFi ZIP.
+
+Fixed pairing button hover contrast and keyboard focus. Added retry coverage for a busy HTTPS port. Updated the WiFi homeowner guide, release notes and allowlist ZIP checks. Next • Confirm final --lan build and executable checks in .relay-cache/ship-package.log and ship-check.log, verify archive and record SHA-256.

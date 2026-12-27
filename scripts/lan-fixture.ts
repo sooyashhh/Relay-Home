@@ -1,6 +1,8 @@
 import {mkdtemp,readFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {request} from 'node:https';
+import {createServer} from 'node:net';
+import {once} from 'node:events';
 import type {TLSSocket} from 'node:tls';
 import {X509Certificate} from 'node:crypto';
 import {chromium,expect} from '@playwright/test';
@@ -55,14 +57,30 @@ export async function lanFixture(){
       await desktop.setViewportSize({width,height:width===390?844:768});
       await desktop.locator('.home-access>div').evaluate(el=>window.scrollBy(0,el.getBoundingClientRect().top-12));
       expect(await desktop.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+      if(width===1366){
+        const codeButton=desktop.getByRole('button',{name:'Show browser code'});
+        await codeButton.hover();
+        await expect(codeButton).toHaveCSS('background-color','rgb(81, 70, 109)');
+        await expect(codeButton).toHaveCSS('color','rgb(255, 255, 255)');
+      }
       await desktop.screenshot({path:resolve('.relay-cache/wifi-'+width+'.png')});
     }
     await desktop.setViewportSize({width:1366,height:768});
     console.log('PASS opt-in, subnet, untrusted rejection, verified TLS chain + IP, private setup and QR only');
     return {host,desktop,origin,send,cert,close,async cycle(){
       await link.close();
-      link=lanPhone(host.radio.home,dir,Number(new URL(origin).port));
-      await link.restore();
+      const port=Number(new URL(origin).port);
+      link=lanPhone(host.radio.home,dir,port);
+      const busy=createServer(socket=>socket.destroy());
+      busy.listen(port,'127.0.0.1');
+      await once(busy,'listening');
+      try{
+        await link.restore();
+        expect(link.needsRestore).toBe(true);
+        expect(link.origin).toBeUndefined();
+      }finally{await new Promise<void>(done=>busy.close(()=>done()));}
+      await host.radio.home.retryLan(link.restore);
+      expect(link.needsRestore).toBe(false);
       expect(link.origin).toBe(origin);
       expect(link.status().active?.fingerprint).toBe(ca.fingerprint256);
       expect((await send({action:'read'})).status).toBe(401);
@@ -71,10 +89,11 @@ export async function lanFixture(){
       await click('Turn off Wi-Fi access');
       await click('Confirm turn off');
       await expect(desktop.getByRole('button',{name:'Enable home Wi-Fi'})).toBeVisible();
+      await expect(desktop.getByRole('heading',{name:'Authorized devices (0)'})).toBeVisible();
       await link.restore();
       expect(link.origin).toBeUndefined();
       await expect(send({action:'read'})).rejects.toThrow();
-      console.log('PASS DPAPI listener recovery, disconnect and disabled restart');
+      console.log('PASS busy port recovery, DPAPI restore, grant removal and disabled restart');
     }};
   }catch(e){await close();throw e;}
 }

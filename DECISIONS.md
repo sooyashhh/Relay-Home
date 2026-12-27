@@ -7,7 +7,7 @@
 - A finite line, normalized foot positions, 3.5% deadband, 180 ms outside and 220 ms inside confirmation and 1.25 s maximum association gap are provisional engineering choices. Confirm with real trials. Keep independent obstruction and feed-loss reporting. Do not infer a failed camera solely from identical pixels.
 - Maintain eight root memory files and frequent local Git checkpoints. No release, remote writes or messages during this development phase.
 
-Use external FFmpeg on PATH with no extra production listener. Limit manual RTSP to private numeric IPv4 on trusted networks and a channel address supplied by the owner. Credentials stay in memory by default. Session 3 adds explicit encrypted save for one verified stream and scoped ONVIF discovery. Restart remains disarmed. See THIRD_PARTY_NOTICES.md.
+Earlier releases used external FFmpeg on PATH. Retain this for development only. Limit manual RTSP to private numeric IPv4 on trusted networks and a channel address supplied by the owner. Credentials stay in memory by default. Session 3 adds explicit encrypted save for one verified stream and scoped ONVIF discovery. Restart remains disarmed. See THIRD_PARTY_NOTICES.md.
 
 RTSP starts with a directional entrance watch. Put the white line across the threshold and aim its arrow into the shaded polygon. Keep person confidence separate from intent. Do not equate a responsive viewport with a paired mobile browser.
 
@@ -29,7 +29,7 @@ Freeze the synthetic comparison before altering thresholds. Treat late detection
 
 Only the watch displayed when a disarm sheet opened may be disarmed. Close the sheet if the hub changes watches. Present limitations beside the relevant camera and incident controls.
 
-Use the verified Session 3 executable for the new demonstration. Keep Preview for rollback. Keep Start-Demo.cmd tied to the published 1.14 distribution. Keep fixture logs, replay results and pending field validation explicit in academic work.
+Keep the verified Session 3 executable as a rollback option for the WiFi build. Keep Preview for rollback. Keep Start-Demo.cmd tied to the published 1.14 distribution. Keep fixture logs, replay results and pending field validation explicit in academic work.
 
 27 Dec continuation. Prioritize multiple people and entry reliability, retain original model thresholds and separate baseline data from tuning tests. No physical pairing.
 
@@ -50,3 +50,5 @@ Use shared LGPL x64 FFmpeg pinned by SHA-256. No separate installer, machine PAT
 Require a trusted direct transfer of the hub-specific root before scanning on an unmanaged phone. No LAN HTTP bootstrap, public tunnel, trust bypass or automatic changes to OS trust. No default LAN bind.
 
 An installed PWA can have its own storage. Offer a local camera scan in the app and require laptop approval again. Do not restore remote access via a laptop code.
+
+Use deliverables/wifi/START-HERE.md for current setup. The WiFi build supersedes the Session 3 dependency instructions. Retain its evidence and historical binaries.

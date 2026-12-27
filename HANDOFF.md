@@ -2,7 +2,7 @@
 
 ## Session 3 work • 27 Dec 2026 • branch feature/relay-final
 
-After 1c69a5a • preserved in-progress scanner, delayed Wi-Fi restore, packaged HTTPS self-check, switching from optional overlay. All nine project documents and working diff reviewed after resume. 27 Dec • typecheck and lint passed. 67/67, test:home, gate, watch, browser, launch, debug Android build and isolated --lan EXE (68,296 ms) passed. test:qr -- --wifi used generated camera frames for standalone approval. Physical phone still deferred. Next • Fix laptop hover contrast in security.css, add targeted assertion and correct jsQR runtime notice. Finish recorder/tray tests and package a fresh WiFi ZIP.
+Fixed pairing button hover contrast and keyboard focus. Added retry coverage for a busy HTTPS port. Updated the WiFi homeowner guide, release notes and allowlist ZIP checks. 27 Dec • npm.cmd run build, lint, typecheck, test:qr -- --wifi passed. 4546 ms and 3406 ms for Chrome iPhone and Android user agents after trust setup. Standalone scan, busy port recovery, restart, revocation and disabled restart passed. Reviewed both corrected images. test:tray, test:rtsp -- --browser --bundled passed including loss and recovery, 5183 ms through DPAPI save. See .relay-cache/ship-qr.log and wfinal-test-*.log. Next • Confirm final --lan build and executable checks in .relay-cache/ship-package.log and ship-check.log, verify archive and record SHA-256.
 
 ## Current checkpoint • 27 Dec 2026 IST • Session 3 software complete
 

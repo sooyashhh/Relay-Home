@@ -47,7 +47,7 @@ Run npm.cmd run build:windows -- --session2 then npm.cmd run test:windows -- --s
 
 Run npm.cmd run evaluate:entry to write fresh synthetic trial data under .relay-cache/entry-evaluation. Compare with the frozen CSV in evidence/entry. Never overwrite a prior experiment or use its evaluation set to tune thresholds.
 
-Reserve --preview for the earlier Preview checkpoint. Use --session3 for the current source and keep a verified rollback copy before rebuilding. Never replace a known good Session 2 candidate with unverified source.
+Reserve --preview for the earlier Preview checkpoint. Reserve --session3 for the previous release and keep a verified rollback copy before rebuilding. Never replace a known good Session 2 candidate with unverified source.
 
 Follow [examiner walkthrough](evidence/entry/examiner.md) for fixture evidence and safe demonstration steps. Keep new academic outputs versioned separately from results-v1.json and all legacy exports.
 
@@ -55,7 +55,7 @@ Run .\node_modules\.bin\tsx.cmd scripts/tracking-study.ts. Compare cache output 
 
 Run .\node_modules\.bin\tsx.cmd --test tests/group-tracking.test.ts tests/gate.test.ts tests/entry-evaluation.test.ts for matching changes.
 
-Run npm.cmd run test:qr after build. Use --session3 for build:windows and test:windows. Never capture QR codes, names or credentials in artifacts.
+Run npm.cmd run test:qr after build. For the WiFi edition use --lan for build:windows and test:windows. Never capture QR codes, names or credentials in artifacts.
 
 Run npm.cmd run test:rtsp -- --browser with the fixture to test recorder discovery and DPAPI recall. The test uses loopback UDP and a temporary HTTP recorder, never the household LAN.
 
@@ -70,3 +70,5 @@ Use --lan for build:windows and test:windows. Keep all previous binaries. Prepar
 Use npm.cmd run test:qr -- --wifi for the isolated Windows certificate + browser flow. Never install test roots or include them with deliverables.
 
 A standalone pairing test uses generated YUV frames only. No physical camera permissions for automated tests. Keep --lan as the current build flag.
+
+For the WiFi archive, run python scripts/session3-archive.py WiFi. Use WiFi-review2 or another new WiFi- suffix for subsequent exports. Verify source and payload immediately before export.

@@ -1,9 +1,9 @@
 # Open checks • 27 Dec 2026
 
 - The owner deferred physical pairing. Chrome profiles and the TLS simulator confirm the protocol. Android lock-screen delivery, battery restrictions, iPhone Safari and Android Chrome installation, reconnect and overnight monitoring need device trials. Browser alerts refresh while open. A blocked or dismissed Android notification can have no receipt. Service acceptance never proves delivery.
-- The [current guide](deliverables/session-3/START-HERE.md) covers optional Tailscale setup and managed local HTTPS. No real ntfy recipient, SOS destination, household camera or router was used. HTTPS tests used a temporary local certificate and SOS stub.
-- Only AC Online was read from this laptop. Debounce, battery and unknown transitions used test inputs. Verify unplug and reconnect separately. An actual reboot and sleep/wake test remain open. The automatic tray startup check launches camera-off. RTSP credentials are memory-only and an operator must reconnect after hub restart.
-- Verify the packaged executable with a real authorized DVR/NVR and FFmpeg on PATH. Use a dedicated read-only account on a trusted network because RTSP can be unencrypted. A failed foreground source may need reopening. Check actual orientation, firmware, clock, frozen video, occlusion, tracking swaps and recovery. Identical frames can be a stationary room. Desktop capture, single watch and native sensor limitations remain.
+- The [current guide](deliverables/wifi/START-HERE.md) covers direct home Wi-Fi, optional Tailscale and managed local HTTPS. In an extracted archive, use START HERE.txt. No real ntfy recipient, SOS destination, household camera or router was used. HTTPS tests used a temporary local certificate and SOS stub.
+- Only AC Online was read from this laptop. Debounce, battery and unknown transitions used test inputs. Verify unplug and reconnect separately. An actual reboot and sleep/wake test remain open. The automatic tray startup check launches camera-off. Unless explicitly saved, RTSP credentials are memory-only. An operator must reopen the camera and rearm after hub restart.
+- Verify the packaged executable with a real authorized DVR/NVR and the bundled decoder. Use a dedicated read-only account on a trusted network because RTSP can be unencrypted. A failed foreground source may need reopening. Check actual orientation, firmware, clock, frozen video, occlusion, tracking swaps and recovery. Identical frames can be a stationary room. Desktop capture, single watch and native sensor limitations remain.
 - The real CPU detector saw a public-domain still through H.264. Movement decisions used labelled synthetic coordinates. No field calibration, end-to-end accuracy or latency claim. Storage limits were verified separately using test payloads. Physical capture, extended operation and independent trials remain pending.
 - The older simulator bundle still gives a Vite size warning. Keep it separate from the PWA shell. Preserve the untracked installer and old APKs. No new release published.
 
@@ -32,3 +32,5 @@ External FFmpeg is no longer a homeowner dependency in WiFi builds. Development 
 First use requires personal phone trust. Managed devices may prohibit this. An address change or certificate expiry needs setup again. Adapter name, MAC, address and prefix do not prove a Wi-Fi network identity. Use trusted home networks only. Physical pairing remains deferred.
 
 App camera permission, iOS Safari and standalone cookie behavior still require a real installation. Loopback test profiles validate the separate grant flow.
+
+The busy-port check simulates an unavailable listener and calls its scheduled retry handler. Actual Windows sign-in with delayed network readiness remains a field check.

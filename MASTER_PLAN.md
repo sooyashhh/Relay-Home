@@ -55,3 +55,5 @@ Owner update • keep the one-click hub, ship the decoder offline and support ph
 Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-network field setup and initial trust timing still pending.
 
 - [x] Test the installed-app fresh-session path with local scanning, laptop approval and a controlled camera feed. Physical Home Screen installation pending.
+
+- [x] Guided local certificate trust and QR, standalone camera scan, restore after delayed startup, disconnect and embedded video decoder on isolated fixtures.
