@@ -37,3 +37,5 @@ Follow [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for hardware dependencies and [TEST_RE
 
 - [x] QR scan, laptop confirmation, revocable remembered grants, HTTPS access options and browser profile tests.
 - [ ] Confirm under 60 seconds on phones and under two minutes for compatible cameras. Test actual hardware later per owner.
+
+- [x] ONVIF local selection, preview, explicit encrypted save, reopen and forget. Advanced RTSP remains available.

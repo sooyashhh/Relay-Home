@@ -3,7 +3,7 @@ import {defaultGate,validGate,watchLabels,type Gate,type Foot,type WatchState} f
 import {GateEditor,GateTools} from './GateEditor';
 import {Safety} from './Safety';
 
-type Frame={connected:boolean;ready:boolean;healthy:boolean;seq:number;frameAt:number;gate?:Gate;
+type Frame={networks?:{name:string;address:string}[];units?:string[];channels?:string[];saved?:boolean;connected:boolean;ready:boolean;healthy:boolean;seq:number;frameAt:number;gate?:Gate;
   points:Foot[];issue?:string;bitmap?:string;fixture?:boolean};
 export type CameraApi=(data:object)=>Promise<Frame>;
 export function NetworkWatch({watch,online,api,send,back}:{
@@ -14,6 +14,16 @@ export function NetworkWatch({watch,online,api,send,back}:{
   const [offline,disconnect]=useState(false);
   const armed=!!watch.id,call=useRef(api);call.current=api;
   const [connected,connect]=useState(armed);
+  const [options,devices]=useState<Frame>(),[network,selectNet]=useState(''),[units,list]=useState<string[]>(),[channels,profiles]=useState<string[]>();
+  const [saved,remember]=useState(false);
+  useEffect(()=>{
+    if(!online||connected)return;
+    let active=true;
+    void call.current({action:'options'}).then(r=>{
+      if(!active)return;devices(r);remember(!!r.saved);selectNet(r.networks?.[0]?.address??'');
+    }).catch(()=>{if(active)warn('Open the Windows hub to search for cameras.');});
+    return ()=>{active=false;};
+  },[online,connected]);
   const address=useRef<HTMLInputElement>(null);
   useEffect(()=>{
     if(!connected)return;
@@ -54,21 +64,48 @@ export function NetworkWatch({watch,online,api,send,back}:{
     <div className="nw-heading"><div><small>Windows hub {frame?.fixture?'· Test replay':''}</small><h1>Entrance camera</h1></div>
       <strong role="status" className={problem?'caution':''}>{status}</strong></div>
     <Safety/>
-    {!connected?<form className="nw-setup" onSubmit={e=>{
+    {!connected?<div className="nw-setup">
+      <h2>Connect a camera or recorder</h2>
+      {saved&&<><button className="nw-primary" disabled={pending||!online} onClick={()=>void run(async()=>{await api({action:'recall'});connect(true);})}>Open saved camera</button>
+        <button disabled={pending} onClick={()=>void run(async()=>{await api({action:'forget'});remember(false);})}>Forget saved camera</button></>}
+      <p>Use the same home network as your CCTV. Search only on a network you manage.</p>
+      {!!options?.networks?.length&&<label>Home network<select value={network} onChange={e=>{selectNet(e.target.value);list(undefined);profiles(undefined);}}>
+        {options.networks.map((n,i)=><option key={n.address} value={n.address}>{n.name} {i+1}</option>)}</select></label>}
+      <button className="nw-primary" disabled={!online||pending||!network} onClick={()=>void run(async()=>{
+        profiles(undefined);list(undefined);list((await api({action:'find',network})).units??[]);
+      })}>{pending?'Please wait…':'Find my cameras'}</button>
+      {units?.length===0&&<p role="status">No cameras found. Enable ONVIF on the recorder, check that both devices use the same Wi-Fi and turn off guest isolation. Some cloud-only cameras cannot connect.</p>}
+      {!!units?.length&&!channels&&<form onSubmit={e=>{
+        e.preventDefault();const form=new FormData(e.currentTarget);e.currentTarget.reset();
+        void run(async()=>profiles((await api({action:'login',unit:Number(form.get('unit')),user:form.get('user'),password:form.get('password')})).channels));
+      }}>
+        <label>Camera or recorder<select name="unit">{units.map((n,i)=><option key={i} value={i}>{n}</option>)}</select></label>
+        <label>Camera username<input name="user" autoComplete="off" required maxLength={128}/></label>
+        <label>Camera password<input type="password" name="password" autoComplete="off" required maxLength={256}/></label>
+        <small>Use a view-only camera account on trusted Wi-Fi. Some recorders send video without encryption.</small>
+        <button className="nw-primary" disabled={pending}>Show channels</button>
+      </form>}
+      {channels&&<form onSubmit={e=>{
+        e.preventDefault();const index=Number(new FormData(e.currentTarget).get('profile'));
+        void run(async()=>{await api({action:'select',index});profiles(undefined);list(undefined);connect(true);});
+      }}>
+        <label>Video channel<select name="profile">{channels.map((n,i)=><option key={i} value={i}>{n}</option>)}</select></label>
+        <button className="nw-primary" disabled={pending}>Preview camera</button>
+      </form>}
+      <details><summary>Advanced · RTSP address</summary><form onSubmit={e=>{
       e.preventDefault();
       const channel=Number(new FormData(e.currentTarget).get('channel'));
       const url=address.current!.value.trim();address.current!.value='';
       void run(async()=>{await api({action:'connect',address:url,channel});connect(true);});
     }}>
-      <h2>Connect a camera or recorder</h2>
       <p>Use a private RTSP address from your camera or recorder on trusted Wi-Fi. The hub needs FFmpeg.</p>
       <label>RTSP address<input ref={address} required autoComplete="off" type="password" maxLength={1024} placeholder="rtsp://…"/></label>
       <label>Channel<input type="number" name="channel" min="1" max="256" defaultValue="1" required/></label>
       <p>Use <code>{'{channel}'}</code> in the address to switch recorder channels. A fixed address selects its own stream.</p>
       <button className="nw-primary" disabled={!online||pending}>Test connection</button>
+      </form></details>
       <button type="button" onClick={cancel} disabled={pending}>Other cameras</button>
-      <small>The hub forgets the address when you stop. Use a view-only account.</small>
-    </form>:<div className="nw-grid">
+    </div>:<div className="nw-grid">
       <section className="nw-camera">
         {viewing&&frame?.bitmap?<div className={'nw-picture'+(armed?' locked':'')}>
           <img alt="Entrance camera preview" src={'data:image/bmp;base64,'+frame.bitmap}/>
@@ -86,7 +123,8 @@ export function NetworkWatch({watch,online,api,send,back}:{
         });
       }}>
         <h2>{armed?'Entrance watch':'Mark the entrance'}</h2>
-        {!armed?<><p>Drag the white line across the entrance. Choose Zone to move the corners. Point the arrow toward the protected side.</p>
+        {!armed?<><button type="button" disabled={pending||!ready} onClick={()=>void run(async()=>{await api({action:'save'});remember(true);warn('Saved securely on this Windows account.');})}>{saved?'Replace saved camera':'Save this camera'}</button>
+          <small>Saving remembers one connection on this laptop. You still choose when to arm.</small><p>Drag the white line across the entrance. Choose Zone to move the corners. Point the arrow toward the protected side.</p>
           <GateTools gate={gate} change={setGate} locked={pending}/>
           <label className="nw-toggle"><input type="checkbox" checked={sound} onChange={e=>ring(e.target.checked)}/> Play a sound on the hub</label></>:
           <p>The hub keeps watching after you close this app. Keep the laptop awake and connected.</p>}

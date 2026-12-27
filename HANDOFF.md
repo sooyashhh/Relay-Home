@@ -2,7 +2,7 @@
 
 ## Session 3 work • 27 Dec 2026 • branch feature/relay-final
 
-Tracking results frozen. Added laptop-approved PWA QR sessions with per-device management and an optional Tailscale HTTPS path. 144 identical hashed inputs. Exact scene counts rose 105 to 120. Correct crossings rose 117 to 120 of 132. Extras fell 24 to 12. Legacy replay TP/FP/FN/TN 33/10/17/60. 3/3 homeowner tests and QR browser workflow passed for two Chrome device profiles after opening Theft watch in the test console. No real phones. Next • Finish local-only WS-Discovery in scripts/windows/recorder.ts, wire rtsp.ts and NetworkWatch.tsx, verify discovery, preview and deletion with loopback and Windows DPAPI.
+Added guided Windows camera setup with a recorder channel picker, protected single-camera save and the existing manual input under Advanced. npm.cmd run test:rtsp -- --browser passed discovery through DPAPI save in 3309 ms on a loopback test recorder. Real H.264 decoding, CPU detection, recall, deletion and manual fallback passed. Corrected the select locator after the first nested-label lookup timed out. New QR test also reopens the Mongo database and restores HTTPS on the same origin before revocation. Next • Finish PWA secondary routes and check final builds. Preserve older builds. Generate versioned academic drafts with frozen counts.
 
 ## Current checkpoint • 27 Dec 2026 IST • Session 3 in progress
 

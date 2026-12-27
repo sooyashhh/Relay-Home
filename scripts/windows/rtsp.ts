@@ -1,6 +1,7 @@
 import {spawn,type ChildProcess} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import {z} from 'zod';
+import {recorder} from './recorder';
 import {localIP} from './wireless';
 import {feet,gateTracker,validGate,type Gate,type Foot,type Crossing} from '../../packages/core/src/gate';
 import type {createService} from '../../apps/server/src/service';
@@ -14,6 +15,13 @@ const command=z.discriminatedUnion('action',[
   z.strictObject({action:z.literal('arm'),gate,pin:z.string().regex(/^\d{6}$/),sound:z.boolean()}),
   z.strictObject({action:z.literal('read'),after:z.int().nonnegative().optional(),observer:z.boolean().optional()}),
   z.strictObject({action:z.literal('stop')}),
+  z.strictObject({action:z.literal('options')}),
+  z.strictObject({action:z.literal('find'),network:z.string().max(64)}),
+  z.strictObject({action:z.literal('login'),unit:z.int().nonnegative(),user:z.string().min(1).max(128),password:z.string().min(1).max(256)}),
+  z.strictObject({action:z.literal('select'),index:z.int().nonnegative()}),
+  z.strictObject({action:z.literal('save')}),
+  z.strictObject({action:z.literal('recall')}),
+  z.strictObject({action:z.literal('forget')}),
 ]);
 function deny(message:string):never{throw Object.assign(Error(message),{status:400});}
 export function channelAddress(address:string,channel:number,fixture=false){
@@ -44,7 +52,8 @@ function pixels(bmp:Buffer){
   return {w,h,raw:rgba.toString('base64'),dark:mean<12||mean>246||squares/(w*h)-mean*mean<13};
 }
 
-export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVision>,'inspect'>,tone:()=>void,fixture=false){
+export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVision>,'inspect'>,tone:()=>void,fixture=false,probePort?:number){
+  const setup=recorder(globalThis.process.env.RELAY_HOME_DATA??'.relay-data',probePort);
   let process:ChildProcess|undefined,address='',generation=0,seq=0;
   let image:Buffer|undefined,frameAt=0,requested=0,attempt=0,retryAt=0,started=0;
   let owner='',preview='',armedGate:Gate|undefined,tracker:ReturnType<typeof gateTracker>|undefined;
@@ -53,7 +62,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
   let queue:{signal:'intrusion'|'visionLost'|'obscured';crossing?:Crossing}[]=[];
   const seen=new Set<string>();
   function reset(){
-    generation++;address='';process?.kill();process=undefined;
+    setup.clear();generation++;address='';process?.kill();process=undefined;
     owner='';image=undefined;tracker=undefined;armedGate=undefined;points=[];problem='';
     frameAt=attempt=retryAt=darkSince=lastPulse=analyzed=checkedAt=0;
     queue=[];seen.clear();failed=false;
@@ -158,6 +167,26 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
     }
     if(radio.read().id)deny('Disarm the active watch first.');
     if(c.action==='stop'){reset();return {};}
+    if(c.action==='options')return setup.options();
+    if(c.action==='find'){
+      if(fixture&&!probePort)deny('Discovery is off for this test.');
+      return setup.find(c.network).catch(()=>deny('Choose the network your camera uses and try again.'));
+    }
+    if(c.action==='login')return setup.login(c.unit,c.user,c.password).catch(()=>deny('Check the camera account, ONVIF setting and recorder clock. Try a view-only ONVIF account.'));
+    if(c.action==='save'){
+      if(!address||!image||now-checkedAt>1500)deny('Wait for a clear preview first.');
+      await setup.save(address).catch(()=>deny('Windows could not protect this connection. Try again.'));
+      return {};
+    }
+    if(c.action==='forget'){await setup.forget().catch(()=>deny('Saved connection is unavailable.'));return {};}
+    if(c.action==='select'||c.action==='recall'){
+      const before=generation;
+      const source=await (c.action==='select'?setup.select(c.index):setup.recall())
+        .catch(()=>deny('Could not open this channel. Find the recorder again or try another channel.'));
+      const url=channelAddress(source,1,fixture);
+      if(before!==generation||arming||radio.read().id)deny('Camera status changed. Check the current watch.');
+      reset();address=url;requested=Date.now();preview='preview-network-'+randomUUID();decode();return {};
+    }
     if(c.action==='connect'){
       const url=channelAddress(c.address,c.channel,fixture);
       reset();address=url;requested=now;preview='preview-network-'+randomUUID();decode();return {};

@@ -18,3 +18,5 @@ The previous person postprocessor returned at most two bodies. This limit preced
 The two-body cap is now twelve. Overlapping boxes may still merge. Scale changes can break genuine tracks. Similar-size replacements can look continuous. Native Android sensor gate editing remains separate.
 
 Tailscale needs both devices joined, HTTPS enabled and Windows permission for cert. Its name can enter public certificate logs. No live certificate was requested. Existing trusted private HTTPS remains supported. Physical timing targets remain unverified. Similar-scale hidden replacements and inside-only arrivals still fail.
+
+The recorder must support WS-Discovery, ONVIF Media1 UsernameToken and private IPv4 RTSP on the same host. HTTP Digest-only, cloud-only, multicast-isolated, clock-skewed and different-host streams may require manual setup. No Hikvision, CP Plus or Mi model verified.

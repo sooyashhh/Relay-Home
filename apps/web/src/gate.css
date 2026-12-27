@@ -70,3 +70,10 @@ main.network-watch{display:block;max-width:1160px;margin:auto;padding:26px 4vw 5
   .network-watch form{gap:11px;padding:16px}
   .nw-caption,.nw-caption time{font-size:.77rem}
 }
+.network-watch .nw-setup,.network-watch .nw-setup form{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.network-watch .nw-setup{background:#28272d;border-radius:22px}
+.network-watch .nw-setup select{display:block;margin-top:8px;width:100%;font:inherit;color:#faf9ff;background:#1c1b20;border:1px solid #595661;border-radius:14px;padding:12px}
+.network-watch .nw-setup summary{cursor:pointer;color:#d6ceff;padding:14px 0}
+.network-watch .nw-setup small{color:#c4c0cf}
+.network-watch .nw-setup button{min-height:46px}
+.network-watch .nw-setup form{padding:0}

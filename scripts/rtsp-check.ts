@@ -1,3 +1,5 @@
+import {recorderFixture} from './recorder-fixture';
+import {readFile} from 'node:fs/promises';
 import {spawn} from 'node:child_process';
 import {setTimeout as wait} from 'node:timers/promises';
 import {resolve,join} from 'node:path';
@@ -27,7 +29,8 @@ async function run(){
   const host=await testService(1000,0,undefined,undefined,'replay');
   const engine=localVision(worker);
   let tones=0;
-  const camera=networkCamera(host.radio,engine,()=>{tones++;},true);
+  const recorder=await recorderFixture(address);
+  const camera=networkCamera(host.radio,engine,()=>{tones++;},true,recorder.port);
   const server=spawn(join(cwd,'mediamtx.exe'),['fixture.yml'],opts);
   server.on('error',()=>console.error('Run scripts/rtsp-fixture.ps1 first'));
   let publisher:ReturnType<typeof publish>|undefined;
@@ -85,6 +88,30 @@ async function run(){
         await page.setViewportSize({width:390,height:844});
         await expect(page.locator('header .appearance')).toBeHidden();
         await page.screenshot({path:join(cwd,'setup.png')});
+        const started=Date.now();
+        await click('Find my cameras');
+        await expect(page.getByRole('combobox',{name:'Camera or recorder'})).toBeVisible();
+        await expect(page.locator('select[name=unit] option')).toHaveText('Test recorder · 1');
+        await page.getByLabel('Camera username').fill('test-viewer');
+        await page.getByLabel('Camera password').fill(recorder.password);
+        await click('Show channels');
+        await page.getByRole('combobox',{name:'Video channel'}).selectOption({label:'Front door'});
+        await click('Preview camera');
+        await expect(page.getByText('1 detected',{exact:true})).toBeVisible({timeout:30000});
+        await click('Save this camera');
+        await expect(page.getByText('Saved securely on this Windows account.')).toBeVisible({timeout:10000});
+        expect((await readFile(join(cwd,'recorder.sealed'))).includes(recorder.password)).toBe(false);
+        console.log('PASS discovery, credential digest, channel, real decoder and DPAPI save in',Date.now()-started,'ms');
+        await click('Stop preview');
+        await page.getByRole('button',{name:/Network camera or recorder/}).click();
+        await click('Open saved camera');
+        await expect(page.getByText('1 detected',{exact:true})).toBeVisible({timeout:30000});
+        await click('Stop preview');
+        await page.getByRole('button',{name:/Network camera or recorder/}).click();
+        await click('Forget saved camera');
+        await expect(page.getByText('Open saved camera')).toHaveCount(0);
+        expect((await send({action:'options'})).saved).toBe(false);
+        await page.getByText('Advanced · RTSP address').click();
         await expect(page.locator('.nw-setup code')).toHaveCSS('display','inline');
         await page.getByLabel('RTSP address').fill(address);
         await click('Test connection');
@@ -158,7 +185,7 @@ async function run(){
       }finally{await browser.close();}
     }
   }finally{
-    camera.close();engine.close();publisher?.kill();server.kill();await host.close();
+    recorder.close();camera.close();engine.close();publisher?.kill();server.kill();await host.close();
   }
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});

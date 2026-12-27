@@ -45,3 +45,5 @@ The separate tracking study supplies the same foot positions and optional box he
 RTSP, foreground and tray gateTracker inputs include normalized detection height. Minimum-cost one-to-one assignment considers predicted position, displacement, age and log scale. Up to 12 observations and 64 recent tracks. Face cap remains two. Fast approaches may interpolate crossing time after two outside samples.
 
 BrowserAccess generates QR in the local console. A 256-bit URL fragment is removed immediately, consumed once and bound to an in-memory claimant proof. Match displayed digits and approve locally within 90 s. Grants use the existing browser cookie and Mongo expiry. Removing a grant denies subsequent API calls. A trusted HTTPS endpoint can use private LAN or opt-in Tailscale CLI setup.
+
+Camera setup remains on the loopback examiner. User-selected interface sends one WS-Discovery probe. Response IDs and IPs are checked. Media1 capabilities, profiles and stream lookup use a UsernameToken digest. The preview address stays in memory unless the operator chooses encrypted CurrentUser DPAPI storage. One saved stream can be reopened or forgotten.

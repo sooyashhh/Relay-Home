@@ -12,7 +12,7 @@ export async function homeFixture(){
     '-addext','subjectAltName=IP:127.0.0.1','-keyout',key,'-out',cert],{windowsHide:true,stdio:'ignore'});
   const tls={key:readFileSync(key),cert:readFileSync(cert)};
   const host=await testService(1000,0,undefined,undefined,'replay');
-  const listener=await startHomeListener(host.radio.home,'127.0.0.1','127.0.0.1',0,tls);
+  let listener=await startHomeListener(host.radio.home,'127.0.0.1','127.0.0.1',0,tls);
   if(!listener)throw Error('Listener unavailable');
   const {origin}=listener;
   async function admin(action:string,role:'examiner'|'viewer'='examiner',id?:string){
@@ -29,5 +29,9 @@ export async function homeFixture(){
     });
     req.on('error',fail);req.end(JSON.stringify(data));
   });
-  return {host,origin,admin,send,cert:tls.cert,async close(){await listener.close();await host.close();}};
+  return {host,origin,admin,send,cert:tls.cert,async restart(){
+    await listener?.close();await host.restart();
+    listener=await startHomeListener(host.radio.home,'127.0.0.1','127.0.0.1',Number(new URL(origin).port),tls);
+    if(!listener||listener.origin!==origin)throw Error('Restart lost its origin');
+  },async close(){await listener?.close();await host.close();}};
 }

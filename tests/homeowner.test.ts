@@ -45,7 +45,7 @@ test('laptop power debounce, transient rejection, unknown and recovery',()=>{
 });
 
 test('QR challenges bind to a single browser, require approval and allow selective revocation',async()=>{
-  const {admin,send,close}=await homeFixture();
+  const {admin,send,close,restart}=await homeFixture();
   try{
     const issue=async()=>new URL((await (await admin('invite')).json()).link).hash.slice(6);
     const proof='1'.repeat(64);
@@ -69,6 +69,8 @@ test('QR challenges bind to a single browser, require approval and allow selecti
     assert.deepEqual(responses.map(r=>r.status).sort(),[200,410]);
     const grant=responses.find(r=>r.cookie)!.cookie.split(';')[0];
     assert.equal((await join(nonce)).status,410);
+    await restart();
+    assert.equal((await send({action:'read'},grant)).status,200);
     const {devices}=await (await admin('status')).json();
     assert.equal(devices.length,1);
     assert.equal(devices[0].hash,undefined);
