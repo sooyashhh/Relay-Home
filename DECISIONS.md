@@ -66,3 +66,5 @@ An explicit camera permission failure leaves the watch disarmed. Stopping video 
 27 Dec 2026 • Ship the phone camera as a separate one-click edition to preserve WiFi rollback. Keep camera use explicit and permit a phone to cut video immediately. An armed watch reports interruption until recovery or PIN disarm. Keep physical pairing deferred.
 
 27 Dec • Use CAVIAR Lisbon front views from ThreePastShop, TwoEnterShop, EnterExitCrossingPaths and OneStopMoveNoEnter. Version 1 is development, version 2 stays held out. Only clip-disjoint, with a shared viewpoint. Measure movement across a fixed virtual midpoint, not whether someone entered a shop.
+
+Keep the full field of view. The experimental central half-width and half-height crop lost coverage and matched 7 instead of 9 of the 13 development events. Leave all dwell and confidence thresholds unchanged. Only full-view goes to held-out evaluation.

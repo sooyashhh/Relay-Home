@@ -48,3 +48,5 @@ Mobile capture runs in a visible browser, with sampled video and no audio. Devic
 27 Dec 2026 • The verified Phone ZIP is local. Real Safari and Android lens selection, sustained uplink under home Wi-Fi conditions, locked native Android receipt and overnight operation still require supervised acceptance. The separate optional Android debug APK is unchanged.
 
 CAVIAR is a public staged shopping-centre dataset. The frontal clips share a camera and may include repeated actors. Virtual crossings do not establish actual household performance or theft. Keep phone, recorder and overnight checks open.
+
+A temporal match is not an ID match. Close crossings can exchange order. Neither continuous trajectories nor physical detections can be established in a fully occluded group. Distinct clips use the same viewpoint.

@@ -81,3 +81,7 @@ npm.cmd test 73/73, typecheck and lint passed. test:phone-ui passed blocked came
 
 27 Dec • Resume checks passed 10/10 group, gate and entry-evaluation and npm.cmd run test:phone (.relay-cache/resume27-*.log). python scripts/caviar.py development verified four file pairs and read 5343 contiguous labelled frames. Targeted ESLint passed for caviar-inference.ts.
 Development inference passed .\node_modules\.bin\tsx.cmd scripts/caviar-inference.ts development, 330 + 329 + 77 + 333 sampled frames. See .relay-cache/caviar/dev.log.
+
+Development reference tests 3/3 passed, including mirrored direction, ID replacement, gaps, jitter, duplicates and timing extremes. Initial full-view replay • 13/13 manual-position matches with 1 extra, 9/13 CPU matches with 0 extras. Misses occur during overlapping groups. Source time delays exclude processing and delivery. Targeted ESLint passed.
+
+Development --center returned 7 matches, 6 misses, 0 extras and 920 ms median. Separate 250 ms synthetic curved paths reproduced one false alert at y=0.91 beyond the 0.88 endpoint and a miss at y=0.835 inside it. No evaluation inference run yet.

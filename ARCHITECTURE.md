@@ -75,3 +75,5 @@ The granting browser session and current stream identifier are checked separatel
 Release boundary • Relay Home Phone.exe hosts both the homeowner camera controls and Windows inference. A paired browser needs no APK. Optional native Android receiving and the existing CCTV connection remain independent paths. The packaging check verifies both phone UI and server code in the same payload.
 
 Development-only scripts/caviar.py verifies public input hashes and reads manual per-person boxes. scripts/caviar-inference.ts decodes one of five frames by index, uses the production 416-pixel CPU person detector and projects feet. No camera service, identity inference, Mongo or dispatch is involved.
+
+CAVIAR reference events use full-rate contiguous manual IDs from x ≤ 0.45 through 0.55 or mirrored. Only anonymous foot positions go to gateTracker at 5 Hz. Compare one-to-one events per direction from −400 to +1600 ms against their labelled midpoint times, maximizing matches before minimizing absolute delay.

@@ -7,6 +7,7 @@ import {detect} from './windows/models';
 import {feet,type Foot} from '../packages/core/src/gate';
 
 const root='.relay-cache/caviar/';
+const crop=process.argv[3]==='--center';
 // The elementary MPEG streams have irregular container timestamps.
 // Sample by decoded frame index at 5 Hz against the 25 Hz annotation clock.
 async function infer(name:string,total:number){
@@ -14,7 +15,8 @@ async function infer(name:string,total:number){
   const sha=createHash('sha256').update(source).digest('hex');
   assert.ok(readFileSync('evidence/entry/caviar-inputs.sha256','utf8').split(/\r?\n/).includes(sha+'  '+name+'.mpg'));
   const decoder=spawn('ffmpeg',['-nostdin','-v','error','-i',root+name+'.mpg','-an','-vf',
-    'select=not(mod(n\\,5)),scale=416:312','-fps_mode','passthrough','-pix_fmt','rgba','-f','rawvideo','pipe:1'],
+    'select=not(mod(n\\,5)),'+(crop?'crop=192:144:96:72,':'')+'scale=416:312',
+    '-fps_mode','passthrough','-pix_fmt','rgba','-f','rawvideo','pipe:1'],
   {windowsHide:true,stdio:['ignore','pipe','inherit']});
   const done=once(decoder,'close');
   const frame=Buffer.alloc(416*416*4,114),size=416*312*4;
@@ -26,7 +28,8 @@ async function infer(name:string,total:number){
         const count=Math.min(size-used,chunk.length-i);
         chunk.copy(frame,used,i,i+count);i+=count;used+=count;
         if(used!==size)continue;
-        frames.push(feet(await detect(frame,false),416,312,true));
+        const sample=feet(await detect(frame,false),416,312,true);
+        frames.push(crop?sample.map(p=>({...p,x:.25+.5*p.x,y:.25+.5*p.y,height:p.height!*.5})):sample);
         used=0;
       }
     }
@@ -46,6 +49,6 @@ async function run(){
     assert.match(name,/^[a-zA-Z]+[12]front$/);
     result[name]=await infer(name,labels.length);
   }
-  writeFileSync(root+split+'-detections.json',JSON.stringify(result));
+  writeFileSync(root+split+(crop?'-center':'')+'-detections.json',JSON.stringify(result));
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});

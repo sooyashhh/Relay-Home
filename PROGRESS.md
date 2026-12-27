@@ -63,3 +63,5 @@ Camera permission denial and revocation during active PWA capture now covered, i
 27 Dec 2026 • From 1241af6 through 4fb1715, 41af065, 51a601b and 830bc0d. Released deliverables/RelayHome-Phone.zip locally with 26 verified entries, guide and optional unchanged APK. Earlier WiFi archive retained. Next owner-assisted step is physical camera acceptance per HANDOFF.md.
 
 27 Dec • Resumed at 71e3563. Verified existing phone and tracker checks, located eight independent recorded scenes, prepared pinned development-only footage and annotation import. The first CPU run completed 1069 samples. No production paths changed.
+
+dcc1477 • Added a separately tested reference and comparison harness. Rejected a centre crop after development-only inference. Reproduced a curved path around a finite gate endpoint being counted and an actual curved crossing missed. Next correct the geometry before evaluation.

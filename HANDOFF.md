@@ -2,7 +2,7 @@
 
 ## Active continuation • 27 Dec 2026 IST • from 71e3563
 
-10/10 tracker restart tests and npm.cmd run test:phone passed. scripts/caviar.py and scripts/caviar-inference.ts prepared development footage with 1069 CPU samples. Next implement independent midpoint annotation labels and one-to-one scoring in scripts/caviar-study.ts with tests. Freeze before using version 2 clips. Preserve prior releases. Hardware deferred.
+dcc1477 • Reference methods tested, development replay scored. Rejected centre crop, 7 vs 9 full-view matches of 13. Next fix packages/core/src/gate.ts gateTracker to use actual consecutive segments crossing the finite threshold, add curved-path regressions to tests/gate.test.ts, verify previous synthetic results, development split and freeze before version 2 evaluation. Hardware remains deferred.
 
 ## Current checkpoint • Phone Camera edition • 27 Dec 2026 IST
 

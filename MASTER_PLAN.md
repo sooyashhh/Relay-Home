@@ -78,3 +78,6 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 ## Independent recorded motion study
 - [x] Select four development and four held-out front-camera clips from public CAVIAR, pin inputs and keep replay outside the application.
 - [ ] Compare manual positions and CPU detections on identical virtual crossings. Keep physical tests separate.
+
+- [x] Development replay and independent timing scorer. Reject the centre crop on development results.
+- [ ] Correct confirmed finite line-end errors before freezing the full-view tracker for evaluation.
