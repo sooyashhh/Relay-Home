@@ -24,3 +24,5 @@ The recorder must support WS-Discovery, ONVIF Media1 UsernameToken and private I
 The public shell includes additional Three.js and offline floor-plan assets, with a Vite chunk warning. Repeated identical people demonstrate output capacity only. Physical phone and moving group checks remain deferred.
 
 Academic drafts require owner review. Automated timing excludes manual scanning, installation and network provisioning. A real recorder must be checked on-site. DPAPI retention used non-camera test payloads.
+
+A fresh source clone does not include ignored Windows binaries or the ZIP. Use the local archive or rebuild the application, Android debug output and package. No remote release was requested. Automatic HTTPS was exercised through a trusted isolated certificate. Live Tailscale certificate issuance and renewal were not tested.

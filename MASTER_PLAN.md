@@ -44,3 +44,8 @@ Follow [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for hardware dependencies and [TEST_RE
 - [x] ONVIF local selection, preview, explicit encrypted save, reopen and forget. Advanced RTSP remains available.
 
 - [x] Responsive Hub and Settings, live source health and sound, secondary 3D practice, install instructions, camera guard, real CPU four-position capacity fixture and Session 3 package.
+
+## Release status
+
+- [x] Verified 25-entry local ZIP, one-click executable, explicit debug APK labelling, setup, studies, results and rollback. No remote publish.
+- [ ] Owner-supervised device, recorder, power and endurance acceptance. Follow [HANDOFF.md](HANDOFF.md).

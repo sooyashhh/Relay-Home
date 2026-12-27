@@ -35,3 +35,7 @@ Added guided Windows camera setup with a recorder channel picker, protected sing
 Completed secondary PWA Hub device and install settings, sound choice, desktop sidebar and interactive practice using existing Plan. Verified Session 3 Windows build. Next • Complete versioned editable deck and documentation, archive the verified build for easy access. Draft Word and PDF outputs in deliverables/session-3 passed six-page visual review.
 
 8eafab3 followed by reviewed academic exports, current examiner evidence and a Windows storage retention check. No public changes. Next • Run python scripts/session3-archive.py and verify exact ZIP membership, CRC and SHA-256. Finalize release checklist and handoff.
+
+## Session 3 local handover
+
+8eafab3 is the application checkpoint. 0de00ba provides verified exports and archive tooling. The 25-entry ZIP passed membership, CRC and per-file hash verification. All changes are local. Follow the current HANDOFF.md for physical acceptance. Earlier Next entries above record the order of completed milestones.
