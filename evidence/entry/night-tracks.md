@@ -38,3 +38,5 @@ npm.cmd run test:phone -- --coverage --tracks --personpath
 ```
 
 The last command uses private loopback HTTPS and the same production camera worker with an unarmed replay and an isolated viewer. One run sampled 57 tentative markers on 169. Viewer timing varies. This tests transport, strong/weak separation and non-disclosure of temporary labels. It does not measure physical devices.
+
+The current --tracks commands compare all 200 crossing timelines and 12 per-view count rows to the committed files. For integration, restore local fixtures and run `npm.cmd run test:rtsp -- --browser --bundled --night` separately from the HTTPS test. It publishes the pinned 169 clip on loopback only, decodes 832×468 H.264 at 12 fps through the production camera, and requires at least 50 unique aligned reads, multiple confirmed people, tentative observations rendered in the PWA, no watch activity during preview and complete teardown. These counts depend on machine load. See TEST_RESULTS.md for the concurrent overload failure. Display hints use only matching analysis and video sequence numbers.
