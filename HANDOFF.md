@@ -2,7 +2,7 @@
 
 ## Active checkpoint • cross-site night evaluation • 27 Dec 2026 IST
 
-9601aee night comparison complete. MOT20 station and stadium sources verified by python scripts/review-inputs.py --motion. 5/5 boundary tests passed. Motion study frozen before measurement, see evidence/entry/motion-study.md. Next run scripts/night-study.ts 0 --motion, then compare 43 scenes with scripts/motion-score.ts and independently audit. No field work or migration.
+4a3913e frozen association study completed. 172 pairs audited. Rejected both candidate paths due to lost matches, see evidence/entry/motion-study.md. Next shared camera status in apps/web/home/main.tsx and apps/web/src/NetworkWatch.tsx. Brief for homeowners watching a busy entrance: calm, readable, candid, using the existing Phantom-style camera preview as reference. Avoid implying zero detections during paused analysis or an exact total at the model ceiling. Test two profile sizes and themes via Playwright plus RTSP and phone fixtures. No physical device.
 
 ## Current source • detection and recovery • 27 Dec 2026 IST
 

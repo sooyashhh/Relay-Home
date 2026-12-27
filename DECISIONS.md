@@ -132,3 +132,5 @@ Select only views with clear academic research terms and no additional external 
 Reject crop promotion even with 5/7 night matches. There were seven unmatched alerts, a lost M crossing on 09 and lost Nano matches. No claims of reliable night coverage.
 
 Freeze a single scale-aware displacement limit before measurement. Never retrospectively optimize the margin on reviewed footage.
+
+Reject the movement-bound hypothesis for live use. The reduction in stadium extras comes at too great a loss of true events. No tuning on scored data.

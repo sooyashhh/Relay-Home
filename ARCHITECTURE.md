@@ -133,3 +133,5 @@ Night validation reads the official training annotations and preview MP4s separa
 Crops, remapping and the 32-point option are research only. Production gateTracker retains 12 points, wideInput defaults to full view and 25 Hz CAVIAR timing is unchanged. Night reference extraction accepts 30 Hz.
 
 The experimental tracker can use an image aspect ratio to compare displacement with apparent height. Omission preserves original matching. Only enable a production path after its full regression gate.
+
+The movement-bound experiment remains opt-in within the scoring harness. Both RTSP and approved phone streams keep the existing tracker and box limit.

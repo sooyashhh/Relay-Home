@@ -129,3 +129,5 @@ bcb06f8 fixed premature shutdown and selection of the wrong report folder. Repla
 Frozen night study consumed both new sequences. Scored 263 frames and independently recounted 12 direction-method rows. Rejected tiled detector for crossing regressions, kept CPU Nano and optional M as before.
 
 Reproduced an incorrect entry when two distant stationary people replace each other. New synthetic case passed with the proposed association bound. MOT20-01 and 03 frozen.
+
+Scored MOT20-01 and 03, independently verified 172 pairs. No changes to installed detection behavior. Detection at capacity or paused can mislead homeowners, so address this next.

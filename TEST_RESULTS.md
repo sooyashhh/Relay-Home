@@ -149,3 +149,5 @@ After cold preview isolation, npm.cmd run typecheck, lint and test passed (90/90
 Night study 2bfc6fc protocol. RTX 4050 confirmed. Night Nano/M/crops correct 3/3/5 of 7 with 6/8/7 extras. Street 10/11/10 of 13, no extras. All 39 prior clip result tables identical. Typecheck, lint, 94 tests and build passed. Full tables and timings in evidence/entry/night-study.md.
 
 5/5 night-study tests including replacement, near motion and occlusion passed. MOT20 validation counted 19,870 and 313,658 active labels at 25 Hz.
+
+MOT20 567 new samples. Nano baseline 18 correct / 26 extra / 58 missed, bounded 11 / 13 / 65. M baseline 27 / 23 / 49, bounded 12 / 19 / 64. Original MOT17 result files reproduced exactly. See evidence/entry/motion-study.md.

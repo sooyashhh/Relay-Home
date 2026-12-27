@@ -155,3 +155,5 @@ Next evaluate the fixed MOT17 street and night sequences against Nano, M and an 
 The two-view night experiment is complete. Crops improved small-person recall but failed the crossing gate. Next target spurious jumps in crowded scenes using synthetic trajectories and fresh sources.
 
 Test a synthetic replacement safeguard on 41 known recordings and two independent MOT20 scenes. Keep all existing image and alert thresholds fixed.
+
+The fixed association bound failed on unseen dense scenes. Keep production behavior. Surface limited detection coverage to homeowners, then prioritize avoiding identity swaps without discarding true crossings.

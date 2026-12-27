@@ -114,3 +114,5 @@ MOT preview video is half annotation resolution. The training sequences are new 
 Night crowds remain difficult. Nano and M each missed 4/7 on MOT17-04, M lost two Nano reference matches. Crops raised reduced-visibility box matches to only 112/3090. These data are no longer unseen.
 
 Stationary replacements can resemble a single crossing. A height bound may also split actual quick tracks. Verify every earlier event before rollout.
+
+MOT20 stadium has 62,699 sampled person boxes. M detects only 5,169, Nano 2,825. Model saturation is not an exact crowd count. New scenes cannot be reused as blind tests.

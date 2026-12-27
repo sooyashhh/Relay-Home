@@ -1,0 +1,5 @@
+scene,method,tp,fp,fn,small_hits,small_labels,overlap_hits,overlap_labels,low_visibility_hits,low_visibility_labels
+MOT20-01,nano,636,24,3346,365,3426,401,3378,98,2163
+MOT20-01,m,1020,6,2962,624,3426,670,3378,144,2163
+MOT20-03,nano,2825,505,59874,2247,60403,1154,47783,96,19972
+MOT20-03,m,5169,603,57530,4264,60403,2110,47783,76,19972
