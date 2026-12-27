@@ -1,7 +1,7 @@
 import {associate} from './association';
 
 export type Point={x:number;y:number};
-export type Foot=Point & {confidence:number;height?:number};
+export type Foot=Point & {confidence:number;height?:number;support?:true};
 export type Gate={a:Point;b:Point;area:Point[]};
 export type Crossing={trackId:number;ordinal:number;confidence:number};
 export const defaultGate:Gate={
@@ -41,7 +41,11 @@ export function feet(boxes:{x:number;y:number;h:number;score:number}[],w:number,
   return boxes.map(b=>({x:b.x*unit/w,y:Math.min(1,(b.y+b.h/2)*unit/h),confidence:b.score,
     ...(withHeight&&b.h>0?{height:b.h*unit/h}:{})}));
 }
-type Track={id:number;at:number;p:Foot;vx:number;vy:number;outside?:number;qualified?:boolean;
+export function trackingFeet(points:Foot[],support:Parameters<typeof feet>[0]|undefined,w:number,h:number):Foot[]{
+  if(!support?.length)return points;
+  return [...points,...feet(support,w,h,true).filter(p=>p.confidence<.5).map(p=>({...p,support:true as const}))];
+}
+type Track={id:number;at:number;strong:number;p:Foot;vx:number;vy:number;outside?:number;qualified?:boolean;
   passed?:boolean;inside?:number;ordinal:number};
 export function gateTracker(g:Gate){
   if(!validGate(g))throw Error('Check the entry line and protected area');
@@ -49,9 +53,10 @@ export function gateTracker(g:Gate){
   function tick(points:Foot[],now:number):Crossing[]{
     if(!Number.isFinite(now)||now<=last)return [];
     last=now;
-    tracks=tracks.filter(t=>now-t.at<=1250);
-    const observations=points.filter(p=>p.confidence>=.5&&p.confidence<=1&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1).slice(0,12);
-    const costs=observations.map(p=>tracks.map(t=>{
+    tracks=tracks.filter(t=>now-t.strong<=1250);
+    const valid=points.filter(p=>p.confidence>=.2&&p.confidence<=1&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1);
+    const observations=valid.filter(p=>p.confidence>=.5).slice(0,12);
+    const cost=(p:Foot,t:Track)=>{
       const age=now-t.at,dt=Math.min(500,age);
       const residual=distance({x:t.p.x+dt*t.vx,y:t.p.y+dt*t.vy},p);
       const step=distance(t.p,p);
@@ -61,13 +66,19 @@ export function gateTracker(g:Gate){
       const ratio=p.height&&t.p.height?Math.abs(Math.log(p.height/t.p.height)):0;
       if(!Number.isFinite(ratio)||ratio>Math.log(1.7))return Infinity;
       return residual+.15*step+.3*ratio+.00008*age;
-    }));
-    const matches=associate(costs,.45);
+    };
+    // During overlap consider a second, weaker box only for an established
+    // approach. Penalize it and assign jointly so two people cannot both
+    // inherit the one strong detection.
+    observations.push(...valid.filter(p=>p.support&&p.confidence<.5).slice(0,12-observations.length));
+    const matches=associate(observations.map(p=>tracks.map(t=>p.confidence>=.5?cost(p,t):
+      !t.qualified?Infinity:cost(p,t)+.12)),.45);
     const entries:Crossing[]=[];
     for(const [index,p] of observations.entries()){
       let t=tracks[matches[index]];
       if(!t){
-        t={id:++serial,at:now,p,vx:0,vy:0,ordinal:0};
+        if(p.confidence<.5)continue;
+        t={id:++serial,at:now,strong:now,p,vx:0,vy:0,ordinal:0};
         tracks.push(t);
       }else{
         const elapsed=now-t.at;
@@ -83,6 +94,7 @@ export function gateTracker(g:Gate){
         t.vx=(p.x-t.p.x)/elapsed;
         t.vy=(p.y-t.p.y)/elapsed;
         t.at=now;t.p=p;
+        if(p.confidence>=.5)t.strong=now;
       }
       const d=side(g,p);
       if(d<-.035){
@@ -94,7 +106,7 @@ export function gateTracker(g:Gate){
         if(!t.passed){t.qualified=false;continue;}
         if(!contains(g.area,p)){t.inside=undefined;continue;}
         t.inside??=now;
-        if(now-t.inside>=220){
+        if(now-t.inside>=220&&p.confidence>=.5){
           entries.push({trackId:t.id,ordinal:++t.ordinal,confidence:p.confidence});
           t.qualified=false;t.inside=undefined;t.passed=false;
         }

@@ -73,3 +73,5 @@ dcc1477 • Added a separately tested reference and comparison harness. Rejected
 02d0494 • Sealed [Phone Tracking ZIP](deliverables/RelayHome-Phone-Tracking.zip). Confirmed archived EXE equals the executable under test and all 495 extracted runtime files equal the payload. Previous APK unchanged. No outstanding local build processes. Next owner-approved trial is physical phone onboarding and a supervised entry check.
 
 01e1613 • Reconciled handoff and branch, preserved old release. Added 24 pinned public inputs, raw candidate extraction and a fresh timing comparison. New four-scene development baseline scored. Next implement conservative overlap recovery and isolated RTSP integration tests.
+
+b94bd3b • Development candidate 10/11 matches, zero extras, 3/4 close vs 8/11, one extra, 2/4 close before. Worker, foreground, tray, Wi-Fi and RTSP all use the bounded support path. Next run held-out footage and full regression while building the MediaMTX suite.

@@ -58,3 +58,5 @@ Held-out CAVIAR CPU inference missed four of 17 virtual crossings. Three closely
 The current Phone Tracking build contains the endpoint and interruption fixes. No phone was paired and no house footage was accessed. The native receiver Overnight check counts authenticated check-ins with the camera off. Camera endurance requires a separate supervised trial.
 
 Temporal proximity cannot prove spatial overlap or identity. Public RTSP may be unreachable on some networks. No external camera, personal Wi-Fi pairing, real recipient or physical endurance tests authorized.
+
+A single merged detection cannot establish multiple people. Weak observations can maintain a previously confirmed approach only during short occlusions. No accurate headcount guarantee.

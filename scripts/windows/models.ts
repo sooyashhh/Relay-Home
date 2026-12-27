@@ -60,6 +60,12 @@ export async function detect(rgb:Buffer,face:boolean){
   const boxes=await proposals(rgb,face);
   return suppressBoxes(face?boxes:boxes.filter(b=>b.score>=.48),face);
 }
+// NMS runs once. Lower scores are for continuity only, never presence,
+// identity, posture or group classification.
+export function personBoxes(raw:Box[]){
+  const all=suppressBoxes(raw.filter(b=>b.score>=.2),false);
+  return {bodies:all.filter(b=>b.score>=.48),support:all.filter(b=>b.score<.5)};
+}
 export function suppressBoxes(boxes:Box[],face:boolean){
   const kept:Box[]=[];
   for(const box of boxes.sort((a,b)=>b.score-a.score)){

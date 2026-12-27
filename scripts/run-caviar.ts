@@ -8,7 +8,7 @@ assert.ok(split==='development'||split==='evaluation');
 const base='.relay-cache/caviar/'+split;
 const labels=JSON.parse(readFileSync(base+'.json','utf8')) as Record<string,Label[][]>;
 const crop=process.argv[3]==='--center';
-const output=base+(crop?'-center':'');
+const output=base+(crop?'-center':process.argv[3]==='--regression'?'-regression':'');
 const detections=JSON.parse(readFileSync(output+'-detections.json','utf8')) as Record<string,Foot[][]>;
 assert.deepEqual(Object.keys(labels),Object.keys(detections));
 assert.equal(Object.keys(labels).length,4);

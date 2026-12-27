@@ -93,3 +93,5 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 - [x] Freeze 12 new recordings as four development and eight reserved test clips.
 - [ ] Improve multi-person continuity, preserve old scenarios, score both versions on additional unseen inputs and publish precision, recall, extras and misses.
 - [ ] One-click MediaMTX tests for concurrent streams, codecs, delivery faults, exposure, detection, alerting, endurance and resource measurements. Test only explicitly authorized public developer sources. Keep hardware separate.
+
+- [x] Add multi-person continuity support to the Windows detector and shared gate paths with strong-only alarm confirmation. Freeze before evaluating eight new recordings.

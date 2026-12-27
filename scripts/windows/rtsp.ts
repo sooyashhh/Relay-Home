@@ -7,7 +7,7 @@ import {shouldCapture} from '../../packages/core/src/protection';
 import type {incidentPhotos} from './photos';
 import {recorder} from './recorder';
 import {localIP} from './wireless';
-import {feet,gateTracker,validGate,type Gate,type Foot,type Crossing} from '../../packages/core/src/gate';
+import {feet,trackingFeet,gateTracker,validGate,type Gate,type Foot,type Crossing} from '../../packages/core/src/gate';
 import type {createService} from '../../apps/server/src/service';
 import type {localVision} from './vision';
 
@@ -132,7 +132,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       else if(at-darkSince>=1500&&!seen.has('obscured')){
         queue.push({signal:'obscured'});seen.add('obscured');
       }
-      for(const crossing of tracker(points,at))queue.push({signal:'intrusion',crossing});
+      for(const crossing of tracker(trackingFeet(points,reply.support,w,h),at))queue.push({signal:'intrusion',crossing});
     }catch{if(generation===token)checkedAt=0;}
     finally{busy=false;}
   }

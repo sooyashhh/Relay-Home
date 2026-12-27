@@ -99,3 +99,5 @@ npm.cmd run build:windows -- --phone and npm.cmd run test:windows -- --phone pas
 python scripts/session3-archive.py Phone-Tracking verified exactly 31 entries, CRC, three frozen CSV digests and member hashes. 375922519 bytes, independent Get-FileHash SHA-256 e1b88da2794e123fa8a87f0ef8fb9be90438b22cde4d5fdfcd67f26820421245. Verified 495 extracted members, EXE equality with the isolated test instance, setup text and unchanged optional APK. See .relay-cache/g27-archive.log and g27-bytes.log. This closing record follows archive creation.
 
 15/15 restart checks. New development split sampled 1095 frames on CPU. Baseline 8 matches, 1 extra, 3 misses including 2 of 4 temporally close crossings. Baseline and unchanged candidate identical. Held-out footage downloaded and hashed only.
+
+18/18 targeted tests including weak-only rejection, gaps, group reassociation, ordering and independent suppression. 144 synthetic rows unchanged. .relay-cache/crowd/unit.log and crowd-dev-events.csv. Development results only.

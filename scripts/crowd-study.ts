@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {suppressBoxes,type Box} from './windows/models';
-import {feet} from '../packages/core/src/gate';
+import {suppressBoxes,personBoxes,type Box} from './windows/models';
+import {feet,trackingFeet} from '../packages/core/src/gate';
 import {reference,matchTimes,replay,type Label} from './caviar-study';
 
 const split=process.argv[2];
@@ -15,7 +15,11 @@ const rows=['scene,direction,method,truth_ms,observed_ms,matches,misses,extra,cl
 for(const method of ['baseline','candidate']){
   let tp=0,fp=0,fn=0,close=0,closeMiss=0;
   for(const [scene,frames] of Object.entries(labels)){
-    const data=proposals[scene].map(raw=>feet(suppressBoxes(raw.filter(b=>b.score>=.48),false),416,312,true));
+    const data=proposals[scene].map(raw=>{
+      if(method==='baseline')return feet(suppressBoxes(raw.filter(b=>b.score>=.48),false),416,312,true);
+      const {bodies,support}=personBoxes(raw);
+      return trackingFeet(feet(bodies,416,312,true),support,416,312);
+    });
     assert.equal(data.length,Math.ceil(frames.length/5));
     for(const direction of ['right','left'] as const){
       const truth=reference(frames,direction),found=replay(data,direction);

@@ -96,3 +96,5 @@ Use [recorded-video protocol](evidence/entry/caviar-study.md) for reproduction. 
 Keep deliverables/RelayHome-Phone-Tracking.zip sealed. Use a Phone-Tracking- suffix for a subsequent release. Verify that the archived EXE matches the isolated test copy. See .relay-cache/g27-bytes.log.
 
 Crowd verification starts with python scripts/caviar.py crowd-dev, .\node_modules\.bin\tsx.cmd scripts/caviar-inference.ts crowd-dev, then .\node_modules\.bin\tsx.cmd scripts/crowd-study.ts crowd-dev. Reserve crowd-test until code freeze. See .relay-cache/crowd.
+
+Run tests/crowd.test.ts alongside the tracking tests. Use scripts/caviar-inference.ts and scripts/run-caviar.ts with development or evaluation and --regression for archived footage without changing the original cache.

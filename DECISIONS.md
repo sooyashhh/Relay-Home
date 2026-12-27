@@ -76,3 +76,5 @@ Keep the 8f8fdbd measurements separate from earlier synthetic trials and academi
 Keep the verified release local. Preserve the earlier Phone archive and binary for rollback. A successful receiver overnight test alone cannot close the camera endurance milestone.
 
 User prioritizes tracking closely spaced people, fresh footage and honest errors. Compare the original midpoint protocol on new recordings and report same-direction crossings within 1200 ms as a temporal proximity subset. Six new front and two corridor test recordings, disjoint from the four new development scenes and prior study. No tuning on test results. Authorized Wowza testing is confined to development, never relax production private camera restrictions.
+
+Joint assignment for weaker hints preserves continuity while two subjects overlap. Preserve .50 strong confirmation and all original dwell limits. No alert without strong confirmation. No further tuning after this checkpoint. Keep the baseline on identical raw proposals filtered at the old threshold.

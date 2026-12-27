@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {cameraSample,type VisionMode,type VisionReply,type VisionRequest} from '../../../packages/core/src/camera-sample';
-import {feet,gateTracker,watchLabels,type Crossing,type Gate} from '@relay/core';
+import {feet,trackingFeet,gateTracker,watchLabels,type Crossing,type Gate} from '@relay/core';
 import type {Profile,PatternAlert} from '../../../packages/core/src/protection';
 import {tileSource,type Tile} from '../../../packages/core/src/recorder';
 
@@ -73,7 +73,7 @@ export function PeoplePanel({video,mode,setMode,id,publish,busy,profile,fallWatc
         if(!raw)return;
         result=await analyse({action:'sample',session,mode,raw,profile,fallWatch});
         if(track&&!stale&&result.bodies&&performance.now()-at<1200){
-          for(const crossing of track(feet(result.bodies,w,h,true),at))emit.current('intrusion',crossing);
+          for(const crossing of track(trackingFeet(feet(result.bodies,w,h,true),result.support,w,h),at))emit.current('intrusion',crossing);
         }
       }catch{result={detail:watchLabels.visionLost,signal:'visionLost'};}
       finally{pending.current=false;}

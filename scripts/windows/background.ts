@@ -6,7 +6,7 @@ import {captureChoices,profiles,shouldCapture} from '../../packages/core/src/pro
 import type {incidentPhotos} from './photos';
 import {localVision,noVision} from './vision';
 import { detector, measureFrame, watchModes,presenceOnly } from '../../packages/core/src/watch';
-import {gateTracker,validGate,feet} from '../../packages/core/src/gate';
+import {gateTracker,validGate,feet,trackingFeet} from '../../packages/core/src/gate';
 import type { createService } from '../../apps/server/src/service';
 
 type Radio=Awaited<ReturnType<typeof createService>>['radio'];
@@ -132,7 +132,7 @@ export function background(radio:Radio,origin:string,channel:string,fixture?:str
             const interactive=requested>0&&performance.now()-requested<1800;
             const result=raw?await engine.inspect({action:'sample',session:id,mode:vision,raw,interactive,profile,fallWatch}):noVision;
             if(track&&size&&result.bodies&&Date.now()-now<1200&&capture===browser&&radio.read().id===id){
-              for(const crossing of track(feet(result.bodies,size[0],size[1],true),now)){
+              for(const crossing of track(trackingFeet(feet(result.bodies,size[0],size[1],true),result.support,size[0],size[1]),now)){
                 await radio.desktop({action:'pulse',id,percent:0,signal:'intrusion',crossing,observedAt:now});
                 if(sound)console.log('TONE');
               }

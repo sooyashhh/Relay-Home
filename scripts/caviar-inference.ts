@@ -3,12 +3,13 @@ import {once} from 'node:events';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {detect,proposals,type Box} from './windows/models';
-import {feet,type Foot} from '../packages/core/src/gate';
+import {detect,proposals,personBoxes,type Box} from './windows/models';
+import {feet,trackingFeet,type Foot} from '../packages/core/src/gate';
 
 const crowd=process.argv[2]?.startsWith('crowd-');
 const root=crowd?'.relay-cache/crowd/':'.relay-cache/caviar/';
 const crop=process.argv[3]==='--center';
+const regression=process.argv[3]==='--regression';
 // The elementary MPEG streams have irregular container timestamps.
 // Sample by decoded frame index at 5 Hz against the 25 Hz annotation clock.
 async function infer(name:string,total:number){
@@ -31,6 +32,11 @@ async function infer(name:string,total:number){
         chunk.copy(frame,used,i,i+count);i+=count;used+=count;
         if(used!==size)continue;
         if(crowd){boxes.push(await proposals(frame,false));used=0;continue;}
+        if(regression){
+          const {bodies,support}=personBoxes(await proposals(frame,false));
+          frames.push(trackingFeet(feet(bodies,416,312,true),support,416,312));
+          used=0;continue;
+        }
         const sample=feet(await detect(frame,false),416,312,true);
         frames.push(crop?sample.map(p=>({...p,x:.25+.5*p.x,y:.25+.5*p.y,height:p.height!*.5})):sample);
         used=0;
@@ -54,6 +60,6 @@ async function run(){
     assert.match(name,/^[a-zA-Z]+[123](front|cor)$/);
     result[name]=await infer(name,labels.length);
   }
-  writeFileSync(root+split+(crop?'-center':'')+'-detections.json',JSON.stringify(result));
+  writeFileSync(root+split+(crop?'-center':regression?'-regression':'')+'-detections.json',JSON.stringify(result));
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});

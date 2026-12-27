@@ -2,7 +2,7 @@
 
 ## Active continuation • 27 Dec 2026 IST • from 01e1613
 
-01e1613 • New study baseline ready, 8/11 with one extra, close 2/4. No evaluation opened. Next add conservative continuation in gate.ts and models.ts using independently observed secondary boxes. Then freeze and score the last eight recordings. Additional user milestone • implement a one-click CCTV integration suite with MediaMTX, published Wowza developer test, simultaneous isolated hubs, codecs, throughput, faults, alert checks and resource reports. No real pairing.
+Freezing close group tracker after 18/18 targeted tests and new development checks, 10/11 vs 8/11. Next execute python scripts/caviar.py crowd-test and tsx scripts/caviar-inference.ts crowd-test then tsx scripts/crowd-study.ts crowd-test. Re-run old input only with --regression. Add one-click isolated CCTV test suite using approved developer video, public recordings and MediaMTX. Hardware deferred.
 
 ## Current checkpoint • Phone Tracking • 27 Dec 2026 IST
 
