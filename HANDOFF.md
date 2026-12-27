@@ -2,7 +2,7 @@
 
 ## Active continuation • 27 Dec 2026 IST • from 01e1613
 
-Production ffccdf4 unchanged. Resource monitoring 1800 s rerun-1798367740941 and 0b98ab9 model comparison active. Third-site research in .relay-cache/icsens. Use scripts/hannover-check.py then scripts/hannover-score.py. Four fixed samples per left sequence (floor kN/5, k 1–4) across all 10 sequences, count all labelled people including obscured, at fixed .50 confidence and .50 IoU and .10 overlap. No tracking claims from sparse samples. No household access. Next review elapsed trial report, python scripts/detector-audit.py and archive.
+Production ffccdf4, virtual CCTV ccc0479, fixed detector comparison 0b98ab9 and f184281. New evidence in evidence/entry/detector-study.md. Reject Tiny due to three lost per-direction matches. Typecheck, lint, 84/84 tests and build passed. User authorized pushing reviewed Git changes to origin feature/relay-final only, preserving main and releases. Verify the branch against git rev-parse HEAD. 1800 s virtual monitoring in .relay-cache/crowd/run-1798367740941 continues until ~16:36 IST. Next inspect endurance2.log, run python scripts/cctv-report.py run-1798367740941 and package python scripts/session3-archive.py Phone-Tracking-Crowd. No owner device pairing.
 
 ## Current checkpoint • Phone Tracking • 27 Dec 2026 IST
 

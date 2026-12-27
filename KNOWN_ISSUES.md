@@ -74,3 +74,5 @@ Final cross-site results did not improve the known close-count limitation. Greno
 27 Dec • Initial long run aborted during Windows resource sampling. Its earlier fresh frames do not constitute a pass. The report now checks fresh and advancing frames about every ten seconds. Subinterval faults need the continuous incident log.
 
 27 Dec • Hannover frame labels cover whole bodies, including occluded portions. Category coding is ambiguous, so include all marked boxes. No distinction between cyclists and pedestrians, no unique-person counting or crossing conclusions on this sparse set.
+
+27 Dec • Nano missed all nine crossings in six more Grenoble sequences. Precision is undefined there. Tiny missed eight and regressed on earlier recordings. In the independent Hannover sample the release detector missed 327 of 471 manual boxes. No reliable group counting or physical deployment claim.

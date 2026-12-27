@@ -92,3 +92,5 @@ Keep poor cross-site results visible. Do not use Grenoble or Lisbon as a tuning 
 27 Dec • Keep CPU samples mandatory. The original 60 s public smoke test predates stable-process CPU rates. Use it only as a source connectivity check. Never substitute zero for missing resource measurements.
 
 27 Dec • Before scoring, select floor(kN/5), k from 1 through 4 for all ten View 1 left sequences. Compare all manual person boxes including occlusion, with no identity analysis. Retain fixed thresholds and all clips. Noncommercial research only.
+
+27 Dec • Reject Tiny because gains in box recall do not offset lost previously matched entries. The owner explicitly requests a source and memory checkpoint on the GitHub feature branch only. Main and releases must stay unchanged.

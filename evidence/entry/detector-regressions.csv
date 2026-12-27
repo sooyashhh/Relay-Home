@@ -1,0 +1,4 @@
+scene,direction,nano_tp,tiny_tp,nano_fp,tiny_fp
+TwoEnterShop2front,left,4,3,0,0
+OneLeaveShopReenter2front,right,2,1,0,0
+OneStopEnter2front,left,4,3,0,0

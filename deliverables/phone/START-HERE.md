@@ -52,6 +52,8 @@ Place the line across the entire opening. Try walking around its endpoint, then 
 
 Allow space around people in the frame. Overlapping people can appear as a single person. In the Phone Tracking edition, see evidence/entry/caviar-study.md for the recorded-video comparison and missed crossings. Check the placement with a consenting volunteer before relying on it.
 
+The Crowd update keeps a second tracking estimate when people briefly overlap. It can still miss people, especially in groups or at a distance. In the new lobby test it caught just one of eleven virtual crossings. Do not use this as a headcount or the only safeguard at an entrance. Read evidence/entry/crowd-study.md for both locations and evidence/entry/cctv-performance.md for the virtual camera test. The Windows app monitors one active camera. The developer tests ran separate test hubs.
+
 ### Connect CCTV
 
 1. Connect the laptop to the same trusted home network as your camera or recorder. The Windows app includes FFmpeg. There is no decoder download or separate installation.

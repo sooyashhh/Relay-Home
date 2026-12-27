@@ -91,13 +91,14 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 
 ## Close groups and isolated CCTV
 - [x] Freeze 12 new recordings as four development and eight reserved test clips.
-- [ ] Improve multi-person continuity, preserve old scenarios, score both versions on additional unseen inputs and publish precision, recall, extras and misses.
+- [x] Improve multi-person continuity, preserve old scenarios, score both versions on additional unseen inputs and publish precision, recall, extras and misses.
+- [ ] Demonstrate improved close-group recall on independently held-out scenes. Current results show no gain in that subset.
 - [ ] One-click MediaMTX tests for concurrent streams, codecs, delivery faults, exposure, detection, alerting, endurance and resource measurements. Test only explicitly authorized public developer sources. Keep hardware separate.
 
 - [x] Add multi-person continuity support to the Windows detector and shared gate paths with strong-only alarm confirmation. Freeze before evaluating eight new recordings.
 
 - [x] Reject the first candidate after an archived regression. Retain original strong-only association and compare against the assisted one.
-- [ ] Verify on the reserved five Grenoble lobby scenes from the independent INRIA collection.
+- [x] Verify on the reserved five Grenoble lobby scenes from the independent INRIA collection.
 
 - [x] [Recorded group study](evidence/entry/crowd-study.md) on 13 new comparison clips plus 4 new development clips. The close subset did not improve on untouched sites. Tracker-only recovery is incomplete.
 - [ ] Validate an independently licensed stronger person detector on new sites before relying on crowd counts.
@@ -111,3 +112,6 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 27 Dec • Resource collection now uses Windows process counters with a test-tree scope. Check sample completeness, progress and working-set trends as well as incident links in longer tests.
 
 27 Dec • Add a third-site image check at fixed thresholds using View 1 of the i.c.sens dataset. Evaluate spatial overlap and manual occlusion independently. A sparse frame check does not validate trajectories.
+
+- [x] Complete both fixed detector comparisons, retain release model, document per-direction regressions and update branch handoff.
+- [ ] Complete the extended 1800 s replay, package local build, verify GitHub feature branch. Physical phone and recorder checks remain deferred.

@@ -89,3 +89,5 @@ ffccdf4 • Completed independent Grenoble validation and per-direction regressi
 27 Dec • Reconciled the nine root documents and Git history at 0b98ab9. Replaced stalled WMI sampling during the 1800 s trial. Added timed freshness and analysis progress checks to the report, plus seven regression tests. Extended trial restarted.
 
 27 Dec • Pinned the external Hannover image study with four evenly spaced frames from each of ten sequences. Six additional Grenoble clips have an unlabelled final decoded frame. Exclude just that last sample when present at 5 Hz and check the exact decoded count.
+
+27 Dec • 31 recordings with 7262 samples per model plus an independent 40-frame Hannover check. Tiny regressed on three previously successful scene/direction pairs. Keep Nano and publish only reviewed code and counts on feature/relay-final at owner request. See evidence/entry/detector-study.md.

@@ -101,3 +101,5 @@ scripts/crowd-audit.py independently counts interval matches with two sorted lis
 27 Dec • scripts/cctv-resources.py takes Toolhelp snapshots and reads process counters for only the calling Node harness and its children, excluding the helper itself. No WMI, extra service or Python package. Failure to measure, missing samples or stale analysis outside the planned interruption fails the report.
 
 27 Dec • The Hannover development tools process a fixed sample from a public ZIP via HTTPS byte ranges, verifying pinned directory and label digests, image CRC, dimensions and detector checksums. They call production personBoxes offline. No server or PWA changes.
+
+27 Dec • Nano stays the production detector. Shared Windows worker and normalized geometry remain unchanged. Tiny and associated model loading exist only in the offline study. See [comparison](evidence/entry/detector-study.md).

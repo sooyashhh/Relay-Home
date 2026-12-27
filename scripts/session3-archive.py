@@ -11,6 +11,7 @@ assert name.replace('-','').isalnum()
 dest=Path('deliverables')/('RelayHome-'+name+'.zip')
 phone=name=='Phone' or name.startswith('Phone-')
 tracking=name=='Phone-Tracking' or name.startswith('Phone-Tracking-')
+crowd=name=='Phone-Tracking-Crowd' or name.startswith('Phone-Tracking-Crowd-')
 wifi=phone or name=='WiFi' or name.startswith('WiFi-')
 app=Path('.relay-cache/one-click')/('Relay Home Phone.exe' if phone else 'Relay Home WiFi.exe' if wifi else 'Relay Home Session 3.exe')
 apk=Path('apps/android/android/app/build/outputs/apk/debug/app-debug.apk')
@@ -22,6 +23,9 @@ if wifi:
             assert b'phoneStart' in payload.read('demo.cjs')
             if tracking:
                 assert b'tracker?.interrupt()' in payload.read('demo.cjs')
+            if crowd:
+                assert b'trackingFeet' in payload.read('demo.cjs') and b'personBoxes' in payload.read('vision.cjs')
+                assert not any(p.lower().endswith(('.mpg','.mp4','.webm','mediamtx.exe')) for p in payload.namelist())
             assert any(b'Use this phone as a camera' in payload.read(p) for p in payload.namelist() if p.startswith('apps/web/dist/home/assets/index-') and p.endswith('.js'))
         assert payload.read('notices.txt')==(app.parent/'notices.txt').read_bytes()
         assert b'jsqr 1.4.0' in payload.read('notices.txt')
@@ -49,6 +53,16 @@ if tracking:
         assert sha256((study/f).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==expected
     for f in ['caviar-study.md','caviar-inputs.sha256',*frozen]:
         files['evidence/entry/'+f]=study/f
+if crowd:
+    for f in ['crowd-inputs.sha256','lobby-inputs.sha256','crowd-first-attempt.csv',
+              'detector-inputs.sha256','detector-counts.csv','detector-events.csv','detector-regressions.csv',
+              'detector-study.md','hannover-boxes.csv',
+              'crowd-dev-events.csv','crowd-test-events.csv','crowd-lobby-events.csv','crowd-study.md','crowd-boxes.csv',
+              'cctv-public.json','cctv-suite.md','cctv-performance.md','cctv-metrics.json']:
+        files['evidence/entry/'+f]=study/f
+    metrics=json.loads((study/'cctv-metrics.json').read_text())
+    assert metrics['physical'] is False and metrics['log'][-1]['event']=='passed'
+    assert all('dir' not in event for event in metrics['log'])
 def digest(file):
     with file.open('rb') as h:
         d=sha256()
