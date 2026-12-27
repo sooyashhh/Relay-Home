@@ -121,3 +121,5 @@ Verified the interrupted checkpoint from its saved report. DirectML Nano replay 
 Network and PWA line-crossing integration complete in source. CPU and GPU phone replay passed. Two Grenoble replays delivered linked events. Rechecked 39-clip CSVs byte for byte after detector-switch handling. GPU night preview stress retry in progress.
 
 Fresh-process sign-in regression passed after two abnormal exits and one normal quit. No OS reboot or owner settings changed.
+
+bcb06f8 fixed premature shutdown and selection of the wrong report folder. Replayed both suites together with 1,602 replies, 17 linked intrusion events and zero missing analyses. Review evidence stored without footage or local paths.

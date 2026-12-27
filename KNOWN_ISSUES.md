@@ -106,3 +106,5 @@ Three-minute DirectML replay covers interruption and concurrent decoding only. I
 One lost preview reply during overlapping GPU startup in the first M stress run. The original run lacks a per-call duration, so the cause is uncertain. DirectML cold startup and contention need ongoing coverage. M remains optional and outside released installers.
 
 A new --auto process is not a Windows reboot. Actual startup entry execution, user-session timing and recovery after power loss still need a controlled field run.
+
+Concurrent runs now retain their own verified reports. Results from before the final worker-drain fix can omit shutdown cancellations. Cold GPU previews took several seconds. Current strict run is short, with night preview only. Overnight GPU endurance, actual Windows reboot, physical phones and CCTV remain open.

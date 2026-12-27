@@ -144,3 +144,5 @@ For DirectML replay set RELAY_CCTV_REQUIRE_DML=1 along with RELAY_PERSON_PROVIDE
 Optional directional M requires an absolute RELAY_DIRECTIONAL_MODELS directory with pinned yolox_m.onnx, explicit DirectML selection and isolated tests. Set RELAY_REQUIRE_M=1 to fail tests on fallback. Keep replay and physical evidence separate.
 
 Run scripts/recovery-check.ps1 after changing startup arguments. The second check process uses the temporary fixture from a different working directory. It must never change the real Run key.
+
+Use the exact --run-id passed by scripts/cctv.ps1 for the one-click report. Require the last analysis to settle before final channel totals. Run python scripts/cctv-report-test.py when changing evidence validation.

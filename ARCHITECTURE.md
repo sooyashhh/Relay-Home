@@ -125,3 +125,5 @@ Vision replies expose the person session provider to the local replay harness. R
 Optional directionalDetector verifies pinned M bytes before ONNX loading. RTSP and approved phone previews and directional watches can use M boxes alone. Nano retains presence, family, fall and support logic. An absent M reply selects Nano. An empty M array means no directional boxes. Source changes interrupt associations without recycling track IDs.
 
 Launcher and recovery fixture share RuntimeArgs. The fixture validates the quoted sign-in command, relaunches a new --auto process outside the installation directory and requires a clean disarmed hub with the prior database.
+
+MediaMTX regression uses separate loopback ports for Grenoble and standard checks. Each one-click run owns a unique report directory. Stop frame intake, await the last analysis and close the worker before verifying totals. Reporter rejects unanswered samples and inconsistent provider counts.

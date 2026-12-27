@@ -147,3 +147,5 @@ DirectML Nano completed a three-minute concurrent replay. Next run the same pipe
 Directional M integrated for network cameras and PWA uploads as an opt-in. Complete cold preview stress validation before considering broader use. No packaging until further accuracy and endurance evidence.
 
 Sign-in command and fresh-process storage reuse verified in isolation. Real reboot and automatic login still require an owner-controlled maintenance window.
+
+Known Grenoble clips now pass through two virtual H.264 cameras to linked replay alerts. Next freeze a disjoint site with true night, occlusion and close-group labels, then verify a longer GPU soak. Phone and CCTV hardware remain deferred.

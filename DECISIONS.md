@@ -124,3 +124,5 @@ Measure backend per worker response so fallback cannot masquerade as a successfu
 No camera or client can supply a model path. Use explicit process settings for local evaluation. Keep the 1,200 ms stale frame cutoff and active 8 s watchdog. Only initial directional previews with model settings receive up to 15 s for graph setup.
 
 Exercise a fresh process using the production runtime arguments and isolated storage. Do not reboot the laptop or change startup preferences as part of automated checks.
+
+Use explicit run IDs and reject collisions. Require M on every requested test sample and at least one linked intrusion for each known positive Grenoble channel. Archive only sanitized metrics. Looped intrusion counts are not accuracy measurements.
