@@ -70,7 +70,8 @@ export async function lanFixture(){
     return {host,desktop,origin,send,cert,close,async cycle(){
       await link.close();
       const port=Number(new URL(origin).port);
-      link=lanPhone(host.radio.home,dir,port);
+      let online=true;
+      link=lanPhone(host.radio.home,dir,port,()=>online);
       const busy=createServer(socket=>socket.destroy());
       busy.listen(port,'127.0.0.1');
       await once(busy,'listening');
@@ -83,6 +84,17 @@ export async function lanFixture(){
       expect(link.needsRestore).toBe(false);
       expect(link.origin).toBe(origin);
       expect(link.status().active?.fingerprint).toBe(ca.fingerprint256);
+      online=false;
+      expect(link.needsRestore).toBe(true);
+      await host.radio.home.retryLan(link.restore);
+      expect(link.origin).toBeUndefined();
+      expect(link.status().unavailable).toBe(true);
+      await expect(send({action:'read'})).rejects.toThrow();
+      online=true;
+      await host.radio.home.retryLan(link.restore);
+      expect(link.origin).toBe(origin);
+      expect(link.status().active?.fingerprint).toBe(ca.fingerprint256);
+      console.log('PASS saved adapter disappears and returns with the original TLS trust');
       expect((await send({action:'read'})).status).toBe(401);
     },async disable(){
       await desktop.getByText('Manage Wi-Fi access').click();

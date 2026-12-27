@@ -49,6 +49,37 @@ export async function startHomeListener(home:Awaited<ReturnType<typeof homeowner
   }};
 }
 
+// A configured trusted hostname must not silently switch to a different
+// phone origin when DNS, DHCP or certificate provisioning is late at login.
+export function managedPhone(home:Parameters<typeof startHomeListener>[0],port=4319,
+  config={ip:process.env.RELAY_HOME_BIND,domain:process.env.RELAY_HOME_HOST,
+    cert:process.env.RELAY_HOME_CERT,key:process.env.RELAY_HOME_KEY}){
+  if(!Object.values(config).some(Boolean))return;
+  let link:Awaited<ReturnType<typeof startHomeListener>>;
+  let pending:Promise<void>|undefined,closed=false;
+  async function connect(){
+    const tls=listenerTLS(config.cert,config.key);
+    if(!tls||!config.domain)throw Error('Incomplete trusted phone configuration');
+    const result=await startHomeListener(home,config.ip,config.domain,port,tls);
+    if(closed)await result?.close();
+    else link=result;
+  }
+  return {
+    get origin(){return link?.origin;},
+    restore(){
+      if(closed||link)return Promise.resolve();
+      pending??=connect().finally(()=>{pending=undefined;});
+      return pending;
+    },
+    async close(){
+      closed=true;
+      await pending?.catch(()=>undefined);
+      await link?.close();
+      link=undefined;
+    },
+  };
+}
+
 // Optional setup on a laptop already joined to the owner's private network.
 // The CLI obtains the certificate and key on stdout. Never log this output.
 export async function startPrivatePhone(home:Awaited<ReturnType<typeof homeowner>>){

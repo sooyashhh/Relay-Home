@@ -33,7 +33,7 @@ export async function homeowner(store:Store,actions:Actions){
   let alarm:((mode:Emergency['action'])=>string)|undefined;
   let invitation:{hash:string;until:number;claim?:{id:string;proof:string;label:string;digits:string;approved:boolean}}|undefined;
   let stopOverlay:(()=>Promise<void>)|undefined;
-  let lan:{readonly enabled:boolean;status:()=>{active?:unknown;unavailable:boolean};enable:(id:string)=>Promise<void>;disable:()=>Promise<void>;reveal:()=>void}|undefined;
+  let lan:{readonly enabled:boolean;readonly savedOrigin?:string;status:()=>{active?:unknown;unavailable:boolean};enable:(id:string)=>Promise<void>;disable:()=>Promise<void>;reveal:()=>void}|undefined;
   let autoSetup:(()=>Promise<void>)|undefined;
   let pending=Promise.resolve();
   const label=(agent='')=>/iPhone|iPad/i.test(agent)?'iPhone or iPad':/Android/i.test(agent)?'Android':/Windows/i.test(agent)?'Windows browser':'Web browser';
@@ -58,7 +58,8 @@ export async function homeowner(store:Store,actions:Actions){
         catch{return {error:'Could not start Wi-Fi. Reconnect to your home network, close any other hub and refresh devices.'};}
       }
       if(action==='wifiOff'&&lan&&(lan.status().active||lan.status().unavailable)){
-        if(origin)await store.revokeOrigin(origin);
+        const target=origin||lan.savedOrigin;
+        if(target)await store.revokeOrigin(target);
         try{await lan.disable();}catch{return {error:'Could not remove Wi-Fi setup. Close the hub and check your Windows account.'};}
       }
       if(action==='certificate')lan?.reveal();
@@ -203,7 +204,7 @@ export async function homeowner(store:Store,actions:Actions){
     setPhone:(controller?:PhoneFeed)=>{phone=controller;},
     setOrigin:(address:string)=>{origin=address;invitation=undefined;},
     setLan:(controller:NonNullable<typeof lan>)=>{lan=controller;},
-    retryLan:(restore:()=>Promise<void>)=>exclusive(async()=>{if(!origin&&lan?.status().unavailable)await restore();}),
+    retryLan:(restore:()=>Promise<void>)=>exclusive(async()=>{if(lan&&(lan.enabled||(!origin&&lan.status().unavailable)))await restore();}),
     setAutoSetup:(fn:()=>Promise<void>,stop?:()=>Promise<void>)=>{autoSetup=fn;stopOverlay=stop;},
     setAlarm:(fn:typeof alarm)=>{alarm=fn;},
     async samplePower(mode:PowerMode,at=Date.now()){

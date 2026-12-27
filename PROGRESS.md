@@ -111,3 +111,5 @@ Work independently on feature/relay-final. Update all eight memory files after e
 Review • Identified adapter 0 via DXGI, measured a real NVIDIA process with YOLOX-S. Eight fresh CAVIAR clips prepared. Two-model agreement rule and original scoring protocol frozen before scoring.
 
 Review • Added bounded Windows hub supervision and verified recovery with a dedicated temporary runtime and real database, without rebuilding the release. 3/3 DirectML fallback and supplemental gate tests passed. Next secure QR reconnect.
+
+QR recovery implemented. Real TLS loopback plus iPhone and Android browser profiles passed recovery. Trusted-domain and existing private network options documented. First trust on consumer phones remains open.

@@ -2,7 +2,7 @@
 
 ## Active work • from a05c6aa • 27 Dec 2026 IST
 
-0a2fd34 GPU comparison still running .relay-cache/review/gpu.log. .\scripts\recovery-check.ps1 passed a real isolated Node crash, Mongo crash, two disarmed restarts, planned stop, retry bound and cancellation. tests/recovery-gate.test.ts 3/3 passed. Next implement same-origin Wi-Fi restoration after adapter interruptions, managed TLS retry, and verify QR with npm.cmd run test:qr -- --wifi. Run scripts/review-score.ts after GPU cache completes.
+80b2448 isolated crash recovery passed. Trusted-host retry and saved Wi-Fi outage recovery implemented. npm.cmd run test:qr -- --wifi passed iPhone and Android profiles, scripts/managed-phone-check.ts passed, typecheck/lint/87 tests/build passed. Run scripts/recovery-check.ps1 again against the updated runtime. RTX 4050 sweep remains in progress. Next run scripts/review-score.ts and scripts/review-audit.py on all 39 clips before model decisions. No phone, physical CCTV or trust-store changes.
 
 ## Mandatory review milestones • 27 Dec 2026 • carry forward across sessions
 

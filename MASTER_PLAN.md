@@ -137,3 +137,5 @@ Work independently on feature/relay-final. Update all eight memory files after e
 - [ ] Evaluate recall, direct GPU execution and CPU fallback. No replacement with regression losses.
 
 - [x] Supervise a ready hub, guard against restart loops, close private descendants after a crash and verify disarmed recovery. Check actual Windows reboot separately with owner.
+
+Reduce repeat onboarding by retaining HTTPS identity across transient outages. See evidence/entry/secure-onboarding.md for first-trust alternatives and remaining usability checks.

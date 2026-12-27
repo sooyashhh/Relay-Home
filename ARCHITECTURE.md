@@ -115,3 +115,5 @@ scripts/crowd-audit.py independently counts interval matches with two sorted lis
 Review • Person inference can opt into DirectML via RELAY_PERSON_PROVIDER=dml:N. Default CPU remains. On creation or execution failure retry on CPU and remain there for the lifetime of the worker. Alternate 640-pixel weights are isolated from the release.
 
 Review • Launcher.cs places each runtime in its own unnamed Windows kill-on-close job. Restart after nonzero post-ready failure with 1/2/4 s backoff, at most three automatic retries. Automatic mode starts with no active watch. runtime.ts bounds shutdown on lost private Mongo.
+
+The saved LAN listener closes on observed adapter loss and restores only the saved configuration. Revocation can target the saved origin while offline. Explicit managed HTTPS settings own startup and retry every 30 s until available. They never silently switch to LAN issuance.

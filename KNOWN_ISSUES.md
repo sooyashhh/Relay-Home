@@ -96,3 +96,5 @@ Work independently on feature/relay-final. Update all eight memory files after e
 Review • GPU availability and adapter order vary. Device 0 applies to this laptop only. Fresh footage uses known locations. The extra models remain experimental until validated. No changes to archive or physical devices.
 
 Review • Launcher supervision requires the tray parent to survive. Windows policy can deny job assignment, in which case descendant cleanup cannot be guaranteed. No real reboot or active home watch was exercised. A restart remains disarmed.
+
+QR limits and setup paths are in evidence/entry/secure-onboarding.md. First-time private trust on unmanaged phones, real Wi-Fi and DNS, public certificate renewal and physical pairing remain unverified. A changed DHCP address can require fresh setup.

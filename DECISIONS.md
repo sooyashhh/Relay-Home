@@ -114,3 +114,5 @@ Work independently on feature/relay-final. Update all eight memory files after e
 Review • S and M use existing .48 body threshold and .50 crossing confirmation. Require both to cross within 400 ms. Suppress secondary tracker until 1250 ms after the last primary body. No primary event removed or relabelled. Do not ship a regressing model.
 
 Review • Never rearm or restore camera access following a crash. Notify the owner that monitoring was interrupted. Do not restart after intended exit, user cancellation or a first launch configuration error. Never kill processes by global name.
+
+Keep first trust separate from device approval. Prefer pretrusted private DNS deployments where available, retain independent local issuer for ordinary networks and fail closed on incomplete explicit configuration.

@@ -69,12 +69,13 @@ export function onNetwork(ip:string,prefix:number){
   return (from:string)=>isIPv4(from)&&list.check(from);
 }
 
-export function lanPhone(home:Home,dir:string,fixturePort?:number){
-  const choices=()=>fixturePort===undefined?adapters():[{name:'Home Wi-Fi',address:'127.0.0.1',prefix:32,id:'test'}];
+export function lanPhone(home:Home,dir:string,fixturePort?:number,fixtureOnline=()=>true){
+  const choices=()=>fixturePort===undefined?adapters():!fixtureOnline()?[]:[{name:'Home Wi-Fi',address:'127.0.0.1',prefix:32,id:'test'}];
   const file=join(dir,'home-wifi.dpapi');
   let link:Awaited<ReturnType<typeof startHomeListener>>;
   let active:{name:string;fingerprint:string;expires:string;file:string;issuer:string}|undefined;
-  let unavailable=false;
+  let unavailable=false,activeId='',savedOrigin='';
+  const disconnected=()=>!!link&&!choices().some(a=>a.id===activeId);
   async function start(adapter:Adapter,identity:Identity,save:boolean){
     const ca=new X509Certificate(Buffer.from(identity.root,'base64'));
     const leaf=new X509Certificate(Buffer.from(identity.cert,'base64'));
@@ -96,6 +97,8 @@ export function lanPhone(home:Home,dir:string,fixturePort?:number){
       }
     }catch(e){await next.close();throw e;}
     link=next;
+    activeId=adapter.id;
+    savedOrigin=next.origin;
     active={name:adapter.name,fingerprint:ca.fingerprint256,expires:leaf.validTo,file:filename,issuer:ca.subject.slice(3)};
     unavailable=false;
   }
@@ -105,6 +108,7 @@ export function lanPhone(home:Home,dir:string,fixturePort?:number){
   }
   const control={
     get enabled(){return !!active;},
+    get savedOrigin(){return savedOrigin;},
     status:()=>({choices:choices().map(({name,id})=>({name,id})),active,unavailable}),
     async enable(id:string){
       const adapter=choices().find(a=>a.id===id);
@@ -114,6 +118,7 @@ export function lanPhone(home:Home,dir:string,fixturePort?:number){
     async disable(){
       await unlink(file).catch(e=>{if(e.code!=='ENOENT')throw e;});
       await close();
+      savedOrigin='';
       unavailable=false;
     },
     reveal(){
@@ -122,10 +127,18 @@ export function lanPhone(home:Home,dir:string,fixturePort?:number){
     },
   };
   home.setLan(control);
-  return {...control,close,get needsRestore(){return unavailable;},get origin(){return link?.origin;},async restore(){
+  return {...control,close,get needsRestore(){return unavailable||disconnected();},get origin(){return link?.origin;},async restore(){
+    if(disconnected()){
+      unavailable=true;
+      await close();
+    }
     if(link)return;
     try{
       const state=JSON.parse((await protect(await readFile(file),false)).toString()) as Identity;
+      // Only a protected, previously saved numeric origin may be revoked
+      // while its adapter is offline. Never transfer a grant to another IP.
+      const ip=new X509Certificate(Buffer.from(state.cert,'base64')).subject.slice(3);
+      if(!savedOrigin&&isIPv4(ip))savedOrigin='https://'+ip+':'+(fixturePort??4319);
       const adapter=choices().find(a=>a.id===state.id);
       if(!adapter)throw Error('Restore the original home connection');
       await start(adapter,state,false);

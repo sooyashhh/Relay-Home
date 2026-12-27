@@ -134,3 +134,5 @@ Work independently on feature/relay-final. Update all eight memory files after e
 Review • python scripts/review-adapters.py identifies DirectML index. python scripts/review-inputs.py verifies 8 new clips and two models. Prepare previous 31 caches per detector-study.md before .\node_modules\.bin\tsx.cmd scripts/review-inference.ts 0 on the tested RTX 4050. Require independent GPU process confirmation.
 
 Review • powershell.exe -NoProfile -NonInteractive -File scripts/recovery-check.ps1 compiles Launcher.cs with an isolated test entry and starts its own Node and local MongoDB 8.2 binaries. Never target the installed service or the owner data folder.
+
+Keep QR tests isolated. Run npm.cmd run test:qr -- --wifi and tsx scripts/managed-phone-check.ts after listener changes. Never alter machine trust for tests.

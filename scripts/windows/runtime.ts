@@ -14,7 +14,7 @@ import {interfaces,privateAdapter,wireless} from './wireless';
 import {background} from './background';
 import {networkCamera} from './rtsp';
 import {lanPhone} from './lan';
-import {startHomeListener,startPrivatePhone} from './home-listener';
+import {managedPhone,startHomeListener,startPrivatePhone} from './home-listener';
 import {localVision} from './vision';
 import {incidentPhotos} from './photos';
 import {internetAlerts} from './internet-alerts';
@@ -177,11 +177,13 @@ async function show(host:Host) {
   }
   const photos=incidentPhotos(data,host.radio);
   const network=networkCamera(host.radio,vision,()=>console.log('TONE'),false,undefined,decoder,photos);
-  let mobile=check?undefined:await startHomeListener(host.radio.home).catch(()=>{console.log('STATUS Mobile HTTPS configuration unavailable');return undefined;});
+  const managed=check?undefined:managedPhone(host.radio.home);
+  let mobile:Awaited<ReturnType<typeof startHomeListener>>;
+  if(managed)void managed.restore().catch(()=>console.log('STATUS Waiting for the configured phone HTTPS connection'));
   const preference=join(data,'phone-link.json');
-  const local=!mobile?lanPhone(host.radio.home,data,check?0:undefined):undefined;
+  const local=!managed?lanPhone(host.radio.home,data,check?0:undefined):undefined;
   await local?.restore();
-  if(!check&&!mobile){
+  if(!check&&!managed){
     let configuring=false;
     const enable=async()=>{
       if(mobile||configuring||local?.origin||local?.status().unavailable)return;
@@ -202,10 +204,11 @@ async function show(host:Host) {
   }
   // Windows may start Relay Home before DHCP is ready. Retry only the saved adapter.
   const retry=setInterval(()=>{
+    if(managed&&!managed.origin)void managed.restore().catch(()=>undefined);
     if(local?.needsRestore)void host.radio.home.retryLan(local.restore).catch(()=>undefined);
   },30000);
-  try{await runWindows(host,vision,photos,network,()=>!!mobile||!!local?.origin||!!local?.needsRestore);}
-  finally{clearInterval(retry);network.close();vision.close();await local?.close();await mobile?.close();}
+  try{await runWindows(host,vision,photos,network,()=>!!managed||!!mobile||!!local?.origin||!!local?.needsRestore);}
+  finally{clearInterval(retry);network.close();vision.close();await local?.close();await mobile?.close();await managed?.close();}
 }
 
 async function runWindows(host:Host,vision:ReturnType<typeof localVision>,photos:ReturnType<typeof incidentPhotos>,
