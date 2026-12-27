@@ -40,7 +40,10 @@ try {
     const lines = await log();
     console.log(lines.trim().split(/\r?\n/).slice(-9).join('\n'));
     assert.equal(code,0);
-    if(process.argv.includes('--lan'))assert.equal((lines.match(/PASS bundled decoder/g)??[]).length,edge?2:1);
+    if(process.argv.includes('--lan')){
+      assert.equal((lines.match(/PASS bundled decoder/g)??[]).length,edge?2:1);
+      assert.equal((lines.match(/PASS local HTTPS setup/g)??[]).length,edge?2:1);
+    }
     if(process.argv.includes('--lan')||process.argv.includes('--session3')||process.argv.includes('--session2')||process.argv.includes('--preview'))assert.equal((lines.match(/PASS homeowner PWA/g)??[]).length,edge?2:1);
     assert.equal((lines.match(/PASS paired/g)??[]).length,edge?2:1);
     assert.equal((lines.match(/PASS security home/g)??[]).length,edge?2:1);

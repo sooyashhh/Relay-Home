@@ -104,6 +104,7 @@ export function lanPhone(home:Home,dir:string,fixturePort?:number){
     active=link=undefined;
   }
   const control={
+    get enabled(){return !!active;},
     status:()=>({choices:choices().map(({name,id})=>({name,id})),active,unavailable}),
     async enable(id:string){
       const adapter=choices().find(a=>a.id===id);
@@ -121,7 +122,7 @@ export function lanPhone(home:Home,dir:string,fixturePort?:number){
     },
   };
   home.setLan(control);
-  return {...control,close,get origin(){return link?.origin;},async restore(){
+  return {...control,close,get needsRestore(){return unavailable;},get origin(){return link?.origin;},async restore(){
     if(link)return;
     try{
       const state=JSON.parse((await protect(await readFile(file),false)).toString()) as Identity;

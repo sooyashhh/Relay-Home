@@ -27,7 +27,7 @@ for (const file of Object.keys(bundled.metafile.inputs)) {
   const match = file.replaceAll('\\','/').match(/^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//);
   if (match) licenses.add(match[1]);
 }
-for (const name of ['qrcode-generator','react','react-dom','scheduler','three','socket.io-client','engine.io-client','socket.io-parser','engine.io-parser','@socket.io/component-emitter'])
+for (const name of ['qrcode-generator','jsqr','react','react-dom','scheduler','three','socket.io-client','engine.io-client','socket.io-parser','engine.io-parser','@socket.io/component-emitter'])
   licenses.add('node_modules/'+name);
 let notices = '';
 for (const dir of Array.from(licenses).sort()) {

@@ -53,3 +53,5 @@ Follow [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for hardware dependencies and [TEST_RE
 Owner update • keep the one-click hub, ship the decoder offline and support phone QR on home Wi-Fi without a VPN. Field pairing later.
 
 Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-network field setup and initial trust timing still pending.
+
+- [x] Test the installed-app fresh-session path with local scanning, laptop approval and a controlled camera feed. Physical Home Screen installation pending.

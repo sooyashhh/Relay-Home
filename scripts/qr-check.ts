@@ -1,5 +1,7 @@
 import {chromium,expect} from '@playwright/test';
 import {createHash,X509Certificate} from 'node:crypto';
+import {writeFile,mkdtemp,unlink} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
 import jsQR from 'jsqr';
 import {pairWindow} from './demo-session';
 import {homeFixture} from './home-fixture';
@@ -45,7 +47,33 @@ async function run(){
       if(wifi)await expect(phone.getByLabel('Six-digit browser code')).toHaveCount(0);
       await phone.close();
     }
-    await wifi?.disable();
+    if(wifi){
+      await button('Show QR code').click();
+      const pixels=await desktop.locator('.home-access canvas').evaluate((el:HTMLCanvasElement)=>{
+        const canvas=document.createElement('canvas');
+        canvas.width=canvas.height=480;
+        const ctx=canvas.getContext('2d')!;
+        ctx.drawImage(el,0,0,480,480);
+        return Array.from(ctx.getImageData(0,0,480,480).data.filter((_,i)=>i%4===0));
+      });
+      const file=join(await mkdtemp(resolve('.relay-cache/scan-')),'invitation.y4m');
+      const frame=Buffer.concat([Buffer.from('FRAME\n'),Buffer.from(pixels),Buffer.alloc(480*240,128)]);
+      await writeFile(file,Buffer.concat([Buffer.from('YUV4MPEG2 W480 H480 F10:1 Ip A1:1 C420jpeg\n'),frame,frame]));
+      const standalone=await chromium.launch({channel:'chrome',headless:true,args:['--ignore-certificate-errors-spki-list='+trust,
+        '--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--use-file-for-fake-video-capture='+file]});
+      try{
+        const p=await standalone.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+        await p.goto(origin+'/home/');
+        await p.getByRole('button',{name:'Scan laptop QR'}).click();
+        await expect(p.getByRole('heading',{name:'Approve on your laptop'})).toBeVisible({timeout:15000});
+        await expect(desktop.locator('.home-access b')).toHaveText(/^\d{6}$/);
+        expect(await p.getByRole('status').innerText()===await desktop.locator('.home-access b').innerText()).toBe(true);
+        await button('Approve device').click();
+        await expect(p.getByRole('heading',{name:'Disarmed'})).toBeVisible({timeout:10000});
+        console.log('PASS standalone profile camera scanner, generated QR video and explicit approval');
+      }finally{await standalone.close();await unlink(file);}
+      await wifi.disable();
+    }
     console.log('PASS actual QR pixels, proof binding, approval, persistence and individual removal');
   }finally{await browser.close();await close();}
 }

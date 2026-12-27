@@ -55,7 +55,7 @@ export function BrowserAccess({token}:{token:string}){
         <button onClick={()=>void request('deny')}>Decline</button></>:info.link?<><p>Open your phone camera and scan. Approve the matching number here within 90 seconds.</p>
           <PairCode link={info.link}/><p>Keep this code private.</p><button onClick={()=>void request('deny')}>Cancel invitation</button></>:
         info.url?<>{active&&<section className="wifi-guide">
-          <div className="wifi-state">Home Wi-Fi connected · {active.name}</div>
+          <div className="wifi-state">Wi-Fi access on · {active.name}</div>
           <h3>First time on this phone?</h3>
           <p>Copy the certificate directly from this laptop to your phone using a trusted transfer. It lets your browser verify this hub.</p>
           <button disabled={busy} onClick={()=>void request('certificate')}>Show certificate file</button>
@@ -73,9 +73,12 @@ export function BrowserAccess({token}:{token:string}){
           {selected?<>{lan.choices.length>1&&<label>Home network <select value={selected.id} onChange={e=>select(e.target.value)}>{lan.choices.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>}
           <button className="wifi-action" disabled={busy} onClick={()=>void request('wifi',selected.id)}>Enable home Wi-Fi</button>
           <small>Allows nearby devices on {selected.name} to request access. Restarts with this hub.</small></>:<p>Join your home Wi-Fi on the laptop, then refresh devices.</p>}</section>:
-          <p>{lan?.unavailable?'Reconnect to the original home network and reopen Relay Home. If your address changed, reset Wi-Fi access and set up trust again.':'Phone access is off. Set up a trusted HTTPS connection on the hub.'}</p>}
+          <p>{lan?.unavailable?'Reconnect to your home network and refresh devices in 30 seconds. If your address changed, reset Wi-Fi access and set up trust again.':'Phone access is off. Set up a trusted HTTPS connection on the hub.'}</p>}
         {info.canEnable&&!lan?.unavailable&&<details className="wifi-guide"><summary>Already using Tailscale?</summary><p>Connect both devices and enable HTTPS. The device name appears in public certificate logs.</p>
           <button disabled={busy} onClick={()=>void request('enable')}>Enable private phone access</button></details>}</>}
+      {!info.until&&info.url&&lan&&!active&&info.canEnable&&<details className="wifi-guide"><summary>Switch to home Wi-Fi</summary>
+        <p>Disconnect the Tailscale link and its browsers, then enable home Wi-Fi here.</p>
+        <button disabled={busy} onClick={()=>confirm==='overlay'?void request('overlayOff'):ask('overlay')}>{confirm==='overlay'?'Confirm disconnect':'Disconnect private link'}</button></details>}
       {!info.until&&(active||lan?.unavailable)&&<details className="wifi-guide"><summary>Manage Wi-Fi access</summary>
         <p>Turning off access disconnects Wi-Fi browsers. Remove this hub’s certificate on each phone. You’ll need a new certificate to reconnect.</p>
         <button disabled={busy} onClick={()=>confirm==='wifi'?void request('wifiOff'):ask('wifi')}>{confirm==='wifi'?'Confirm turn off':'Turn off Wi-Fi access'}</button></details>}

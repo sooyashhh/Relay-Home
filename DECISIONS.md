@@ -48,3 +48,5 @@ The engineering report, research paper and seven-slide viva deck are separate re
 Use shared LGPL x64 FFmpeg pinned by SHA-256. No separate installer, machine PATH mutation or runtime download. Preserve older archives.
 
 Require a trusted direct transfer of the hub-specific root before scanning on an unmanaged phone. No LAN HTTP bootstrap, public tunnel, trust bypass or automatic changes to OS trust. No default LAN bind.
+
+An installed PWA can have its own storage. Offer a local camera scan in the app and require laptop approval again. Do not restore remote access via a laptop code.

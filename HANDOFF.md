@@ -2,7 +2,7 @@
 
 ## Session 3 work • 27 Dec 2026 • branch feature/relay-final
 
-Home Wi-Fi QR works on isolated loopback without an overlay. Explicit enable, offline certificate, signed IP, Windows-protected restore, QR-only access for Wi-Fi and removal. 27 Dec • npm.cmd test 67/67, build, typecheck, lint, test:qr, test:qr -- --wifi passed. Fixed two setup test navigation timeouts. Verified untrusted rejection and CA chain with Node. Chrome pinned only the fixture key. iPhone/Android UA approval in 7486/7700 ms excluding initial trust. Confirmed listener restart, revocation, turn-off, private routes, browser-code rejection and 390/1366 layouts. No physical test. Next • Harden startup and switching, run packaged launch with PATH stripped, finish tests and WiFi ZIP.
+After 1c69a5a • preserved in-progress scanner, delayed Wi-Fi restore, packaged HTTPS self-check, switching from optional overlay. All nine project documents and working diff reviewed after resume. 27 Dec • typecheck and lint passed. 67/67, test:home, gate, watch, browser, launch, debug Android build and isolated --lan EXE (68,296 ms) passed. test:qr -- --wifi used generated camera frames for standalone approval. Physical phone still deferred. Next • Fix laptop hover contrast in security.css, add targeted assertion and correct jsQR runtime notice. Finish recorder/tray tests and package a fresh WiFi ZIP.
 
 ## Current checkpoint • 27 Dec 2026 IST • Session 3 software complete
 

@@ -43,3 +43,5 @@ Completed secondary PWA Hub device and install settings, sound choice, desktop s
 WiFi edition now embeds the SHA-checked shared FFmpeg runtime, while preserving older releases. Next • Implement scripts/windows/lan.ts opt-in local Wi-Fi HTTPS and BrowserAccess onboarding. Verify portable launch later.
 
 Home Wi-Fi QR works on isolated loopback without an overlay. Explicit enable, offline certificate, signed IP, Windows-protected restore, QR-only access for Wi-Fi and removal. Next • Harden startup and switching, run packaged launch with PATH stripped, finish tests and WiFi ZIP.
+
+After 1c69a5a • preserved in-progress scanner, delayed Wi-Fi restore, packaged HTTPS self-check, switching from optional overlay. All nine project documents and working diff reviewed after resume. Next • Fix laptop hover contrast in security.css, add targeted assertion and correct jsQR runtime notice. Finish recorder/tray tests and package a fresh WiFi ZIP.

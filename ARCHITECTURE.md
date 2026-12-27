@@ -57,3 +57,5 @@ The release bundle is independent of the source checkout. It contains the self-e
 Windows WiFi edition • build-time allowlist in decoder.py verifies the upstream archive. Runtime selects decoder/ffmpeg.exe by absolute path, credentials remain on stdin.
 
 lan.ts generates a unique transient Windows CNG issuer and 365-day server certificate with IP SAN. The issuer key is discarded. Only the public .cer goes to the phone. DPAPI protects the server key. The HTTPS listener checks local subnet and matching adapter. Existing managed HTTPS and overlay remain optional. Wi-Fi rejects laptop browser codes.
+
+ScanInvite.tsx lazy loads jsQR for an explicit in-app scan. Only a same-origin /home/#join invitation is accepted. Capture stops on backgrounding, cancellation, match or timeout. The Windows hub retries unavailable saved Wi-Fi setup every 30 seconds.

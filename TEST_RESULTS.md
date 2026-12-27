@@ -56,3 +56,5 @@ python scripts/session3-archive.py passed 25-entry membership, CRC and per-entry
 27 Dec • restart 13/13, python scripts/windows/decoder.py, npm.cmd run build and npm.cmd run test:rtsp -- --browser --bundled passed. Loopback discovery through DPAPI save 4005 ms. H.264 image, ONNX, interruption, restart, browser continuity, UI and PIN passed. Developer FFmpeg published the fixture only.
 
 27 Dec • npm.cmd test 67/67, build, typecheck, lint, test:qr, test:qr -- --wifi passed. Fixed two setup test navigation timeouts. Verified untrusted rejection and CA chain with Node. Chrome pinned only the fixture key. iPhone/Android UA approval in 7486/7700 ms excluding initial trust. Confirmed listener restart, revocation, turn-off, private routes, browser-code rejection and 390/1366 layouts. No physical test.
+
+27 Dec • typecheck and lint passed. 67/67, test:home, gate, watch, browser, launch, debug Android build and isolated --lan EXE (68,296 ms) passed. test:qr -- --wifi used generated camera frames for standalone approval. Physical phone still deferred.

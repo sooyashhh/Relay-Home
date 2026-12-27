@@ -26,7 +26,8 @@ export async function homeowner(store:Store,actions:Actions){
   let origin='',challenge='',validUntil=0,attempts=0,emergency:Emergency|undefined;
   let alarm:((mode:Emergency['action'])=>string)|undefined;
   let invitation:{hash:string;until:number;claim?:{id:string;proof:string;label:string;digits:string;approved:boolean}}|undefined;
-  let lan:{status:()=>{active?:unknown;unavailable:boolean};enable:(id:string)=>Promise<void>;disable:()=>Promise<void>;reveal:()=>void}|undefined;
+  let stopOverlay:(()=>Promise<void>)|undefined;
+  let lan:{readonly enabled:boolean;status:()=>{active?:unknown;unavailable:boolean};enable:(id:string)=>Promise<void>;disable:()=>Promise<void>;reveal:()=>void}|undefined;
   let autoSetup:(()=>Promise<void>)|undefined;
   let pending=Promise.resolve();
   const label=(agent='')=>/iPhone|iPad/i.test(agent)?'iPhone or iPad':/Android/i.test(agent)?'Android':/Windows/i.test(agent)?'Windows browser':'Web browser';
@@ -36,14 +37,18 @@ export async function homeowner(store:Store,actions:Actions){
   async function setup(req:express.Request,res:express.Response){
     if(!loopback(req.socket.remoteAddress)||res.locals.role!=='examiner')return res.sendStatus(403);
     const action=req.body?.action;
-    if(!['issue','status','revoke','cancel','invite','approve','deny','forget','enable','wifi','wifiOff','certificate'].includes(action))return res.sendStatus(400);
+    if(!['issue','status','revoke','cancel','invite','approve','deny','forget','enable','wifi','wifiOff','certificate','overlayOff'].includes(action))return res.sendStatus(400);
     res.set('Cache-Control','no-store');
     const reply=await exclusive(async()=>{
       if(action==='enable'&&autoSetup&&!origin&&!lan?.status().unavailable){
         try{await autoSetup();}catch{return {error:'Connect both devices to Tailscale and enable HTTPS for this network, then try again.'};}
       }
+      if(action==='overlayOff'&&origin&&stopOverlay&&!lan?.enabled){
+        await store.revokeOrigin(origin);
+        await stopOverlay();
+      }
       if(action==='wifi'&&lan&&!origin&&!lan.status().unavailable){
-        try{await lan.enable(req.body.id);}
+        try{await lan.enable(req.body.id);await store.revokeOrigin(origin);}
         catch{return {error:'Could not start Wi-Fi. Reconnect to your home network, close any other hub and refresh devices.'};}
       }
       if(action==='wifiOff'&&lan&&(lan.status().active||lan.status().unavailable)){
@@ -85,7 +90,7 @@ export async function homeowner(store:Store,actions:Actions){
     });
     app.use(express.json({limit:'3kb'}));
     app.post('/api',async(req,res)=>{
-      if(remote&&lan?.status().active)res.set('X-Relay-Pairing','qr');
+      if(remote&&lan?.enabled)res.set('X-Relay-Pairing','qr');
       const site=req.protocol+'://'+req.get('host');
       const error=(status:number,message:string)=>res.status(status).json({error:message});
       if(req.get('origin')!==site||!req.is('application/json')||req.get('X-Relay-Home')!=='1')return error(403,'Use the home app');
@@ -112,7 +117,7 @@ export async function homeowner(store:Store,actions:Actions){
         });
       }
       if(req.body?.action==='pair'){
-        if(remote&&lan?.status().active)return error(403,'Scan the QR code and approve on the laptop.');
+        if(remote&&lan?.enabled)return error(403,'Scan the QR code and approve on the laptop.');
         const token=await exclusive(async()=>{
           if(!challenge||attempts<=0||Date.now()>=validUntil)return;
           attempts--;
@@ -168,7 +173,8 @@ export async function homeowner(store:Store,actions:Actions){
   return {router,setup,
     setOrigin:(address:string)=>{origin=address;invitation=undefined;},
     setLan:(controller:NonNullable<typeof lan>)=>{lan=controller;},
-    setAutoSetup:(fn:()=>Promise<void>)=>{autoSetup=fn;},
+    retryLan:(restore:()=>Promise<void>)=>exclusive(async()=>{if(!origin&&lan?.status().unavailable)await restore();}),
+    setAutoSetup:(fn:()=>Promise<void>,stop?:()=>Promise<void>)=>{autoSetup=fn;stopOverlay=stop;},
     setAlarm:(fn:typeof alarm)=>{alarm=fn;},
     async samplePower(mode:PowerMode,at=Date.now()){
       const change=power.sample(mode,at);

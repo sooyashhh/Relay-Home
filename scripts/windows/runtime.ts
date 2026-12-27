@@ -177,7 +177,7 @@ async function show(host:Host) {
   const network=networkCamera(host.radio,vision,()=>console.log('TONE'),false,undefined,decoder);
   let mobile=check?undefined:await startHomeListener(host.radio.home).catch(()=>{console.log('STATUS Mobile HTTPS configuration unavailable');return undefined;});
   const preference=join(data,'phone-link.json');
-  const local=!check&&!mobile?lanPhone(host.radio.home,data):undefined;
+  const local=!mobile?lanPhone(host.radio.home,data,check?0:undefined):undefined;
   await local?.restore();
   if(!check&&!mobile){
     let configuring=false;
@@ -190,12 +190,20 @@ async function show(host:Host) {
         mobile=link;
       }finally{configuring=false;}
     };
-    host.radio.home.setAutoSetup(enable);
+    host.radio.home.setAutoSetup(enable,async()=>{
+      await writeFile(preference,JSON.stringify({enabled:false}));
+      await mobile?.close();
+      mobile=undefined;
+    });
     if(await readFile(preference,'utf8').then(s=>JSON.parse(s).enabled===true).catch(()=>false))
       await enable().catch(()=>console.log('STATUS Reconnect private phone network'));
   }
-  try{await runWindows(host,vision,()=>!!mobile||!!local?.origin);}
-  finally{network.close();vision.close();await local?.close();await mobile?.close();}
+  // Windows may start Relay Home before DHCP is ready. Retry only the saved adapter.
+  const retry=setInterval(()=>{
+    if(local?.needsRestore)void host.radio.home.retryLan(local.restore).catch(()=>undefined);
+  },30000);
+  try{await runWindows(host,vision,()=>!!mobile||!!local?.origin||!!local?.needsRestore);}
+  finally{clearInterval(retry);network.close();vision.close();await local?.close();await mobile?.close();}
 }
 
 async function runWindows(host:Host,vision:ReturnType<typeof localVision>,serving:()=>boolean){
@@ -348,6 +356,13 @@ async function runWindows(host:Host,vision:ReturnType<typeof localVision>,servin
         }
         await examiner.getByRole('button',{name:'Use light theme'}).click();
         await examiner.getByRole('button',{name:'Home app & browser access'}).click();
+        await examiner.getByRole('button',{name:'Enable home Wi-Fi'}).click();
+        await examiner.getByRole('button',{name:'Show QR code'}).waitFor({timeout:35000});
+        await examiner.getByText('Manage Wi-Fi access').click();
+        await examiner.getByRole('button',{name:'Turn off Wi-Fi access'}).click();
+        await examiner.getByRole('button',{name:'Confirm turn off'}).click();
+        await examiner.getByRole('button',{name:'Enable home Wi-Fi'}).waitFor();
+        console.log('PASS local HTTPS setup and turn off');
         await examiner.getByRole('button',{name:'Show browser code'}).click();
         const home=await browser.newPage({viewport:{width:390,height:844}});
         try{

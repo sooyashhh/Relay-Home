@@ -5,6 +5,7 @@ import {modeNames,watchLabels,type WatchIncident} from '../../../packages/core/s
 import {describeEvent} from '../../../packages/core/src/incident-review';
 import {defaultGate,validGate} from '../../../packages/core/src/gate';
 import {GateEditor,GateTools} from '../src/GateEditor';
+import {ScanInvite} from './ScanInvite';
 import {Lab} from './Lab';
 import './style.css';
 
@@ -50,6 +51,7 @@ function App(){
   const disarmTarget=useRef<string|null>(null);
   const [notice,notify]=useState(''),[sound,ring]=useState(true);
   const dialog=useRef<HTMLDialogElement>(null),generation=useRef(0),seen=useRef(new Set<string>());
+  const scan=useRef<(nonce:string)=>void>(()=>{});
   const refresh=useRef<()=>void>(()=>{}),last=useRef(0);
   const online=phase==='online',offline=phase==='offline';
   function close(){open('');warn('');}
@@ -106,6 +108,7 @@ function App(){
       }
       setApproval('');warn('Connection ended. Ask the laptop to show a new QR code, then scan again.');void poll();
     }
+    scan.current=nonce=>{setApproval('Connecting…');warn('');void join(nonce);};
     if(invitation)void join(invitation);else void poll();
     return ()=>{active=false;clearTimeout(timer);window.removeEventListener('online',resume);window.removeEventListener('offline',disconnect);document.removeEventListener('visibilitychange',resume);};
   },[]);
@@ -160,7 +163,7 @@ function App(){
     {pairing?<main className="welcome panel">
       <span className="symbol"><Icon name="Shield"/></span>
       <h1>{offline?'Hub offline':phase==='loading'?'Checking the hub…':'Connect your home'}</h1>
-      {phase==='pair'&&qrOnly&&<p>On your laptop, open <b>Home app & browser access</b> and choose <b>Show QR code</b>. Scan it with this phone and check that both numbers match.</p>}
+      {phase==='pair'&&qrOnly&&<><p>On your laptop, open <b>Home app & browser access</b> and choose <b>Show QR code</b>. Scan it with this phone and check that both numbers match.</p><ScanInvite join={scan.current}/></>}
       {phase==='pair'&&!qrOnly&&<form onSubmit={e=>{
         e.preventDefault();const code=new FormData(e.currentTarget).get('code');e.currentTarget.reset();void act({action:'pair',code},'Browser connected');
       }}><p>On the laptop, open <b>Home app & browser access</b> and choose <b>Show browser code</b>.</p>
@@ -210,7 +213,7 @@ function App(){
         {data.power.events.map(e=><div className="spread log" key={e.at}><b>{supply[e.mode]}</b><small>{new Date(e.at).toLocaleString()}</small></div>)}</section></div>
         <section className="panel"><h2>Settings</h2>
         <details className="placement"><summary>Install on iPhone</summary>
-        <p>In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if offered and tap Add. Open Relay Home from its icon. If asked to connect again, request a browser code from the laptop.</p></details>
+        <p>In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if offered and tap Add. Open Relay Home from its icon. If asked to connect again, {qrOnly?'choose Scan laptop QR and approve a fresh code.':'request a browser code from the laptop.'}</p></details>
         <details className="placement"><summary>Install on Android</summary><p>Open the Chrome menu. Choose Add to Home screen, then Install. Keep the native Android receiver for alerts while this app is closed.</p></details>
         <details className="placement"><summary>Connection help</summary><p>Keep the laptop awake and both devices on the same private network. If you use Tailscale, reconnect it on both devices. Keep this page open to retry automatically. Never continue past a certificate warning.</p></details>
         <p>Browser alerts update while open. Use the native Android receiver for background notifications.</p>

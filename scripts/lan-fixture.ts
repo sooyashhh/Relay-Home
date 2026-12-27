@@ -53,7 +53,7 @@ export async function lanFixture(){
     await expect(desktop.locator('.home-access b')).toHaveCount(0);
     for(const width of [1366,390]){
       await desktop.setViewportSize({width,height:width===390?844:768});
-      await desktop.locator('.home-access h2').evaluate(el=>el.scrollIntoView({block:'start'}));
+      await desktop.locator('.home-access>div').evaluate(el=>window.scrollBy(0,el.getBoundingClientRect().top-12));
       expect(await desktop.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
       await desktop.screenshot({path:resolve('.relay-cache/wifi-'+width+'.png')});
     }

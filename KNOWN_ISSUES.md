@@ -30,3 +30,5 @@ A fresh source clone does not include ignored Windows binaries or the ZIP. Use t
 External FFmpeg is no longer a homeowner dependency in WiFi builds. Development H.264 fixture publishing still uses a separate encoder. Review source distribution and third-party licenses before public redistribution.
 
 First use requires personal phone trust. Managed devices may prohibit this. An address change or certificate expiry needs setup again. Adapter name, MAC, address and prefix do not prove a Wi-Fi network identity. Use trusted home networks only. Physical pairing remains deferred.
+
+App camera permission, iOS Safari and standalone cookie behavior still require a real installation. Loopback test profiles validate the separate grant flow.
