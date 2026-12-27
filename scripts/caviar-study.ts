@@ -33,11 +33,14 @@ export function replay(frames:Foot[][],direction:Direction){
 }
 // Maximum cardinality first, minimum absolute timing error second.
 // A matched pair costs <= 1, so a single spare costs more than all pairs.
-export function compare(expected:number[],observed:number[]){
-  const assignment=associate(expected.map(t=>observed.map(p=>{
+export function matchTimes(expected:number[],observed:number[]){
+  return associate(expected.map(t=>observed.map(p=>{
     const late=p-t;
     return late>=-400&&late<=1600?Math.abs(late)/1600:Infinity;
   })),expected.length+1);
+}
+export function compare(expected:number[],observed:number[]){
+  const assignment=matchTimes(expected,observed);
   const delays=assignment.flatMap((j,i)=>j<0?[]:[observed[j]-expected[i]]);
   return {matched:delays.length,missed:expected.length-delays.length,
     extra:observed.length-delays.length,delays};

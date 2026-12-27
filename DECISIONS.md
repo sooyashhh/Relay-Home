@@ -74,3 +74,5 @@ Do not bridge a known camera loss as a brief occlusion. Keep 1250 ms association
 Keep the 8f8fdbd measurements separate from earlier synthetic trials and academic drafts. The per-clip event CSVs are immutable release evidence. Select fresh data for future changes. Keep the Windows EXE filename unchanged within the versioned ZIP.
 
 Keep the verified release local. Preserve the earlier Phone archive and binary for rollback. A successful receiver overnight test alone cannot close the camera endurance milestone.
+
+User prioritizes tracking closely spaced people, fresh footage and honest errors. Compare the original midpoint protocol on new recordings and report same-direction crossings within 1200 ms as a temporal proximity subset. Six new front and two corridor test recordings, disjoint from the four new development scenes and prior study. No tuning on test results. Authorized Wowza testing is confined to development, never relax production private camera restrictions.

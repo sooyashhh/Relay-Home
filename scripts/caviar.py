@@ -31,10 +31,15 @@ def prepare(split):
     root.mkdir(parents=True, exist_ok=True)
     n = '1' if split == 'development' else '2'
     scenes = {}
-    for title, code in cases:
-        scene = title + n + 'front'
+    pairs = [(title+n+'front', 'f'+code+n+'gt.xml') for title, code in cases]
+    if split.startswith('crowd-'):
+        names = list(pins)
+        assert len(names) == 24
+        pairs = [(names[i][:-4], names[i+1]) for i in
+                 (range(0,8,2) if split == 'crowd-dev' else range(8,24,2))]
+    for scene, annotation in pairs:
         source(scene, scene + '.mpg')
-        labels = ET.parse(source(scene, 'f' + code + n + 'gt.xml')).getroot()
+        labels = ET.parse(source(scene, annotation)).getroot()
         frames = []
         for frame in labels.findall('frame'):
             if int(frame.attrib['number']) != len(frames):
@@ -55,5 +60,10 @@ def prepare(split):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('split', choices=['development', 'evaluation'])
-    prepare(parser.parse_args().split)
+    parser.add_argument('split', choices=['development','evaluation','crowd-dev','crowd-test'])
+    split = parser.parse_args().split
+    if split.startswith('crowd-'):
+        root = Path('.relay-cache/crowd')
+        pins = {name: digest for digest, name in (line.split() for line in
+                Path('evidence/entry/crowd-inputs.sha256').read_text().splitlines())}
+    prepare(split)

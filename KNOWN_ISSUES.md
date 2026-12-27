@@ -56,3 +56,5 @@ The finite-line defect is fixed in source after 71e3563. The sealed original Pho
 Held-out CAVIAR CPU inference missed four of 17 virtual crossings. Three closely spaced events produced one report in ThreePastShop2front. Avoid counting people from incident totals. The study uses source-time matching and excludes end-to-end phone latency, actual theft and unattended household reliability.
 
 The current Phone Tracking build contains the endpoint and interruption fixes. No phone was paired and no house footage was accessed. The native receiver Overnight check counts authenticated check-ins with the camera off. Camera endurance requires a separate supervised trial.
+
+Temporal proximity cannot prove spatial overlap or identity. Public RTSP may be unreachable on some networks. No external camera, personal Wi-Fi pairing, real recipient or physical endurance tests authorized.

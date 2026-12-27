@@ -1,5 +1,9 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
+## Active continuation • 27 Dec 2026 IST • from 01e1613
+
+01e1613 • New study baseline ready, 8/11 with one extra, close 2/4. No evaluation opened. Next add conservative continuation in gate.ts and models.ts using independently observed secondary boxes. Then freeze and score the last eight recordings. Additional user milestone • implement a one-click CCTV integration suite with MediaMTX, published Wowza developer test, simultaneous isolated hubs, codecs, throughput, faults, alert checks and resource reports. No real pairing.
+
 ## Current checkpoint • Phone Tracking • 27 Dec 2026 IST
 
 Root C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. Resumed 71e3563, tracking code frozen at 8f8fdbd, evidence and packaging 02d0494. The closing commit records archive verification. No open build, migration, pairing or network change. Preserve unrelated untracked Opensky-0.9.18-win-x64-Setup.exe and deliverables/android/. No publication.

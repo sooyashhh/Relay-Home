@@ -88,3 +88,8 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 
 - [x] Package the tracker update separately. Verify the one-click runtime, previous optional APK and recorded-video evidence.
 - [ ] Verify native receiver check-ins and camera endurance separately. Preserve the armed source during a supervised camera test and record feed faults independently.
+
+## Close groups and isolated CCTV
+- [x] Freeze 12 new recordings as four development and eight reserved test clips.
+- [ ] Improve multi-person continuity, preserve old scenarios, score both versions on additional unseen inputs and publish precision, recall, extras and misses.
+- [ ] One-click MediaMTX tests for concurrent streams, codecs, delivery faults, exposure, detection, alerting, endurance and resource measurements. Test only explicitly authorized public developer sources. Keep hardware separate.

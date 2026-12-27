@@ -94,3 +94,5 @@ After gate changes run .\node_modules\.bin\tsx.cmd --test tests/caviar.test.ts t
 Use [recorded-video protocol](evidence/entry/caviar-study.md) for reproduction. The development and evaluation tables are frozen at 8f8fdbd. Run python scripts/session3-archive.py Phone-Tracking for the first tracker release. The previous Phone EXE is backed up at .relay-cache/rollback-71e3563.
 
 Keep deliverables/RelayHome-Phone-Tracking.zip sealed. Use a Phone-Tracking- suffix for a subsequent release. Verify that the archived EXE matches the isolated test copy. See .relay-cache/g27-bytes.log.
+
+Crowd verification starts with python scripts/caviar.py crowd-dev, .\node_modules\.bin\tsx.cmd scripts/caviar-inference.ts crowd-dev, then .\node_modules\.bin\tsx.cmd scripts/crowd-study.ts crowd-dev. Reserve crowd-test until code freeze. See .relay-cache/crowd.

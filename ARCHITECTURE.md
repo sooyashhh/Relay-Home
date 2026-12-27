@@ -83,3 +83,5 @@ gateTracker measures dwell outside the jitter band and tests the exact observed 
 The Phone-Tracking archive includes three frozen CSVs, research notes and input fingerprints. Only aggregate event times and counts leave the local study cache. The one-click runtime contains the same tracker for all directional video paths and no research inputs.
 
 Overnight check in scripts/windows/night-check.ts monitors authenticated native Android polls for eight hours with a 15 s maximum gap. It does not measure camera availability, notifications or accuracy. A camera soak needs separate feed-state observations.
+
+A development-only raw proposal cache permits exact paired comparisons without changing CPU weights. Existing detector outputs stay at .48 and tracking at .50 for baseline. Use separate replay service instances for concurrent virtual cameras while retaining one active watch per production hub.

@@ -21,7 +21,7 @@ async function run(name:string,pixels:Float32Array,n:number) {
   }finally{input.dispose();}
 }
 
-type Box={x:number;y:number;w:number;h:number;score:number;points?:number[]};
+export type Box={x:number;y:number;w:number;h:number;score:number;points?:number[]};
 function overlaps(a:Box,b:Box){
   const dx=Math.max(0,Math.min(a.x+a.w/2,b.x+b.w/2)-Math.max(a.x-a.w/2,b.x-b.w/2));
   const dy=Math.max(0,Math.min(a.y+a.h/2,b.y+b.h/2)-Math.max(a.y-a.h/2,b.y-b.h/2));
@@ -29,7 +29,7 @@ function overlaps(a:Box,b:Box){
 }
 // Both detectors accept unnormalised planar BGR. Preserve the camera aspect
 // and project each grid, including the five landmarks, back into 416-space.
-export async function detect(rgb:Buffer,face:boolean){
+export async function proposals(rgb:Buffer,face:boolean){
   const size=face?640:416,area=size*size;
   const bgr=new Float32Array(3*area);
   for(let y=0;y<size;y++)for(let x=0;x<size;x++){
@@ -46,7 +46,7 @@ export async function detect(rgb:Buffer,face:boolean){
     for(let i=0;i<side*side;i++){
       const j=face?i*4:(i+offset)*85;
       const score=face?Math.sqrt(cls[i]*obj[i]):pos[j+4]*pos[j+5];
-      if(!Number.isFinite(score)||score<(face?.78:.48))continue;
+      if(!Number.isFinite(score)||score<(face?.78:.2))continue;
       const col=i%side,row=Math.floor(i/side);
       const points=face?Array.from({length:10},(_,k)=>((k%2?row:col)+kps[i*10+k])*step):undefined;
       boxes.push({x:(col+pos[j])*step,y:(row+pos[j+1])*step,
@@ -54,7 +54,11 @@ export async function detect(rgb:Buffer,face:boolean){
     }
     offset+=side*side;
   }
-  return suppressBoxes(boxes,face);
+  return boxes;
+}
+export async function detect(rgb:Buffer,face:boolean){
+  const boxes=await proposals(rgb,face);
+  return suppressBoxes(face?boxes:boxes.filter(b=>b.score>=.48),face);
 }
 export function suppressBoxes(boxes:Box[],face:boolean){
   const kept:Box[]=[];
