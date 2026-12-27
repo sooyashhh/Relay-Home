@@ -33,3 +33,12 @@ test('weaker boxes stay out of presence and duplicate suppression keeps the stro
   assert.deepEqual(bodies,[box]);
   assert.deepEqual(support.map(b=>b.x),[132]);
 });
+test('a misleading partial detection cannot erase a confirmed direct crossing',()=>{
+  const tick=gateTracker(defaultGate);
+  const out=[strong(.23),strong(.31),weak(.22),strong(.51),strong(.56),strong(.63)]
+    .flatMap((p,i)=>tick([p],200*i));
+  assert.equal(out.length,1);
+  assert.equal(out[0].confidence,.84);
+  tick.interrupt();
+  assert.equal([.23,.31,.42,.51,.58,.65].flatMap((x,i)=>tick([strong(x)],1200+i*200)).length,1);
+});

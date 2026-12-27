@@ -60,3 +60,5 @@ The current Phone Tracking build contains the endpoint and interruption fixes. N
 Temporal proximity cannot prove spatial overlap or identity. Public RTSP may be unreachable on some networks. No external camera, personal Wi-Fi pairing, real recipient or physical endurance tests authorized.
 
 A single merged detection cannot establish multiple people. Weak observations can maintain a previously confirmed approach only during short occlusions. No accurate headcount guarantee.
+
+The Lisbon close subset is only six events. Cross-hypothesis reconciliation pairs by time, so ambiguous groups can still merge. Never claim identities or guaranteed counts.

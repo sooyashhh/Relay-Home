@@ -75,3 +75,5 @@ dcc1477 • Added a separately tested reference and comparison harness. Rejected
 01e1613 • Reconciled handoff and branch, preserved old release. Added 24 pinned public inputs, raw candidate extraction and a fresh timing comparison. New four-scene development baseline scored. Next implement conservative overlap recovery and isolated RTSP integration tests.
 
 b94bd3b • Development candidate 10/11 matches, zero extras, 3/4 close vs 8/11, one extra, 2/4 close before. Worker, foreground, tray, Wi-Fi and RTSP all use the bounded support path. Next run held-out footage and full regression while building the MediaMTX suite.
+
+9bc8c35 first attempt preserved in crowd-first-attempt.csv. Added independent fallback and regression test. Corrected candidate archived evaluation 14/17 vs 13/17 with no extra alerts. Preparing cross-location study. MediaMTX smoke passed and five-minute soak running.

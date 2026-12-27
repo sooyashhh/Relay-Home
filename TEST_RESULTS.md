@@ -101,3 +101,5 @@ python scripts/session3-archive.py Phone-Tracking verified exactly 31 entries, C
 15/15 restart checks. New development split sampled 1095 frames on CPU. Baseline 8 matches, 1 extra, 3 misses including 2 of 4 temporally close crossings. Baseline and unchanged candidate identical. Held-out footage downloaded and hashed only.
 
 18/18 targeted tests including weak-only rejection, gaps, group reassociation, ordering and independent suppression. 144 synthetic rows unchanged. .relay-cache/crowd/unit.log and crowd-dev-events.csv. Development results only.
+
+First attempt on 8 Lisbon clips TP/FP/FN 24/3/7 vs original 23/4/8. Close 3/6 both. Archived evaluation declined to 12/17. Reconciled paths now 14/17, previous development 9/13. New Lisbon counts unchanged after fallback. 19/19 targeted checks and 144 unchanged rows. Save split boundaries before evaluating Grenoble.

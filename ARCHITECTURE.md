@@ -87,3 +87,5 @@ Overnight check in scripts/windows/night-check.ts monitors authenticated native 
 A development-only raw proposal cache permits exact paired comparisons without changing CPU weights. Existing detector outputs stay at .48 and tracking at .50 for baseline. Use separate replay service instances for concurrent virtual cameras while retaining one active watch per production hub.
 
 VisionReply.support supplies suppressed independent 0.20–<0.50 body proposals to trackingFeet. Existing bodies at ≥0.48 stay unchanged. Only qualified external approaches can use a weak observation, with a 0.12 cost penalty and 1250 ms maximum since last strong detection. Weak positions cannot spawn a person or confirm an entry. One-to-one assignment retains the 12-observation limit. Preview counts, face, posture and visit logic never consume the support array.
+
+The same bounded trackPaths function evaluates strong-only and assisted assignments. Corresponding crossing confirmations consume one another one-to-one within 1250 ms. Same-hypothesis people remain distinct. Fallback track numbers use a separate namespace. Interruption flushes both histories and pending pairs.

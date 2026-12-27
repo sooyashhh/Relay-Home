@@ -95,3 +95,6 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 - [ ] One-click MediaMTX tests for concurrent streams, codecs, delivery faults, exposure, detection, alerting, endurance and resource measurements. Test only explicitly authorized public developer sources. Keep hardware separate.
 
 - [x] Add multi-person continuity support to the Windows detector and shared gate paths with strong-only alarm confirmation. Freeze before evaluating eight new recordings.
+
+- [x] Reject the first candidate after an archived regression. Retain original strong-only association and compare against the assisted one.
+- [ ] Verify on the reserved five Grenoble lobby scenes from the independent INRIA collection.

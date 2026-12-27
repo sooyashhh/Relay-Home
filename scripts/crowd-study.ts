@@ -5,12 +5,12 @@ import {feet,trackingFeet} from '../packages/core/src/gate';
 import {reference,matchTimes,replay,type Label} from './caviar-study';
 
 const split=process.argv[2];
-assert.ok(['crowd-dev','crowd-test'].includes(split));
+assert.ok(['crowd-dev','crowd-test','crowd-lobby'].includes(split));
 const base='.relay-cache/crowd/'+split;
 const labels=JSON.parse(readFileSync(base+'.json','utf8')) as Record<string,Label[][]>;
 const proposals=JSON.parse(readFileSync(base+'-detections.json','utf8')) as Record<string,Box[][]>;
 assert.deepEqual(Object.keys(labels),Object.keys(proposals));
-assert.equal(Object.keys(labels).length,split==='crowd-dev'?4:8);
+assert.equal(Object.keys(labels).length,split==='crowd-dev'?4:split==='crowd-test'?8:5);
 const rows=['scene,direction,method,truth_ms,observed_ms,matches,misses,extra,close_matches,close_misses'];
 for(const method of ['baseline','candidate']){
   let tp=0,fp=0,fn=0,close=0,closeMiss=0;

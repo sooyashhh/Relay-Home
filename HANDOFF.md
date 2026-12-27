@@ -2,7 +2,7 @@
 
 ## Active continuation • 27 Dec 2026 IST • from 01e1613
 
-Freezing close group tracker after 18/18 targeted tests and new development checks, 10/11 vs 8/11. Next execute python scripts/caviar.py crowd-test and tsx scripts/caviar-inference.ts crowd-test then tsx scripts/crowd-study.ts crowd-test. Re-run old input only with --regression. Add one-click isolated CCTV test suite using approved developer video, public recordings and MediaMTX. Hardware deferred.
+Candidate revision • 19/19, 144 unchanged, prior CPU evaluation 14/17, previous study files untouched. Freeze reconciled tracker for Grenoble. Run python scripts/caviar.py crowd-lobby then scripts/caviar-inference.ts and scripts/crowd-study.ts crowd-lobby. One-click MediaMTX 300 s simultaneous run in .relay-cache/crowd/soak2.log. Verify final build and package versioned Phone-Tracking-Crowd ZIP. Hardware deferred.
 
 ## Current checkpoint • Phone Tracking • 27 Dec 2026 IST
 

@@ -7,6 +7,7 @@ import {detect,proposals,personBoxes,type Box} from './windows/models';
 import {feet,trackingFeet,type Foot} from '../packages/core/src/gate';
 
 const crowd=process.argv[2]?.startsWith('crowd-');
+const dataset=process.argv[2]==='crowd-lobby'?'lobby':crowd?'crowd':'caviar';
 const root=crowd?'.relay-cache/crowd/':'.relay-cache/caviar/';
 const crop=process.argv[3]==='--center';
 const regression=process.argv[3]==='--regression';
@@ -15,7 +16,7 @@ const regression=process.argv[3]==='--regression';
 async function infer(name:string,total:number){
   const source=readFileSync(root+name+'.mpg');
   const sha=createHash('sha256').update(source).digest('hex');
-  assert.ok(readFileSync('evidence/entry/'+(crowd?'crowd':'caviar')+'-inputs.sha256','utf8').split(/\r?\n/).includes(sha+'  '+name+'.mpg'));
+  assert.ok(readFileSync('evidence/entry/'+dataset+'-inputs.sha256','utf8').split(/\r?\n/).includes(sha+'  '+name+'.mpg'));
   const decoder=spawn('ffmpeg',['-nostdin','-v','error','-i',root+name+'.mpg','-an','-vf',
     'select=not(mod(n\\,5)),'+(crop?'crop=192:144:96:72,':'')+'scale=416:312',
     '-fps_mode','passthrough','-pix_fmt','rgba','-f','rawvideo','pipe:1'],
@@ -52,12 +53,12 @@ async function infer(name:string,total:number){
 }
 async function run(){
   const split=process.argv[2];
-  assert.ok(['development','evaluation','crowd-dev','crowd-test'].includes(split));
+  assert.ok(['development','evaluation','crowd-dev','crowd-test','crowd-lobby'].includes(split));
   assert.ok(!crowd||!crop);
   const scenes=JSON.parse(readFileSync(root+split+'.json','utf8')) as Record<string,unknown[]>;
   const result:Record<string,Foot[][]|Box[][]>={};
   for(const [name,labels] of Object.entries(scenes)){
-    assert.match(name,/^[a-zA-Z]+[123](front|cor)$/);
+    assert.match(name,/^(?:[a-zA-Z]+[123](front|cor)|Meet_[a-zA-Z0-9_]+)$/);
     result[name]=await infer(name,labels.length);
   }
   writeFileSync(root+split+(crop?'-center':regression?'-regression':'')+'-detections.json',JSON.stringify(result));

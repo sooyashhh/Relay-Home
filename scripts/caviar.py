@@ -34,9 +34,9 @@ def prepare(split):
     pairs = [(title+n+'front', 'f'+code+n+'gt.xml') for title, code in cases]
     if split.startswith('crowd-'):
         names = list(pins)
-        assert len(names) == 24
-        pairs = [(names[i][:-4], names[i+1]) for i in
-                 (range(0,8,2) if split == 'crowd-dev' else range(8,24,2))]
+        assert len(names) == (10 if split == 'crowd-lobby' else 24)
+        spans = {'crowd-dev':range(0,8,2),'crowd-test':range(8,24,2),'crowd-lobby':range(0,10,2)}
+        pairs = [(names[i][:-4], names[i+1]) for i in spans[split]]
     for scene, annotation in pairs:
         source(scene, scene + '.mpg')
         labels = ET.parse(source(scene, annotation)).getroot()
@@ -60,10 +60,14 @@ def prepare(split):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('split', choices=['development','evaluation','crowd-dev','crowd-test'])
+    parser.add_argument('split', choices=['development','evaluation','crowd-dev','crowd-test','crowd-lobby'])
     split = parser.parse_args().split
     if split.startswith('crowd-'):
         root = Path('.relay-cache/crowd')
+        dataset = 'crowd'
+        if split == 'crowd-lobby':
+            base = 'https://homepages.inf.ed.ac.uk/rbf/CAVIARDATA1/'
+            dataset = 'lobby'
         pins = {name: digest for digest, name in (line.split() for line in
-                Path('evidence/entry/crowd-inputs.sha256').read_text().splitlines())}
+                Path('evidence/entry/'+dataset+'-inputs.sha256').read_text().splitlines())}
     prepare(split)

@@ -47,7 +47,7 @@ export function trackingFeet(points:Foot[],support:Parameters<typeof feet>[0]|un
 }
 type Track={id:number;at:number;strong:number;p:Foot;vx:number;vy:number;outside?:number;qualified?:boolean;
   passed?:boolean;inside?:number;ordinal:number};
-export function gateTracker(g:Gate){
+function trackPaths(g:Gate){
   if(!validGate(g))throw Error('Check the entry line and protected area');
   let tracks:Track[]=[],last=-1,serial=0;
   function tick(points:Foot[],now:number):Crossing[]{
@@ -120,4 +120,31 @@ export function gateTracker(g:Gate){
   // Explicit feed loss is different from a person being briefly hidden.
   // Never reuse track IDs within a watch, even after the camera returns.
   return Object.assign(tick,{interrupt(){tracks=[];}});
+}
+
+export function gateTracker(g:Gate){
+  // A weak body proposal can redirect the global assignment during a merge.
+  // Keep a strong-only hypothesis so that association cannot erase an
+  // otherwise confirmed crossing. Match reports across hypotheses only,
+  // one for one. Two entries from the same hypothesis remain distinct.
+  const direct=trackPaths(g),assisted=trackPaths(g);
+  const waiting:[number[],number[]]=[[],[]];
+  const tick=(points:Foot[],now:number)=>{
+    if(!Number.isFinite(now))return [];
+    const a=assisted(points,now),b=direct(points.filter(p=>!p.support),now);
+    const entries:Crossing[]=[];
+    for(const queue of waiting)while(queue.length&&now-queue[0]>1250)queue.shift();
+    for(const [side,claims] of [a,b].entries()){
+      for(const c of claims){
+        if(waiting[1-side].length){waiting[1-side].shift();continue;}
+        waiting[side].push(now);
+        // Keep the fallback namespace disjoint for server deduplication.
+        entries.push(side?{...c,trackId:c.trackId+2**32}:c);
+      }
+    }
+    return entries;
+  };
+  return Object.assign(tick,{interrupt(){
+    direct.interrupt();assisted.interrupt();waiting[0].length=waiting[1].length=0;
+  }});
 }

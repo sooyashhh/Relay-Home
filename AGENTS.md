@@ -98,3 +98,5 @@ Keep deliverables/RelayHome-Phone-Tracking.zip sealed. Use a Phone-Tracking- suf
 Crowd verification starts with python scripts/caviar.py crowd-dev, .\node_modules\.bin\tsx.cmd scripts/caviar-inference.ts crowd-dev, then .\node_modules\.bin\tsx.cmd scripts/crowd-study.ts crowd-dev. Reserve crowd-test until code freeze. See .relay-cache/crowd.
 
 Run tests/crowd.test.ts alongside the tracking tests. Use scripts/caviar-inference.ts and scripts/run-caviar.ts with development or evaluation and --regression for archived footage without changing the original cache.
+
+Run python scripts/caviar.py crowd-lobby followed by scripts/caviar-inference.ts crowd-lobby and scripts/crowd-study.ts crowd-lobby via local tsx. Keep the raw proposal JSON ignored.
