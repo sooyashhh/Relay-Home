@@ -130,3 +130,5 @@ Use python scripts/crowd-audit.py after all 3 split replays and both archived --
 5. Preserve the mobile-first Phantom-inspired shared PWA, headless local Windows AI, native Android, one-click startup and electrical protection module. Avoid unnecessary repackaging, repeated document generation or cosmetic work while these weaknesses remain.
 
 Work independently on feature/relay-final. Update all eight memory files after each meaningful milestone, checkpoint locally and push reviewed progress to this branch only. Exclude credentials, private data, temporary files and large generated binaries. Keep main and releases intact. These requirements supersede earlier local-only publication notes. Keep unresolved items open across sessions.
+
+Review • python scripts/review-adapters.py identifies DirectML index. python scripts/review-inputs.py verifies 8 new clips and two models. Prepare previous 31 caches per detector-study.md before .\node_modules\.bin\tsx.cmd scripts/review-inference.ts 0 on the tested RTX 4050. Require independent GPU process confirmation.

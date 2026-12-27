@@ -125,3 +125,5 @@ Grenoble final 5 clips, 717 samples, TP/FP/FN 1/0/10 both versions. Precision 10
 27 Dec • python scripts/session3-archive.py Phone-Tracking-Crowd passed CRC, membership and SHA-256 for 52 entries. 376209944 bytes, independently verified 6381c12274f0052f9d55df7d2f541ccb89ba04908d69b94fd557a4e746777508. Confirmed Windows executable SHA-256 711a6fd713a81c6cac3ddf228d2a9b79437df80e3ef91981608d7fdaa9a68ec9, unchanged optional APK, current setup guide and no study footage. Closing record follows archive creation.
 
 27 Dec • Resumed a05c6aa. Local and remote feature branch agree. NVIDIA reports RTX 4050 Laptop 6141 MiB. Node ONNX Runtime lists CPU and DML. Execution still to be measured.
+
+Review • DXGI index 0 NVIDIA RTX 4050. Warmup experiment with official YOLOX-S on DirectML produced 8400 rows × 85 values. Open 3267 ms, 12 inferences 265 ms including first sample. Process ID verified via nvidia-smi. Eight new CAVIAR files and labels prepared.

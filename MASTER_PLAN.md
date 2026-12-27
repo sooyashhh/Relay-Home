@@ -132,3 +132,6 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 5. Preserve the mobile-first Phantom-inspired shared PWA, headless local Windows AI, native Android, one-click startup and electrical protection module. Avoid unnecessary repackaging, repeated document generation or cosmetic work while these weaknesses remain.
 
 Work independently on feature/relay-final. Update all eight memory files after each meaningful milestone, checkpoint locally and push reviewed progress to this branch only. Exclude credentials, private data, temporary files and large generated binaries. Keep main and releases intact. These requirements supersede earlier local-only publication notes. Keep unresolved items open across sessions.
+
+- [x] Freeze eight fresh videos, S/M model hashes, fixed original tracker and supplemental agreement rule before evaluation.
+- [ ] Evaluate recall, direct GPU execution and CPU fallback. No replacement with regression losses.

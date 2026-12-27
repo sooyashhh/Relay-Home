@@ -2,7 +2,7 @@
 
 ## Active work • from a05c6aa • 27 Dec 2026 IST
 
-Local and GitHub HEAD matched a05c6aa. No prior edits or running tests to resume. First check bundled ONNX Runtime DirectML and a pinned 640-pixel YOLOX-S experiment, retaining CPU. Freeze rules before new footage. Next inspect scripts/windows/models.ts and scripts/windows/vision.ts. Keep existing archive sealed.
+Review f33feb1. Frozen protocols for eight untouched CAVIAR clips (four Grenoble, four Lisbon) and 31 regressions. Score full 416 RGBA input resampled to 640 using fixed YOLOX S and M via DML device 0. Primary Nano CPU baseline, supplementary confirmations require both S and M within 400 ms after 1250 ms of no primary bodies. Retain all Nano decisions. No threshold changes after scoring. Next node_modules\.bin\tsx.cmd scripts/review-inference.ts 0 then score. Commands also in AGENTS.md. Physical testing deferred.
 
 ## Mandatory review milestones • 27 Dec 2026 • carry forward across sessions
 

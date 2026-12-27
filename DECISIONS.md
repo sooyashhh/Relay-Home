@@ -110,3 +110,5 @@ Keep poor cross-site results visible. Do not use Grenoble or Lisbon as a tuning 
 5. Preserve the mobile-first Phantom-inspired shared PWA, headless local Windows AI, native Android, one-click startup and electrical protection module. Avoid unnecessary repackaging, repeated document generation or cosmetic work while these weaknesses remain.
 
 Work independently on feature/relay-final. Update all eight memory files after each meaningful milestone, checkpoint locally and push reviewed progress to this branch only. Exclude credentials, private data, temporary files and large generated binaries. Keep main and releases intact. These requirements supersede earlier local-only publication notes. Keep unresolved items open across sessions.
+
+Review • S and M use existing .48 body threshold and .50 crossing confirmation. Require both to cross within 400 ms. Suppress secondary tracker until 1250 ms after the last primary body. No primary event removed or relabelled. Do not ship a regressing model.

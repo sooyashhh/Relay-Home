@@ -107,3 +107,5 @@ ffccdf4 • Completed independent Grenoble validation and per-direction regressi
 5. Preserve the mobile-first Phantom-inspired shared PWA, headless local Windows AI, native Android, one-click startup and electrical protection module. Avoid unnecessary repackaging, repeated document generation or cosmetic work while these weaknesses remain.
 
 Work independently on feature/relay-final. Update all eight memory files after each meaningful milestone, checkpoint locally and push reviewed progress to this branch only. Exclude credentials, private data, temporary files and large generated binaries. Keep main and releases intact. These requirements supersede earlier local-only publication notes. Keep unresolved items open across sessions.
+
+Review • Identified adapter 0 via DXGI, measured a real NVIDIA process with YOLOX-S. Eight fresh CAVIAR clips prepared. Two-model agreement rule and original scoring protocol frozen before scoring.

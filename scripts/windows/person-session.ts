@@ -1,0 +1,41 @@
+import {InferenceSession,Tensor} from 'onnxruntime-node';
+
+export const providerOptions=(device?:number):InferenceSession.SessionOptions=>({
+  executionProviders:device===undefined?['cpu']:[{name:'dml',deviceId:device}],
+  ...(device===undefined?{}:{enableMemPattern:false,executionMode:'sequential'}),
+  intraOpNumThreads:2,interOpNumThreads:1,
+});
+
+// Requests to the vision worker are serial. Retry the affected sample once
+// and stay on CPU for this worker lifetime if the selected adapter fails.
+export function personSession(path:string,device?:number){
+  let session:InferenceSession|undefined;
+  let failed=false;
+  async function close(){
+    const old=session;
+    session=undefined;
+    await old?.release().catch(()=>{});
+  }
+  async function run(input:Tensor){
+    session??=await InferenceSession.create(path,providerOptions(device));
+    const result=await session.run({[session.inputNames[0]]:input},['output']);
+    try{return (result.output.data as Float32Array).slice();}
+    finally{result.output.dispose();}
+  }
+  return {close,
+    get status(){return {provider:device===undefined?'cpu':'dml',device,failed};},
+    async infer(input:Tensor){
+      try{return await run(input);}
+      catch(e){
+        if(device===undefined)throw e;
+        failed=true;device=undefined;
+        await close();
+        return run(input);
+      }
+    },
+  };
+}
+
+export function adapter(setting:string|undefined){
+  return setting&&/^dml:([0-9]|[12][0-9]|3[01])$/.test(setting)?Number(setting.slice(4)):undefined;
+}

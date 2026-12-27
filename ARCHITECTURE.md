@@ -111,3 +111,5 @@ scripts/crowd-audit.py independently counts interval matches with two sorted lis
 27 Dec • The 52-member allowlist adds sanitized performance reports and paired offline comparisons. The tested executable is unchanged by the developer-only studies and still uses Nano. Prior Phone Tracking release remains available separately.
 
 27 Dec • Review continuation retains Windows headless inference and shared web/native contracts. Evaluate accelerated inference in isolation, preserve CPU and disarmed restarts. Keep secure setup and electrical module intact.
+
+Review • Person inference can opt into DirectML via RELAY_PERSON_PROVIDER=dml:N. Default CPU remains. On creation or execution failure retry on CPU and remain there for the lifetime of the worker. Alternate 640-pixel weights are isolated from the release.

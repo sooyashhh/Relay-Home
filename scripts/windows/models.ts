@@ -1,8 +1,17 @@
 import {InferenceSession,Tensor} from 'onnxruntime-node';
 import {resolve} from 'node:path';
 
+import {adapter,personSession} from './person-session';
+
+const person=personSession(resolve('apps/vision/person.onnx'),adapter(process.env.RELAY_PERSON_PROVIDER));
+export const personProvider=()=>person.status;
 const sessions=new Map<string,InferenceSession>();
 async function run(name:string,pixels:Float32Array,n:number) {
+  if(name==='person'){
+    const input=new Tensor('float32',pixels,[1,3,n,n]);
+    try{return {output:await person.infer(input)} as Record<string,Float32Array>;}
+    finally{input.dispose();}
+  }
   let session=sessions.get(name);
   if(!session){
     session=await InferenceSession.create(resolve('apps/vision',name+'.onnx'),
@@ -37,6 +46,10 @@ export async function proposals(rgb:Buffer,face:boolean){
     bgr[i]=rgb[p+2];bgr[area+i]=rgb[p+1];bgr[2*area+i]=rgb[p];
   }
   const out=await run(face?'face':'person',bgr,size);
+  return decodeProposals(out,size,face);
+}
+
+export function decodeProposals(out:Record<string,Float32Array>,size:number,face:boolean){
   const boxes:Box[]=[];
   let offset=0;
   for(const stride of [8,16,32]){
