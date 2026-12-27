@@ -2,7 +2,7 @@
 
 ## Active checkpoint • cross-site night evaluation • 27 Dec 2026 IST
 
-4d7030b baseline and origin verified. Quick gate tests passed 11/11. python scripts/review-inputs.py --night passed 1,575 frames across MOT17-04 and 09, 52,882 pedestrian annotations. Excluded 02 before inference due to separate provenance. See evidence/entry/night-study.md. Next implement and test scripts/night-study.ts and scripts/night-audit.py against the frozen protocol, then run on RTX 4050 index 0, preserve the 39-clip CSVs. No evaluation run yet. No migration or real camera.
+2bfc6fc MOT17 street and night comparison complete. See evidence/entry/night-study.md and night-*.csv. 94/94 and build, typecheck, lint passed. All three archived review CSVs identical. Reject crop variant, which lost previously matched crossings. Next test a physical scale bound against synthetic identity swaps and independently frozen MOT20 sequences. Download of public MP4 and annotation files to ignored cache underway. Do not tune on MOT17 or the 39 earlier clips. Physical devices remain deferred.
 
 ## Current source • detection and recovery • 27 Dec 2026 IST
 

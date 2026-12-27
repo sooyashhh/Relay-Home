@@ -151,3 +151,5 @@ Sign-in command and fresh-process storage reuse verified in isolation. Real rebo
 Known Grenoble clips now pass through two virtual H.264 cameras to linked replay alerts. Next freeze a disjoint site with true night, occlusion and close-group labels, then verify a longer GPU soak. Phone and CCTV hardware remain deferred.
 
 Next evaluate the fixed MOT17 street and night sequences against Nano, M and an experimental dense-scene crop pass. Require held-out alert improvements without lost references or new extras before deployment.
+
+The two-view night experiment is complete. Crops improved small-person recall but failed the crossing gate. Next target spurious jumps in crowded scenes using synthetic trajectories and fresh sources.

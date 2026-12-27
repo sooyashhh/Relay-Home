@@ -1,0 +1,96 @@
+// Frozen MOT17 comparison. Never load weights, recordings or labels in the PWA.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {widePerson,wideInput} from './windows/wide-person';
+import {proposals,personProvider,personBoxes,type Box} from './windows/models';
+import {feet,trackingFeet,gateTracker} from '../packages/core/src/gate';
+import {reference,matchTimes,type Label} from './caviar-study';
+import {mergeCrops,tileSize,offsets} from './night-tiles';
+
+const root='.relay-cache/night-review/';
+const methods=['nano','m','tiles'] as const;
+type Frame={nano:Box[];support:Box[];m:Box[];tiles:Box[];ms:number[]};
+const scenes=['MOT17-04-DPM','MOT17-09-DPM'];
+const rows=['scene,direction,method,reference_ms,observed_ms,tp,fp,fn,close_hits,close_labels,lost_nano,lost_m'];
+const speed=['scene,method,samples,first_ms,p50_ms,p95_ms'];
+function score(scene:string,data:Frame[],truth:Label[][]){
+  assert.equal(data.length,Math.ceil(truth.length/6));
+  for(const direction of ['right','left'] as const){
+    const expected=reference(truth,direction,30);
+    const right=direction==='right',edge=right?1:0;
+    const gate={a:{x:.5,y:right?0:1},b:{x:.5,y:right?1:0},
+      area:[{x:.5,y:0},{x:edge,y:0},{x:edge,y:1},{x:.5,y:1}]};
+    const results=methods.map(method=>{
+      const tracker=gateTracker(gate,method==='tiles'?32:12);
+      const observed=data.flatMap((f,i)=>{
+        const p=feet(f[method],416,234,true);
+        const path=method==='nano'?trackingFeet(p,f.support,416,234):p;
+        return tracker(path,i*200,method==='nano'?'nano':'wide').map(()=>i*200);
+      });
+      return {method,observed,hits:matchTimes(expected,observed)};
+    });
+    for(const {method,observed,hits} of results){
+      const close=hits.filter((_,i)=>expected.some((t,j)=>j!==i&&Math.abs(t-expected[i])<=1200));
+      const tp=hits.filter(n=>n>=0).length;
+      const lost=results.slice(0,2).map(b=>b.hits.filter((n,i)=>n>=0&&hits[i]<0).length);
+      rows.push([scene,direction,method,expected.join('|'),observed.join('|'),tp,observed.length-tp,
+        expected.length-tp,close.filter(n=>n>=0).length,close.length,...lost].join(','));
+    }
+  }
+  for(const [j,method] of methods.entries()){
+    const v=data.slice(1).map(f=>f.ms[j]).sort((a,b)=>a-b);
+    const q=(p:number)=>v[Math.ceil(v.length*p)-1].toFixed(2);
+    speed.push([scene,method,data.length,data[0].ms[j].toFixed(2),q(.5),q(.95)].join(','));
+  }
+}
+async function run(){
+  const cached=process.argv[2]==='--score';
+  const adapter=Number(process.argv[2]);
+  assert.ok(cached||Number.isInteger(adapter)&&adapter>=0&&adapter<32);
+  assert.equal(createHash('sha256').update(readFileSync('apps/vision/person.onnx')).digest('hex'),
+    'c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d');
+  execFileSync('python',['scripts/review-inputs.py','--night'],{windowsHide:true,stdio:'inherit'});
+  const model=cached?undefined:widePerson('.relay-cache/review','m',adapter);
+  let checked=false;
+  try{
+    for(const scene of scenes){
+      const truth=JSON.parse(readFileSync(root+scene+'.json','utf8')) as Label[][];
+      const file=root+scene+'.frames';
+      const data:Frame[]=model?[]:JSON.parse(readFileSync(file,'utf8'));
+      if(model){
+        const bytes=execFileSync('ffmpeg',['-nostdin','-v','error','-i',root+scene+'-raw.mp4','-an',
+          '-vf','select=not(mod(n\\,6)),scale=416:234','-fps_mode','passthrough','-pix_fmt','rgba','-f','rawvideo','pipe:1'],
+          {windowsHide:true,maxBuffer:80000000});
+        const size=416*234*4,frame=Buffer.alloc(416*416*4,114);
+        assert.equal(bytes.length,size*Math.ceil(truth.length/6));
+        const detect=async(left=0,width=416)=>{
+          const input=wideInput(frame,left,width);
+          try{return (await model.infer(input)).bodies;}finally{input.dispose();}
+        };
+        for(let i=0;i<bytes.length;i+=size){
+          bytes.copy(frame,0,i,i+size);
+          const start=performance.now(),nano=personBoxes(await proposals(frame,false));
+          const gpu=performance.now(),m=await detect(),full=performance.now();
+          const tiles=mergeCrops(m,[await detect(offsets[0],tileSize),await detect(offsets[1],tileSize)]);
+          const ms=[gpu-start,full-gpu,performance.now()-gpu];
+          assert.equal(personProvider().provider,'cpu');assert.equal(model.status.provider,'dml');
+          if(!checked){
+            const procs=execFileSync('nvidia-smi',['--query-compute-apps=pid,gpu_name','--format=csv,noheader'],{encoding:'utf8'});
+            assert.ok(procs.split('\n').some(s=>s.startsWith(process.pid+',')&&s.includes('RTX 4050')));
+            checked=true;console.log('Confirmed RTX 4050 process');
+          }
+          data.push({nano:nano.bodies,support:nano.support,m,tiles,ms});
+        }
+        writeFileSync(file,JSON.stringify(data));
+      }
+      score(scene,data,truth);
+    }
+    for(const [name,lines] of [['events',rows],['latency',speed]] as const){
+      writeFileSync(root+'night-'+name+'.csv',lines.join('\n')+'\n');
+      console.log(lines.join('\n'));
+    }
+  }finally{await model?.close();}
+}
+run().catch(e=>{console.error(e);process.exitCode=1;});

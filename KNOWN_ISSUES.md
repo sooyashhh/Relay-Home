@@ -110,3 +110,5 @@ A new --auto process is not a Windows reboot. Actual startup entry execution, us
 Concurrent runs now retain their own verified reports. Results from before the final worker-drain fix can omit shutdown cancellations. Cold GPU previews took several seconds. Current strict run is short, with night preview only. Overnight GPU endurance, actual Windows reboot, physical phones and CCTV remain open.
 
 MOT preview video is half annotation resolution. The training sequences are new to Relay Home but prior exposure in model pretraining is unknown. Visibility includes truncation.
+
+Night crowds remain difficult. Nano and M each missed 4/7 on MOT17-04, M lost two Nano reference matches. Crops raised reduced-visibility box matches to only 112/3090. These data are no longer unseen.

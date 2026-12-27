@@ -129,3 +129,5 @@ Launcher and recovery fixture share RuntimeArgs. The fixture validates the quote
 MediaMTX regression uses separate loopback ports for Grenoble and standard checks. Each one-click run owns a unique report directory. Stop frame intake, await the last analysis and close the worker before verifying totals. Reporter rejects unanswered samples and inconsistent provider counts.
 
 Night validation reads the official training annotations and preview MP4s separately from the hub. Map the one-based 1920×1080 labels onto the hub input. No training or runtime dependency.
+
+Crops, remapping and the 32-point option are research only. Production gateTracker retains 12 points, wideInput defaults to full view and 25 Hz CAVIAR timing is unchanged. Night reference extraction accepts 30 Hz.

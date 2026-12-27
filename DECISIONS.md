@@ -128,3 +128,5 @@ Exercise a fresh process using the production runtime arguments and isolated sto
 Use explicit run IDs and reject collisions. Require M on every requested test sample and at least one linked intrusion for each known positive Grenoble channel. Archive only sanitized metrics. Looped intrusion counts are not accuracy measurements.
 
 Select only views with clear academic research terms and no additional external source listed. Measure visibility, overlap and small targets independently. See evidence/entry/night-study.md.
+
+Reject crop promotion even with 5/7 night matches. There were seven unmatched alerts, a lost M crossing on 09 and lost Nano matches. No claims of reliable night coverage.

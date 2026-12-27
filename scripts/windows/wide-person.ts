@@ -12,15 +12,16 @@ const weights={
 
 // Use the same top-left letterbox as the hub. Resampling cannot recreate
 // detail absent from the camera sample. The decoded coordinates remain in 416 space.
-export function wideInput(frame:Buffer){
-  if(frame.length!==416*416*4)throw Error('Expected a 416 RGBA sample');
+export function wideInput(frame:Buffer,left=0,size=416){
+  if(frame.length!==416*416*4||!Number.isInteger(left)||!Number.isInteger(size)||
+    size<1||left<0||left+size>416)throw Error('Expected a valid crop of a 416 RGBA sample');
   const n=640,area=n*n,data=new Float32Array(area*3);
   for(let y=0;y<n;y++){
-    const v=Math.max(0,(y+.5)*416/n-.5),iy=Math.floor(v),dy=v-iy;
-    const row=iy*416,next=Math.min(415,iy+1)*416;
+    const v=Math.max(0,(y+.5)*size/n-.5),iy=Math.floor(v),dy=v-iy;
+    const row=iy*416+left,next=Math.min(size-1,iy+1)*416+left;
     for(let x=0;x<n;x++){
-      const u=Math.max(0,(x+.5)*416/n-.5),ix=Math.floor(u),dx=u-ix;
-      const a=4*(row+ix),b=4*(next+ix),step=ix===415?0:4;
+      const u=Math.max(0,(x+.5)*size/n-.5),ix=Math.floor(u),dx=u-ix;
+      const a=4*(row+ix),b=4*(next+ix),step=ix===size-1?0:4;
       for(let c=0;c<3;c++){
         const top=frame[a+c]*(1-dx)+frame[a+c+step]*dx;
         const bottom=frame[b+c]*(1-dx)+frame[b+c+step]*dx;

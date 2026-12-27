@@ -7,7 +7,8 @@ export type Direction='right'|'left';
 // Full-rate ground truth. Require a continuous labelled trajectory from
 // one side of the middle tenth to the other, independent of detector scores,
 // ID assignment, camera sampling phase and production dwell timers.
-export function reference(frames:Label[][],direction:Direction){
+export function reference(frames:Label[][],direction:Direction,fps=25){
+  if(!Number.isFinite(fps)||fps<=0)throw Error('Invalid reference frame rate');
   const active=new Map<number,{last:number;crossed?:number}>();
   const times:number[]=[];
   for(const [i,people] of frames.entries())for(const p of people){
@@ -17,7 +18,7 @@ export function reference(frames:Label[][],direction:Direction){
     if(!state||state.last!==i-1)continue;
     state.last=i;
     if(x<.5)state.crossed=undefined;
-    else state.crossed??=i*40;
+    else state.crossed??=Math.round(i*1000/fps);
     if(x>=.55&&state.crossed!==undefined){
       times.push(state.crossed);
       active.delete(p.id);

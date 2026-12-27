@@ -125,3 +125,5 @@ Fresh-process sign-in regression passed after two abnormal exits and one normal 
 bcb06f8 fixed premature shutdown and selection of the wrong report folder. Replayed both suites together with 1,602 replies, 17 linked intrusion events and zero missing analyses. Review evidence stored without footage or local paths.
 
 27 Dec • New MOT17-04 and 09 comparison pre-registered before inference. Validated label counts and exclusion of duplicate MOT16/17 variants. MOT17-02 excluded before analysis.
+
+Frozen night study consumed both new sequences. Scored 263 frames and independently recounted 12 direction-method rows. Rejected tiled detector for crossing regressions, kept CPU Nano and optional M as before.

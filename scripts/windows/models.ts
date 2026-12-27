@@ -31,7 +31,7 @@ async function run(name:string,pixels:Float32Array,n:number) {
 }
 
 export type Box={x:number;y:number;w:number;h:number;score:number;points?:number[]};
-function overlaps(a:Box,b:Box){
+export function overlaps(a:Box,b:Box){
   const dx=Math.max(0,Math.min(a.x+a.w/2,b.x+b.w/2)-Math.max(a.x-a.w/2,b.x-b.w/2));
   const dy=Math.max(0,Math.min(a.y+a.h/2,b.y+b.h/2)-Math.max(a.y-a.h/2,b.y-b.h/2));
   return dx*dy>.45*(a.w*a.h+b.w*b.h-dx*dy);

@@ -148,3 +148,5 @@ Run scripts/recovery-check.ps1 after changing startup arguments. The second chec
 Use the exact --run-id passed by scripts/cctv.ps1 for the one-click report. Require the last analysis to settle before final channel totals. Run python scripts/cctv-report-test.py when changing evidence validation.
 
 Night study • python scripts/review-inputs.py --night validates the two pinned MOT17 views without refreshing the 39 previous recordings. Keep raw assets in ignored .relay-cache/night-review. Noncommercial research only.
+
+MOT17-04 and 09 are spent holdouts. Run tsx scripts/night-study.ts --score with cached samples then python scripts/night-audit.py. Test changed timing or capacity with tests/night-study.test.ts.

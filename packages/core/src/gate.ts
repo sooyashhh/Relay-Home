@@ -47,7 +47,7 @@ export function trackingFeet(points:Foot[],support:Parameters<typeof feet>[0]|un
 }
 type Track={id:number;at:number;strong:number;p:Foot;vx:number;vy:number;outside?:number;qualified?:boolean;
   passed?:boolean;inside?:number;ordinal:number};
-function trackPaths(g:Gate){
+function trackPaths(g:Gate,limit:12|32){
   if(!validGate(g))throw Error('Check the entry line and protected area');
   let tracks:Track[]=[],last=-1,serial=0;
   function tick(points:Foot[],now:number):Crossing[]{
@@ -55,7 +55,7 @@ function trackPaths(g:Gate){
     last=now;
     tracks=tracks.filter(t=>now-t.strong<=1250);
     const valid=points.filter(p=>p.confidence>=.2&&p.confidence<=1&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1);
-    const observations=valid.filter(p=>p.confidence>=.5).slice(0,12);
+    const observations=valid.filter(p=>p.confidence>=.5).slice(0,limit);
     const cost=(p:Foot,t:Track)=>{
       const age=now-t.at,dt=Math.min(500,age);
       const residual=distance({x:t.p.x+dt*t.vx,y:t.p.y+dt*t.vy},p);
@@ -70,7 +70,7 @@ function trackPaths(g:Gate){
     // During overlap consider a second, weaker box only for an established
     // approach. Penalize it and assign jointly so two people cannot both
     // inherit the one strong detection.
-    observations.push(...valid.filter(p=>p.support&&p.confidence<.5).slice(0,12-observations.length));
+    observations.push(...valid.filter(p=>p.support&&p.confidence<.5).slice(0,limit-observations.length));
     const matches=associate(observations.map(p=>tracks.map(t=>p.confidence>=.5?cost(p,t):
       !t.qualified?Infinity:cost(p,t)+.12)),.45);
     const entries:Crossing[]=[];
@@ -122,12 +122,12 @@ function trackPaths(g:Gate){
   return Object.assign(tick,{interrupt(){tracks=[];}});
 }
 
-export function gateTracker(g:Gate){
+export function gateTracker(g:Gate,limit:12|32=12){
   // A weak body proposal can redirect the global assignment during a merge.
   // Keep a strong-only hypothesis so that association cannot erase an
   // otherwise confirmed crossing. Match reports across hypotheses only,
   // one for one. Two entries from the same hypothesis remain distinct.
-  const direct=trackPaths(g),assisted=trackPaths(g);
+  const direct=trackPaths(g,limit),assisted=trackPaths(g,limit);
   const waiting:[number[],number[]]=[[],[]];
   let source='nano';
   const tick=(points:Foot[],now:number,detector:'nano'|'wide'='nano')=>{
