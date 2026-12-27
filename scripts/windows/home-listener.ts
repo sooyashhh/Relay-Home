@@ -15,7 +15,8 @@ import {lookup} from 'node:dns/promises';
 // simulation endpoints or Socket.IO. No LAN listener without explicit config.
 export async function startHomeListener(home:Awaited<ReturnType<typeof homeowner>>,
   ip=process.env.RELAY_HOME_BIND,domain=process.env.RELAY_HOME_HOST,port=4319,
-  tls:ListenerTLS|undefined=listenerTLS(process.env.RELAY_HOME_CERT,process.env.RELAY_HOME_KEY)){
+  tls:ListenerTLS|undefined=listenerTLS(process.env.RELAY_HOME_CERT,process.env.RELAY_HOME_KEY),
+  allowed?:(address:string)=>boolean){
   if(!ip&&!domain&&!tls)return;
   if(tls&&domain&&!ip){
     const candidates=await lookup(domain,{family:4,all:true});
@@ -30,6 +31,7 @@ export async function startHomeListener(home:Awaited<ReturnType<typeof homeowner
   app.disable('x-powered-by');
   app.use((req,res,next)=>{
     const from=req.socket.remoteAddress??'';
+    if(allowed&&!allowed(from))return res.sendStatus(403);
     if(overlay?(!overlayIP(from)||privateAdapter()!==ip):(!localIP(from)&&from!=='127.0.0.1'))return res.sendStatus(403);
     next();
   });

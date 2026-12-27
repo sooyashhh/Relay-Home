@@ -55,3 +55,5 @@ Versioned academic outputs use separate scripts and the archived CSV inputs. res
 The release bundle is independent of the source checkout. It contains the self-extracting Windows executable and a separately labelled Android debug build. The Windows runtime still depends on Chrome or Edge and needs separately installed FFmpeg for network video. No browser-origin credentials or database are shipped.
 
 Windows WiFi edition • build-time allowlist in decoder.py verifies the upstream archive. Runtime selects decoder/ffmpeg.exe by absolute path, credentials remain on stdin.
+
+lan.ts generates a unique transient Windows CNG issuer and 365-day server certificate with IP SAN. The issuer key is discarded. Only the public .cer goes to the phone. DPAPI protects the server key. The HTTPS listener checks local subnet and matching adapter. Existing managed HTTPS and overlay remain optional. Wi-Fi rejects laptop browser codes.

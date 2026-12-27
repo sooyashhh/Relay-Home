@@ -53,6 +53,8 @@ incident-photos/
 family-v1.bin
 family-v1.bin.tmp
 wifi-identity.json
+home-wifi.dpapi*
+Phone setup/
 paired-receiver.json
 night-check.json
 night-check.json.tmp

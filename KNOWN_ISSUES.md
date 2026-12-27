@@ -28,3 +28,5 @@ Academic drafts require owner review. Automated timing excludes manual scanning,
 A fresh source clone does not include ignored Windows binaries or the ZIP. Use the local archive or rebuild the application, Android debug output and package. No remote release was requested. Automatic HTTPS was exercised through a trusted isolated certificate. Live Tailscale certificate issuance and renewal were not tested.
 
 External FFmpeg is no longer a homeowner dependency in WiFi builds. Development H.264 fixture publishing still uses a separate encoder. Review source distribution and third-party licenses before public redistribution.
+
+First use requires personal phone trust. Managed devices may prohibit this. An address change or certificate expiry needs setup again. Adapter name, MAC, address and prefix do not prove a Wi-Fi network identity. Use trusted home networks only. Physical pairing remains deferred.

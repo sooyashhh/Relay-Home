@@ -29,9 +29,11 @@ const time=(value:string|number)=>new Date(value).toLocaleTimeString([],{hour:'2
 const title=(item:Pick<WatchIncident,'kind'>)=>item.kind?watchLabels[item.kind]:'Earlier camera alert';
 type Item=HomeData['incidents'][number];
 type Sheet='sos'|'arm'|'disarm'|'logout'|string;
+let qrOnly=false;
 async function api(body:object){
   const response=await fetch('/home/api',{method:'POST',headers:{'Content-Type':'application/json','X-Relay-Home':'1'},
     body:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(5000)});
+  qrOnly=response.headers.get('X-Relay-Pairing')==='qr';
   const result=await response.json();
   if(!response.ok)throw Object.assign(Error(result.error),{status:response.status});
   return result;
@@ -158,13 +160,14 @@ function App(){
     {pairing?<main className="welcome panel">
       <span className="symbol"><Icon name="Shield"/></span>
       <h1>{offline?'Hub offline':phase==='loading'?'Checking the hub…':'Connect your home'}</h1>
-      {phase==='pair'&&<form onSubmit={e=>{
+      {phase==='pair'&&qrOnly&&<p>On your laptop, open <b>Home app & browser access</b> and choose <b>Show QR code</b>. Scan it with this phone and check that both numbers match.</p>}
+      {phase==='pair'&&!qrOnly&&<form onSubmit={e=>{
         e.preventDefault();const code=new FormData(e.currentTarget).get('code');e.currentTarget.reset();void act({action:'pair',code},'Browser connected');
       }}><p>On the laptop, open <b>Home app & browser access</b> and choose <b>Show browser code</b>.</p>
       <label>Six-digit browser code<input name="code" autoComplete="one-time-code" inputMode="numeric" maxLength={6} pattern="[0-9]{6}" required/></label>
       <button className="main-action" disabled={busy}>Connect to hub</button></form>}
       {offline&&<><button onClick={()=>refresh.current()}>Retry connection</button><button onClick={()=>choose('Lab')}>Open offline lab</button></>}
-      <small>On a phone, scan the QR code from your laptop with the Camera app. Stay on the same network. If the link expired, request a new one.</small>
+      {!qrOnly&&<small>On a phone, scan the QR code from your laptop with the Camera app. Stay on the same network. If the link expired, request a new one.</small>}
       <small>Smart Home Security and Emergency Alert System</small>
     </main>:<main>
     {tab==='Home'&&data&&watch&&<>

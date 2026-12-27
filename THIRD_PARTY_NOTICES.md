@@ -92,7 +92,7 @@ MIT License, as follows:
 
 ## Windows WiFi edition • FFmpeg shared decoder
 
-This software uses libraries from the FFmpeg project under LGPL v2.1 or later.
+This software uses libraries from the FFmpeg project under LGPL v3 or later.
 Copyright 2000–2026 the FFmpeg developers. The unmodified ffmpeg.exe and seven
 shared DLLs run as a separate process. See decoder/LICENSE.txt in the extracted
 runtime for the license. The shared files may be replaced with compatible builds.

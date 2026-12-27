@@ -46,3 +46,5 @@ The engineering report, research paper and seven-slide viva deck are separate re
 27 Dec 2026. Deliver Session 3 as a verified local archive. Preserve original release files and do not change the legacy launcher target. Physical acceptance is deliberately deferred. Keep security claims limited to measured fixture outcomes.
 
 Use shared LGPL x64 FFmpeg pinned by SHA-256. No separate installer, machine PATH mutation or runtime download. Preserve older archives.
+
+Require a trusted direct transfer of the hub-specific root before scanning on an unmanaged phone. No LAN HTTP bootstrap, public tunnel, trust bypass or automatic changes to OS trust. No default LAN bind.

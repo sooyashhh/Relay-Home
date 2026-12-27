@@ -2,6 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import qrcode from 'qrcode-generator';
 
 type Info={code?:string;url:string|null;count:number;validUntil?:number;link?:string;until?:number;canEnable:boolean;
+  lan?:{choices:{name:string;id:string}[];unavailable:boolean;active?:{name:string;issuer:string;file:string;fingerprint:string;expires:string}};
   claim?:{id:string;digits:string;label:string;approved:boolean};
   devices:{id:string;label:string;created:string}[]};
 function PairCode({link}:{link:string}){
@@ -43,7 +44,9 @@ export function BrowserAccess({token}:{token:string}){
     const timer=setTimeout(()=>void request('status',undefined,true),900);
     return ()=>clearTimeout(timer);
   },[info,busy,error]);
-  const claim=info?.claim;
+  const claim=info?.claim,lan=info?.lan,active=lan?.active;
+  const [adapter,select]=useState('');
+  const selected=lan?.choices.find(c=>c.id===adapter)??lan?.choices[0];
   return <div className="home-access">
     <button disabled={busy} onClick={()=>void request(info?'cancel':'status')}>{info?'Close browser access':'Home app & browser access'}</button>
     {info&&<div><h2>Connect your phone</h2>
@@ -51,10 +54,31 @@ export function BrowserAccess({token}:{token:string}){
         <button disabled={busy||claim.approved} onClick={()=>void request('approve',claim.id)}>{claim.approved?'Waiting for phone…':'Approve device'}</button>
         <button onClick={()=>void request('deny')}>Decline</button></>:info.link?<><p>Open your phone camera and scan. Approve the matching number here within 90 seconds.</p>
           <PairCode link={info.link}/><p>Keep this code private.</p><button onClick={()=>void request('deny')}>Cancel invitation</button></>:
-        info.url?<button disabled={busy} onClick={()=>void request('invite')}>Show QR code</button>:
-        <><p>Phone access is off. Connect both devices to the same private Tailscale network with HTTPS enabled, or use the hub’s trusted Wi-Fi address.</p>
-        {info.canEnable&&<><small>Setup requests a certificate. Its device name appears in public certificate logs.</small>
-          <button disabled={busy} onClick={()=>void request('enable')}>Enable private phone access</button></>}</>}
+        info.url?<>{active&&<section className="wifi-guide">
+          <div className="wifi-state">Home Wi-Fi connected · {active.name}</div>
+          <h3>First time on this phone?</h3>
+          <p>Copy the certificate directly from this laptop to your phone using a trusted transfer. It lets your browser verify this hub.</p>
+          <button disabled={busy} onClick={()=>void request('certificate')}>Show certificate file</button>
+          <details><summary>Android setup</summary><p>In Settings, search for Install certificate. Select CA certificate and choose the copied file. Check the name below. Use Chrome to open the QR link.</p></details>
+          <details><summary>iPhone setup</summary><p>Open the file, then install the profile in Settings → General → VPN &amp; Device Management. Under General → About → Certificate Trust Settings, enable full trust for the matching name. Scan in Camera and open in Safari.</p></details>
+          <details><summary>Check the certificate</summary><p>Only trust your own file. Check the name and SHA-256 fingerprint where available. Stop at any browser warning.</p>
+            <strong>{active.issuer}</strong><code>{active.fingerprint}</code><small>{active.file}</small>
+            <p>Renew by turning Wi-Fi access off and setting it up again before {new Date(active.expires).toLocaleDateString()}. Remove the old certificate on your phone.</p></details>
+          <p>Once trusted, scan the code and approve the matching number here.</p>
+        </section>}
+          <button className="wifi-action" disabled={busy} onClick={()=>void request('invite')}>Show QR code</button></>:
+        <>{lan&&!lan.unavailable?<section className="wifi-guide"><div className="wifi-state">Same home network</div>
+          <h3>Use your home Wi-Fi</h3>
+          <p>Connect both devices to your trusted home network. Set up trust once on the phone, then scan to pair. No VPN needed.</p>
+          {selected?<>{lan.choices.length>1&&<label>Home network <select value={selected.id} onChange={e=>select(e.target.value)}>{lan.choices.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>}
+          <button className="wifi-action" disabled={busy} onClick={()=>void request('wifi',selected.id)}>Enable home Wi-Fi</button>
+          <small>Allows nearby devices on {selected.name} to request access. Restarts with this hub.</small></>:<p>Join your home Wi-Fi on the laptop, then refresh devices.</p>}</section>:
+          <p>{lan?.unavailable?'Reconnect to the original home network and reopen Relay Home. If your address changed, reset Wi-Fi access and set up trust again.':'Phone access is off. Set up a trusted HTTPS connection on the hub.'}</p>}
+        {info.canEnable&&!lan?.unavailable&&<details className="wifi-guide"><summary>Already using Tailscale?</summary><p>Connect both devices and enable HTTPS. The device name appears in public certificate logs.</p>
+          <button disabled={busy} onClick={()=>void request('enable')}>Enable private phone access</button></details>}</>}
+      {!info.until&&(active||lan?.unavailable)&&<details className="wifi-guide"><summary>Manage Wi-Fi access</summary>
+        <p>Turning off access disconnects Wi-Fi browsers. Remove this hub’s certificate on each phone. You’ll need a new certificate to reconnect.</p>
+        <button disabled={busy} onClick={()=>confirm==='wifi'?void request('wifiOff'):ask('wifi')}>{confirm==='wifi'?'Confirm turn off':'Turn off Wi-Fi access'}</button></details>}
       {!info.until&&<><p><a href="/home/" target="_blank" rel="noopener noreferrer">Open home app on this laptop</a></p>
         {info.code?<p>Enter this once within five minutes. <b>{info.code}</b></p>:<button disabled={busy} onClick={()=>void request('issue')}>Show browser code</button>}</>}
       <h3 style={{color:'#f7f6fb'}}>Authorized devices ({info.count})</h3>

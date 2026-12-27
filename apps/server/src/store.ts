@@ -40,6 +40,7 @@ export async function openStore(uri: string) {
     },
     async forgetDevice(id:string){await owners.deleteOne({_id:new mongoose.Types.ObjectId(id)});},
     async authorized(hash:string,origin:string){return !!await owners.findOne({hash,origin,expires:{$gt:new Date()}});},
+    async revokeOrigin(origin:string){await owners.deleteMany({origin});},
     async revoke(hash?:string){await owners.deleteMany(hash?{hash}:{});},
     async countOwners(){return owners.countDocuments({expires:{$gt:new Date()}});},
     async watchEvents(): Promise<WatchEvent[]> {

@@ -51,3 +51,5 @@ Follow [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for hardware dependencies and [TEST_RE
 - [ ] Owner-supervised device, recorder, power and endurance acceptance. Follow [HANDOFF.md](HANDOFF.md).
 
 Owner update • keep the one-click hub, ship the decoder offline and support phone QR on home Wi-Fi without a VPN. Field pairing later.
+
+Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-network field setup and initial trust timing still pending.

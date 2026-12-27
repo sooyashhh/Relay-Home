@@ -66,3 +66,5 @@ Authoring uses scripts/session3-docs.py with python-docx, Windows Word export an
 The verified ZIP is a local ignored artifact. To rebuild after a change use a new suffix, for example python scripts/session3-archive.py Session-3-review2. The packager refuses to replace an archive. Check current output hashes and retain the rollback build.
 
 Use --lan for build:windows and test:windows. Keep all previous binaries. Prepare the pinned camera tools with python scripts/windows/decoder.py before test:rtsp -- --browser --bundled.
+
+Use npm.cmd run test:qr -- --wifi for the isolated Windows certificate + browser flow. Never install test roots or include them with deliverables.

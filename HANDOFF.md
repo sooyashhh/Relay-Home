@@ -2,7 +2,7 @@
 
 ## Session 3 work • 27 Dec 2026 • branch feature/relay-final
 
-WiFi edition now embeds the SHA-checked shared FFmpeg runtime, while preserving older releases. 27 Dec • restart 13/13, python scripts/windows/decoder.py, npm.cmd run build and npm.cmd run test:rtsp -- --browser --bundled passed. Loopback discovery through DPAPI save 4005 ms. H.264 image, ONNX, interruption, restart, browser continuity, UI and PIN passed. Developer FFmpeg published the fixture only. Next • Implement scripts/windows/lan.ts opt-in local Wi-Fi HTTPS and BrowserAccess onboarding. Verify portable launch later.
+Home Wi-Fi QR works on isolated loopback without an overlay. Explicit enable, offline certificate, signed IP, Windows-protected restore, QR-only access for Wi-Fi and removal. 27 Dec • npm.cmd test 67/67, build, typecheck, lint, test:qr, test:qr -- --wifi passed. Fixed two setup test navigation timeouts. Verified untrusted rejection and CA chain with Node. Chrome pinned only the fixture key. iPhone/Android UA approval in 7486/7700 ms excluding initial trust. Confirmed listener restart, revocation, turn-off, private routes, browser-code rejection and 390/1366 layouts. No physical test. Next • Harden startup and switching, run packaged launch with PATH stripped, finish tests and WiFi ZIP.
 
 ## Current checkpoint • 27 Dec 2026 IST • Session 3 software complete
 

@@ -12,6 +12,7 @@ import {connectUsb} from './usb';
 import {interfaces,privateAdapter,wireless} from './wireless';
 import {background} from './background';
 import {networkCamera} from './rtsp';
+import {lanPhone} from './lan';
 import {startHomeListener,startPrivatePhone} from './home-listener';
 import {localVision} from './vision';
 import {incidentPhotos} from './photos';
@@ -176,10 +177,12 @@ async function show(host:Host) {
   const network=networkCamera(host.radio,vision,()=>console.log('TONE'),false,undefined,decoder);
   let mobile=check?undefined:await startHomeListener(host.radio.home).catch(()=>{console.log('STATUS Mobile HTTPS configuration unavailable');return undefined;});
   const preference=join(data,'phone-link.json');
+  const local=!check&&!mobile?lanPhone(host.radio.home,data):undefined;
+  await local?.restore();
   if(!check&&!mobile){
     let configuring=false;
     const enable=async()=>{
-      if(mobile||configuring)return;
+      if(mobile||configuring||local?.origin||local?.status().unavailable)return;
       configuring=true;
       try{
         const link=await startPrivatePhone(host.radio.home);
@@ -191,8 +194,8 @@ async function show(host:Host) {
     if(await readFile(preference,'utf8').then(s=>JSON.parse(s).enabled===true).catch(()=>false))
       await enable().catch(()=>console.log('STATUS Reconnect private phone network'));
   }
-  try{await runWindows(host,vision,()=>!!mobile);}
-  finally{network.close();vision.close();await mobile?.close();}
+  try{await runWindows(host,vision,()=>!!mobile||!!local?.origin);}
+  finally{network.close();vision.close();await local?.close();await mobile?.close();}
 }
 
 async function runWindows(host:Host,vision:ReturnType<typeof localVision>,serving:()=>boolean){
