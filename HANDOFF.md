@@ -29,6 +29,8 @@ The fix holds one matching result for at most 500 ms, clears stale state and sen
 
 Preliminary fix with two threads passed the native workload (219 aligned vs 187, but 171.73 vs 160.09 sampled CPU seconds). tsx scripts/cpu-profile.ts paired 60 frames 2/1/1/2 with identical outputs. 4438/2172/2281/4406 ms CPU. Testing one CPU thread under both loads. No active GPU soak yet. Frozen fresh low-light inputs 157/195/196/222, mixed source splits, 408 frames, no predictions yet. See evidence/entry/low-light.md. Next • run only the agreed bounded experiment, then focus on the hall and EE demo.
 
+Test code frozen • second-view.ts requires two prior Nano matches, a current unambiguous Nano match and weak M using independent IDs. tsx --test tests/second-view.test.ts passed. Next run tsx scripts/night-study.ts 0 --low-light, tsx scripts/low-light.ts and python scripts/low-light-audit.py. No detector comparisons after this. Native overlapping single-thread run passed. Sampled tree 129.89 CPU seconds vs 160.09, peak 1710 MiB vs 1712. 222 aligned in 45 s vs 187. HTTPS 197/199 eligible CPU calls, four PP63 entries. No resets. Rerun delayed mode before closing CPU milestone.
+
 ## Previous checkpoint • Night and close approaches • 28 Dec 2026 IST
 
 Repository root C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. Started from 1219d94 matching GitHub. Preserve mobile-first app, headless Windows AI, Android, electrical protection and one-click launch. Physical pairing, household CCTV, personal footage and outbound alerts deferred. Leave unrelated installer and deliverables/android alone.
