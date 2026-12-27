@@ -232,7 +232,7 @@ export function Watch({watch,online,send,linkPhone,cameraApi}:{
     setZone({x:clamp(x),y:clamp(y),width,height:width});
   }
   const setup=!armed&&!preview;
-  if(armed?watch.input==='rtsp':network)return <NetworkWatch watch={watch} online={online}
+  if(armed?watch.input==='rtsp'||watch.input==='wifi':network)return <NetworkWatch watch={watch} online={online}
     api={cameraApi} send={send} back={()=>setNetwork(false)}/>;
   return <main className={'guard'+(setup?' source-choice':'')}>
     <div className="guard-title"><div><span className="eyebrow">Private camera</span>

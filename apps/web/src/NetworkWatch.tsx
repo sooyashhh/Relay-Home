@@ -59,9 +59,10 @@ export function NetworkWatch({watch,online,api,send,back}:{
       back();
     });
   }
-  const recent=watch.events.filter(e=>e.observation?.sourceId==='laptop-rtsp').slice(0,5);
+  const phone=watch.input==='wifi';
+  const recent=watch.events.filter(e=>e.observation?.sourceId===(phone?'laptop-wifi':'laptop-rtsp')).slice(0,5);
   return <main className="network-watch">
-    <div className="nw-heading"><div><small>Windows hub {frame?.fixture?'· Test replay':''}</small><h1>Entrance camera</h1></div>
+    <div className="nw-heading"><div><small>Windows hub {frame?.fixture?'· Test replay':''}</small><h1>{phone?'Phone camera':'Entrance camera'}</h1></div>
       <strong role="status" className={problem?'caution':''}>{status}</strong></div>
     <Safety/>
     {!connected?<div className="nw-setup">
@@ -109,7 +110,7 @@ export function NetworkWatch({watch,online,api,send,back}:{
       <section className="nw-camera">
         {viewing&&frame?.bitmap?<div className={'nw-picture'+(armed?' locked':'')}>
           <img alt="Entrance camera preview" src={'data:image/bmp;base64,'+frame.bitmap}/>
-          <GateEditor gate={gate} change={setGate} locked={armed||pending} points={frame.points}/>
+          {(!phone||watch.directional)&&<GateEditor gate={gate} change={setGate} locked={armed||pending} points={frame.points}/>}
         </div>:<div className="nw-blank" role="status"><b>{armed?'Monitoring interrupted':'Waiting for video'}</b>
           <p>{problem||'The hub is checking the stream and will reconnect automatically.'}</p></div>}
         <div className="nw-caption"><span>{ready?frame?.points.length?frame.points.length+' detected':'No person detected':viewing?'Analysis unavailable':'No fresh video'}</span>
@@ -127,7 +128,7 @@ export function NetworkWatch({watch,online,api,send,back}:{
           <small>Saving remembers one connection on this laptop. You still choose when to arm.</small><p>Drag the white line across the entrance. Choose Zone to move the corners. Point the arrow toward the protected side.</p>
           <GateTools gate={gate} change={setGate} locked={pending}/>
           <label className="nw-toggle"><input type="checkbox" checked={sound} onChange={e=>ring(e.target.checked)}/> Play a sound on the hub</label></>:
-          <p>The hub keeps watching after you close this app. Keep the laptop awake and connected.</p>}
+          <p>{phone?'Keep Relay Home open and the camera phone awake. Resume sharing on that phone if interrupted.':'The hub keeps watching after you close this app. Keep the laptop awake and connected.'}</p>}
         {armed&&watch.feedLost&&<p role="alert">Camera disconnected. The hub is retrying.</p>}
         {armed&&watch.alarm&&watch.alarm!=='lost'&&<p role="alert">{watchLabels[watch.alarm]}</p>}
         {armed&&viewing&&!ready&&<p role="alert">Video is available. Person detection is degraded.</p>}

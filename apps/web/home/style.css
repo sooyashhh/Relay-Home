@@ -121,3 +121,20 @@ dialog::backdrop{background:#0d0b12ba}
  dialog[open]{animation:arrive .16s ease-out}
  @keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
+
+.phone-sensor{position:fixed;top:0;left:0;pointer-events:none;width:1px;height:1px;opacity:.01}
+.phone-launch{display:grid;gap:14px;text-align:center;background:#211f26;padding:20px 14px;border-radius:17px}
+.phone-launch .symbol{margin:auto}
+.phone-launch button{font-size:.88rem}
+.camera-on{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:.84rem;color:#9ae6cb;padding:3px 0 8px}
+.camera-on .dot{margin-right:5px}
+.stop-sharing{font-size:.82rem;padding:9px 15px;min-height:44px}
+.phone-select,.zone-size{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.phone-select select{min-width:0;max-width:70%;font:inherit;background:#393540;color:#eee9ff;border-radius:14px;border:1px solid #605673;padding:12px}
+.phone-options label{display:flex;align-items:center;gap:9px;margin:14px 0 8px;cursor:pointer}
+.phone-options small{padding-left:30px}
+.phone-options p{margin-top:12px}
+.phone-options .switcher{flex-wrap:wrap}
+.phone-area,.phone-area:disabled{position:absolute;inset:0;width:100%;height:100%;background:none;padding:0;opacity:1;border-radius:14px;overflow:hidden}
+.phone-area span{position:absolute;border:2px solid white;box-shadow:0 0 0 100vmax #10101770;border-radius:8px}
+.zone-size input{width:58%;accent-color:#ab9ff2}

@@ -76,3 +76,5 @@ For the WiFi archive, run python scripts/session3-archive.py WiFi. Use WiFi-revi
 For the current release use deliverables/wifi/START-HERE.md. The archived Session 3 documents describe earlier dependencies. Check the .zip.sha256 sidecar before transfer.
 
 For browser phone-source tests prepare the same controlled RTSP image and decoder, then npm.cmd run test:phone. Always use isolated replay storage and synthetic video.
+
+Run npm.cmd run build then npm.cmd run test:phone-ui for generated camera to approved viewer. Check .relay-cache/phone-*.png. Do not use an actual phone without authorization.

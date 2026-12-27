@@ -107,6 +107,29 @@ async function run(){
       }
       await action({action:'disarm',pin,id:watch.id});
     }
+    // Move a scaled still in a controlled replay. The worker must find real
+    // body boxes from uploaded pixels, with no synthetic tracker inputs.
+    const move=(left:number)=>{
+      const out=Buffer.alloc(frame.length,114);
+      for(let y=0;y<244;y++)for(let x=0;x<244;x++){
+        const from=(Math.floor(y*416/244)*416+Math.floor(x*416/244))*4;
+        const to=((y+47)*416+x+left)*4;
+        out.writeUInt32LE(frame.readUInt32LE(from),to);
+      }
+      return out;
+    };
+    await start();await hold(move(4),1500);
+    const gateWatch=await arm('motion');
+    await hold(move(4),1200);
+    assert.equal(host.radio.read().alarm,null);
+    for(let x=10;x<=170;x+=10)await hold(move(x),195);
+    await hold(move(170),1400);
+    const crossings=host.radio.read().events.filter(e=>e.id===gateWatch.id&&e.kind==='intrusion');
+    assert.equal(crossings.length,1);
+    assert.equal(crossings[0].observation?.sourceId,'laptop-wifi');
+    assert.equal(crossings[0].observation?.sourceKind,'replay');
+    console.log('PASS controlled still translation through HTTPS, CPU detection, tracker and exactly one inward incident');
+    await action({action:'disarm',pin,id:gateWatch.id});
     await start();
     await admin('revoke');
     assert.equal(await post(frame),401);

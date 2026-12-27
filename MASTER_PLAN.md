@@ -65,3 +65,5 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 ## Phone as Wi-Fi camera
 - [x] Receive bounded video frames on authenticated HTTPS and reuse the headless Windows detector stack. Keep the native Android route.
 - [ ] Build and exercise iPhone / Android PWA capture and laptop viewing. Preserve one-click launch. No owner pairing yet.
+
+- [x] Capture and monitor from the PWA with a separate laptop viewer. Verified with browser camera fixtures. Confirm both phone platforms on hardware later.

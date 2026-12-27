@@ -81,7 +81,7 @@ function Activity({events,full,more}:{events:WatchState['events'];full:boolean;m
       </div>}
       {list.map(e=><div className="event-row" key={e.observation?.eventId??e.id+e.kind+e.at}>
         <span className={'rh-symbol'+(isAlert(e)?' attention':'')}><Icon name={isAlert(e)?'alert':e.source==='phone'?'phone':'laptop'} size={22}/></span>
-        <div><strong>{watchLabels[e.kind]}</strong><p>{e.observation?.sourceId==='laptop-rtsp'?'Network camera':e.source==='phone'?'Android':'Laptop'} · {modeNames[e.mode]}</p></div>
+        <div><strong>{watchLabels[e.kind]}</strong><p>{e.observation?.sourceId==='laptop-wifi'?'Wi-Fi phone':e.observation?.sourceId==='laptop-rtsp'?'Network camera':e.source==='phone'?'Android':'Laptop'} · {modeNames[e.mode]}</p></div>
         <time dateTime={e.at}>{new Date(e.at).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'medium'})}</time>
       </div>)}
     </div>

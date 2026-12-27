@@ -5,6 +5,7 @@ import {modeNames,watchLabels,type WatchIncident} from '../../../packages/core/s
 import {describeEvent} from '../../../packages/core/src/incident-review';
 import {defaultGate,validGate} from '../../../packages/core/src/gate';
 import {GateEditor,GateTools} from '../src/GateEditor';
+import {Area,usePhoneCamera} from './PhoneCamera';
 import {ScanInvite} from './ScanInvite';
 import {Lab} from './Lab';
 import './style.css';
@@ -53,6 +54,7 @@ function App(){
   const dialog=useRef<HTMLDialogElement>(null),generation=useRef(0),seen=useRef(new Set<string>());
   const scan=useRef<(nonce:string)=>void>(()=>{});
   const refresh=useRef<()=>void>(()=>{}),last=useRef(0);
+  const camera=usePhoneCamera(api,!!data);
   const online=phase==='online',offline=phase==='offline';
   function close(){open('');warn('');}
   useEffect(()=>{
@@ -64,12 +66,14 @@ function App(){
     async function poll(){
       clearTimeout(timer);
       const token=++generation.current;
+      let interval=1100;
       try{
         const result:HomeData=await api({action:'read',after});
         if(!active||token!==generation.current)return;
         if(!result.frame?.ready){image='';after=0;}
         else if(result.frame.bitmap){image=result.frame.bitmap;after=result.frame.seq;}
         if(result.frame)result.frame.bitmap=image;
+        if(result.frame?.phone)interval=350;
         last.current=Date.now();set(result);change('online');
         if(document.visibilityState==='visible'){
           for(const i of result.incidents.slice(0,8)){
@@ -83,7 +87,7 @@ function App(){
         if((e as {status?:number}).status===401){set(undefined);change('pair');after=0;image='';open('');return;}
         stale();
       }
-      if(active)timer=window.setTimeout(poll,document.hidden?6000:1100);
+      if(active)timer=window.setTimeout(poll,document.hidden?6000:interval);
     }
     const resume=()=>{if(!document.hidden){stale();void poll();}};
     const disconnect=()=>{stale();clearTimeout(timer);timer=window.setTimeout(poll,1200);};
@@ -126,6 +130,8 @@ function App(){
     }finally{wait(false);}
   }
   const watch=data?.watch,armed=!!watch?.id,f=data?.frame;
+  const own=!!f?.mine&&!!camera.stream;
+  const directed=f?.phone?(armed?watch?.directional:own&&camera.directional):true;
   const alarm=watch?.alarm,ack=watch?.response?.phase==='acknowledged';
   const active=data?.incidents.find(i=>i.incidentId===watch?.response?.incidentId);
   const selected=data?.incidents.find(i=>i.incidentId===sheet);
@@ -133,10 +139,11 @@ function App(){
     if(sheet==='disarm'&&watch?.id!==disarmTarget.current){
       open('');notify('The watch changed. Review it before disarming.');
     }
-    if(sheet==='arm'&&(armed||!f?.healthy||!f.ready)){
+    if(sheet==='visitor'&&(!own||watch?.id!==disarmTarget.current))open('');
+    if(sheet==='arm'&&(armed||!f?.healthy||!f.ready||f.phone&&!own)){
       open('');notify('Camera status changed. Review it before arming.');
     }
-  },[sheet,watch?.id,armed,f?.healthy,f?.ready]);
+  },[sheet,watch?.id,armed,f?.healthy,f?.ready,f?.phone,own]);
   const video=online&&f?.ready&&!!f.bitmap;
   const status=offline?'Hub offline':watch?.feedLost?'Camera offline':alarm?ack?'Acknowledged':alarm==='intrusion'?'Entry detected':'Check camera':armed?'Armed':'Disarmed';
   const pairing=phase==='pair'||!data&&tab!=='Lab';
@@ -155,7 +162,10 @@ function App(){
     <p>Check that both numbers match, then choose Approve device on your laptop. Keep this screen open.</p>
     <button onClick={()=>location.reload()}>Cancel</button></main></div>;
   return <div className={'shell'+(pairing?'':' connected')}>
+    {camera.source}
     <header><Brand/>{data&&<button className="sos" disabled={!online} onClick={()=>open('sos')}><Icon name="SOS"/> SOS</button>}</header>
+    {camera.stream&&<div className="camera-on"><span><i className="dot"/> {armed?'Camera on · Stopping triggers a fault':'Camera on · Keep this screen open'}</span>{camera.stop}</div>}
+    {camera.error&&<p role="alert">{camera.error}</p>}
     {offline&&<div role="alert" className="banner">Hub offline · {last.current?'Last update '+time(last.current):'Waiting to reconnect'}. Live controls paused.</div>}
     {notice&&online&&tab!=='Lab'&&<button className="banner" onClick={()=>notify('')}>{notice} <Icon name="Close"/></button>}
     {tab!=='Home'&&online&&alarm&&active&&<button className="banner" onClick={()=>open(active.incidentId)}>{active.sourceKind==='live'?'Live alert':'Replay'} · {title(active)} <Icon name="Arrow"/></button>}
@@ -175,25 +185,34 @@ function App(){
     </main>:<main>
     {tab==='Home'&&data&&watch&&<>
       <div className="section-title"><div className="eyeline"><span className={'dot '+(online?'':'down')}/>{online?'Hub online':'Last known state'}{f?.fixture||watch.events[0]?.observation?.sourceKind==='replay'?' · Test replay':''}</div>
-        <h1>{status}</h1><p>{offline?'Reconnect before taking action.':armed?watch.directional?'Watching for inward crossings':modeNames[watch.mode]+' watch is active.':video?'Check the entrance and arm when ready.':'Monitoring is off.'}</p></div>
+        <h1>{status}</h1><p>{offline?'Reconnect before taking action.':armed?watch.directional?'Watching for inward crossings':modeNames[watch.mode]+' watch is active.':video?f?.phone?own?'Choose what to protect, then arm the watch.':'Set up the watch on the camera phone.':'Check the entrance and arm when ready.':'Monitoring is off.'}</p></div>
       {alarm&&active&&<button className="banner" onClick={()=>open(active.incidentId)}>{title(active)} · Review <Icon name="Arrow"/></button>}
       <div className="columns"><section className="panel camera">
-        <div className="spread"><h2>{watch.input==='rtsp'||f?.connected?'Entrance camera':armed?modeNames[watch.mode]+' camera':'Camera'}</h2>
+        <div className="spread"><h2>{f?.phone?'Phone camera':watch.input==='rtsp'||f?.connected?'Entrance camera':armed?modeNames[watch.mode]+' camera':'Camera'}</h2>
           <span className="badge">{!online?'Offline':video?f?.healthy?'Video ready':'Analysis paused':armed?watch.feedLost?'Interrupted':'Events only':'Standby'}</span></div>
-        {video?<div className={'picture'+(armed?' locked':'')}><img alt="Current entrance camera frame" src={'data:image/bmp;base64,'+f!.bitmap}/>
-          <GateEditor gate={f?.gate??gate} change={edit} locked={armed} points={f?.points}/></div>:
-          <div className="no-video"><Icon name="Video"/><b>{offline?'Video unavailable':watch.feedLost?'Camera disconnected':armed?'Private camera':'No camera streaming'}</b>
-            <small>{armed?'Check the source device for video.':'Open Set up camera on Windows.'}</small></div>}
+        {video?<div className={'picture'+(armed||!directed?' locked':'')}><img alt={f?.phone?'Live phone camera':'Current entrance camera frame'} src={'data:image/bmp;base64,'+f!.bitmap}/>
+          {directed?<GateEditor gate={f?.gate??gate} change={edit} locked={armed} points={f?.points}/>:
+            f?.phone&&(armed||own)&&<Area zone={f.zone??camera.zone} move={armed?undefined:camera.move}/>}</div>:
+          data.canPublish&&!camera.stream&&online&&(!armed&&!f?.connected||f?.mine)?
+            <div className="phone-launch"><div className="symbol"><Icon name="Video"/></div>
+            <h2>{f?.mine?'Resume sharing':'Watch from this phone'}</h2>{camera.launch(!!f?.mine,online)}</div>:
+          <div className="no-video"><Icon name="Video"/><b>{offline?'Video unavailable':camera.stream?'Waiting for fresh frames':watch.feedLost?'Camera disconnected':armed?'Private camera':'No camera streaming'}</b>
+            <small>{camera.stream?'Keep this tab open.':armed?'Check the source device for video.':'Open Set up camera on Windows.'}</small></div>}
         {video&&<><div className="spread"><small>{f?.points.length} detected</small><small>Frame · {time(f!.frameAt)}</small></div>
-          {!armed&&<><div className="switcher" role="group" aria-label="Entrance alarm">
+          {f?.phone&&f.detail&&f.detail!=='No person detected'&&<small>{f.detail}</small>}
+          {f?.phone&&!own&&!armed&&<small>Only the camera phone can start this watch.</small>}
+          {!armed&&own&&camera.options}
+          {!armed&&(!f?.phone||own)&&<><div className="switcher" role="group" aria-label="Entrance alarm">
             <button aria-pressed={sound} onClick={()=>ring(true)}>Hub siren</button>
             <button aria-pressed={!sound} onClick={()=>ring(false)}>Quiet hub</button></div>
-            <p>Drag the dots across the doorway. Aim the arrow into the shaded area.</p>
+            {directed&&<><p>Drag the dots across the doorway. Aim the arrow into the shaded area.</p>
             <details className="placement"><summary>Check camera placement</summary>
               <p>Include the approach and the floor on both sides of the line. Watch the foot marker as someone walks through. If they first appear inside, the camera can miss the entry.</p>
-            </details><GateTools gate={gate} change={edit} locked={false}/></>}</>}
+            </details><GateTools gate={gate} change={edit} locked={false}/></>}</>}</>}
+        {armed&&own&&watch.mode==='door'&&!alarm&&!watch.feedLost&&<>{watch.allowUntil?<small>One visitor allowed for up to 30 seconds.</small>:
+          !watch.events.some(e=>e.id===watch.id&&e.kind==='expected')&&<button onClick={()=>{disarmTarget.current=watch.id;open('visitor');}}>Allow one visitor</button>}</>}
         {armed&&watch.background?<button disabled={!online} onClick={()=>{disarmTarget.current=watch.id;open('disarm');}}>Disarm watch</button>:
-          !armed&&video?<button disabled={!online||!f?.healthy||!validGate(gate)} className="main-action" onClick={()=>open('arm')}>Arm entrance</button>:
+          !armed&&video&&(!f?.phone||own)?<button disabled={!online||!f?.healthy||!!directed&&!validGate(gate)} className="main-action" onClick={()=>open('arm')}>{directed?'Arm entrance':'Arm watch'}</button>:
           armed&&<small>Disarm on the camera device.</small>}
       </section>
       <div className="stack">
@@ -205,7 +224,7 @@ function App(){
     {tab==='Hub'&&data&&<><div className="section-title"><h1>Windows hub</h1><p>Local processing · {online?'Online':'Offline'}</p></div>
       <div className="columns"><div className="stack"><section className="panel"><h2>Devices</h2>
         <div className="spread log"><b>Windows hub</b><small>{online?'Connected':'Offline'}</small></div>
-        <div className="spread log"><b>{watch?.source==='phone'?'Phone camera':watch?.input==='rtsp'||f?.connected?'Network camera':'Camera'}</b>
+        <div className="spread log"><b>{f?.phone||watch?.source==='phone'?'Phone camera':watch?.input==='rtsp'||f?.connected?'Network camera':'Camera'}</b>
           <small>{!online?'Unknown':watch?.feedLost?'Video lost':armed?'Watching':video?'Preview':'Off'}</small></div>
         <p>To add a recorder, choose Set up camera on the laptop. To remove a phone, open Home app & browser access there.</p></section>
         <section className="panel"><h2>Laptop power</h2><h3>{online?supply[data.power.mode]:'Unknown'}</h3>
@@ -226,17 +245,20 @@ function App(){
     <nav aria-label="Main navigation">{tabs.map(t=><button key={t} disabled={!data&&t!=='Lab'&&t!=='Home'} aria-pressed={t===tab} onClick={()=>{choose(t);window.scrollTo(0,0);}}><Icon name={t}/>{t}</button>)}</nav>
     </main>}
     <dialog ref={dialog} onCancel={close} aria-labelledby="sheet-title">
-      <div className="spread"><h2 id="sheet-title">{sheet==='sos'?'Emergency alert':sheet==='logout'?'Disconnect browser?':sheet==='arm'?'Arm entrance':sheet==='disarm'?'Disarm watch':'Incident details'}</h2><button className="icon" aria-label="Close" onClick={close}><Icon name="Close"/></button></div>
+      <div className="spread"><h2 id="sheet-title">{sheet==='sos'?'Emergency alert':sheet==='logout'?'Disconnect browser?':sheet==='visitor'?'Allow one visitor':sheet==='arm'?directed?'Arm entrance':'Arm watch':sheet==='disarm'?'Disarm watch':'Incident details'}</h2><button className="icon" aria-label="Close" onClick={close}><Icon name="Close"/></button></div>
       {error&&<p role="alert">{error}</p>}
       {sheet==='sos'?<>
         <p>Send an SOS to the linked Android receiver. Silent keeps the hub quiet. Loud also sounds the hub for 20 seconds. No emergency services are contacted.</p>
         {(['silent','loud','stop'] as const).map(mode=><button key={mode} disabled={busy||!online} className={mode==='loud'?'sos':''} onClick={()=>void act({action:'sos',mode},mode==='stop'?'Hub sound stopped':'SOS requested')}>{mode==='silent'?'Silent SOS':mode==='loud'?'Loud SOS':'Stop hub sound'}</button>)}
       </>:sheet==='logout'?<button disabled={busy||!online} onClick={()=>void act({action:'logout'},'')}>Confirm disconnect</button>:
       selected?<Detail item={selected} data={data!} disabled={busy||!online} ack={()=>void act({action:'ack',id:sheet},'Acknowledged · Monitoring unchanged')}/>:
-      (sheet==='arm'||sheet==='disarm')?<form onSubmit={e=>{
+      (sheet==='arm'||sheet==='disarm'||sheet==='visitor')?<form onSubmit={e=>{
         e.preventDefault();const pin=new FormData(e.currentTarget).get('pin');e.currentTarget.reset();
-        void act(sheet==='arm'?{action:'arm',pin,gate,sound}:{action:'disarm',pin,id:disarmTarget.current},sheet==='arm'?'Entrance armed':'Watch disarmed');
+        if(sheet==='visitor')void act({action:'phoneVisitor',stream:camera.stream,id:disarmTarget.current,pin},'One doorway passage allowed for 30 seconds');
+        else void act(sheet==='arm'?f?.phone?{action:'phoneArm',...camera.settings,pin,gate,sound}:{action:'arm',pin,gate,sound}:
+          {action:'disarm',pin,id:disarmTarget.current},sheet==='arm'?'Watch armed':'Watch disarmed');
       }}><label>{sheet==='arm'?'Set a six-digit PIN':'Watch PIN'}<input type="password" autoComplete="off" inputMode="numeric" name="pin" required maxLength={6} pattern="[0-9]{6}"/></label>
+        {sheet==='visitor'&&<p>Allows one doorway crossing in the next 30 seconds. Other alerts remain active.</p>}
         {sheet==='arm'&&<label><input type="checkbox" checked={sound} onChange={e=>ring(e.target.checked)}/> Play a sound on the hub</label>}
         <button disabled={busy||!online} className="main-action">Confirm {sheet}</button></form>:<p>This incident has left recent activity.</p>}
     </dialog>

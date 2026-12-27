@@ -38,3 +38,5 @@ The busy-port check simulates an unavailable listener and calls its scheduled re
 Use only the included Windows WiFi executable for the current dependency-free decoder path. Keep the laptop awake. A newly started hub does not automatically rearm cameras. The historical study files in the archive are review drafts.
 
 Wi-Fi phone publishing needs the PWA in the foreground and adequate local bandwidth. The phone sends sampled video, without audio. Physical mobile cameras and alert delivery remain unverified.
+
+Fixtures use desktop Chromium with phone user agents and a controlled video source. The movement replay translates a still and exercises CPU detection without proving real gait or physical platform support.

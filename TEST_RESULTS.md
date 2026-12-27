@@ -68,3 +68,5 @@ The final app at a34a98e passed npm.cmd run build:windows -- --lan and npm.cmd r
 python scripts/session3-archive.py WiFi verified 26 entries, CRC and per-file hashes. ZIP 375888005 bytes, SHA-256 619521b6eb3f969faba165337656a005687e5b0c6c203a4c79319f3d38343ffc. See .relay-cache/ship-archive.log.
 
 npm.cmd run test:phone passed on isolated TLS and Mongo with CPU person inference, quiet presence, obstruction, protected JPEG, interruption, restart, PIN, changed-area proxy, door visitor, window arming, owner/size/sequence rejection and revocation. No physical camera. See .relay-cache/phone2-test-phone.log.
+
+npm.cmd run test:phone-ui passed two mobile Chrome profiles over real HTTPS with generated camera data, separate laptop viewer, stop/resume, detection settings and PIN disarm. Reviewed mobile and desktop images. npm.cmd run test:phone passed a translated public-domain still through HTTPS and real ONNX inference to exactly one tracked entry. Corrected useRef and unused test variable, typecheck and lint passed. Minor warning copy updated after this run.

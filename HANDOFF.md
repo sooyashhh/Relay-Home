@@ -2,7 +2,7 @@
 
 ## Session 3 work • 27 Dec 2026 • branch feature/relay-final
 
-Added authenticated phone pixel upload to the existing Windows vision and camera pipeline. Device-bound stream, one camera, five watch options, optional family and evidence settings, shared incident and PIN logic. npm.cmd run test:phone passed on isolated TLS and Mongo with CPU person inference, quiet presence, obstruction, protected JPEG, interruption, restart, PIN, changed-area proxy, door visitor, window arming, owner/size/sequence rejection and revocation. No physical camera. See .relay-cache/phone2-test-phone.log. Next • Build phone publishing controls in apps/web/home, check both Chrome profiles and desktop viewing, package separately with --phone.
+Home PWA now offers front/rear capture and approved live viewing, movable watch areas, entrance line, door and window monitoring, valuables, motion, profiles, optional family/replay and encrypted incident photos. Windows recognizes the new armed input. npm.cmd run test:phone-ui passed two mobile Chrome profiles over real HTTPS with generated camera data, separate laptop viewer, stop/resume, detection settings and PIN disarm. Reviewed mobile and desktop images. npm.cmd run test:phone passed a translated public-domain still through HTTPS and real ONNX inference to exactly one tracked entry. Corrected useRef and unused test variable, typecheck and lint passed. Minor warning copy updated after this run. Next • Wire automatic phone preview in the laptop setup window before arming. Check stale-frame and disconnect behavior, browser smoke, full suite, one-click --phone package and archive.
 
 ## Current checkpoint • WiFi edition • 27 Dec 2026 IST
 
