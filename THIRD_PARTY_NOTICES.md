@@ -104,3 +104,7 @@ No FFplay or FFprobe binaries are bundled.
 - [Build scripts and releases](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-26-12-40)
 - For configuration run the bundled ffmpeg.exe with -buildconf. Before redistributing outside the local project, review all linked components and provide corresponding source and build materials as required. See [FFmpeg licensing](https://ffmpeg.org/legal.html).
 
+
+## Development-only CAVIAR video evaluation
+
+The [EC funded CAVIAR project, IST 2001 37540](https://homepages.inf.ed.ac.uk/rbf/CAVIAR/) supplies [Lisbon frontal recordings and manual CVML annotations](https://homepages.inf.ed.ac.uk/rbf/CAVIARDATA1/) under Creative Commons BY-SA as stated by the publisher. Source files and SHA-256 pins are in evidence/entry/caviar-inputs.sha256. The optional research scripts sample frames and derive normalized coordinates and virtual crossing counts locally. Retain attribution and share alike for adaptations. The raw data and detector outputs are excluded from the application and Git.

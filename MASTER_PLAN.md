@@ -74,3 +74,7 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 
 - [x] 27 Dec 2026 • Deliver the shared foreground phone camera in the one-click Windows release with setup, rollback, controlled inference, access removal and packaging checks.
 - [ ] Record first-use trust and QR timings separately on physical iPhone and Android, verify live capture and alert recovery, then complete the supervised recorder and overnight trials.
+
+## Independent recorded motion study
+- [x] Select four development and four held-out front-camera clips from public CAVIAR, pin inputs and keep replay outside the application.
+- [ ] Compare manual positions and CPU detections on identical virtual crossings. Keep physical tests separate.

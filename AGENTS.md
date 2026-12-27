@@ -84,3 +84,5 @@ Current distribution uses npm.cmd run build:windows -- --phone and npm.cmd run t
 For continuing this release, check .relay-cache/pfinal-*.log and pcam-*.log. Keep previous installers and APKs unchanged.
 
 27 Dec 2026 • RelayHome-Phone.zip is sealed. Use a new Phone- suffix for a subsequent archive. The next physical acceptance steps are listed in HANDOFF.md and remain deferred until the owner is ready.
+
+For the offline CAVIAR study, use python scripts/caviar.py development then .\node_modules\.bin\tsx.cmd scripts/caviar-inference.ts development. Requires Python 3, FFmpeg on the developer PATH and the existing person model. Keep all raw media and per-frame data in ignored .relay-cache/caviar. Run evaluation only after freezing the method.

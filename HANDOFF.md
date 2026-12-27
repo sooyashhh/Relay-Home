@@ -1,5 +1,9 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
+## Active continuation • 27 Dec 2026 IST • from 71e3563
+
+10/10 tracker restart tests and npm.cmd run test:phone passed. scripts/caviar.py and scripts/caviar-inference.ts prepared development footage with 1069 CPU samples. Next implement independent midpoint annotation labels and one-to-one scoring in scripts/caviar-study.ts with tests. Freeze before using version 2 clips. Preserve prior releases. Hardware deferred.
+
 ## Current checkpoint • Phone Camera edition • 27 Dec 2026 IST
 
 Root C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. Resumed 1241af6. Last implementation/test checkpoint 830bc0d. This closing checkpoint records the verified release. No outstanding migration, pairing or new network configuration. Leave unrelated Opensky-0.9.18-win-x64-Setup.exe and deliverables/android/ untracked. No publication.

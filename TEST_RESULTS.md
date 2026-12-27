@@ -78,3 +78,6 @@ npm.cmd test 73/73, typecheck and lint passed. test:phone-ui passed blocked came
 27 Dec 2026 • Final test:phone passed again, including the controlled inward crossing and immediate revocation. test:tray passed camera heartbeats after both windows closed, reopen, disarm and camera off. test:browser passed the Chrome kitchen drill, silent replay and incident correlation. Logs in .relay-cache/pcam-test-{tray,browser}.log and .relay-cache/pfinal-test-phone.log.
 
 27 Dec 2026 • python scripts/session3-archive.py Phone passed the payload assertions, exact allowlist, CRC and all file digests for 26 members. Get-FileHash deliverables/RelayHome-Phone.zip matched the sidecar. 375903628 bytes, SHA-256 982c0db926f66bd9eace97ab58a01d5ed2bcbbda9ad282ac7cf1569fe3578fc6. See .relay-cache/pfinal-archive.log. Archive contains the pre-seal test record. This verification was added after sealing.
+
+27 Dec • Resume checks passed 10/10 group, gate and entry-evaluation and npm.cmd run test:phone (.relay-cache/resume27-*.log). python scripts/caviar.py development verified four file pairs and read 5343 contiguous labelled frames. Targeted ESLint passed for caviar-inference.ts.
+Development inference passed .\node_modules\.bin\tsx.cmd scripts/caviar-inference.ts development, 330 + 329 + 77 + 333 sampled frames. See .relay-cache/caviar/dev.log.

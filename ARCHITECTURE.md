@@ -73,3 +73,5 @@ While disarmed the existing local setup window obtains a short-lived preview thr
 The granting browser session and current stream identifier are checked separately. Revocation denies later uploads. The client stops its media tracks on denial, backgrounding or logout. No frame is sent to the offline cache.
 
 Release boundary • Relay Home Phone.exe hosts both the homeowner camera controls and Windows inference. A paired browser needs no APK. Optional native Android receiving and the existing CCTV connection remain independent paths. The packaging check verifies both phone UI and server code in the same payload.
+
+Development-only scripts/caviar.py verifies public input hashes and reads manual per-person boxes. scripts/caviar-inference.ts decodes one of five frames by index, uses the production 416-pixel CPU person detector and projects feet. No camera service, identity inference, Mongo or dispatch is involved.

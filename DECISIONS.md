@@ -64,3 +64,5 @@ Keep the previous WiFi edition intact. Use Relay Home Phone.exe for this version
 An explicit camera permission failure leaves the watch disarmed. Stopping video while armed raises a feed fault and never substitutes for PIN disarm.
 
 27 Dec 2026 • Ship the phone camera as a separate one-click edition to preserve WiFi rollback. Keep camera use explicit and permit a phone to cut video immediately. An armed watch reports interruption until recovery or PIN disarm. Keep physical pairing deferred.
+
+27 Dec • Use CAVIAR Lisbon front views from ThreePastShop, TwoEnterShop, EnterExitCrossingPaths and OneStopMoveNoEnter. Version 1 is development, version 2 stays held out. Only clip-disjoint, with a shared viewpoint. Measure movement across a fixed virtual midpoint, not whether someone entered a shop.
