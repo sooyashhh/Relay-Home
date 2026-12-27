@@ -114,10 +114,11 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       const {w,h,raw,dark}=pixels(bmp);
       const settings=phone?.settings;
       const reply=await engine.inspect({action:'sample',mode:settings?.family?'family':'people',session,raw,
-        profile:settings?.profile,fallWatch:settings?.fallWatch});
+        profile:settings?.profile,fallWatch:settings?.fallWatch,directional:!owner||!!tracker});
       if(generation!==token||session!==(owner||preview)||!image||Date.now()-at>1200)return;
       if(!reply.bodies)throw Error('No analysis');
-      points=feet(reply.bodies,w,h,true);
+      const wide=reply.directionalBodies!==undefined;
+      points=feet(reply.directionalBodies??reply.bodies,w,h,true);
       analyzed=serial;checkedAt=Date.now();
       if(phone)phone.detail=reply.detail;
       if(!owner)return;
@@ -132,7 +133,8 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       else if(at-darkSince>=1500&&!seen.has('obscured')){
         queue.push({signal:'obscured'});seen.add('obscured');
       }
-      for(const crossing of tracker(trackingFeet(points,reply.support,w,h),at))queue.push({signal:'intrusion',crossing});
+      const paths=wide?points:trackingFeet(points,reply.support,w,h);
+      for(const crossing of tracker(paths,at,wide?'wide':'nano'))queue.push({signal:'intrusion',crossing});
     }catch{if(generation===token)checkedAt=0;}
     finally{busy=false;}
   }

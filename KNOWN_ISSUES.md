@@ -102,3 +102,5 @@ QR limits and setup paths are in evidence/entry/secure-onboarding.md. First-time
 M missed five new Grenoble crossings, including both close events. Only 280/1290 small and 13/48 overlapping Grenoble person boxes matched, with 243 extra boxes overall. All review recordings are spent as unseen data. Require fresh environments and labelled low light.
 
 Three-minute DirectML replay covers interruption and concurrent decoding only. It cannot establish overnight endurance or Windows login recovery.
+
+One lost preview reply during overlapping GPU startup in the first M stress run. The original run lacks a per-call duration, so the cause is uncertain. DirectML cold startup and contention need ongoing coverage. M remains optional and outside released installers.

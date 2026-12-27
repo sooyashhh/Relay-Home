@@ -1,8 +1,9 @@
 import type {Profile,PatternAlert} from './protection';
 export type VisionMode='off'|'people'|'family';
-export type VisionRequest={action:'sample'|'list'|'add'|'remove'|'clear'|'status';session:string;mode?:VisionMode;raw?:string;name?:string;interactive?:boolean;profile?:Profile;fallWatch?:boolean};
+export type VisionRequest={action:'sample'|'list'|'add'|'remove'|'clear'|'status';session:string;mode?:VisionMode;raw?:string;name?:string;interactive?:boolean;profile?:Profile;fallWatch?:boolean;directional?:boolean};
 export type VisionReply={
   personBackend?:'cpu'|'dml';
+  directionalBodies?:{x:number;y:number;h:number;score:number}[];
   bodies?:{x:number;y:number;h:number;score:number}[];
   support?:{x:number;y:number;h:number;score:number}[];
   extra?:PatternAlert[];empty?:boolean;

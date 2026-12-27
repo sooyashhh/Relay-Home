@@ -27,7 +27,7 @@ for(const split of ['development','evaluation','crowd-dev','crowd-test','crowd-l
         const times=data.flatMap(({nano,s,m},i)=>{
           const primary=trackingFeet(feet(nano.bodies,416,312,true),nano.support,416,312);
           const points=method==='s'||method==='m'?feet(method==='s'?s:m,416,312,true):primary;
-          const entries=tick(points,i*200);
+          const entries=tick(points,i*200,method==='s'||method==='m'?'wide':'nano');
           if(method==='combined')entries.push(...rescue(!!nano.bodies.length,[s,m],416,312,i*200));
           return entries.map(()=>i*200);
         });

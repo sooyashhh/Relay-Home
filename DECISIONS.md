@@ -120,3 +120,5 @@ Keep first trust separate from device approval. Prefer pretrusted private DNS de
 Exclude S after four regressing scene-directions and dual confirmation after no measurable gain. Evaluate opt-in M for directional crossing only. More false boxes make it unsuitable for replacing general person and family logic.
 
 Measure backend per worker response so fallback cannot masquerade as a successful requested GPU run.
+
+No camera or client can supply a model path. Use explicit process settings for local evaluation. Keep the 1,200 ms stale frame cutoff and active 8 s watchdog. Only initial directional previews with model settings receive up to 15 s for graph setup.

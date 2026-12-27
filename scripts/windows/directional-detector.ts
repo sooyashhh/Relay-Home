@@ -1,0 +1,25 @@
+import {isAbsolute} from 'node:path';
+import {wideInput,widePerson} from './wide-person';
+
+// Optional local enhancement for network and Wi-Fi line crossings only.
+// An empty result is authoritative. Undefined selects the normal Nano path.
+export function directionalDetector(folder?:string){
+  let model:ReturnType<typeof widePerson>|undefined;
+  let disabled=!folder||!isAbsolute(folder);
+  return async(raw:string,device?:number)=>{
+    if(disabled||device===undefined)return;
+    try{
+      model??=widePerson(folder!,'m',device);
+      const input=wideInput(Buffer.from(raw,'base64'));
+      try{
+        const result=await model.infer(input);
+        return result.bodies.map(({x,y,h,score})=>({x,y,h,score}));
+      }finally{input.dispose();}
+    }catch{
+      disabled=true;
+      await model?.close().catch(()=>{});
+      model=undefined;
+      return;
+    }
+  };
+}

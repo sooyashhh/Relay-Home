@@ -8,7 +8,7 @@ export const providerOptions=(device?:number):InferenceSession.SessionOptions=>(
 
 // Requests to the vision worker are serial. Retry the affected sample once
 // and stay on CPU for this worker lifetime if the selected adapter fails.
-export function personSession(path:string,device?:number){
+export function personSession(path:string|Uint8Array,device?:number,retryCPU=true){
   let session:InferenceSession|undefined;
   let failed=false;
   async function close(){
@@ -17,7 +17,8 @@ export function personSession(path:string,device?:number){
     await old?.release().catch(()=>{});
   }
   async function run(input:Tensor){
-    session??=await InferenceSession.create(path,providerOptions(device));
+    session??=await (typeof path==='string'?InferenceSession.create(path,providerOptions(device)):
+      InferenceSession.create(path,providerOptions(device)));
     const result=await session.run({[session.inputNames[0]]:input},['output']);
     try{return (result.output.data as Float32Array).slice();}
     finally{result.output.dispose();}
@@ -27,7 +28,7 @@ export function personSession(path:string,device?:number){
     async infer(input:Tensor){
       try{return await run(input);}
       catch(e){
-        if(device===undefined)throw e;
+        if(device===undefined||!retryCPU)throw e;
         failed=true;device=undefined;
         await close();
         return run(input);

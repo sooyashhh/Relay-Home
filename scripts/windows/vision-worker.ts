@@ -4,12 +4,14 @@ import {join} from 'node:path';
 import {detect,feature,similarity,spoofScore,unit,proposals,personBoxes,personProvider} from './models';
 import {LiveCheck} from './live-check';
 import {AutomaticFamily} from './automatic-family';
+import {directionalDetector} from './directional-detector';
 import {VisitTracker} from '../../packages/core/src/protection';
 import {Posture} from '../../packages/core/src/posture';
 import {watchLabels} from '../../packages/core/src/watch';
 import type {VisionRequest,VisionReply} from '../../packages/core/src/camera-sample';
 
 const file=join(process.env.RELAY_HOME_DATA!,'family-v1.bin');
+const directional=directionalDetector(process.env.RELAY_DIRECTIONAL_MODELS);
 type Profiles=Map<string,number[]>;
 let saved:Profiles|undefined;
 async function profiles(){
@@ -133,6 +135,7 @@ async function respond(request:VisionRequest){
     if(request.action==='sample'){
       reply.bodies=positions;reply.support=weak;
       reply.personBackend=personProvider().provider;
+      if(request.directional)reply.directionalBodies=await directional(request.raw!,personProvider().device);
     }
     if(request.action==='sample'&&!request.session.startsWith('preview-')){
       const result=visits.observe(reply.signal,!!reply.empty,performance.now(),request.profile??'Away');

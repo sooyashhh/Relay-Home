@@ -143,3 +143,5 @@ Reduce repeat onboarding by retaining HTTPS identity across transient outages. S
 M gained 19 crossings but lost frame precision. Next validate isolated directional inference in both live input paths. Keep general signals unchanged. Further gains need new environments, small targets, occlusion and night labels.
 
 DirectML Nano completed a three-minute concurrent replay. Next run the same pipeline with opt-in directional M and exercise fallback.
+
+Directional M integrated for network cameras and PWA uploads as an opt-in. Complete cold preview stress validation before considering broader use. No packaging until further accuracy and endurance evidence.

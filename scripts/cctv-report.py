@@ -74,6 +74,16 @@ for f in events('fixture'):
     lines.append(row(f['name'],f['codec_name'],str(f['width'])+' × '+str(f['height']),
                      f['avg_frame_rate'].split('/')[0],round(int(f['bit_rate'])/1000),stats['checks'],
                      str(stats['p50ms'])+' / '+str(stats['p95ms']),stats['groups'],stats['maxPeople']))
+if any('backends' in r for r in events('channel')):
+    lines += ['', '## Worker model use', '']
+    lines += table(['Channel', 'Nano CPU', 'Nano DirectML', 'Directional M'])
+    for stats in events('channel'):
+        counts = stats['backends']
+        assert counts['cpu'] + counts['dml'] == stats['checks']
+        wide = counts.get('directionalM', 0)
+        assert 0 <= wide <= counts['dml']
+        lines.append(row(stats['channel'], counts['cpu'], counts['dml'], wide))
+    lines += ['', 'Directional M runs in addition to Nano. Multi-box and maximum box counts above use Nano.']
 lines += ['', 'Bitrates are measured file averages before RTSP transport. Times include worker startup and IPC. Multi-box counts refer to detector output. No manual reference person counts were used for this loop.',
           '', '## Feed failure and alerts','']
 for i,channel in enumerate(('entrance','dim')):

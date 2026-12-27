@@ -135,3 +135,7 @@ Review • scripts/recovery-check.ps1 passed clean launch → isolated Node term
 27 Dec • review-inference.ts 0 confirmed RTX 4050 via nvidia-smi. review-score.ts and review-audit.py passed 312 rows including identical historical Nano times. Eight new clips M 26 correct / 0 extra / 10 missed vs Nano 17 / 0 / 19. See evidence/entry/review-study.md and CSVs for both sites, box precision and latency.
 
 27 Dec • Test-CCTV.cmd -Offline, 180 s, DML required on adapter 0. 1,078 entrance, 990 dim, 74 night and 97 presence checks. 33 linked intrusions, 5.92 s recovery, 18 resource samples, peak 1,205 MiB. Night preview only.
+
+27 Dec • HTTPS replay gave exactly one inward incident on CPU (86 baseline samples) and on RTX (92 M samples). First 65 s Grenoble RTSP regression passed Browse2 388 and LeftBag 382 worker checks, two and three linked intrusions respectively. First 120 s M run passed 26 linked intrusions then failed on night preview, 74/75 replies. Added startup timing and separate cold preview handling. All review CSVs reproduced exactly.
+
+After cold preview isolation, npm.cmd run typecheck, lint and test passed (90/90). Production build passed with the existing large practice bundle warning.

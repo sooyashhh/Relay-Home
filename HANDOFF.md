@@ -2,7 +2,7 @@
 
 ## Active work • from a05c6aa • 27 Dec 2026 IST
 
-5922e27 study complete. DirectML Nano 180 s offline replay passed, report .relay-cache/crowd/run-1798371143516/summary.md. Next implement pinned YOLOX-M only for directional RTSP and PWA analysis in scripts/windows/vision-worker.ts and rtsp.ts. Preserve Nano general alerts, cold-start freshness checks and CPU fallback. Interrupt tracker on model change. Verify via Test-CCTV.cmd -Offline, test:phone and full regression suite. Working directory is this repository root, branch feature/relay-final. No migration or active test process.
+a6c823c published. Directional M isolated to RTSP and Wi-Fi preview/crossings, tests and controls in evidence/entry/review-study.md. 39-clip rescore identical after tracker boundary change. CPU phone passed 86 base samples, first GPU phone passed 92 M samples, first Grenoble H.264 passed 770 samples, five linked incidents. GPU night preview lost 1/75 during concurrent startup, no confirmed cause. Added cold preview watchdog and delay logging. 120 s stress repeat and concurrent Grenoble check in progress, inspect .relay-cache/review/m2-replay.log and grenoble2.log and final suite. No repackaging.
 
 ## Mandatory review milestones • 27 Dec 2026 • carry forward across sessions
 

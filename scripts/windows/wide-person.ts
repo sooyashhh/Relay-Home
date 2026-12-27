@@ -33,9 +33,12 @@ export function wideInput(frame:Buffer){
 
 export function widePerson(folder:string,model:keyof typeof weights,device?:number){
   const path=join(folder,'yolox_'+model+'.onnx');
-  if(createHash('sha256').update(readFileSync(path)).digest('hex')!==weights[model])
+  const bytes=readFileSync(path);
+  if(createHash('sha256').update(bytes).digest('hex')!==weights[model])
     throw Error('Unexpected research model');
-  const session=personSession(path,device);
+  // Load exactly the verified bytes. On GPU failure the caller retains
+  // Nano, rather than running a second, large detector on the CPU.
+  const session=personSession(bytes,device,false);
   return {close:session.close,get status(){return session.status;},
     async infer(input:Tensor){
       const output=await session.infer(input);

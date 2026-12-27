@@ -4,6 +4,12 @@ import type {VisionReply,VisionRequest} from '../../packages/core/src/camera-sam
 import {watchLabels} from '../../packages/core/src/watch';
 
 export const noVision:VisionReply={signal:'visionLost',detail:watchLabels.visionLost};
+export function workerDeadline(request:VisionRequest,cold:boolean,models=process.env.RELAY_DIRECTIONAL_MODELS){
+  // Only graph compilation at initial preview. Active watches retain their
+  // existing watchdog and RTSP/phone still discard frames over 1200 ms old.
+  return cold&&models&&request.action==='sample'&&request.directional&&
+    /^preview-(network|wifi)-/.test(request.session)?15000:8000;
+}
 export function localVision(worker=resolve('vision.cjs')){
   let child:ChildProcess|undefined,idle:NodeJS.Timeout|undefined;
   let running=false;
@@ -18,13 +24,14 @@ export function localVision(worker=resolve('vision.cjs')){
     running=true;
     clearTimeout(idle);
     try{
+      const cold=!child?.connected;
       if(!child?.connected){
         child=fork(worker,[],{stdio:['ignore','ignore','ignore','ipc']});
         child.on('error',()=>{ /* The active request reports unavailable. */ });
       }
       const p=child;
       return await new Promise<VisionReply>(resolveReply=>{
-        const timeout=setTimeout(failed,8000);
+        const timeout=setTimeout(failed,workerDeadline(request,cold));
         function receive(reply:VisionReply){
           clearTimeout(timeout);
           p.off('message',receive);p.off('exit',failed);p.off('error',failed);

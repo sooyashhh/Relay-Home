@@ -2,7 +2,8 @@
 // real decoder and production vision worker. Never contact a user camera.
 import {spawn,execFile,execFileSync,type ChildProcess} from 'node:child_process';
 import {once} from 'node:events';
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {createServer,connect,type Socket} from 'node:net';
 import {join,resolve} from 'node:path';
 import {setTimeout as wait} from 'node:timers/promises';
@@ -17,7 +18,8 @@ import type {VisionRequest} from '../packages/core/src/camera-sample';
 const source=resolve('.relay-cache/crowd'),fixture=resolve('.relay-cache/rtsp27');
 const dir=join(source,'run-'+Date.now()),worker=join(dir,'vision.cjs');
 const decoder=join(source,'tools/decoder/ffmpeg.exe');
-const seconds=Number(process.env.RELAY_CCTV_SECONDS??180);
+const grenoble=process.argv.includes('--grenoble-only');
+const seconds=grenoble?65:Number(process.env.RELAY_CCTV_SECONDS??180);
 assert.ok(Number.isInteger(seconds)&&seconds>=60&&seconds<=86400);
 mkdirSync(dir,{recursive:true});
 process.env.RELAY_HOME_DATA=dir;
@@ -30,7 +32,11 @@ function record(event:string,data:object={}){
   writeFileSync(join(dir,'report.json'),JSON.stringify(report,null,2));
   if(event!=='progress'&&event!=='resource'&&event!=='concurrent end'&&event!=='start')
     summaries.push('- '+(elapsed()/1000).toFixed(1)+' s · '+event+' '+JSON.stringify(data));
-  if(event==='passed'||event==='failed'){
+  if(grenoble&&(event==='passed'||event==='failed')){
+    writeFileSync(join(dir,'report.md'),['# Grenoble RTSP regression',report.started,'',
+      'Two looped H.264 recordings through isolated replay hubs. Alert counts are transport checks only.',
+      ...summaries,''].join('\n'));
+  }else if(event==='passed'||event==='failed'){
     const mean=(n:number[])=>n.length?(n.reduce((a,b)=>a+b,0)/n.length).toFixed(2):'unavailable';
     writeFileSync(join(dir,'report.md'),[
       '# Relay Home CCTV test',report.started,'',
@@ -47,7 +53,7 @@ function record(event:string,data:object={}){
   }
   console.log(JSON.stringify(row));
 }
-const port=18568;
+const port=grenoble?18578:18568;
 const address=(name:string,p=port)=>'rtsp://127.0.0.1:'+p+'/'+name;
 function launch(file:string,args:string[]){
   const proc=spawn(file,args,{windowsHide:true,cwd:dir,stdio:['ignore','ignore','pipe']});
@@ -71,13 +77,17 @@ const quantile=(a:number[],p:number)=>[...a].sort((x,y)=>x-y)[Math.ceil(p*a.leng
 async function hub(channel:string){
   const host=await testService(1000,0,undefined,undefined,'replay');
   const vision=localVision(worker);
-  const backends={cpu:0,dml:0};
+  const backends={cpu:0,dml:0,directionalM:0};
   let tones=0,checks=0,groups=0,loiter=0,maxPeople=0,failures=0;
   const times:number[]=[];
   const camera=networkCamera(host.radio,{async inspect(req:VisionRequest){
     const start=performance.now(),reply=await vision.inspect(req);
     if(reply.personBackend)backends[reply.personBackend]++;
-    times.push(Math.round(performance.now()-start));
+    if(reply.directionalBodies)backends.directionalM++;
+    const durationMs=Math.round(performance.now()-start);
+    times.push(durationMs);
+    if(!reply.bodies||durationMs>1200)record('worker delay or failure',{
+      channel,check:checks+1,durationMs,analysis:!!reply.bodies,preview:req.session.startsWith('preview-')});
     if(!reply.bodies)failures++;
     const n=reply.bodies?.length??0;
     checks++;if(n>=2)groups++;maxPeople=Math.max(maxPeople,n);
@@ -151,6 +161,7 @@ async function finish(h:Hub){
   assert.ok(stats.checks>0);
   assert.equal(stats.backends.cpu+stats.backends.dml,stats.checks);
   if(process.env.RELAY_CCTV_REQUIRE_DML==='1')assert.equal(stats.backends.dml,stats.checks);
+  if(process.env.RELAY_REQUIRE_M==='1')assert.equal(stats.backends.directionalM,stats.checks);
   await h.close();active.delete(h);
 }
 
@@ -213,9 +224,47 @@ async function publicCheck(){
     }finally{relay.proc.kill();await finish(h);}
   }
 }
+// A separate transport regression, not a second accuracy estimate. Publishers
+// loop long enough for each armed watch to see at least one complete period.
+async function lobbyRegression(){
+  const pins=readFileSync('evidence/entry/review-inputs.sha256','utf8').split(/\r?\n/);
+  const cameras=[];
+  for(const [channel,clip] of [['entrance','Browse2'],['dim','LeftBag']]){
+    const input=resolve('.relay-cache/review',clip+'.mpg');
+    const hash=createHash('sha256').update(readFileSync(input)).digest('hex');
+    assert.ok(pins.includes(hash+'  '+clip+'.mpg'));
+    const h=await open(clip);
+    const pub=launch('ffmpeg',['-nostdin','-v','error','-stream_loop','-1','-re','-i',input,
+      '-an','-c:v','libx264','-preset','veryfast','-pix_fmt','yuv420p','-g','25','-bf','0',
+      '-f','rtsp','-rtsp_transport','tcp',address(channel)]);
+    cameras.push({h,clip,channel,pub});
+  }
+  await wait(1500);
+  await Promise.all(cameras.map(({h,channel})=>h.start(address(channel))));
+  const start=elapsed();
+  while(elapsed()-start<seconds*1000){
+    for(const {h,pub} of cameras){
+      assert.equal(pub.proc.exitCode,null,'Grenoble publisher stopped');
+      await h.sample();
+    }
+    await wait(250);
+  }
+  for(const {h,clip,pub} of cameras){
+    const n=await h.verify();
+    assert.ok((await h.read()).healthy);
+    assert.equal(h.stats().failures,0);
+    assert.equal(h.stats().events.filter(e=>e.kind==='lost').length,0);
+    record('Grenoble replay',{clip,linked:n,elapsedMs:elapsed()-start});
+    if(process.env.RELAY_REQUIRE_M==='1')assert.ok(n>0,'No linked Grenoble alert for '+clip);
+    await finish(h);
+    pub.proc.kill();
+  }
+  record('passed');
+}
+
 async function run(){
   record('start',{dir,decoder:'bundled',streams:'independent replay hubs',public:process.argv.includes('--public')});
-  for(const name of ['entrance','dim','night','presence']){
+  if(!grenoble)for(const name of ['entrance','dim','night','presence']){
     const meta=JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries','stream=codec_name,width,height,avg_frame_rate,bit_rate,duration',
       '-of','json',join(source,name+'.mp4')],{encoding:'utf8',windowsHide:true})).streams[0];
     assert.equal(meta.codec_name,name==='dim'?'hevc':'h264');
@@ -229,6 +278,7 @@ async function run(){
   const server=launch(join(fixture,'mediamtx.exe'),['camera.yml']);
   await wait(1200);
   assert.equal(server.proc.exitCode,null,'MediaMTX failed to start');
+  if(grenoble)return lobbyRegression();
   if(process.argv.includes('--public'))await publicCheck();
   const a=await open('entrance'),b=await open('dim');
   const day=publish('entrance','entrance');

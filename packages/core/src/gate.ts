@@ -129,8 +129,12 @@ export function gateTracker(g:Gate){
   // one for one. Two entries from the same hypothesis remain distinct.
   const direct=trackPaths(g),assisted=trackPaths(g);
   const waiting:[number[],number[]]=[[],[]];
-  const tick=(points:Foot[],now:number)=>{
+  let source='nano';
+  const tick=(points:Foot[],now:number,detector:'nano'|'wide'='nano')=>{
     if(!Number.isFinite(now))return [];
+    // A model switch changes both the box geometry and association support.
+    // Don't turn half an approach from each source into a crossing.
+    if(detector!==source){interrupt();source=detector;}
     const a=assisted(points,now),b=direct(points.filter(p=>!p.support),now);
     const entries:Crossing[]=[];
     for(const queue of waiting)while(queue.length&&now-queue[0]>1250)queue.shift();
@@ -144,7 +148,8 @@ export function gateTracker(g:Gate){
     }
     return entries;
   };
-  return Object.assign(tick,{interrupt(){
+  function interrupt(){
     direct.interrupt();assisted.interrupt();waiting[0].length=waiting[1].length=0;
-  }});
+  }
+  return Object.assign(tick,{interrupt});
 }

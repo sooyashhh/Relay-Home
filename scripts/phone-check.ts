@@ -20,11 +20,19 @@ export async function phoneSetup(){
   const fx=await homeFixture(),vision=localVision(worker);
   const photos=incidentPhotos(dir,fx.host.radio);
   const decoder=resolve('.relay-cache/one-click/decoder/ffmpeg.exe');
-  const camera=networkCamera(fx.host.radio,vision,()=>{},true,undefined,decoder,photos);
-  return {...fx,photos,decoder,async close(){camera.close();vision.close();await photos.flush();await fx.close();}};
+  const counts={wide:0,base:0,unexpected:0};
+  const camera=networkCamera(fx.host.radio,{async inspect(req){
+    const result=await vision.inspect(req);
+    if(result.directionalBodies){
+      counts.wide++;
+      if(!req.directional||result.personBackend!=='dml')counts.unexpected++;
+    }else if(req.directional)counts.base++;
+    return result;
+  }},()=>{},true,undefined,decoder,photos);
+  return {...fx,photos,decoder,counts,async close(){camera.close();vision.close();await photos.flush();await fx.close();}};
 }
 async function run(){
-  const {origin,host,admin,send,close,cert,photos,decoder}=await phoneSetup();
+  const {origin,host,admin,send,close,cert,photos,decoder,counts}=await phoneSetup();
   try{
     async function pair(){
       const code=(await (await admin('issue')).json()).code;
@@ -91,7 +99,7 @@ async function run(){
     await action({action:'disarm',id,pin});
     await photos.flush();
     assert.equal((await photos.access('list','')).items?.length,1);
-    console.log('PASS actual ONNX CPU over HTTPS, quiet person, obstruction, encrypted snapshot, loss, recovery, PIN');
+    console.log('PASS actual ONNX over HTTPS, quiet person, obstruction, encrypted snapshot, loss, recovery, PIN');
     for(const mode of ['item','door','window']){
       await start();await hold(frame,1200);
       const watch=await arm(mode);
@@ -128,7 +136,10 @@ async function run(){
     assert.equal(crossings.length,1);
     assert.equal(crossings[0].observation?.sourceId,'laptop-wifi');
     assert.equal(crossings[0].observation?.sourceKind,'replay');
-    console.log('PASS controlled still translation through HTTPS, CPU detection, tracker and exactly one inward incident');
+    assert.equal(counts.unexpected,0);
+    if(process.env.RELAY_REQUIRE_M==='1'){assert.ok(counts.wide>0);assert.equal(counts.base,0);}
+    else if(!process.env.RELAY_DIRECTIONAL_MODELS){assert.ok(counts.base>0);assert.equal(counts.wide,0);}
+    console.log('PASS controlled still translation through HTTPS, tracker and exactly one inward incident',counts);
     await action({action:'disarm',pin,id:gateWatch.id});
     await start();
     await admin('revoke');
