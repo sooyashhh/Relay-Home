@@ -9,11 +9,14 @@ import {feet,trackingFeet,gateTracker} from '../packages/core/src/gate';
 import {reference,matchTimes,type Label} from './caviar-study';
 import {mergeCrops,tileSize,offsets} from './night-tiles';
 
-const root='.relay-cache/night-review/';
+const personpath=process.argv.includes('--personpath');
+const root=personpath?'.relay-cache/site28/pp/':'.relay-cache/night-review/';
 const motion=process.argv.includes('--motion');
+assert.ok(!(personpath&&motion));
+const pairOnly=motion||personpath;
 const methods=['nano','m','tiles'] as const;
 type Frame={nano:Box[];support:Box[];m:Box[];tiles:Box[];ms:number[]};
-const scenes=motion?['MOT20-01','MOT20-03']:['MOT17-04-DPM','MOT17-09-DPM'];
+const scenes=personpath?['pp63','pp158','pp163','pp205']:motion?['MOT20-01','MOT20-03']:['MOT17-04-DPM','MOT17-09-DPM'];
 const rows=['scene,direction,method,reference_ms,observed_ms,tp,fp,fn,close_hits,close_labels,lost_nano,lost_m'];
 const speed=['scene,method,samples,first_ms,p50_ms,p95_ms'];
 function score(scene:string,data:Frame[],truth:Label[][]){
@@ -52,23 +55,30 @@ async function run(){
   assert.ok(cached||Number.isInteger(adapter)&&adapter>=0&&adapter<32);
   assert.equal(createHash('sha256').update(readFileSync('apps/vision/person.onnx')).digest('hex'),
     'c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d');
-  execFileSync('python',['scripts/review-inputs.py',motion?'--motion':'--night'],{windowsHide:true,stdio:'inherit'});
+  execFileSync('python',personpath?['scripts/personpath.py']:['scripts/review-inputs.py',motion?'--motion':'--night'],
+    {windowsHide:true,stdio:'inherit'});
   const model=cached?undefined:widePerson('.relay-cache/review','m',adapter);
   let checked=false;
   try{
     for(const scene of scenes){
-      const truth=motion?[]:JSON.parse(readFileSync(root+scene+'.json','utf8')) as Label[][];
+      const truth=pairOnly?[]:JSON.parse(readFileSync(root+scene+'.json','utf8')) as Label[][];
+      const grid=personpath?JSON.parse(readFileSync(root+scene+'.json','utf8')) as {name:string;indices:number[]}:undefined;
       const height=scene==='MOT20-03'?312:234;
       const total=motion?(scene==='MOT20-03'?2405:429):truth.length;
       const step=motion?5:6;
+      const count=grid?.indices.length??Math.ceil(total/step);
       const file=root+scene+'.frames';
       const data:Frame[]=model?[]:JSON.parse(readFileSync(file,'utf8'));
       if(model){
-        const bytes=execFileSync('ffmpeg',['-nostdin','-v','error','-i',root+scene+'-raw.mp4','-an',
-          '-vf','select=not(mod(n\\,'+step+')),scale=416:'+height,'-fps_mode','passthrough','-pix_fmt','rgba','-f','rawvideo','pipe:1'],
+        // Group sums to stay below FFmpeg's expression nesting limit.
+        const select=grid?Array.from({length:Math.ceil(count/16)},(_,j)=>
+          '('+grid.indices.slice(j*16,j*16+16).map(i=>'eq(n\\,'+i+')').join('+')+')').join('+'):
+          'not(mod(n\\,'+step+'))';
+        const bytes=execFileSync('ffmpeg',['-nostdin','-v','error','-i',root+(grid?.name??scene+'-raw.mp4'),'-an',
+          '-vf','select='+select+',scale=416:'+height,'-fps_mode','passthrough','-pix_fmt','rgba','-f','rawvideo','pipe:1'],
           {windowsHide:true,maxBuffer:260000000});
         const size=416*height*4,frame=Buffer.alloc(416*416*4,114);
-        assert.equal(bytes.length,size*Math.ceil(total/step));
+        assert.equal(bytes.length,size*count);
         const detect=async(left=0,width=416)=>{
           const input=wideInput(frame,left,width);
           try{return (await model.infer(input)).bodies;}finally{input.dispose();}
@@ -77,8 +87,8 @@ async function run(){
           bytes.copy(frame,0,i,i+size);
           const start=performance.now(),nano=personBoxes(await proposals(frame,false));
           const gpu=performance.now(),m=await detect(),full=performance.now();
-          const tiles=motion?[]:mergeCrops(m,[await detect(offsets[0],tileSize),await detect(offsets[1],tileSize)]);
-          const ms=motion?[gpu-start,full-gpu]:[gpu-start,full-gpu,performance.now()-gpu];
+          const tiles=pairOnly?[]:mergeCrops(m,[await detect(offsets[0],tileSize),await detect(offsets[1],tileSize)]);
+          const ms=pairOnly?[gpu-start,full-gpu]:[gpu-start,full-gpu,performance.now()-gpu];
           assert.equal(personProvider().provider,'cpu');assert.equal(model.status.provider,'dml');
           if(!checked){
             const procs=execFileSync('nvidia-smi',['--query-compute-apps=pid,gpu_name','--format=csv,noheader'],{encoding:'utf8'});
@@ -89,12 +99,12 @@ async function run(){
         }
         writeFileSync(file,JSON.stringify(data));
       }
-      if(motion){
-        assert.equal(data.length,Math.ceil(total/step));
+      if(pairOnly){
+        assert.equal(data.length,count);
         console.log(scene,data.length,'samples');
       }else score(scene,data,truth);
     }
-    if(motion)return;
+    if(pairOnly)return;
     for(const [name,lines] of [['events',rows],['latency',speed]] as const){
       writeFileSync(root+'night-'+name+'.csv',lines.join('\n')+'\n');
       console.log(lines.join('\n'));

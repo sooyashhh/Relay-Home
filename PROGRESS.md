@@ -139,3 +139,5 @@ Scored MOT20-01 and 03, independently verified 172 pairs. No changes to installe
 28 Dec • Fixed managed HTTPS becoming stale after first bind. Verified certificate rollover, stop on mismatch and same-origin reconnect with an existing device grant.
 
 28 Dec • Froze an occlusion and night benchmark before inference. Verified publisher test labels on all four pinned clips.
+
+28 Dec • Added exact frame selection and independent PersonPath recount. Confirmed original night and motion event CSV contents unchanged. Await the real GPU run.

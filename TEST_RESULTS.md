@@ -159,3 +159,5 @@ MOT20 567 new samples. Nano baseline 18 correct / 26 extra / 58 missed, bounded 
 28 Dec • managed-phone-check.ts passed loopback TLS renewal, wrong key, reconnect, revocation and shutdown. Typecheck, lint, 95/95 unit, build, test:qr -- --wifi passed. Simulated iPhone/Android scan to approval 7.76/8.10 s excluding first trust. Practice chunk warning remains.
 
 python scripts/personpath.py passed. 75 + 153 + 141 + 87 = 456 time-aligned samples. No model output used to select scenes.
+
+Historical tsx scripts/night-study.ts --score with and without --motion and scripts/motion-score.ts reproduced the archives. Flat FFmpeg select failed on 153 indices. Grouped preflight decoded exactly 456 frames.

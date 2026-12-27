@@ -165,3 +165,5 @@ Endurance gate • Require all four channels to finish on DirectML plus directio
 Managed HTTPS continuous recovery implemented. Keep physical first trust, DHCP loss and actual device timing as separate acceptance checks.
 
 Study 4 new public views with aligned annotations. Verify the full-height gate hypothesis independently against 43 earlier views. Residential validation remains separate.
+
+Verifier ready for original-vs-edge replay across 47 views. Preserve all 172 established model and direction timelines and baseline detections.

@@ -124,3 +124,5 @@ The GPU profile requires the optional pinned M cache and selected DirectML adapt
 Managed listener polls at 30 s intervals. A DNS outage on an auto-resolved address or incomplete renewal can temporarily close access. Reopen pending invitations after recovery. Physical adapter and reboot tests remain.
 
 PersonPath22 contains public settings. Foreground and night clutter are useful stressors but do not substitute for a residential approach. The 5 Hz labels are coarser than MOT source-rate labels.
+
+A decoded frame count alone does not establish detection quality. The new archive audit must run after inference and revalidate references, historical events and per-direction extras.
