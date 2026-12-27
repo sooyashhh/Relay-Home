@@ -35,7 +35,7 @@ function record(event:string,data:object={}){
     writeFileSync(join(dir,'report.md'),[
       '# Relay Home CCTV test',report.started,'',
       'Local checks '+event+'. See separate public endpoint outcomes below. Physical cameras and notification delivery were not tested.',
-      'Two isolated replay hubs. Video goes through the Windows decoder, CPU detector, tracker and replay store. No external alert recipients.',
+      'Two isolated replay hubs. Video goes through the Windows decoder, person detector, tracker and replay store. Each channel reports CPU and DirectML sample counts. No external alert recipients.',
       '','## Concurrent monitoring','',
       'Configured '+seconds+' s. The H.265 stream receives 450 ms of extra one-way delay and one planned publisher shutdown.',
       'Mean sampled decoder FPS including interruption · '+fps.map(mean).join(' / '),
@@ -71,10 +71,12 @@ const quantile=(a:number[],p:number)=>[...a].sort((x,y)=>x-y)[Math.ceil(p*a.leng
 async function hub(channel:string){
   const host=await testService(1000,0,undefined,undefined,'replay');
   const vision=localVision(worker);
+  const backends={cpu:0,dml:0};
   let tones=0,checks=0,groups=0,loiter=0,maxPeople=0,failures=0;
   const times:number[]=[];
   const camera=networkCamera(host.radio,{async inspect(req:VisionRequest){
     const start=performance.now(),reply=await vision.inspect(req);
+    if(reply.personBackend)backends[reply.personBackend]++;
     times.push(Math.round(performance.now()-start));
     if(!reply.bodies)failures++;
     const n=reply.bodies?.length??0;
@@ -117,7 +119,7 @@ async function hub(channel:string){
   }
   return {state,read,
     sample,
-    stats:()=>({channel,checks,groups,maxPeople,loiter,failures,tones,p50ms:quantile(times,.5),p95ms:quantile(times,.95),
+    stats:()=>({channel,checks,backends:{...backends},groups,maxPeople,loiter,failures,tones,p50ms:quantile(times,.5),p95ms:quantile(times,.95),
       events:Array.from(history.values())}),
     async start(url:string,arm=true){
       const start=elapsed();
@@ -143,7 +145,14 @@ async function hub(channel:string){
 type Hub=Awaited<ReturnType<typeof hub>>;
 const active=new Set<Hub>();
 async function open(name:string){const h=await hub(name);active.add(h);return h;}
-async function finish(h:Hub){active.delete(h);record('channel',h.stats());await h.close();}
+async function finish(h:Hub){
+  const stats=h.stats();
+  record('channel',stats);
+  assert.ok(stats.checks>0);
+  assert.equal(stats.backends.cpu+stats.backends.dml,stats.checks);
+  if(process.env.RELAY_CCTV_REQUIRE_DML==='1')assert.equal(stats.backends.dml,stats.checks);
+  await h.close();active.delete(h);
+}
 
 // Delay complete server->client TCP chunks in order, including RTSP control.
 // Pause the upstream socket when the downstream write buffer fills.

@@ -118,3 +118,5 @@ Review • Never rearm or restore camera access following a crash. Notify the ow
 Keep first trust separate from device approval. Prefer pretrusted private DNS deployments where available, retain independent local issuer for ordinary networks and fail closed on incomplete explicit configuration.
 
 Exclude S after four regressing scene-directions and dual confirmation after no measurable gain. Evaluate opt-in M for directional crossing only. More false boxes make it unsuitable for replacing general person and family logic.
+
+Measure backend per worker response so fallback cannot masquerade as a successful requested GPU run.

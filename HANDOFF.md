@@ -2,7 +2,7 @@
 
 ## Active work • from a05c6aa • 27 Dec 2026 IST
 
-d84192d QR and crash recovery verified. 0a2fd34 frozen sweep and independent audit complete. M kept 75/75 previous reference matches plus 19, but poor frame precision. See evidence/entry/review-study.md. DirectML Nano 180 s offline replay underway. Next implement opt-in pinned M for RTSP and PWA directional paths only in scripts/windows/vision-worker.ts and rtsp.ts. Keep Nano general alerts and CPU fallback, interrupt tracker on model change. Verify both using Test-CCTV.cmd -Offline, test:phone and regression suite.
+5922e27 study complete. DirectML Nano 180 s offline replay passed, report .relay-cache/crowd/run-1798371143516/summary.md. Next implement pinned YOLOX-M only for directional RTSP and PWA analysis in scripts/windows/vision-worker.ts and rtsp.ts. Preserve Nano general alerts, cold-start freshness checks and CPU fallback. Interrupt tracker on model change. Verify via Test-CCTV.cmd -Offline, test:phone and full regression suite. Working directory is this repository root, branch feature/relay-final. No migration or active test process.
 
 ## Mandatory review milestones • 27 Dec 2026 • carry forward across sessions
 

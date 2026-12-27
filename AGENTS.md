@@ -138,3 +138,5 @@ Review • powershell.exe -NoProfile -NonInteractive -File scripts/recovery-chec
 Keep QR tests isolated. Run npm.cmd run test:qr -- --wifi and tsx scripts/managed-phone-check.ts after listener changes. Never alter machine trust for tests.
 
 All 39 recordings in evidence/entry/review-study.md are now regression data. Reserve fresh sequences before the next model decision. Recheck every matched timestamp and scene-direction, not just totals.
+
+For DirectML replay set RELAY_CCTV_REQUIRE_DML=1 along with RELAY_PERSON_PROVIDER=dml:0 on the verified adapter. Keep CPU-only checks separate.

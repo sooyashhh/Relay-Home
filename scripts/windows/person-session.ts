@@ -23,7 +23,7 @@ export function personSession(path:string,device?:number){
     finally{result.output.dispose();}
   }
   return {close,
-    get status(){return {provider:device===undefined?'cpu':'dml',device,failed};},
+    get status(){return {provider:device===undefined?'cpu' as const:'dml' as const,device,failed};},
     async infer(input:Tensor){
       try{return await run(input);}
       catch(e){

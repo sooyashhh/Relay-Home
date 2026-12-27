@@ -100,3 +100,5 @@ Review • Launcher supervision requires the tray parent to survive. Windows pol
 QR limits and setup paths are in evidence/entry/secure-onboarding.md. First-time private trust on unmanaged phones, real Wi-Fi and DNS, public certificate renewal and physical pairing remain unverified. A changed DHCP address can require fresh setup.
 
 M missed five new Grenoble crossings, including both close events. Only 280/1290 small and 13/48 overlapping Grenoble person boxes matched, with 243 extra boxes overall. All review recordings are spent as unseen data. Require fresh environments and labelled low light.
+
+Three-minute DirectML replay covers interruption and concurrent decoding only. It cannot establish overnight endurance or Windows login recovery.

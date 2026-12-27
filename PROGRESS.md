@@ -115,3 +115,5 @@ Review • Added bounded Windows hub supervision and verified recovery with a de
 QR recovery implemented. Real TLS loopback plus iPhone and Android browser profiles passed recovery. Trusted-domain and existing private network options documented. First trust on consumer phones remains open.
 
 Scored 9,205 samples across 39 recordings. M retained 75 matched references, added 19, reduced extras from three to two. Eight unseen clips now frozen for regression. New Grenoble 7/12, close Grenoble 0/2.
+
+Verified the interrupted checkpoint from its saved report. DirectML Nano replay passed 2,239 checks over four channels. No live inputs or external messages.

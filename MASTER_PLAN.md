@@ -141,3 +141,5 @@ Work independently on feature/relay-final. Update all eight memory files after e
 Reduce repeat onboarding by retaining HTTPS identity across transient outages. See evidence/entry/secure-onboarding.md for first-trust alternatives and remaining usability checks.
 
 M gained 19 crossings but lost frame precision. Next validate isolated directional inference in both live input paths. Keep general signals unchanged. Further gains need new environments, small targets, occlusion and night labels.
+
+DirectML Nano completed a three-minute concurrent replay. Next run the same pipeline with opt-in directional M and exercise fallback.

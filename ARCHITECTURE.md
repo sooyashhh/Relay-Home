@@ -119,3 +119,5 @@ Review • Launcher.cs places each runtime in its own unnamed Windows kill-on-cl
 The saved LAN listener closes on observed adapter loss and restores only the saved configuration. Revocation can target the saved origin while offline. Explicit managed HTTPS settings own startup and retry every 30 s until available. They never silently switch to LAN issuance.
 
 The frozen evaluation compares Nano, S, M and dual confirmation against the same source-time tracker. M qualifies only for isolated directional integration. See evidence/entry/review-study.md.
+
+Vision replies expose the person session provider to the local replay harness. Required DirectML runs fail if any worker returns CPU or omits its backend.

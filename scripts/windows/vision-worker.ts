@@ -1,7 +1,7 @@
 import {protect} from './sealed';
 import {readFile,writeFile,rename,rm} from 'node:fs/promises';
 import {join} from 'node:path';
-import {detect,feature,similarity,spoofScore,unit,proposals,personBoxes} from './models';
+import {detect,feature,similarity,spoofScore,unit,proposals,personBoxes,personProvider} from './models';
 import {LiveCheck} from './live-check';
 import {AutomaticFamily} from './automatic-family';
 import {VisitTracker} from '../../packages/core/src/protection';
@@ -130,7 +130,10 @@ async function respond(request:VisionRequest){
     const positions:NonNullable<VisionReply['bodies']>=[];
     const weak:NonNullable<VisionReply['support']>=[];
     const reply=request.action==='sample'?await scan(request,positions,weak):await edit(request);
-    if(request.action==='sample'){reply.bodies=positions;reply.support=weak;}
+    if(request.action==='sample'){
+      reply.bodies=positions;reply.support=weak;
+      reply.personBackend=personProvider().provider;
+    }
     if(request.action==='sample'&&!request.session.startsWith('preview-')){
       const result=visits.observe(reply.signal,!!reply.empty,performance.now(),request.profile??'Away');
       reply.extra=result.extra;
