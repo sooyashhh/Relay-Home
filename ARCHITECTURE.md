@@ -137,3 +137,5 @@ The experimental tracker can use an image aspect ratio to compare displacement w
 The movement-bound experiment remains opt-in within the scoring harness. Both RTSP and approved phone streams keep the existing tracker and box limit.
 
 A shared personLimit controls model suppression, default gate capacity and coverage labels. RTSP and phone analysis hold a limited flag for three seconds from the last full result. Camera reset clears it, unavailable analysis overrides it. This status has no effect on alerts.
+
+Test-CCTV-GPU.cmd scopes overrides to the development runner. scripts/cctv_gpu.py audits the exact raw and sanitized run after cctv-report.py. Production defaults are unchanged.

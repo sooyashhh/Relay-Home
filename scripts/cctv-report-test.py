@@ -6,6 +6,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from cctv_gpu import validate
 
 script = Path('scripts/cctv-report.py').resolve()
 reference = json.loads(Path('evidence/entry/cctv-metrics.json').read_text())
@@ -78,6 +79,57 @@ class ReportChecks(unittest.TestCase):
         for row in self.rows('resource'):
             row['cores'] = None
         self.generate()
+
+
+class GpuChecks(unittest.TestCase):
+    def setUp(self):
+        self.folder = Path('.relay-cache/crowd/run-1').resolve()
+        self.data = json.loads(Path('evidence/entry/review-cctv-metrics.json').read_text())
+        self.rows('start')[0]['dir'] = str(self.folder)
+
+    def rows(self, name):
+        return [r for r in self.data['log'] if r['event'] == name]
+
+    def reject(self, reason):
+        with self.assertRaisesRegex(ValueError, reason):
+            validate(self.data, self.folder, 60)
+
+    def test_measured_short_gpu_control(self):
+        self.assertEqual(validate(self.data, self.folder, 60), sum(r['checks'] for r in self.rows('channel')))
+        with self.assertRaisesRegex(ValueError, 'duration'):
+            validate(self.data, self.folder)
+
+    def test_wrong_run(self):
+        self.rows('start')[0]['dir'] = str(self.folder.parent/'run-2')
+        self.reject('offline run')
+
+    def test_missing_monitoring_pair(self):
+        for kind in ('progress', 'resource'):
+            self.data['log'].remove(self.rows(kind)[3])
+        self.reject('Monitoring gap')
+
+    def test_cpu_fallback_even_with_valid_totals(self):
+        counts = self.rows('channel')[-1]['backends']
+        counts['cpu'] += 1
+        counts['dml'] -= 1
+        counts['directionalM'] -= 1
+        self.reject('GPU coverage')
+
+    def test_partial_directional_model(self):
+        self.rows('concurrent end')[0]['dim']['backends']['directionalM'] -= 1
+        self.reject('GPU coverage')
+
+    def test_extra_link(self):
+        self.rows('incidents')[0]['linkedEntries'] += 1
+        self.reject('Incident totals')
+
+    def test_history_truncated_on_shutdown(self):
+        self.rows('channel')[1]['events'].pop(0)
+        self.reject('history')
+
+    def test_false_fresh_frame(self):
+        self.rows('progress')[-1]['channels'][0]['ageMs'] = 1600
+        self.reject('stalled')
 
 
 if __name__=='__main__':

@@ -1,7 +1,22 @@
-param([switch]$Offline)
+param([switch]$Offline,[switch]$GpuEndurance,[ValidateRange(0,31)][int]$Adapter=0)
 $ErrorActionPreference='Stop'
 $env:PSModulePath="$PSHOME\Modules;"+$env:PSModulePath
 Set-Location -LiteralPath (Split-Path $PSScriptRoot)
+if($GpuEndurance){
+    $Offline=$true
+    $devices=@(python scripts/review-adapters.py)
+    $selected=$devices | Where-Object {$_ -match "^$Adapter "}
+    if($LASTEXITCODE -or !$selected){throw "DXGI adapter $Adapter unavailable"}
+    Write-Output "30-minute offline GPU endurance on $selected"
+    if(!(Test-Path -LiteralPath '.relay-cache/review/yolox_m.onnx' -PathType Leaf)){
+        throw 'Follow evidence/entry/review-study.md to prepare the pinned directional model.'
+    }
+    $env:RELAY_PERSON_PROVIDER="dml:$Adapter"
+    $env:RELAY_DIRECTIONAL_MODELS=(Resolve-Path '.relay-cache/review').Path
+    $env:RELAY_REQUIRE_M='1'
+    $env:RELAY_CCTV_REQUIRE_DML='1'
+    $env:RELAY_CCTV_SECONDS='1800'
+}
 foreach($cmd in 'node','python','ffmpeg','ffprobe'){Get-Command $cmd -ErrorAction Stop | Out-Null}
 if (!(Test-Path -LiteralPath '.\node_modules\.bin\tsx.cmd')){throw 'Run npm.cmd ci in the development checkout first.'}
 if (!(Get-Service -Name MongoDB -ErrorAction SilentlyContinue | Where-Object Status -eq Running)){
@@ -33,5 +48,9 @@ if($LASTEXITCODE){throw 'CCTV integration checks failed. Inspect the timestamped
 $report=Get-Item -LiteralPath ".relay-cache/crowd/run-$runId"
 python scripts/cctv-report.py $report.Name
 if($LASTEXITCODE){throw 'CCTV report verification failed.'}
+if($GpuEndurance){
+    python scripts/cctv_gpu.py $report.Name
+    if($LASTEXITCODE){throw 'GPU endurance verification failed.'}
+}
 Write-Output "Performance report: $($report.FullName)\summary.md"
 exit 0

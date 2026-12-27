@@ -159,3 +159,5 @@ Test a synthetic replacement safeguard on 41 known recordings and two independen
 The fixed association bound failed on unseen dense scenes. Keep production behavior. Surface limited detection coverage to homeowners, then prioritize avoiding identity swaps without discarding true crossings.
 
 Coverage warning shipped in source for Wi-Fi cameras and RTSP. Pending longer DirectML endurance and fresh home-scale night and occlusion data. Do not promote experimental crops or motion bounds.
+
+Endurance gate • Require all four channels to finish on DirectML plus directional M, with continuous paired samples and retained incident history. Keep CPU regression separate.

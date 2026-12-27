@@ -1,5 +1,14 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
+## Active checkpoint • GPU endurance • 28 Dec 2026 IST
+
+Repository root C:\Users\Suyashhh\Documents\ChatGPT\CPR, feature/relay-final, resumed 97f9344. GitHub matched. No physical pairing, CCTV, OS trust changes or real notifications. Leave installer and deliverables/android/ alone.
+
+- python scripts/cctv-report-test.py passed 10/10. python scripts/review-adapters.py confirmed adapter 0 RTX 4050. Active .\Test-CCTV.cmd -Offline from evidence/entry/review-study.md with RELAY_CCTV_SECONDS=1800, RELAY_CCTV_REQUIRE_DML=1 and RELAY_REQUIRE_M=1. Only run-1798398942332, .relay-cache/review/endurance28.log. Do not duplicate. Deliberate dim interruption recovered in 6.747 s. Both vision workers seen on RTX 4050 using nvidia-smi. Await final report before claiming a pass.
+- GPU report preflight • Test-CCTV-GPU.cmd runs 1800 s, offline, default DXGI 0, accepts -Adapter N. Requires pinned M and offline cache. python scripts/cctv-report-test.py passed 18/18 including the measured short control and corruptions. .\Test-CCTV-GPU.cmd -Adapter 31 failed closed as expected. Positive soak was already running with equivalent explicit environment flags. Run python scripts/cctv_gpu.py run-1798398942332 against its completed outputs.
+
+Next • scripts/windows/home-listener.ts managedPhone currently stops checking after first successful bind. Implement recovery through lost local adapter and renewed certificate with the same trusted origin. Verify scripts/managed-phone-check.ts on loopback and test:qr -- --wifi. Never install a CA or change household settings.
+
 ## Active checkpoint • cross-site night evaluation • 27 Dec 2026 IST
 
 Repository root C:\Users\Suyashhh\Documents\ChatGPT\CPR, feature/relay-final, resumed 4d7030b. Latest checkpoint subject “Warn about limited camera coverage and distinguish paused analysis from zero detections”. No jobs, migration or repackaging pending. Leave unrelated installer and deliverables/android/ untouched.

@@ -118,3 +118,5 @@ Stationary replacements can resemble a single crossing. A height bound may also 
 MOT20 stadium has 62,699 sampled person boxes. M detects only 5,169, Nano 2,825. Model saturation is not an exact crowd count. New scenes cannot be reused as blind tests.
 
 The warning only indicates detection list saturation. Low-confidence, distant and obscured targets can be missed below capacity. A real phone, DVR, overnight GPU soak and real sign-in remain unverified. Current changes are source only.
+
+The GPU profile requires the optional pinned M cache and selected DirectML adapter. A valid ordinary CCTV report alone cannot establish uninterrupted model use or overnight stability.
