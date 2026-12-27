@@ -164,3 +164,5 @@ Managed HTTPS • exercise the active-link renewal, invalid key and revocation p
 PersonPath22 • scripts/personpath.py --fetch only for the noncommercial research protocol in evidence/entry/personpath.md. No biometric use. Keep media, labels and box caches ignored.
 
 Run the two original night and motion scoring modes after modifying shared study code. Compare both cached event CSVs against evidence/entry. New evaluation requires --personpath on both TypeScript commands.
+
+For worker supervisor changes run .\node_modules\.bin\tsx.cmd scripts/worker-recovery-check.ts after the pinned RTSP fixture setup. It deliberately exits its own test children only.

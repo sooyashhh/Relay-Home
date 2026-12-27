@@ -11,7 +11,7 @@ Repository root C:\Users\Suyashhh\Documents\ChatGPT\CPR, feature/relay-final, re
 - scripts/night-study.ts and scripts/motion-score.ts now support --personpath. Legacy night and motion event CSVs matched archives. npm.cmd run typecheck, lint, test 95/95. Preflight rejected a too-deep FFmpeg expression, grouped selects decoded all 456 frames. After GPU endurance use .\node_modules\.bin\tsx.cmd scripts/night-study.ts 0 --personpath then .\node_modules\.bin\tsx.cmd scripts/motion-score.ts --personpath then python scripts/personpath-audit.py. No inference yet.
 - scripts/worker-recovery-check.ts deliberately exits two isolated child processes on sample IPC. Before fix third reply had no backend. After scripts/windows/vision.ts change failed samples remain unavailable and real Nano CPU identified the fixture on two successive forks. Parent settings unchanged. Reproduce .\node_modules\.bin\tsx.cmd scripts/worker-recovery-check.ts. This is fault injection, not an observed hardware driver crash.
 
-Next • check .relay-cache/review/recovery28-*.log typecheck, lint, test and build. Run the standard bundled RTSP regression after the original GPU soak, as it predates the fallback fix. No changes to production arming or physical tests.
+Post-fix gates • npm.cmd run typecheck, lint, test 95/95 and build passed (.relay-cache/review/recovery28-*). Next • finish original GPU run, audit it, then run --personpath as above. Run npm.cmd run test:rtsp -- --browser --bundled with CPU defaults and a post-fix strict 60 s GPU smoke check. These checks use an isolated development checkout. Real devices deferred.
 
 ## Active checkpoint • cross-site night evaluation • 27 Dec 2026 IST
 

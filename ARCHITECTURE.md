@@ -145,3 +145,5 @@ Every 30 s managedPhone validates the configured key pair, leaf validity, hostna
 scripts/personpath.py verifies pinned archive ranges and selects exact source indices at the annotation cadence. No input or dependency enters the shipping app.
 
 --personpath reuses night-study inference and motion-score replay. Grouped FFmpeg selections follow the published frame indices. Clipped-foot handling is study-only.
+
+localVision tracks consecutive hard sample failures across worker replacements. After two, child-only CPU overrides last for that supervisor lifetime. A successful analysis resets the pre-fallback count. Intentional close does not count.

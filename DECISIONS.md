@@ -144,3 +144,5 @@ No listener churn for an unchanged heartbeat. Invalid TLS or a missing managed a
 Test full-height gate treatment of clipped feet only in replay. Retain per-direction loss and extra-event vetoes from the earlier studies.
 
 Group exact FFmpeg selects in sets of 16 to avoid parser failure on long clips. Do not approximate fractional frame rates by skipping every sixth frame.
+
+Never synthesize an analysis reply or silently count CPU as GPU. Preserve the current per-request watchdog and CPU default. Recover on the next sample after repeated hard DML worker exits.

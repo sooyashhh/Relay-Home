@@ -126,3 +126,5 @@ Managed listener polls at 30 s intervals. A DNS outage on an auto-resolved addre
 PersonPath22 contains public settings. Foreground and night clutter are useful stressors but do not substitute for a residential approach. The 5 Hz labels are coarser than MOT source-rate labels.
 
 A decoded frame count alone does not establish detection quality. The new archive audit must run after inference and revalidate references, historical events and per-direction extras.
+
+The crash test injects process exits, not an actual driver failure. After repeated exits the local supervisor stays on Nano until recreated. The optional M path stays disabled for that interval.

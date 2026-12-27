@@ -161,3 +161,5 @@ MOT20 567 new samples. Nano baseline 18 correct / 26 extra / 58 missed, bounded 
 python scripts/personpath.py passed. 75 + 153 + 141 + 87 = 456 time-aligned samples. No model output used to select scenes.
 
 Historical tsx scripts/night-study.ts --score with and without --motion and scripts/motion-score.ts reproduced the archives. Flat FFmpeg select failed on 153 indices. Grouped preflight decoded exactly 456 frames.
+
+scripts/worker-recovery-check.ts failed before the change with undefined backend, passed after it on two forced child exits, actual Nano detection above 0.7 twice and unchanged parent environment. Typecheck, lint, 95/95 tests and build passed.

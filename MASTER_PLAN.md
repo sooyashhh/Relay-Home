@@ -167,3 +167,5 @@ Managed HTTPS continuous recovery implemented. Keep physical first trust, DHCP l
 Study 4 new public views with aligned annotations. Verify the full-height gate hypothesis independently against 43 earlier views. Residential validation remains separate.
 
 Verifier ready for original-vs-edge replay across 47 views. Preserve all 172 established model and direction timelines and baseline detections.
+
+Repeated unexpected GPU sample process failure now has an independent supervisor fallback. Preserve actual unavailable replies, strict GPU gates and separate overnight and reboot verification.
