@@ -82,3 +82,5 @@ Run npm.cmd run build then npm.cmd run test:phone-ui for generated camera to app
 Current distribution uses npm.cmd run build:windows -- --phone and npm.cmd run test:windows -- --phone. Never omit --phone or overwrite earlier --lan builds. Run python scripts/session3-archive.py Phone for the initial archive, Phone-review2 for later builds.
 
 For continuing this release, check .relay-cache/pfinal-*.log and pcam-*.log. Keep previous installers and APKs unchanged.
+
+27 Dec 2026 • RelayHome-Phone.zip is sealed. Use a new Phone- suffix for a subsequent archive. The next physical acceptance steps are listed in HANDOFF.md and remain deferred until the owner is ready.

@@ -71,3 +71,5 @@ PhoneCamera.tsx requests video only on explicit launch. One upload in flight at 
 While disarmed the existing local setup window obtains a short-lived preview through its authenticated Windows binding. After arming it uses NetworkWatch and the same single watch service as CCTV. The Windows package self-check connects over loopback with a fresh issuer and one synthetic image.
 
 The granting browser session and current stream identifier are checked separately. Revocation denies later uploads. The client stops its media tracks on denial, backgrounding or logout. No frame is sent to the offline cache.
+
+Release boundary • Relay Home Phone.exe hosts both the homeowner camera controls and Windows inference. A paired browser needs no APK. Optional native Android receiving and the existing CCTV connection remain independent paths. The packaging check verifies both phone UI and server code in the same payload.

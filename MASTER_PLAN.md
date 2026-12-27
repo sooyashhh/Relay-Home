@@ -71,3 +71,6 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 - [x] Packaged phone sharing, laptop preview, real decoder, launch and restart. Six extra tests cover portrait and landscape, door and window crossings, repeated attempts, obstruction, scene shift, movement and item timers.
 
 - [x] Permission recovery and revocation during live browser capture, new phone-frame tests and extracted runtime comparison.
+
+- [x] 27 Dec 2026 • Deliver the shared foreground phone camera in the one-click Windows release with setup, rollback, controlled inference, access removal and packaging checks.
+- [ ] Record first-use trust and QR timings separately on physical iPhone and Android, verify live capture and alert recovery, then complete the supervised recorder and overnight trials.

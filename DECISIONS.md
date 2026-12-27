@@ -62,3 +62,5 @@ The selected watch mode determines which events trigger. A door visitor permissi
 Keep the previous WiFi edition intact. Use Relay Home Phone.exe for this version. The older Android debug APK stays optional, independent from the web camera. No second desktop product.
 
 An explicit camera permission failure leaves the watch disarmed. Stopping video while armed raises a feed fault and never substitutes for PIN disarm.
+
+27 Dec 2026 • Ship the phone camera as a separate one-click edition to preserve WiFi rollback. Keep camera use explicit and permit a phone to cut video immediately. An armed watch reports interruption until recovery or PIN disarm. Keep physical pairing deferred.

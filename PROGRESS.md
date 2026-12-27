@@ -59,3 +59,5 @@ Home PWA now offers front/rear capture and approved live viewing, movable watch 
 Added pre-arm video in the Windows security home, dedicated --phone build and archive flags, a current homeowner guide and six firmware-independent phone-frame tests. Next • Run final suite with the six new tests, check blocked camera permission and revocation during sharing, finish pcam regression, then python scripts/session3-archive.py Phone.
 
 Camera permission denial and revocation during active PWA capture now covered, including 320 px guidance and MediaStreamTrack release. Verified final package contents against the extracted Windows runtime. Next • Complete the remaining pcam regression logs and final npm.cmd run test:phone, export and verify python scripts/session3-archive.py Phone.
+
+27 Dec 2026 • From 1241af6 through 4fb1715, 41af065, 51a601b and 830bc0d. Released deliverables/RelayHome-Phone.zip locally with 26 verified entries, guide and optional unchanged APK. Earlier WiFi archive retained. Next owner-assisted step is physical camera acceptance per HANDOFF.md.

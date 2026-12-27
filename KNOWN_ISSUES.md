@@ -44,3 +44,5 @@ Fixtures use desktop Chromium with phone user agents and a controlled video sour
 Use the [Phone Camera guide](deliverables/phone/START-HERE.md) or START HERE.txt in the current ZIP. Set the desired lens before arming and leave its orientation fixed. Losing the source browser requires PIN disarm and fresh setup. The hub remains responsible for alerts during a feed interruption.
 
 Mobile capture runs in a visible browser, with sampled video and no audio. Device policies may ignore a preferred lens or screen wake lock. Verify lens choice, measured throughput and idle behavior with hardware.
+
+27 Dec 2026 • The verified Phone ZIP is local. Real Safari and Android lens selection, sustained uplink under home Wi-Fi conditions, locked native Android receipt and overnight operation still require supervised acceptance. The separate optional Android debug APK is unchanged.
