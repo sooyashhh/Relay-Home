@@ -148,3 +148,5 @@ Simultaneous CPU-intensive replays and tooling can reduce fresh aligned observat
 Run-1798406140648 covers 30 minutes with independent virtual hubs. Overnight single-hub capacity remains unverified. Sampled phone replays differ across backends. No claim of better alarm recall. Revisit missed crossings and false links on fresh data, especially near occlusion.
 
 When worker latency exceeds the interval between decoded frames, checking only the newest image drops most tentative markers. Controlled 200 ms run failed the 50-frame gate.
+
+Academic deadline before 8 January 2027. Legacy three-minute demo and earlier report/paper/decks predate latest tracking work. Need ten-minute route, reproducible residential protocol, approved footage for offline backup, current figures and updated viva defence. Preserve authentic mode labels.

@@ -1,5 +1,22 @@
 # Decisions and homeowner preferences
 
+## Permanent academic priority • 28 December 2026 • essential work due before 8 January 2027
+
+Relay Home is a final-year Electrical Engineering project. Optimize for an impressive, reliable, defensible college guide, supervisor and external examiner demonstration. Keep engineering correctness, safety, security, accessibility, privacy, one-click launch, headless Windows processing, native Android and the shared mobile-first PWA. This supersedes conflicting priorities. Retain the following order across sessions.
+
+1. Premium cinematic UI per DESIGN_SYSTEM.md.
+2. Reliable residential intrusion detection. Prepare for about 15 minutes of authorized hall footage expected 29 December. Evaluate locally, keep media and private results out of Git, and wait for the actual recording before reporting residential performance.
+3. Simple secure QR pairing and CCTV onboarding.
+4. Demonstrable emergency alerts and incident evidence with honest delivery state.
+5. Electrical waveforms, protection logic, fault simulation and power monitoring.
+6. A polished ten-minute demonstration with at least five meaningful engineering scenarios.
+7. Interactive explanations of AI decisions, threat assessment and emergency response.
+8. Measured experiments and comparison graphs with limitations and reproducible evidence.
+9. Professional academic report, research paper, PowerPoint, architecture diagrams and comprehensive viva preparation.
+10. Reliable offline recorded residential backup. Label live, recorded and simulated sources explicitly. Never fabricate results, fake functionality or conceal limitations.
+
+Deprioritize commercial scale, every camera brand, extreme crowds, repeated detector comparisons with diminishing returns and enterprise extras. Reuse completed work. Maintain frequent local checkpoints and persistent memory. Physical pairing remains deferred.
+
 - 27 Dec 2026. Use one Windows local AI hub, existing Express, MongoDB and CPU ONNX worker. The primary homeowner app is shared responsive React for Android, iPhone and desktop, with PWA installation awaiting physical phone checks. Keep Windows one-click installation, automatic startup and tray monitoring. Preserve the existing native Android wireless receiver, camera and offline features. Avoid a second desktop-specific frontend.
 - Follow the visual, accessibility and layout requirements of Relay-Home-Codex.md Session 3 from the first new screen. Charcoal #1C1B20, raised #28272D, lavender #AB9FF2, Inter or Geist, 16–24 px corners. Prioritize the camera and clear action labels. Keep the interactive 3D and electrical simulations secondary and clearly separated from live safety features.
 - Use the existing installed DVR/NVR or a dedicated viewer, webcam, capture input, tile or Android sensor. No new hardware or paid dependency. Exact camera brand, model, channel, firmware and credentials remain private or unknown. The user deferred physical phone pairing. Use fixture tests until explicitly authorized.

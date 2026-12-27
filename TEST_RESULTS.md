@@ -187,3 +187,5 @@ HTTPS replay • npm.cmd run test:phone -- --coverage --tracks --personpath pass
 Final PWA rerun • 50 aligned RTSP samples, peak nine confirmed, 22 tentative markers sampled, UI label and clean stop. Local Chrome 59 frame intervals p50/p95 6.9/7.1 ms. Browser, watch, phone UI, home, 18/18 report checks passed. External CCTV, private devices and overnight tests excluded.
 
 Pre-fix delayed stress on e3e468b • 9 eligible reads out of 814, peak six confirmed, two tentative, no browser marker. HTTPS passed all 199 night calls. Peak process tree 1957 MiB. Raw run cpu-1798408402297. No prior ECONNRESET reproduced.
+
+28 Dec • Controlled 200 ms worker delay rerun with overlapping real CPU replays passed 192 aligned observations in 45.02 s, 69 tentative and visible UI. First 50 at 13.714 s. No residential footage received or scored.

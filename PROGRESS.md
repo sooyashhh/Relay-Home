@@ -1,5 +1,22 @@
 # Development record • 27 Dec 2026 IST
 
+## Permanent academic priority • 28 December 2026 • essential work due before 8 January 2027
+
+Relay Home is a final-year Electrical Engineering project. Optimize for an impressive, reliable, defensible college guide, supervisor and external examiner demonstration. Keep engineering correctness, safety, security, accessibility, privacy, one-click launch, headless Windows processing, native Android and the shared mobile-first PWA. This supersedes conflicting priorities. Retain the following order across sessions.
+
+1. Premium cinematic UI per DESIGN_SYSTEM.md.
+2. Reliable residential intrusion detection. Prepare for about 15 minutes of authorized hall footage expected 29 December. Evaluate locally, keep media and private results out of Git, and wait for the actual recording before reporting residential performance.
+3. Simple secure QR pairing and CCTV onboarding.
+4. Demonstrable emergency alerts and incident evidence with honest delivery state.
+5. Electrical waveforms, protection logic, fault simulation and power monitoring.
+6. A polished ten-minute demonstration with at least five meaningful engineering scenarios.
+7. Interactive explanations of AI decisions, threat assessment and emergency response.
+8. Measured experiments and comparison graphs with limitations and reproducible evidence.
+9. Professional academic report, research paper, PowerPoint, architecture diagrams and comprehensive viva preparation.
+10. Reliable offline recorded residential backup. Label live, recorded and simulated sources explicitly. Never fabricate results, fake functionality or conceal limitations.
+
+Deprioritize commercial scale, every camera brand, extreme crowds, repeated detector comparisons with diminishing returns and enterprise extras. Reuse completed work. Maintain frequent local checkpoints and persistent memory. Physical pairing remains deferred.
+
 Read [HANDOFF.md](HANDOFF.md) for the active checkpoint and [TEST_RESULTS.md](TEST_RESULTS.md) for proof. All work below is local on feature/relay-final. The project started this phase from public 1.14 at 8f76e06. The [historical handoff](evidence/entry/handoff-v1.14.md) preserves earlier milestones, decisions and academic work.
 
 | Checkpoint | Completed work |

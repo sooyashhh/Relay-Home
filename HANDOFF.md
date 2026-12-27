@@ -2,11 +2,30 @@
 
 ## Active checkpoint • CPU contention and low light • 28 Dec 2026 IST
 
+## Permanent academic priority • 28 December 2026 • essential work due before 8 January 2027
+
+Relay Home is a final-year Electrical Engineering project. Optimize for an impressive, reliable, defensible college guide, supervisor and external examiner demonstration. Keep engineering correctness, safety, security, accessibility, privacy, one-click launch, headless Windows processing, native Android and the shared mobile-first PWA. This supersedes conflicting priorities. Retain the following order across sessions.
+
+1. Premium cinematic UI per DESIGN_SYSTEM.md.
+2. Reliable residential intrusion detection. Prepare for about 15 minutes of authorized hall footage expected 29 December. Evaluate locally, keep media and private results out of Git, and wait for the actual recording before reporting residential performance.
+3. Simple secure QR pairing and CCTV onboarding.
+4. Demonstrable emergency alerts and incident evidence with honest delivery state.
+5. Electrical waveforms, protection logic, fault simulation and power monitoring.
+6. A polished ten-minute demonstration with at least five meaningful engineering scenarios.
+7. Interactive explanations of AI decisions, threat assessment and emergency response.
+8. Measured experiments and comparison graphs with limitations and reproducible evidence.
+9. Professional academic report, research paper, PowerPoint, architecture diagrams and comprehensive viva preparation.
+10. Reliable offline recorded residential backup. Label live, recorded and simulated sources explicitly. Never fabricate results, fake functionality or conceal limitations.
+
+Deprioritize commercial scale, every camera brand, extreme crowds, repeated detector comparisons with diminishing returns and enterprise extras. Reuse completed work. Maintain frequent local checkpoints and persistent memory. Physical pairing remains deferred.
+
 C:\Users\Suyashhh\Documents\ChatGPT\CPR • feature/relay-final from e3e468b, verified branch, history and no tracked edits. Keep unrelated installer and deliverables/android untouched. No household devices, pairing, private footage or notifications. Maintain mobile PWA, Windows headless AI, native features, electrical protection and one-click launch. Read DESIGN_SYSTEM.md before any frontend edits.
 
 Plan • scripts/cpu-load.ts will exercise test:rtsp -- --bundled --night and test:phone -- --coverage --tracks --personpath simultaneously with measured CPU, aligned reads and strict existing assertions. Compare identical runs before/after. No other simultaneous tests on those ports. Quarantine fresh licensed samples in .relay-cache/site28/pp, freeze low-light protocol and code before new inference, compare archived timelines exactly. python scripts/review-adapters.py confirmed adapter 0 RTX 4050.
 
 Native concurrent baseline had ~3 s night overlap. Extended scripts/cpu-load.ts to keep the night preview open at least 45 s and require 20 s overlap. .\node_modules\.bin\tsx.cmd scripts/cpu-load.ts --slow-worker on pre-fix hub reproduced 9/50 aligned observations out of 814 reads, two tentative and no UI marker at minimum 200 ms real worker round trip. Phone passed. Raw logs under .relay-cache/review/{slow-before30,extended-before30}.log. scripts/windows/rtsp.ts currently compares worker sequence with latest decode, discarding valid hints when analysis lags. Next • bound and pair one analyzed BMP to its output, avoid JSON frame conversion in windows/vision.ts and reduce idle CPU work. Compare same workload. No thresholds relaxed.
+
+The fix holds one matching result for at most 500 ms, clears stale state and sends binary RGBA to the private child. Controlled delay now passed with 192 matching reads, 69 hints, 50 reached at 13.714 s and rendered UI. Native rerun underway. Next • compare CPU and verify all suites. Freeze limited fresh study before inference. Audit existing deliverables and prepare an offline local recorded hall timeline and a ten-minute route, preserving legacy drills.
 
 ## Previous checkpoint • Night and close approaches • 28 Dec 2026 IST
 
