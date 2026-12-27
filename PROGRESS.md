@@ -161,3 +161,5 @@ Scored MOT20-01 and 03, independently verified 172 pairs. No changes to installe
 28 Dec • Recounted all 200 deployed directional timelines and 12 display rows exactly. Added an unarmed night RTSP → ONNX → browser test and explicit per-model phone replay counters. Tested interruption, QR and worker recovery. Concurrent overload and passing isolated results recorded separately.
 
 28 Dec • Pushed reviewed source through be37889 to feature/relay-final. Final browser, theft watch, responsive monitoring, 30-minute GPU run and HTTPS CPU/M checks passed. See evidence/entry/night-tracks.md, night-tracks-soak.md and the current HANDOFF.md. Main and release tags preserved.
+
+28 Dec • Resumed e3e468b. Reproduced the stale preview problem with a controlled delay. Earlier natural concurrent checks only overlapped briefly. Strict phone replay still passed.

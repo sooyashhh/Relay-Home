@@ -164,3 +164,5 @@ The live view owns the screen. Keep arming and SOS easy to reach. Show entrance 
 Do not carry a tentative observation across unmatched frames to mask CPU stalls. Keep the minimum 50 aligned RTSP observations, visible uncertainty and teardown assertions. Report throughput separately from the annotated accuracy study.
 
 Retain the opt-in M path. Night display recall was higher on M but the 63 integration replay produced two entry events on M and four on Nano. Treat this as a difference in one timed run. Prefer the frozen annotated comparison for model selection.
+
+Keep the original 50-observation and rendered-marker gates under contention. A deterministic 200 ms minimum reply time exercises a worker slower than the 6 Hz decoder without changing observations.

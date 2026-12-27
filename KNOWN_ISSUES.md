@@ -146,3 +146,5 @@ Monitor UI validation uses Chrome profiles and recorded/fixture sources. Confirm
 Simultaneous CPU-intensive replays and tooling can reduce fresh aligned observations. The first night RTSP stress run missed its browser marker and 50-frame target. HTTPS reset during a concurrent run. Separate runs passed. The precise reset cause and overload limit remain unproven. No claim of guaranteed capacity, home accuracy or physical testing.
 
 Run-1798406140648 covers 30 minutes with independent virtual hubs. Overnight single-hub capacity remains unverified. Sampled phone replays differ across backends. No claim of better alarm recall. Revisit missed crossings and false links on fresh data, especially near occlusion.
+
+When worker latency exceeds the interval between decoded frames, checking only the newest image drops most tentative markers. Controlled 200 ms run failed the 50-frame gate.

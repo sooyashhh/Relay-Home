@@ -186,6 +186,7 @@ async function run(){
       const size=416*234*4;
       assert.equal(pixels.length,size*199);
       await start();
+      console.log('Night upload started');
       const initial={...counts};
       let hints=0;
       for(let i=0;i<indices.length;i++){

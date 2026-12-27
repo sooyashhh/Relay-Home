@@ -31,7 +31,15 @@ async function run(){
   const engine=localVision(worker);
   let tones=0;
   const recorder=await recorderFixture(address);
-  const camera=networkCamera(host.radio,engine,()=>{tones++;},true,recorder.port,
+  let delayed=false;
+  const timed={async inspect(req:Parameters<typeof engine.inspect>[0]){
+    const start=performance.now();
+    const output=await engine.inspect(req);
+    // Reproduce contention deterministically without changing a prediction.
+    if(delayed)await wait(Math.max(0,200-(performance.now()-start)));
+    return output;
+  }};
+  const camera=networkCamera(host.radio,timed,()=>{tones++;},true,recorder.port,
     process.argv.includes('--bundled')?resolve('.relay-cache/one-click/decoder/ffmpeg.exe'):'ffmpeg');
   const server=spawn(join(cwd,'mediamtx.exe'),['fixture.yml'],opts);
   server.on('error',()=>console.error('Run scripts/rtsp-fixture.ps1 first'));
@@ -220,13 +228,18 @@ async function run(){
         expect(publisher.exitCode).toBeNull();
         const before=host.radio.read().events.length;
         await send({action:'connect',address:route,channel:1});
+        delayed=process.argv.includes('--slow-worker');
+        console.log('Night preview started',delayed?'200 ms minimum round trip':'native');
         let after=0,peak=0,hints=0,observations=0;
-        const end=Date.now()+65000;
+        const begin=Date.now(),end=begin+65000;
+        const duration=process.argv.includes('--overlap')?45000:0;
+        let first50=0,reads=0;
         let rendered=false;
         while(Date.now()<end){
-          const sample=await send({action:'read',after});
+          const sample=await send({action:'read',after});reads++;
           if(sample.healthy&&sample.analyzed===sample.seq&&sample.seq>after){
             after=sample.seq;observations++;
+            if(observations===50)first50=Date.now()-begin;
             expect(sample.fixture).toBe(true);
             peak=Math.max(peak,sample.points.length);
             expect(sample.points.length+sample.tentative.length).toBeLessThanOrEqual(12);
@@ -239,9 +252,10 @@ async function run(){
           }else if(sample.analyzed!==sample.seq||!sample.healthy)expect(sample.tentative).toEqual([]);
           rendered||=await view.evaluate(()=>!!document.querySelector('.picture .uncertain')&&
             !!document.querySelector('.uncertain-key')?.textContent?.includes('Uncertain track'));
-          if(rendered&&observations>=50&&peak>=3&&hints>0)break;
+          if(rendered&&observations>=50&&peak>=3&&hints>0&&Date.now()-begin>=duration)break;
           await wait(65);
         }
+        console.log('Night read timing',{reads,first50,elapsed:Date.now()-begin});
         console.log('Night 169 H.264 preview samples (timing dependent)',{observations,peak,hints,rendered});
         expect(observations).toBeGreaterThanOrEqual(50);
         expect(peak).toBeGreaterThanOrEqual(3);

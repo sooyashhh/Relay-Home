@@ -165,3 +165,5 @@ The single homeowner PWA uses locally bundled Inter with the OFL in static asset
 Research replays use one isolated MediaMTX loopback route per source. The optional --night path checks the recorded H.264 preview and actual PWA. HTTPS fixture preparation uses asynchronous FFmpeg and Python so network callbacks can keep running. Production inference and alert logic unchanged.
 
 The foreground network camera requests updates after 350 ms while visible on Home, except with data saver. Keep the 1100 ms default and 6000 ms hidden interval. No duplicate stream or inference requests. CPU Nano remains the fallback. RTX 4050 M is optional and evaluated separately.
+
+The development-only CPU contention runner starts independent RTSP and HTTPS loopback hubs, samples their Windows process tree and requires 20 s of shared night-video time. --slow-worker adds a response-time floor only after actual CPU inference.

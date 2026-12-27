@@ -187,3 +187,5 @@ Current-evidence continuations passed display gates. Keep improving actual event
 Keep a real production-path test for uncertain observations over both bundled RTSP and phone HTTPS, and preserve strict matching. Improve display availability on a CPU under competing workloads without reusing an old position on a new image.
 
 28 Dec • Night observation and UI milestone passed isolated replay checks and the 30-minute post-integration GPU run. Next reserve fresh low-light/occlusion data and test reducing incorrect links while preserving all 200 timelines. Follow up on simultaneous CPU load, overnight monitoring, trust setup and restart recovery. Physical pairing stays deferred.
+
+Run extended overlapping phone and H.264 CPU stress with natural timings and a controlled real worker delay. Keep existing alert rules, preview freshness and all archived regression evidence.

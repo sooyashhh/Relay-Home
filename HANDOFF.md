@@ -1,6 +1,14 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
-## Active checkpoint • Night and close approaches • 28 Dec 2026 IST
+## Active checkpoint • CPU contention and low light • 28 Dec 2026 IST
+
+C:\Users\Suyashhh\Documents\ChatGPT\CPR • feature/relay-final from e3e468b, verified branch, history and no tracked edits. Keep unrelated installer and deliverables/android untouched. No household devices, pairing, private footage or notifications. Maintain mobile PWA, Windows headless AI, native features, electrical protection and one-click launch. Read DESIGN_SYSTEM.md before any frontend edits.
+
+Plan • scripts/cpu-load.ts will exercise test:rtsp -- --bundled --night and test:phone -- --coverage --tracks --personpath simultaneously with measured CPU, aligned reads and strict existing assertions. Compare identical runs before/after. No other simultaneous tests on those ports. Quarantine fresh licensed samples in .relay-cache/site28/pp, freeze low-light protocol and code before new inference, compare archived timelines exactly. python scripts/review-adapters.py confirmed adapter 0 RTX 4050.
+
+Native concurrent baseline had ~3 s night overlap. Extended scripts/cpu-load.ts to keep the night preview open at least 45 s and require 20 s overlap. .\node_modules\.bin\tsx.cmd scripts/cpu-load.ts --slow-worker on pre-fix hub reproduced 9/50 aligned observations out of 814 reads, two tentative and no UI marker at minimum 200 ms real worker round trip. Phone passed. Raw logs under .relay-cache/review/{slow-before30,extended-before30}.log. scripts/windows/rtsp.ts currently compares worker sequence with latest decode, discarding valid hints when analysis lags. Next • bound and pair one analyzed BMP to its output, avoid JSON frame conversion in windows/vision.ts and reduce idle CPU work. Compare same workload. No thresholds relaxed.
+
+## Previous checkpoint • Night and close approaches • 28 Dec 2026 IST
 
 Repository root C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. Started from 1219d94 matching GitHub. Preserve mobile-first app, headless Windows AI, Android, electrical protection and one-click launch. Physical pairing, household CCTV, personal footage and outbound alerts deferred. Leave unrelated installer and deliverables/android alone.
 
