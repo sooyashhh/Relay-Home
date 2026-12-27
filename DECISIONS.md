@@ -130,3 +130,5 @@ Use explicit run IDs and reject collisions. Require M on every requested test sa
 Select only views with clear academic research terms and no additional external source listed. Measure visibility, overlap and small targets independently. See evidence/entry/night-study.md.
 
 Reject crop promotion even with 5/7 night matches. There were seven unmatched alerts, a lost M crossing on 09 and lost Nano matches. No claims of reliable night coverage.
+
+Freeze a single scale-aware displacement limit before measurement. Never retrospectively optimize the margin on reviewed footage.

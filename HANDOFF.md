@@ -2,7 +2,7 @@
 
 ## Active checkpoint • cross-site night evaluation • 27 Dec 2026 IST
 
-2bfc6fc MOT17 street and night comparison complete. See evidence/entry/night-study.md and night-*.csv. 94/94 and build, typecheck, lint passed. All three archived review CSVs identical. Reject crop variant, which lost previously matched crossings. Next test a physical scale bound against synthetic identity swaps and independently frozen MOT20 sequences. Download of public MP4 and annotation files to ignored cache underway. Do not tune on MOT17 or the 39 earlier clips. Physical devices remain deferred.
+9601aee night comparison complete. MOT20 station and stadium sources verified by python scripts/review-inputs.py --motion. 5/5 boundary tests passed. Motion study frozen before measurement, see evidence/entry/motion-study.md. Next run scripts/night-study.ts 0 --motion, then compare 43 scenes with scripts/motion-score.ts and independently audit. No field work or migration.
 
 ## Current source • detection and recovery • 27 Dec 2026 IST
 

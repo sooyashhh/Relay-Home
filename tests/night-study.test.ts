@@ -38,3 +38,16 @@ test('dense tracking has an explicit bound and the deployed limit remains twelve
   assert.deepEqual(run(),run(12));
   assert.equal(run(32).length,32);
 });
+
+test("a distant replacement is not a crossing, but motion and a short occlusion are",()=>{
+  function feed(xs:(number|null)[],aspect?:number,height=.08){
+    const t=gateTracker(defaultGate,12,aspect);
+    return xs.flatMap((x,i)=>t(x===null?[]:[{x,y:.55,confidence:.88,height}],200*i));
+  }
+  const swap=[.39,.39,.39,.39,.54,.54,.54,.54];
+  assert.equal(feed(swap).length,1);
+  assert.equal(feed(swap,16/9).length,0);
+  assert.equal(feed(swap,16/9,.45).length,1);
+  assert.equal(feed([.39,.41,.43,.45,.47,.49,.51,.53,.55,.57],16/9).length,1);
+  assert.equal(feed([.39,.41,.43,null,.47,.49,.51,.53,.55,.57],16/9).length,1);
+});

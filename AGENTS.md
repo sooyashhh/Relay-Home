@@ -150,3 +150,5 @@ Use the exact --run-id passed by scripts/cctv.ps1 for the one-click report. Requ
 Night study • python scripts/review-inputs.py --night validates the two pinned MOT17 views without refreshing the 39 previous recordings. Keep raw assets in ignored .relay-cache/night-review. Noncommercial research only.
 
 MOT17-04 and 09 are spent holdouts. Run tsx scripts/night-study.ts --score with cached samples then python scripts/night-audit.py. Test changed timing or capacity with tests/night-study.test.ts.
+
+For the separate association experiment use python scripts/review-inputs.py --motion. Only the two named MOT20 research sequences, configuration and rule in evidence/entry/motion-study.md.

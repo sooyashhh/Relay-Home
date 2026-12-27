@@ -112,3 +112,5 @@ Concurrent runs now retain their own verified reports. Results from before the f
 MOT preview video is half annotation resolution. The training sequences are new to Relay Home but prior exposure in model pretraining is unknown. Visibility includes truncation.
 
 Night crowds remain difficult. Nano and M each missed 4/7 on MOT17-04, M lost two Nano reference matches. Crops raised reduced-visibility box matches to only 112/3090. These data are no longer unseen.
+
+Stationary replacements can resemble a single crossing. A height bound may also split actual quick tracks. Verify every earlier event before rollout.

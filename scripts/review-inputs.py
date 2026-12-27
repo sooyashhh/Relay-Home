@@ -25,7 +25,7 @@ weights = {'s':'c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063
 def get(name, url, expected=None, limit=40000000, folder=root):
     path = folder/name
     if not path.exists():
-        with urllib.request.urlopen(url,timeout=120) as response:
+        with urllib.request.urlopen(url,timeout=240) as response:
             blob = response.read(limit+1)
     else:
         blob = path.read_bytes()
@@ -79,33 +79,37 @@ def sequence_key(name):
     return re.sub(r'(front|cor)$','',Path(name).stem.lower())
 
 
-def prepare_night():
+def prepare_night(motion=False):
     folder=Path('.relay-cache/night-review')
     folder.mkdir(parents=True,exist_ok=True)
-    pins=evidence/'night-inputs.sha256'
-    names=['MOT17-04-DPM','MOT17-09-DPM']
+    pins=evidence/('motion-inputs.sha256' if motion else 'night-inputs.sha256')
+    names=['MOT20-01','MOT20-03'] if motion else ['MOT17-04-DPM','MOT17-09-DPM']
+    labels='MOT20Labels.zip' if motion else 'MOT17Labels.zip'
     old=[line.split() for p in evidence.glob('*-inputs.sha256') if p!=pins
          for line in p.read_text(encoding='utf-8-sig').splitlines() if line.strip()]
     keys={sequence_key(n) for n in names}
     assert len(keys)==len(names) and keys.isdisjoint(sequence_key(pair[-1]) for pair in old)
     sources=dict((name,digest) for digest,name in (s.split() for s in pins.read_text(encoding='utf-8-sig').splitlines()))
-    assert set(sources)=={name+'-raw.mp4' for name in names}|{'MOT17Labels.zip'}
+    assert set(sources)=={name+'-raw.mp4' for name in names}|{labels}
     assert len(set(sources.values()))==3 and set(sources.values()).isdisjoint(pair[0] for pair in old)
     for file,digest in sources.items():
         group='data/' if file.endswith('zip') else 'sequenceVideos/'
-        get(file,'https://motchallenge.net/'+group+file,digest,20000000,folder)
+        get(file,'https://motchallenge.net/'+group+file,digest,40000000,folder)
     get('yolox_m.onnx','https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_m.onnx',
         weights['m'],110000000)
-    with zipfile.ZipFile(folder/'MOT17Labels.zip') as archive:
-        for name,total in zip(names,[1050,525],strict=True):
-            prefix='train/'+name+'/'
+    with zipfile.ZipFile(folder/labels) as archive:
+        for name,total in zip(names,[429,2405] if motion else [1050,525],strict=True):
+            prefix=('MOT20Labels/' if motion else '')+'train/'+name+'/'
+            rate=25 if motion else 30
+            width,height=(1173,880) if name=='MOT20-03' else (1920,1080)
+            scaled=round(416*height/width)
             info=configparser.ConfigParser()
             info.read_string(archive.read(prefix+'seqinfo.ini').decode())
             meta=info['Sequence']
-            assert meta['name']==name and [int(meta[k]) for k in ('frameRate','seqLength','imWidth','imHeight')]==[30,total,1920,1080]
+            assert meta['name']==name and [int(meta[k]) for k in ('frameRate','seqLength','imWidth','imHeight')]==[rate,total,width,height]
             stream=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
                 '-show_entries','stream=width,height,nb_frames,avg_frame_rate','-of','json',folder/(name+'-raw.mp4')]))['streams'][0]
-            assert (stream['width'],stream['height'],int(stream['nb_frames']),stream['avg_frame_rate'])==(960,540,total,'30/1')
+            assert (stream['width'],stream['height'],int(stream['nb_frames']),stream['avg_frame_rate'])==(width//2,height//2,total,str(rate)+'/1')
             frames=[[] for _ in range(total)]
             seen=set()
             for line in archive.read(prefix+'gt/gt.txt').decode().splitlines():
@@ -116,17 +120,17 @@ def prepare_night():
                 assert min(w,h)>0 and 0<=visibility<=1
                 seen.add((i,ident))
                 cx,cy=x-1+w/2,y-1+h/2
-                frames[int(i)-1].append(dict(id=int(ident),x=cx/1920,y=(cy+h/2)/1080,height=h/1080,
-                    rect=[v*416/1920 for v in (cx,cy,w,h)],visibility=visibility))
+                frames[int(i)-1].append(dict(id=int(ident),x=cx/width,y=(cy+h/2)/height,height=h/height,
+                    rect=[cx*416/width,cy*scaled/height,w*416/width,h*scaled/height],visibility=visibility))
             assert seen
             (folder/(name+'.json')).write_text(json.dumps(frames,separators=(',',':')))
             print(name,total,'frames',len(seen),'pedestrian annotations')
 
 
 if __name__=='__main__':
-    if sys.argv[1:]==['--night']:
-        prepare_night()
+    if sys.argv[1:] in (['--night'],['--motion']):
+        prepare_night(sys.argv[1]=='--motion')
     elif len(sys.argv)==1:
         prepare()
     else:
-        raise SystemExit('Expected no arguments or --night')
+        raise SystemExit('Expected no arguments, --night or --motion')

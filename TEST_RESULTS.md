@@ -147,3 +147,5 @@ After cold preview isolation, npm.cmd run typecheck, lint and test passed (90/90
 27 Dec • Gate and recovery fast tests 11/11. python scripts/review-inputs.py --night verified hashes and stream geometry, 1,050 + 525 frames and 47,557 + 5,325 active labels. python scripts/review-adapters.py confirmed NVIDIA RTX 4050 at index 0.
 
 Night study 2bfc6fc protocol. RTX 4050 confirmed. Night Nano/M/crops correct 3/3/5 of 7 with 6/8/7 extras. Street 10/11/10 of 13, no extras. All 39 prior clip result tables identical. Typecheck, lint, 94 tests and build passed. Full tables and timings in evidence/entry/night-study.md.
+
+5/5 night-study tests including replacement, near motion and occlusion passed. MOT20 validation counted 19,870 and 313,658 active labels at 25 Hz.

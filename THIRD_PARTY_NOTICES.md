@@ -126,3 +126,7 @@ Review experiment only • [MEGVII YOLOX-S and YOLOX-M ONNX 0.1.1rc0](https://gi
 ### MOTChallenge MOT17 research data
 
 [MOTChallenge team and contributors](https://motchallenge.net/data/MOT17/), MOT17-04-DPM and MOT17-09-DPM, official raw sequence previews and training annotations. Noncommercial research under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Derived study tables carry the same terms. See [protocol and transformations](evidence/entry/night-study.md). Neither training data nor video is bundled with Relay Home.
+
+### MOT20 research data
+
+[MOTChallenge team and contributors](https://motchallenge.net/data/MOT20/), training views MOT20-01 and MOT20-03. Noncommercial [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) research only. Derived measurements retain those terms. [Protocol](evidence/entry/motion-study.md). No footage or raw labels in product or Git.

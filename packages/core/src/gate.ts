@@ -47,7 +47,7 @@ export function trackingFeet(points:Foot[],support:Parameters<typeof feet>[0]|un
 }
 type Track={id:number;at:number;strong:number;p:Foot;vx:number;vy:number;outside?:number;qualified?:boolean;
   passed?:boolean;inside?:number;ordinal:number};
-function trackPaths(g:Gate,limit:12|32){
+function trackPaths(g:Gate,limit:12|32,aspect?:number){
   if(!validGate(g))throw Error('Check the entry line and protected area');
   let tracks:Track[]=[],last=-1,serial=0;
   function tick(points:Foot[],now:number):Crossing[]{
@@ -61,6 +61,12 @@ function trackPaths(g:Gate,limit:12|32){
       const residual=distance({x:t.p.x+dt*t.vx,y:t.p.y+dt*t.vy},p);
       const step=distance(t.p,p);
       if(residual>.12+dt*.00055||step>.4)return Infinity;
+      // On a fixed camera, a short image jump can span several distant
+      // people. Express it in body heights with a margin for box jitter.
+      if(aspect&&p.height&&t.p.height){
+        const displacement=Math.hypot((p.x-t.p.x)*aspect,p.y-t.p.y);
+        if(displacement>(.25+4*age/1000)*Math.max(p.height,t.p.height))return Infinity;
+      }
       // A sudden change in box scale is weak evidence of a different
       // subject. Penalize gradual changes and reject implausible jumps.
       const ratio=p.height&&t.p.height?Math.abs(Math.log(p.height/t.p.height)):0;
@@ -122,12 +128,12 @@ function trackPaths(g:Gate,limit:12|32){
   return Object.assign(tick,{interrupt(){tracks=[];}});
 }
 
-export function gateTracker(g:Gate,limit:12|32=12){
+export function gateTracker(g:Gate,limit:12|32=12,aspect?:number){
   // A weak body proposal can redirect the global assignment during a merge.
   // Keep a strong-only hypothesis so that association cannot erase an
   // otherwise confirmed crossing. Match reports across hypotheses only,
   // one for one. Two entries from the same hypothesis remain distinct.
-  const direct=trackPaths(g,limit),assisted=trackPaths(g,limit);
+  const direct=trackPaths(g,limit,aspect),assisted=trackPaths(g,limit,aspect);
   const waiting:[number[],number[]]=[[],[]];
   let source='nano';
   const tick=(points:Foot[],now:number,detector:'nano'|'wide'='nano')=>{

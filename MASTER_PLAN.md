@@ -153,3 +153,5 @@ Known Grenoble clips now pass through two virtual H.264 cameras to linked replay
 Next evaluate the fixed MOT17 street and night sequences against Nano, M and an experimental dense-scene crop pass. Require held-out alert improvements without lost references or new extras before deployment.
 
 The two-view night experiment is complete. Crops improved small-person recall but failed the crossing gate. Next target spurious jumps in crowded scenes using synthetic trajectories and fresh sources.
+
+Test a synthetic replacement safeguard on 41 known recordings and two independent MOT20 scenes. Keep all existing image and alert thresholds fixed.
