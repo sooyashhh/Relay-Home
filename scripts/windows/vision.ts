@@ -3,8 +3,11 @@ import {resolve} from 'node:path';
 import type {VisionReply,VisionRequest} from '../../packages/core/src/camera-sample';
 import {watchLabels} from '../../packages/core/src/watch';
 
+// Keep the browser binding string-only. Trusted decoder calls can transfer
+// an RGBA buffer directly to the private worker.
+export type WorkerRequest=Omit<VisionRequest,'raw'>&{raw?:string|Buffer};
 export const noVision:VisionReply={signal:'visionLost',detail:watchLabels.visionLost};
-export function workerDeadline(request:VisionRequest,cold:boolean,models=process.env.RELAY_DIRECTIONAL_MODELS){
+export function workerDeadline(request:WorkerRequest,cold:boolean,models=process.env.RELAY_DIRECTIONAL_MODELS){
   // Only graph compilation at initial preview. Active watches retain their
   // existing watchdog and RTSP/phone still discard frames over 1200 ms old.
   return cold&&models&&request.action==='sample'&&request.directional&&
@@ -21,7 +24,7 @@ export function localVision(worker=resolve('vision.cjs')){
     const p=child;child=undefined;
     if(p)p.kill();
   }
-  async function inspect(request:VisionRequest):Promise<VisionReply>{
+  async function inspect(request:WorkerRequest):Promise<VisionReply>{
     const lost=request.action==='sample'?noVision:{error:'Family profiles unavailable. Please try again.'};
     if(running)return request.action==='sample'?{}:{error:'Wait for the current camera sample, then try again.'};
     running=true;
@@ -30,7 +33,7 @@ export function localVision(worker=resolve('vision.cjs')){
       const cold=!child?.connected;
       if(!child?.connected){
         const env=cpuOnly?{...process.env,RELAY_PERSON_PROVIDER:'cpu',RELAY_DIRECTIONAL_MODELS:''}:process.env;
-        child=fork(worker,[],{env,stdio:['ignore','ignore','ignore','ipc']});
+        child=fork(worker,[],{env,serialization:'advanced',stdio:['ignore','ignore','ignore','ipc']});
         child.on('error',()=>{ /* The active request reports unavailable. */ });
       }
       const p=child;

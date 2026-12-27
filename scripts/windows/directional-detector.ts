@@ -6,11 +6,11 @@ import {wideInput,widePerson} from './wide-person';
 export function directionalDetector(folder?:string){
   let model:ReturnType<typeof widePerson>|undefined;
   let disabled=!folder||!isAbsolute(folder);
-  return async(raw:string,device?:number)=>{
+  return async(raw:string|Buffer,device?:number)=>{
     if(disabled||device===undefined)return;
     try{
       model??=widePerson(folder!,'m',device);
-      const input=wideInput(Buffer.from(raw,'base64'));
+      const input=wideInput(typeof raw==='string'?Buffer.from(raw,'base64'):raw);
       try{
         const strip=({x,y,h,score}:{x:number;y:number;h:number;score:number})=>({x,y,h,score});
         const result=await model.infer(input);

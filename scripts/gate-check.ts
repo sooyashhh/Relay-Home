@@ -5,7 +5,8 @@ import {testService} from './test-service';
 import {videoSource} from './camera-fixture';
 import {background} from './windows/background';
 import {pairWindow} from './demo-session';
-import type {VisionRequest,VisionReply} from '../packages/core/src/camera-sample';
+import type {WorkerRequest as VisionRequest} from './windows/vision';
+import type {VisionReply} from '../packages/core/src/camera-sample';
 
 // Labelled detector-output replay. Transport and actual inference are checked
 // independently by rtsp-check. Never request a physical camera or phone here.

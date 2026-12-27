@@ -152,3 +152,7 @@ When worker latency exceeds the interval between decoded frames, checking only t
 Academic deadline before 8 January 2027. Legacy three-minute demo and earlier report/paper/decks predate latest tracking work. Need ten-minute route, reproducible residential protocol, approved footage for offline backup, current figures and updated viva defence. Preserve authentic mode labels.
 
 The two lit street views may share a district with existing recordings. Split and source limitations are documented in evidence/entry/low-light.md. Indoor residential performance is unknown.
+
+One-thread Nano can take longer per frame. Latest-frame processing may skip samples under load. Native overall wall time rose in the paired comparison. No saturation or overnight claim. The older individual HTTPS reset did not recur.
+
+Low-light improvement is small. 3,727 night misses remain on two densely labelled street recordings. Additional uncertain observations cannot dispatch. No home, phone or alarm accuracy claim.

@@ -3,7 +3,9 @@ import {InferenceSession,Tensor} from 'onnxruntime-node';
 export const providerOptions=(device?:number):InferenceSession.SessionOptions=>({
   executionProviders:device===undefined?['cpu']:[{name:'dml',deviceId:device}],
   ...(device===undefined?{}:{enableMemPattern:false,executionMode:'sequential'}),
-  intraOpNumThreads:2,interOpNumThreads:1,
+  // With one CPU thread the idle interval between camera frames does not
+  // spin a helper. Leave the DirectML profile unchanged.
+  intraOpNumThreads:device===undefined?1:2,interOpNumThreads:1,
 });
 
 // Requests to the vision worker are serial. Retry the affected sample once

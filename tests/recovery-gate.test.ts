@@ -66,6 +66,8 @@ test('explicit DirectML selection, no automatic activation or invalid adapter pa
   for(const setting of [undefined,'','0','dml:-1','dml:32','cuda','dml:00'])
     assert.equal(adapter(setting),undefined);
   assert.deepEqual(providerOptions().executionProviders,['cpu']);
+  assert.equal(providerOptions().intraOpNumThreads,1);
+  assert.equal(providerOptions(0).intraOpNumThreads,2);
   assert.equal(providerOptions(0).enableMemPattern,false);
   assert.equal(providerOptions(0).executionMode,'sequential');
 });

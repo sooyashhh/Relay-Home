@@ -205,3 +205,7 @@ Use evidence/entry/night-tracks-soak.md as the latest 30-minute comparison. Run 
 Use tsx scripts/cpu-load.ts with and without --slow-worker, separately from other port 18558 jobs. Measure real outputs, never count delayed injection as native throughput.
 
 Use only the frozen protocol in evidence/entry/low-light.md for PP157, 195, 196, 222. Use tsx scripts/cpu-profile.ts for the isolated inference tradeoff. Avoid further crowd comparisons at the expense of residential evaluation.
+
+Keep rendered frame IDs separate from decodedSeq in performance reports. Re-run overlapping slow and native CPU tests when changing camera or IPC code. No preview pixel persistence.
+
+All 54 recordings through low-light.md are regression-only. Before local hall work read the permanent academic objectives. No residential media or associated per-frame data in Git.

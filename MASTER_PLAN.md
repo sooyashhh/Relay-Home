@@ -208,3 +208,7 @@ Keep a real production-path test for uncertain observations over both bundled RT
 Run extended overlapping phone and H.264 CPU stress with natural timings and a controlled real worker delay. Keep existing alert rules, preview freshness and all archived regression evidence.
 
 One bounded low-light experiment then prioritize preparation for the residential hall. Preserve the existing paper, deck, and report as earlier snapshots.
+
+CPU preview starvation resolved in the bounded concurrent test. Maintain the existing 6 Hz decoder and real alarm path. Next verify GPU stability and prioritize private hall evaluation.
+
+Low-light experiment complete. Stop comparing crowded benchmarks. Focus next on residential intrusions, electrical depth, live and offline demonstration reliability and current assessment materials.

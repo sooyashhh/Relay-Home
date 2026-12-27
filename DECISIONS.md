@@ -185,3 +185,7 @@ Retain the opt-in M path. Night display recall was higher on M but the 63 integr
 Keep the original 50-observation and rendered-marker gates under contention. A deterministic 200 ms minimum reply time exercises a worker slower than the 6 Hz decoder without changing observations.
 
 Allow one small test of existing simultaneous Nano and M outputs on four unseen views, with no new model or inference. No extension to alarm inputs. Prioritize residential evidence next.
+
+Trade CPU inference latency for lower contention, subject to identical recorded outputs, dual-stream tests and the alert regressions. Never superimpose a previous result on newer pixels.
+
+The second view contributes only uncertain observations supported by the two models already running on optional M. No change to alarm eligibility or CPU-only detection decisions. No detector replacement based on academic street views.

@@ -13,7 +13,7 @@ import {build} from 'esbuild';
 import {testService} from './test-service';
 import {localVision} from './windows/vision';
 import {networkCamera} from './windows/rtsp';
-import type {VisionRequest} from '../packages/core/src/camera-sample';
+import type {WorkerRequest as VisionRequest} from './windows/vision';
 
 const source=resolve('.relay-cache/crowd'),fixture=resolve('.relay-cache/rtsp27');
 const runId=process.argv.find(arg=>arg.startsWith('--run-id='))?.slice(9)??String(Date.now());
@@ -317,11 +317,11 @@ async function run(){
       nextStats=t+10000;
       const frames=await Promise.all([a.read(),b.read()]);
       const now=elapsed();
-      frames.forEach((f,i)=>{if(previous[i])fps[i].push(1000*(f.seq-previous[i])/(now-prev));});
-      record('progress',{channels:frames.map((f,i)=>({seq:f.seq,analyzed:f.analyzed,
+      frames.forEach((f,i)=>{if(previous[i])fps[i].push(1000*(f.decodedSeq-previous[i])/(now-prev));});
+      record('progress',{channels:frames.map((f,i)=>({seq:f.decodedSeq,analyzed:f.analyzed,
         decodedFps:previous[i]?Math.round(10000*(f.seq-previous[i])/(now-prev))/10:null,
         fresh:f.healthy,ageMs:f.frameAt?Date.now()-f.frameAt:null})),delayMs:delay});
-      previous=frames.map(f=>f.seq);prev=now;
+      previous=frames.map(f=>f.decodedSeq);prev=now;
       await resources();
     }
     await wait(250);

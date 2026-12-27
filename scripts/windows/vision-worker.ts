@@ -8,7 +8,8 @@ import {directionalDetector} from './directional-detector';
 import {VisitTracker} from '../../packages/core/src/protection';
 import {Posture} from '../../packages/core/src/posture';
 import {watchLabels} from '../../packages/core/src/watch';
-import type {VisionRequest,VisionReply} from '../../packages/core/src/camera-sample';
+import type {WorkerRequest as VisionRequest} from './vision';
+import type {VisionReply} from '../../packages/core/src/camera-sample';
 
 const file=join(process.env.RELAY_HOME_DATA!,'family-v1.bin');
 const directional=directionalDetector(process.env.RELAY_DIRECTIONAL_MODELS);
@@ -62,7 +63,7 @@ async function edit(req:VisionRequest):Promise<VisionReply>{
   return {names:[...all.keys()]};
 }
 async function scan(req:VisionRequest,positions:NonNullable<VisionReply['bodies']>,weak:NonNullable<VisionReply['support']>):Promise<VisionReply>{
-  const now=Date.now(),rgb=Buffer.from(req.raw!,'base64'),family=req.mode==='family';
+  const now=Date.now(),rgb=typeof req.raw==='string'?Buffer.from(req.raw,'base64'):req.raw!,family=req.mode==='family';
   if(rgb.length!==416*416*4)throw Error('Invalid frame');
   if(req.session!==session||now<recent)reset();
   if(now-recent>3500){live.clear();automatic.interrupt(now);count=seen=0;previous='';}

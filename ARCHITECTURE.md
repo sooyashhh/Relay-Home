@@ -171,3 +171,7 @@ The development-only CPU contention runner starts independent RTSP and HTTPS loo
 Academic priority • Prefer the existing PWA and protected Windows hub. Evaluate local residential video with an isolated offline replay path. Never upload the hall recording or let recorded observations trigger emergency actions.
 
 CPU test profile reuses person.onnx with 60 recorded 416-plane inputs at 165 ms cadence and paired thread counts. No new application dependencies.
+
+Camera preview serves one matching analyzed frame for at most 500 ms with its timestamp. On expiry fall back to fresh video without unmatched coordinates. Preserve latest decoded sequence for FPS accounting. Private Node IPC uses advanced serialization with RGBA Buffers. Browser API stays string-only. Nano CPU uses one thread. GPU profile unchanged.
+
+secondView uses an independent in-memory Nano association. Match an unambiguous current weak M proposal to a current Nano detection with two prior matches. Clear on reset. No secondary identifier goes to the client.

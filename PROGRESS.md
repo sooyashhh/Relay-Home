@@ -182,3 +182,7 @@ Scored MOT20-01 and 03, independently verified 172 pairs. No changes to installe
 28 Dec • Resumed e3e468b. Reproduced the stale preview problem with a controlled delay. Earlier natural concurrent checks only overlapped briefly. Strict phone replay still passed.
 
 Pinned four unmeasured PersonPath22 recordings at 408 labelled grid samples, with two night streets, one dusk square and a dim interior. One-thread comparison in progress.
+
+28 Dec • Both concurrent checks passed on the one-thread pipeline. Native sampled CPU seconds down about 19% in one run. Worker response delay pressure no longer starves the preview within the tested budget.
+
+28 Dec • Evidence in evidence/entry/low-light.md. Bounded second view passed the frozen gate and is connected to the M preview only. Concurrent CPU checks passed with binary frames and a one-thread CPU profile.
