@@ -2,7 +2,7 @@
 
 ## Active continuation • 27 Dec 2026 IST • from 01e1613
 
-Remote verified via Git and GitHub API at 07ec606 on feature/relay-final, main and v1.14 unchanged. Production ffccdf4. 5 codec sampling comparisons repeated with identical hashes, typecheck/lint and 84/84 tests passed. Extended 1800 s rerun-1798367740941 passed 1497 s at 16:30 IST. Next inspect .relay-cache/crowd/endurance2.log after the night and presence stages finish, review summary and sanitized metrics. Prepare python scripts/session3-archive.py Phone-Tracking-Crowd, verify ZIP, publish final reviewed source checkpoint to same branch. Hardware deferred.
+Production ffccdf4. 19d132c codec study, first verified GitHub checkpoint 07ec606. Corrected Test-CCTV.cmd -Offline 1800 s passed, 20,152 worker samples across two isolated hubs, 344 linked replay intrusions, recovery 6.98 s. No active processes. Next seal and verify python scripts/session3-archive.py Phone-Tracking-Crowd, then publish final scoped source and memory to feature/relay-final. No pairing or hardware tests.
 
 ## Current checkpoint • Phone Tracking • 27 Dec 2026 IST
 

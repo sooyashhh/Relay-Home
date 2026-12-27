@@ -58,11 +58,13 @@ if crowd:
               'detector-inputs.sha256','detector-counts.csv','detector-events.csv','detector-regressions.csv',
               'detector-study.md','hannover-boxes.csv',
               'crowd-dev-events.csv','crowd-test-events.csv','crowd-lobby-events.csv','crowd-study.md','crowd-boxes.csv',
-              'cctv-codec.csv','cctv-public.json','cctv-suite.md','cctv-performance.md','cctv-metrics.json']:
+              'cctv-endurance.md','cctv-endurance.json','cctv-codec.csv','cctv-public.json','cctv-suite.md','cctv-performance.md','cctv-metrics.json']:
         files['evidence/entry/'+f]=study/f
-    metrics=json.loads((study/'cctv-metrics.json').read_text())
-    assert metrics['physical'] is False and metrics['log'][-1]['event']=='passed'
-    assert all('dir' not in event for event in metrics['log'])
+    for report in ['cctv-metrics.json','cctv-endurance.json']:
+        metrics=json.loads((study/report).read_text())
+        assert metrics['physical'] is False and metrics['log'][-1]['event']=='passed'
+        assert all('dir' not in event for event in metrics['log'])
+    assert metrics['seconds']==1800
 def digest(file):
     with file.open('rb') as h:
         d=sha256()

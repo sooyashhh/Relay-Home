@@ -78,3 +78,5 @@ Final cross-site results did not improve the known close-count limitation. Greno
 27 Dec • Nano missed all nine crossings in six more Grenoble sequences. Precision is undefined there. Tiny missed eight and regressed on earlier recordings. In the independent Hannover sample the release detector missed 327 of 471 manual boxes. No reliable group counting or physical deployment claim.
 
 27 Dec • Even the same encoded frames can yield different group counts as sampling phase changes. One close person was missed in two of five offsets. Retain the full comparison and avoid claims of complete overlap handling.
+
+27 Dec • The 30-minute virtual rerun passed. It excludes overnight and physical receiver tests. Short stalls between 10 s samples could go unseen. Night video proves decoder and worker operation only. The two streams share one original excerpt.

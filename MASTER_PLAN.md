@@ -93,7 +93,7 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 - [x] Freeze 12 new recordings as four development and eight reserved test clips.
 - [x] Improve multi-person continuity, preserve old scenarios, score both versions on additional unseen inputs and publish precision, recall, extras and misses.
 - [ ] Demonstrate improved close-group recall on independently held-out scenes. Current results show no gain in that subset.
-- [ ] One-click MediaMTX tests for concurrent streams, codecs, delivery faults, exposure, detection, alerting, endurance and resource measurements. Test only explicitly authorized public developer sources. Keep hardware separate.
+- [x] One-click MediaMTX tests for concurrent streams, codecs, delivery faults, exposure, detection, alerting, endurance and resource measurements. Test only explicitly authorized public developer sources. Keep hardware separate.
 
 - [x] Add multi-person continuity support to the Windows detector and shared gate paths with strong-only alarm confirmation. Freeze before evaluating eight new recordings.
 
@@ -114,6 +114,9 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 27 Dec • Add a third-site image check at fixed thresholds using View 1 of the i.c.sens dataset. Evaluate spatial overlap and manual occlusion independently. A sparse frame check does not validate trajectories.
 
 - [x] Complete both fixed detector comparisons, retain release model, document per-direction regressions and update branch handoff.
-- [ ] Complete the extended 1800 s replay, package local build, verify GitHub feature branch. Physical phone and recorder checks remain deferred.
+- [x] Completed the extended 1800 s replay and verified GitHub feature branch. Physical phone and recorder checks remain deferred.
 
 - [x] Check the encoded close pair at all whole-frame offsets within one 6 Hz interval. Repeated decisions were stable per offset, but two offsets missed one person. No threshold tuning.
+
+- [x] Verify 30 minutes of concurrent loopback replay, interruption and recovery, followed by loitering and night checks.
+- [ ] Perform a separate supervised overnight trial and an independent labelled low-light recording test. Pairing remains deferred.

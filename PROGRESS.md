@@ -93,3 +93,5 @@ ffccdf4 • Completed independent Grenoble validation and per-direction regressi
 27 Dec • 31 recordings with 7262 samples per model plus an independent 40-frame Hannover check. Tiny regressed on three previously successful scene/direction pairs. Keep Nano and publish only reviewed code and counts on feature/relay-final at owner request. See evidence/entry/detector-study.md.
 
 27 Dec • Pushed and verified 07ec606 on feature/relay-final only. Added sampling sensitivity analysis with five fixed start offsets and a matching hash on repeat. See evidence/entry/cctv-suite.md.
+
+27 Dec • 19d132c followed by completed 1800.16 s concurrent test. Full report at evidence/entry/cctv-endurance.md. All 344 replay intrusions linked to incidents. .relay-cache/crowd/endurance2.log exited zero. Fixture stopped. Next seal and upload the source checkpoint only.

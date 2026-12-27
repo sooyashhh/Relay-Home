@@ -96,3 +96,5 @@ Keep poor cross-site results visible. Do not use Grenoble or Lisbon as a tuning 
 27 Dec • Reject Tiny because gains in box recall do not offset lost previously matched entries. The owner explicitly requests a source and memory checkpoint on the GitHub feature branch only. Main and releases must stay unchanged.
 
 27 Dec • Keep source-time accuracy separate from wall-clock replay throughput. Record every starting offset. Repetitions of one excerpt are correlated and cannot stand in for independent scenes.
+
+27 Dec • Include the complete corrected endurance result alongside the shorter samples. Keep the first failed run documented. Endurance on recorded loops does not establish unattended household performance.

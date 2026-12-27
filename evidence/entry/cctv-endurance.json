@@ -1,0 +1,8160 @@
+{
+  "started": "2026-12-27T10:35:40.941Z",
+  "seconds": 1800,
+  "physical": false,
+  "mode": "isolated replay",
+  "log": [
+    {
+      "ms": 3,
+      "event": "start",
+      "decoder": "bundled",
+      "streams": "independent replay hubs",
+      "public": false
+    },
+    {
+      "ms": 183,
+      "event": "fixture",
+      "name": "entrance",
+      "codec_name": "h264",
+      "width": 640,
+      "height": 480,
+      "avg_frame_rate": "15/1",
+      "duration": "26.000000",
+      "bit_rate": "970187"
+    },
+    {
+      "ms": 332,
+      "event": "fixture",
+      "name": "dim",
+      "codec_name": "hevc",
+      "width": 960,
+      "height": 720,
+      "avg_frame_rate": "10/1",
+      "duration": "26.000000",
+      "bit_rate": "399281"
+    },
+    {
+      "ms": 449,
+      "event": "fixture",
+      "name": "night",
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "12/1",
+      "duration": "15.000000",
+      "bit_rate": "749803"
+    },
+    {
+      "ms": 544,
+      "event": "fixture",
+      "name": "presence",
+      "codec_name": "h264",
+      "width": 416,
+      "height": 416,
+      "avg_frame_rate": "8/1",
+      "duration": "15.000000",
+      "bit_rate": "368788",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "ms": 7570,
+      "event": "ready",
+      "channel": "dim",
+      "arm": true,
+      "firstAnalysisMs": 4165
+    },
+    {
+      "ms": 7835,
+      "event": "ready",
+      "channel": "entrance",
+      "arm": true,
+      "firstAnalysisMs": 4432
+    },
+    {
+      "ms": 7890,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 13,
+          "analyzed": 12,
+          "decodedFps": null,
+          "fresh": true,
+          "ageMs": 103
+        },
+        {
+          "seq": 11,
+          "analyzed": 9,
+          "decodedFps": null,
+          "fresh": true,
+          "ageMs": 33
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 8143,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 672,
+      "cores": null,
+      "liveProcessCpuSeconds": 6.47
+    },
+    {
+      "ms": 17965,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 73,
+          "analyzed": 72,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 195
+        },
+        {
+          "seq": 68,
+          "analyzed": 67,
+          "decodedFps": 5.7,
+          "fresh": true,
+          "ageMs": 168
+        }
+      ],
+      "delayMs": 450
+    },
+    {
+      "ms": 18155,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 701,
+      "cores": 1.4982021574111066,
+      "liveProcessCpuSeconds": 21.47
+    },
+    {
+      "ms": 25092,
+      "event": "drop",
+      "channel": "dim"
+    },
+    {
+      "ms": 27959,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 133,
+          "analyzed": 133,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 189
+        },
+        {
+          "seq": 122,
+          "analyzed": 114,
+          "decodedFps": 5.4,
+          "fresh": false,
+          "ageMs": 2827
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 28139,
+      "event": "resource",
+      "processes": 12,
+      "rssMiB": 576,
+      "cores": null,
+      "liveProcessCpuSeconds": 34.77
+    },
+    {
+      "ms": 30179,
+      "event": "loss confirmed",
+      "withinMs": 5087
+    },
+    {
+      "ms": 37174,
+      "event": "automatic recovery",
+      "afterRestartMs": 6981
+    },
+    {
+      "ms": 38234,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 195,
+          "analyzed": 194,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 120
+        },
+        {
+          "seq": 140,
+          "analyzed": 139,
+          "decodedFps": 1.8,
+          "fresh": true,
+          "ageMs": 117
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 38499,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 687,
+      "cores": null,
+      "liveProcessCpuSeconds": 45.7
+    },
+    {
+      "ms": 48336,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 256,
+          "analyzed": 255,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 39
+        },
+        {
+          "seq": 201,
+          "analyzed": 200,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 37
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 48592,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 677,
+      "cores": 1.5697760824333697,
+      "liveProcessCpuSeconds": 61.55
+    },
+    {
+      "ms": 58398,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 316,
+          "analyzed": 315,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 99
+        },
+        {
+          "seq": 261,
+          "analyzed": 260,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 98
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 58594,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 684,
+      "cores": 1.5090731853629273,
+      "liveProcessCpuSeconds": 76.64
+    },
+    {
+      "ms": 68436,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 376,
+          "analyzed": 375,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 144
+        },
+        {
+          "seq": 321,
+          "analyzed": 320,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 141
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 68667,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 703,
+      "cores": 1.6209793507396009,
+      "liveProcessCpuSeconds": 92.97
+    },
+    {
+      "ms": 78496,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 437,
+          "analyzed": 436,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 65
+        },
+        {
+          "seq": 382,
+          "analyzed": 381,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 83
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 78749,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 717,
+      "cores": 1.5900862924023011,
+      "liveProcessCpuSeconds": 109
+    },
+    {
+      "ms": 88576,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 497,
+          "analyzed": 496,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 150
+        },
+        {
+          "seq": 442,
+          "analyzed": 442,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 175
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 88757,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 679,
+      "cores": 1.4363509192645882,
+      "liveProcessCpuSeconds": 123.38
+    },
+    {
+      "ms": 98594,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 557,
+          "analyzed": 556,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 163
+        },
+        {
+          "seq": 502,
+          "analyzed": 501,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 183
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 98776,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 698,
+      "cores": 1.5345842898492863,
+      "liveProcessCpuSeconds": 138.75
+    },
+    {
+      "ms": 108679,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 617,
+          "analyzed": 616,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 254
+        },
+        {
+          "seq": 562,
+          "analyzed": 561,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 268
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 109024,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 695,
+      "cores": 1.6512368266978923,
+      "liveProcessCpuSeconds": 155.67
+    },
+    {
+      "ms": 118584,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 677,
+          "analyzed": 677,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 151
+        },
+        {
+          "seq": 622,
+          "analyzed": 622,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 171
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 118775,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 725,
+      "cores": 1.5833333333333333,
+      "liveProcessCpuSeconds": 171.11
+    },
+    {
+      "ms": 128826,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 739,
+          "analyzed": 738,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 59
+        },
+        {
+          "seq": 683,
+          "analyzed": 683,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 224
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 129029,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 702,
+      "cores": 1.5586908824963432,
+      "liveProcessCpuSeconds": 187.09
+    },
+    {
+      "ms": 138846,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 799,
+          "analyzed": 798,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 78
+        },
+        {
+          "seq": 744,
+          "analyzed": 743,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 47
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 139048,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 698,
+      "cores": 1.5907276175266993,
+      "liveProcessCpuSeconds": 203.03
+    },
+    {
+      "ms": 148879,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 859,
+          "analyzed": 859,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 116
+        },
+        {
+          "seq": 804,
+          "analyzed": 803,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 70
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 149113,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 705,
+      "cores": 1.620715350223547,
+      "liveProcessCpuSeconds": 219.34
+    },
+    {
+      "ms": 158942,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 919,
+          "analyzed": 919,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 182
+        },
+        {
+          "seq": 865,
+          "analyzed": 864,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 26
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 159124,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 722,
+      "cores": 1.663794825691739,
+      "liveProcessCpuSeconds": 236
+    },
+    {
+      "ms": 169015,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 979,
+          "analyzed": 978,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 245
+        },
+        {
+          "seq": 925,
+          "analyzed": 923,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 110
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 169409,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 718,
+      "cores": 1.5024914924647546,
+      "liveProcessCpuSeconds": 251.45
+    },
+    {
+      "ms": 179210,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1041,
+          "analyzed": 1041,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 113
+        },
+        {
+          "seq": 986,
+          "analyzed": 985,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 110
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 179379,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 701,
+      "cores": 1.5969784353059178,
+      "liveProcessCpuSeconds": 267.38
+    },
+    {
+      "ms": 189462,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1103,
+          "analyzed": 1101,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 27
+        },
+        {
+          "seq": 1048,
+          "analyzed": 1046,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 56
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 189700,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 753,
+      "cores": 1.6077657203759326,
+      "liveProcessCpuSeconds": 283.97
+    },
+    {
+      "ms": 199563,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1163,
+          "analyzed": 1162,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 125
+        },
+        {
+          "seq": 1108,
+          "analyzed": 1107,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 156
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 199745,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 703,
+      "cores": 1.5259457441513191,
+      "liveProcessCpuSeconds": 299.3
+    },
+    {
+      "ms": 209788,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1225,
+          "analyzed": 1224,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 25
+        },
+        {
+          "seq": 1169,
+          "analyzed": 1169,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 193
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 209987,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 704,
+      "cores": 1.5881297598125366,
+      "liveProcessCpuSeconds": 315.56
+    },
+    {
+      "ms": 220038,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1286,
+          "analyzed": 1285,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 62
+        },
+        {
+          "seq": 1231,
+          "analyzed": 1230,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 140
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 220226,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 788,
+      "cores": 1.4558306475241722,
+      "liveProcessCpuSeconds": 330.47
+    },
+    {
+      "ms": 230063,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1346,
+          "analyzed": 1345,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 100
+        },
+        {
+          "seq": 1291,
+          "analyzed": 1290,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 147
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 230304,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 701,
+      "cores": 1.66668733875769,
+      "liveProcessCpuSeconds": 347.27
+    },
+    {
+      "ms": 240066,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1406,
+          "analyzed": 1405,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 96
+        },
+        {
+          "seq": 1351,
+          "analyzed": 1350,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 165
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 240247,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 707,
+      "cores": 1.631172684300513,
+      "liveProcessCpuSeconds": 363.48
+    },
+    {
+      "ms": 250099,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1466,
+          "analyzed": 1465,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 134
+        },
+        {
+          "seq": 1411,
+          "analyzed": 1410,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 187
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 250366,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 698,
+      "cores": 1.5178747899990117,
+      "liveProcessCpuSeconds": 378.84
+    },
+    {
+      "ms": 260213,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1527,
+          "analyzed": 1526,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 109
+        },
+        {
+          "seq": 1472,
+          "analyzed": 1471,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 111
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 260397,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 700,
+      "cores": 1.5405368358089921,
+      "liveProcessCpuSeconds": 394.3
+    },
+    {
+      "ms": 270223,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1587,
+          "analyzed": 1586,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 121
+        },
+        {
+          "seq": 1532,
+          "analyzed": 1531,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 117
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 270476,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 702,
+      "cores": 1.5332002182756226,
+      "liveProcessCpuSeconds": 409.75
+    },
+    {
+      "ms": 280293,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1647,
+          "analyzed": 1647,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 188
+        },
+        {
+          "seq": 1592,
+          "analyzed": 1592,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 192
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 280470,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 709,
+      "cores": 1.7166549929957975,
+      "liveProcessCpuSeconds": 426.91
+    },
+    {
+      "ms": 290520,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1709,
+          "analyzed": 1708,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 92
+        },
+        {
+          "seq": 1654,
+          "analyzed": 1653,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 108
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 290776,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 701,
+      "cores": 1.4918494081117795,
+      "liveProcessCpuSeconds": 442.28
+    },
+    {
+      "ms": 300582,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1769,
+          "analyzed": 1769,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 152
+        },
+        {
+          "seq": 1714,
+          "analyzed": 1713,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 179
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 300770,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 706,
+      "cores": 1.6165949569741844,
+      "liveProcessCpuSeconds": 458.44
+    },
+    {
+      "ms": 310609,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1829,
+          "analyzed": 1827,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 176
+        },
+        {
+          "seq": 1774,
+          "analyzed": 1772,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 200
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 310877,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 723,
+      "cores": 1.533590580785594,
+      "liveProcessCpuSeconds": 473.94
+    },
+    {
+      "ms": 320738,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1890,
+          "analyzed": 1889,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 115
+        },
+        {
+          "seq": 1835,
+          "analyzed": 1834,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 130
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 320932,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 711,
+      "cores": 1.6332048731974143,
+      "liveProcessCpuSeconds": 490.36
+    },
+    {
+      "ms": 330755,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1950,
+          "analyzed": 1949,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 128
+        },
+        {
+          "seq": 1895,
+          "analyzed": 1894,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 144
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 330947,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 675,
+      "cores": 1.4618696954568149,
+      "liveProcessCpuSeconds": 505
+    },
+    {
+      "ms": 341001,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2012,
+          "analyzed": 2011,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 23
+        },
+        {
+          "seq": 1957,
+          "analyzed": 1956,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 95
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 341212,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 684,
+      "cores": 1.4764978080857283,
+      "liveProcessCpuSeconds": 520.16
+    },
+    {
+      "ms": 351254,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2073,
+          "analyzed": 2072,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 158
+        },
+        {
+          "seq": 2018,
+          "analyzed": 2017,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 155
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 351533,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 578,
+      "cores": 1.8545320220908827,
+      "liveProcessCpuSeconds": 539.3
+    },
+    {
+      "ms": 361409,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2134,
+          "analyzed": 2133,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 119
+        },
+        {
+          "seq": 2079,
+          "analyzed": 2078,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 118
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 361629,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 653,
+      "cores": 2.230153030903328,
+      "liveProcessCpuSeconds": 561.81
+    },
+    {
+      "ms": 371452,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2194,
+          "analyzed": 2193,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 166
+        },
+        {
+          "seq": 2140,
+          "analyzed": 2138,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 41
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 371750,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 631,
+      "cores": 1.9328623653789152,
+      "liveProcessCpuSeconds": 581.38
+    },
+    {
+      "ms": 381673,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2256,
+          "analyzed": 2255,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 53
+        },
+        {
+          "seq": 2201,
+          "analyzed": 2200,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 69
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 382036,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 643,
+      "cores": 1.9094521679953336,
+      "liveProcessCpuSeconds": 601.02
+    },
+    {
+      "ms": 391673,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2316,
+          "analyzed": 2314,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 36
+        },
+        {
+          "seq": 2261,
+          "analyzed": 2259,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 68
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 392023,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 587,
+      "cores": 1.860230800040052,
+      "liveProcessCpuSeconds": 619.59
+    },
+    {
+      "ms": 401835,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2377,
+          "analyzed": 2376,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 80
+        },
+        {
+          "seq": 2322,
+          "analyzed": 2321,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 34
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 402001,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 612,
+      "cores": 2.1077620765684504,
+      "liveProcessCpuSeconds": 640.63
+    },
+    {
+      "ms": 411863,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2437,
+          "analyzed": 2436,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 106
+        },
+        {
+          "seq": 2382,
+          "analyzed": 2381,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 73
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 412081,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 567,
+      "cores": 1.9639756944444444,
+      "liveProcessCpuSeconds": 660.42
+    },
+    {
+      "ms": 421884,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2497,
+          "analyzed": 2497,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 114
+        },
+        {
+          "seq": 2442,
+          "analyzed": 2441,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 71
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 422126,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 600,
+      "cores": 2.0812593330014932,
+      "liveProcessCpuSeconds": 681.33
+    },
+    {
+      "ms": 432151,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2558,
+          "analyzed": 2556,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 178
+        },
+        {
+          "seq": 2503,
+          "analyzed": 2502,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 248
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 432617,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 595,
+      "cores": 1.7753312362977791,
+      "liveProcessCpuSeconds": 699.95
+    },
+    {
+      "ms": 442269,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2619,
+          "analyzed": 2618,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 158
+        },
+        {
+          "seq": 2564,
+          "analyzed": 2563,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 154
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 442593,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 580,
+      "cores": 1.7479450681635926,
+      "liveProcessCpuSeconds": 717.39
+    },
+    {
+      "ms": 452473,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2680,
+          "analyzed": 2679,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 180
+        },
+        {
+          "seq": 2626,
+          "analyzed": 2624,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 68
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 452754,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 576,
+      "cores": 1.6407710855230784,
+      "liveProcessCpuSeconds": 734.06
+    },
+    {
+      "ms": 462673,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2742,
+          "analyzed": 2740,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 42
+        },
+        {
+          "seq": 2687,
+          "analyzed": 2685,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 63
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 463013,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 587,
+      "cores": 1.7484647626474314,
+      "liveProcessCpuSeconds": 752
+    },
+    {
+      "ms": 472794,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2803,
+          "analyzed": 2802,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 32
+        },
+        {
+          "seq": 2747,
+          "analyzed": 2746,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 189
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 473111,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 586,
+      "cores": 2.025462962962963,
+      "liveProcessCpuSeconds": 772.45
+    },
+    {
+      "ms": 483021,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2864,
+          "analyzed": 2863,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 56
+        },
+        {
+          "seq": 2809,
+          "analyzed": 2808,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 108
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 483276,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 612,
+      "cores": 1.9121987211018199,
+      "liveProcessCpuSeconds": 791.89
+    },
+    {
+      "ms": 493089,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2924,
+          "analyzed": 2924,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 127
+        },
+        {
+          "seq": 2869,
+          "analyzed": 2868,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 177
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 493473,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 630,
+      "cores": 1.5430396194959302,
+      "liveProcessCpuSeconds": 807.63
+    },
+    {
+      "ms": 503320,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 2985,
+          "analyzed": 2985,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 224
+        },
+        {
+          "seq": 2930,
+          "analyzed": 2930,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 224
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 503579,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 583,
+      "cores": 1.5059123293093213,
+      "liveProcessCpuSeconds": 822.84
+    },
+    {
+      "ms": 513432,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 3046,
+          "analyzed": 3046,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 137
+        },
+        {
+          "seq": 2991,
+          "analyzed": 2990,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 136
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 513700,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 578,
+      "cores": 1.5716085367058592,
+      "liveProcessCpuSeconds": 838.75
+    },
+    {
+      "ms": 523657,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 3108,
+          "analyzed": 3107,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 20
+        },
+        {
+          "seq": 3053,
+          "analyzed": 3052,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 57
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 523841,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 561,
+      "cores": 1.7071787792130955,
+      "liveProcessCpuSeconds": 856.06
+    },
+    {
+      "ms": 533896,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 3169,
+          "analyzed": 3168,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 138
+        },
+        {
+          "seq": 3114,
+          "analyzed": 3113,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 102
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 534072,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 581,
+      "cores": 2.225161274557717,
+      "liveProcessCpuSeconds": 878.83
+    },
+    {
+      "ms": 543886,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 3229,
+          "analyzed": 3229,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 125
+        },
+        {
+          "seq": 3174,
+          "analyzed": 3174,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 74
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 544040,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 573,
+      "cores": 1.8857218097913322,
+      "liveProcessCpuSeconds": 897.63
+    },
+    {
+      "ms": 554104,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 3290,
+          "analyzed": 3290,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 146
+        },
+        {
+          "seq": 3235,
+          "analyzed": 3235,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 201
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 554288,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 640,
+      "cores": 1.872316549570648,
+      "liveProcessCpuSeconds": 916.81
+    },
+    {
+      "ms": 564110,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 3351,
+          "analyzed": 3350,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 13
+        },
+        {
+          "seq": 3295,
+          "analyzed": 3295,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 201
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 564258,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 595,
+      "cores": 1.897881143430291,
+      "liveProcessCpuSeconds": 935.73
+    },
+    {
+      "ms": 574314,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 3412,
+          "analyzed": 3411,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 17
+        },
+        {
+          "seq": 3356,
+          "analyzed": 3356,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 220
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 574503,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 584,
+      "cores": 1.7234016593460224,
+      "liveProcessCpuSeconds": 953.39
+    },
+    {
+      "ms": 584332,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 3472,
+          "analyzed": 3471,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 45
+        },
+        {
+          "seq": 3417,
+          "analyzed": 3416,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 44
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 584498,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 576,
+      "cores": 1.9775512756378189,
+      "liveProcessCpuSeconds": 973.16
+    },
+    {
+      "ms": 594581,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 3533,
+          "analyzed": 3532,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 148
+        },
+        {
+          "seq": 3478,
+          "analyzed": 3478,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 180
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 594767,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 559,
+      "cores": 1.8197974486318045,
+      "liveProcessCpuSeconds": 991.84
+    },
+    {
+      "ms": 604778,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 3595,
+          "analyzed": 3593,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 22
+        },
+        {
+          "seq": 3539,
+          "analyzed": 3539,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 166
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 604949,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 567,
+      "cores": 1.86757267727362,
+      "liveProcessCpuSeconds": 1010.86
+    },
+    {
+      "ms": 614863,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 3655,
+          "analyzed": 3654,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 102
+        },
+        {
+          "seq": 3600,
+          "analyzed": 3599,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 69
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 615106,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 576,
+      "cores": 1.8275573496111057,
+      "liveProcessCpuSeconds": 1029.42
+    },
+    {
+      "ms": 624975,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 3715,
+          "analyzed": 3713,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 214
+        },
+        {
+          "seq": 3660,
+          "analyzed": 3659,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 173
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 625231,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 592,
+      "cores": 1.6373456790123457,
+      "liveProcessCpuSeconds": 1046
+    },
+    {
+      "ms": 635102,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 3776,
+          "analyzed": 3775,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 146
+        },
+        {
+          "seq": 3721,
+          "analyzed": 3720,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 203
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 635306,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 557,
+      "cores": 1.6873449131513647,
+      "liveProcessCpuSeconds": 1063
+    },
+    {
+      "ms": 645215,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 3837,
+          "analyzed": 3836,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 125
+        },
+        {
+          "seq": 3782,
+          "analyzed": 3781,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 122
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 645521,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 619,
+      "cores": 1.7361111111111112,
+      "liveProcessCpuSeconds": 1080.73
+    },
+    {
+      "ms": 655410,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 3898,
+          "analyzed": 3896,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 86
+        },
+        {
+          "seq": 3843,
+          "analyzed": 3842,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 78
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 655742,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 609,
+      "cores": 1.7305058213482047,
+      "liveProcessCpuSeconds": 1098.42
+    },
+    {
+      "ms": 665705,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 3960,
+          "analyzed": 3957,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 34
+        },
+        {
+          "seq": 3904,
+          "analyzed": 3902,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 295
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 666402,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 596,
+      "cores": 1.6445825515947468,
+      "liveProcessCpuSeconds": 1115.95
+    },
+    {
+      "ms": 675805,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4021,
+          "analyzed": 4019,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 30
+        },
+        {
+          "seq": 3965,
+          "analyzed": 3965,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 193
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 676047,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 613,
+      "cores": 1.6556505961638155,
+      "liveProcessCpuSeconds": 1131.92
+    },
+    {
+      "ms": 685912,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4081,
+          "analyzed": 4080,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 151
+        },
+        {
+          "seq": 4026,
+          "analyzed": 4025,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 121
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 686177,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 579,
+      "cores": 1.6874383020730503,
+      "liveProcessCpuSeconds": 1149.02
+    },
+    {
+      "ms": 696012,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4142,
+          "analyzed": 4141,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 54
+        },
+        {
+          "seq": 4087,
+          "analyzed": 4086,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 99
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 696215,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 587,
+      "cores": 1.6095088663080295,
+      "liveProcessCpuSeconds": 1165.17
+    },
+    {
+      "ms": 706109,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4202,
+          "analyzed": 4201,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 138
+        },
+        {
+          "seq": 4147,
+          "analyzed": 4147,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 201
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 706349,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 585,
+      "cores": 1.6081384448391554,
+      "liveProcessCpuSeconds": 1181.47
+    },
+    {
+      "ms": 716170,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4263,
+          "analyzed": 4261,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 78
+        },
+        {
+          "seq": 4208,
+          "analyzed": 4206,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 75
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 716398,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 570,
+      "cores": 1.6186312070852822,
+      "liveProcessCpuSeconds": 1197.73
+    },
+    {
+      "ms": 726340,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4323,
+          "analyzed": 4322,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 239
+        },
+        {
+          "seq": 4268,
+          "analyzed": 4268,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 237
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 726705,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 573,
+      "cores": 1.7327423110507423,
+      "liveProcessCpuSeconds": 1215.59
+    },
+    {
+      "ms": 736554,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4385,
+          "analyzed": 4384,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 129
+        },
+        {
+          "seq": 4330,
+          "analyzed": 4329,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 149
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 736787,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 635,
+      "cores": 1.6954721285459233,
+      "liveProcessCpuSeconds": 1232.69
+    },
+    {
+      "ms": 746579,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4445,
+          "analyzed": 4444,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 144
+        },
+        {
+          "seq": 4390,
+          "analyzed": 4390,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 174
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 746803,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 579,
+      "cores": 1.5397239416932906,
+      "liveProcessCpuSeconds": 1248.11
+    },
+    {
+      "ms": 756646,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4506,
+          "analyzed": 4505,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 20
+        },
+        {
+          "seq": 4451,
+          "analyzed": 4450,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 36
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 756841,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 581,
+      "cores": 1.5814903367204622,
+      "liveProcessCpuSeconds": 1263.98
+    },
+    {
+      "ms": 766737,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4566,
+          "analyzed": 4565,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 109
+        },
+        {
+          "seq": 4511,
+          "analyzed": 4510,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 125
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 767030,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 579,
+      "cores": 1.634728628913534,
+      "liveProcessCpuSeconds": 1280.64
+    },
+    {
+      "ms": 776801,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4626,
+          "analyzed": 4623,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 168
+        },
+        {
+          "seq": 4571,
+          "analyzed": 4568,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 195
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 777258,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 582,
+      "cores": 1.6699056419282292,
+      "liveProcessCpuSeconds": 1297.72
+    },
+    {
+      "ms": 786792,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4686,
+          "analyzed": 4685,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 165
+        },
+        {
+          "seq": 4631,
+          "analyzed": 4630,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 193
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 787080,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 599,
+      "cores": 1.6876845159319964,
+      "liveProcessCpuSeconds": 1314.3
+    },
+    {
+      "ms": 796929,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4747,
+          "analyzed": 4747,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 165
+        },
+        {
+          "seq": 4692,
+          "analyzed": 4691,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 120
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 797132,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 571,
+      "cores": 1.5404272781536013,
+      "liveProcessCpuSeconds": 1329.78
+    },
+    {
+      "ms": 807037,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4808,
+          "analyzed": 4807,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 43
+        },
+        {
+          "seq": 4753,
+          "analyzed": 4752,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 123
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 807303,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 589,
+      "cores": 1.5654188378723823,
+      "liveProcessCpuSeconds": 1345.7
+    },
+    {
+      "ms": 817173,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4869,
+          "analyzed": 4867,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 67
+        },
+        {
+          "seq": 4814,
+          "analyzed": 4812,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 74
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 817441,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 603,
+      "cores": 1.7123076543696982,
+      "liveProcessCpuSeconds": 1363.06
+    },
+    {
+      "ms": 827310,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4929,
+          "analyzed": 4928,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 212
+        },
+        {
+          "seq": 4874,
+          "analyzed": 4874,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 211
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 827594,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 618,
+      "cores": 1.5528045897764207,
+      "liveProcessCpuSeconds": 1378.83
+    },
+    {
+      "ms": 837454,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 4990,
+          "analyzed": 4989,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 154
+        },
+        {
+          "seq": 4935,
+          "analyzed": 4934,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 146
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 837767,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 587,
+      "cores": 1.644979357121793,
+      "liveProcessCpuSeconds": 1395.56
+    },
+    {
+      "ms": 847586,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 5051,
+          "analyzed": 5051,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 156
+        },
+        {
+          "seq": 4996,
+          "analyzed": 4996,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 173
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 847760,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 602,
+      "cores": 1.563594516161313,
+      "liveProcessCpuSeconds": 1411.19
+    },
+    {
+      "ms": 857833,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 5113,
+          "analyzed": 5112,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 64
+        },
+        {
+          "seq": 5058,
+          "analyzed": 5057,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 18
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 858086,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 627,
+      "cores": 1.6599481890373813,
+      "liveProcessCpuSeconds": 1428.33
+    },
+    {
+      "ms": 867904,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 5173,
+          "analyzed": 5173,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 147
+        },
+        {
+          "seq": 5118,
+          "analyzed": 5117,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 102
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 868107,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 538,
+      "cores": 1.6683714200179622,
+      "liveProcessCpuSeconds": 1445.05
+    },
+    {
+      "ms": 877961,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 5233,
+          "analyzed": 5231,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 201
+        },
+        {
+          "seq": 5178,
+          "analyzed": 5176,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 173
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 878284,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 588,
+      "cores": 1.6136263142379876,
+      "liveProcessCpuSeconds": 1461.47
+    },
+    {
+      "ms": 888212,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 5295,
+          "analyzed": 5293,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 113
+        },
+        {
+          "seq": 5240,
+          "analyzed": 5237,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 99
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 888491,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 626,
+      "cores": 1.532342999902028,
+      "liveProcessCpuSeconds": 1477.11
+    },
+    {
+      "ms": 898355,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 5355,
+          "analyzed": 5355,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 253
+        },
+        {
+          "seq": 5300,
+          "analyzed": 5300,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 251
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 898905,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 581,
+      "cores": 1.5558983099673516,
+      "liveProcessCpuSeconds": 1493.31
+    },
+    {
+      "ms": 908512,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 5417,
+          "analyzed": 5416,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 74
+        },
+        {
+          "seq": 5362,
+          "analyzed": 5361,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 109
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 908725,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 571,
+      "cores": 1.5338594704684319,
+      "liveProcessCpuSeconds": 1508.38
+    },
+    {
+      "ms": 918765,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 5478,
+          "analyzed": 5477,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 131
+        },
+        {
+          "seq": 5423,
+          "analyzed": 5422,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 164
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 918995,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 580,
+      "cores": 1.6081426484907497,
+      "liveProcessCpuSeconds": 1524.89
+    },
+    {
+      "ms": 928816,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 5539,
+          "analyzed": 5538,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 57
+        },
+        {
+          "seq": 5483,
+          "analyzed": 5483,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 210
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 929024,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 574,
+      "cores": 1.7091060923322365,
+      "liveProcessCpuSeconds": 1542.03
+    },
+    {
+      "ms": 939049,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 5600,
+          "analyzed": 5598,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 49
+        },
+        {
+          "seq": 5545,
+          "analyzed": 5543,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 148
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 939399,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 617,
+      "cores": 1.5045180722891567,
+      "liveProcessCpuSeconds": 1557.64
+    },
+    {
+      "ms": 949099,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 5660,
+          "analyzed": 5659,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 142
+        },
+        {
+          "seq": 5605,
+          "analyzed": 5603,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 191
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 949440,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 582,
+      "cores": 1.637038143611194,
+      "liveProcessCpuSeconds": 1574.08
+    },
+    {
+      "ms": 959251,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 5721,
+          "analyzed": 5721,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 161
+        },
+        {
+          "seq": 5666,
+          "analyzed": 5666,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 159
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 959459,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 582,
+      "cores": 1.9260280467112487,
+      "liveProcessCpuSeconds": 1593.38
+    },
+    {
+      "ms": 969536,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 5783,
+          "analyzed": 5782,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 108
+        },
+        {
+          "seq": 5728,
+          "analyzed": 5727,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 131
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 969806,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 600,
+      "cores": 1.6671498985213105,
+      "liveProcessCpuSeconds": 1610.63
+    },
+    {
+      "ms": 979690,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 5843,
+          "analyzed": 5840,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 242
+        },
+        {
+          "seq": 5788,
+          "analyzed": 5785,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 263
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 980523,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 582,
+      "cores": 0.9476765885975553,
+      "liveProcessCpuSeconds": 1620.78
+    },
+    {
+      "ms": 989748,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 5903,
+          "analyzed": 5899,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 289
+        },
+        {
+          "seq": 5848,
+          "analyzed": 5844,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 272
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 990325,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 581,
+      "cores": 0.8687640277494388,
+      "liveProcessCpuSeconds": 1629.3
+    },
+    {
+      "ms": 999886,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 5965,
+          "analyzed": 5964,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 117
+        },
+        {
+          "seq": 5910,
+          "analyzed": 5908,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 69
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1000230,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 631,
+      "cores": 1.2462140333165068,
+      "liveProcessCpuSeconds": 1641.64
+    },
+    {
+      "ms": 1009960,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 6025,
+          "analyzed": 6024,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 203
+        },
+        {
+          "seq": 5970,
+          "analyzed": 5969,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 160
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1010258,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 578,
+      "cores": 1.5503465297167929,
+      "liveProcessCpuSeconds": 1657.19
+    },
+    {
+      "ms": 1020096,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 6086,
+          "analyzed": 6086,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 133
+        },
+        {
+          "seq": 6031,
+          "analyzed": 6031,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 181
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1020480,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 598,
+      "cores": 1.9397500489141069,
+      "liveProcessCpuSeconds": 1677.02
+    },
+    {
+      "ms": 1030307,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 6147,
+          "analyzed": 6146,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 212
+        },
+        {
+          "seq": 6092,
+          "analyzed": 6092,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 210
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1030710,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 583,
+      "cores": 1.9993279569892473,
+      "liveProcessCpuSeconds": 1697.47
+    },
+    {
+      "ms": 1040572,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 6209,
+          "analyzed": 6208,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 134
+        },
+        {
+          "seq": 6154,
+          "analyzed": 6153,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 139
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1040889,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 579,
+      "cores": 1.674710187641222,
+      "liveProcessCpuSeconds": 1714.52
+    },
+    {
+      "ms": 1050725,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 6270,
+          "analyzed": 6269,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 97
+        },
+        {
+          "seq": 6215,
+          "analyzed": 6214,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 114
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1050881,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 568,
+      "cores": 1.7607836269015211,
+      "liveProcessCpuSeconds": 1732.11
+    },
+    {
+      "ms": 1060907,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 6331,
+          "analyzed": 6331,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 151
+        },
+        {
+          "seq": 6276,
+          "analyzed": 6276,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 113
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1060992,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 580,
+      "cores": 1.4866234793788942,
+      "liveProcessCpuSeconds": 1747.14
+    },
+    {
+      "ms": 1071077,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 6392,
+          "analyzed": 6391,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 105
+        },
+        {
+          "seq": 6337,
+          "analyzed": 6337,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 176
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1071180,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 583,
+      "cores": 1.2867466627404789,
+      "liveProcessCpuSeconds": 1760.25
+    },
+    {
+      "ms": 1081286,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 6453,
+          "analyzed": 6453,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 187
+        },
+        {
+          "seq": 6398,
+          "analyzed": 6398,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 191
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1081426,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 590,
+      "cores": 1.5448101698223697,
+      "liveProcessCpuSeconds": 1776.08
+    },
+    {
+      "ms": 1091500,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 6515,
+          "analyzed": 6515,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 79
+        },
+        {
+          "seq": 6460,
+          "analyzed": 6459,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 96
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1091593,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 583,
+      "cores": 1.2786466017507623,
+      "liveProcessCpuSeconds": 1789.08
+    },
+    {
+      "ms": 1101734,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 6576,
+          "analyzed": 6576,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 100
+        },
+        {
+          "seq": 6521,
+          "analyzed": 6521,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 133
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1101816,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 602,
+      "cores": 1.2043920571260882,
+      "liveProcessCpuSeconds": 1801.39
+    },
+    {
+      "ms": 1111889,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 6637,
+          "analyzed": 6637,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 136
+        },
+        {
+          "seq": 6582,
+          "analyzed": 6582,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 89
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1111990,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 586,
+      "cores": 1.2593375270296836,
+      "liveProcessCpuSeconds": 1814.2
+    },
+    {
+      "ms": 1121990,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 6698,
+          "analyzed": 6697,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 23
+        },
+        {
+          "seq": 6643,
+          "analyzed": 6643,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 86
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1122138,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 575,
+      "cores": 1.8861475167520694,
+      "liveProcessCpuSeconds": 1833.34
+    },
+    {
+      "ms": 1132228,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 6759,
+          "analyzed": 6759,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 139
+        },
+        {
+          "seq": 6704,
+          "analyzed": 6704,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 138
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1132354,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 544,
+      "cores": 1.5355814408770556,
+      "liveProcessCpuSeconds": 1849.03
+    },
+    {
+      "ms": 1142408,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 6820,
+          "analyzed": 6819,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 107
+        },
+        {
+          "seq": 6765,
+          "analyzed": 6764,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 107
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1142497,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 590,
+      "cores": 1.329426698215518,
+      "liveProcessCpuSeconds": 1862.52
+    },
+    {
+      "ms": 1152590,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 6881,
+          "analyzed": 6881,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 156
+        },
+        {
+          "seq": 6826,
+          "analyzed": 6826,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 190
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1152803,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 607,
+      "cores": 1.554009800116437,
+      "liveProcessCpuSeconds": 1878.53
+    },
+    {
+      "ms": 1162636,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 6941,
+          "analyzed": 6941,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 202
+        },
+        {
+          "seq": 6887,
+          "analyzed": 6886,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 30
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1162858,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 611,
+      "cores": 1.9875062158130283,
+      "liveProcessCpuSeconds": 1898.52
+    },
+    {
+      "ms": 1172683,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7002,
+          "analyzed": 7001,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 53
+        },
+        {
+          "seq": 6947,
+          "analyzed": 6946,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 70
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1172776,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 593,
+      "cores": 1.6100776366202862,
+      "liveProcessCpuSeconds": 1914.48
+    },
+    {
+      "ms": 1182849,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7063,
+          "analyzed": 7063,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 84
+        },
+        {
+          "seq": 7008,
+          "analyzed": 7007,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 38
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1182975,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 630,
+      "cores": 1.3558314540641239,
+      "liveProcessCpuSeconds": 1928.31
+    },
+    {
+      "ms": 1193067,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7124,
+          "analyzed": 7123,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 107
+        },
+        {
+          "seq": 7069,
+          "analyzed": 7069,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 155
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1193191,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 620,
+      "cores": 1.2954556577916994,
+      "liveProcessCpuSeconds": 1941.55
+    },
+    {
+      "ms": 1203271,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7185,
+          "analyzed": 7185,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 184
+        },
+        {
+          "seq": 7130,
+          "analyzed": 7130,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 183
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1203377,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 596,
+      "cores": 1.3268824857647752,
+      "liveProcessCpuSeconds": 1955.06
+    },
+    {
+      "ms": 1213434,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7246,
+          "analyzed": 7246,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 144
+        },
+        {
+          "seq": 7192,
+          "analyzed": 7191,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 30
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1213616,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 596,
+      "cores": 1.6801567535892177,
+      "liveProcessCpuSeconds": 1972.27
+    },
+    {
+      "ms": 1223439,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7307,
+          "analyzed": 7306,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 9
+        },
+        {
+          "seq": 7252,
+          "analyzed": 7251,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 38
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1223530,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 589,
+      "cores": 1.3617107121242686,
+      "liveProcessCpuSeconds": 1985.77
+    },
+    {
+      "ms": 1233616,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7367,
+          "analyzed": 7367,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 189
+        },
+        {
+          "seq": 7312,
+          "analyzed": 7312,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 195
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1233748,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 568,
+      "cores": 1.3380186925034254,
+      "liveProcessCpuSeconds": 1999.44
+    },
+    {
+      "ms": 1243850,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7429,
+          "analyzed": 7428,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 89
+        },
+        {
+          "seq": 7374,
+          "analyzed": 7373,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 56
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1244041,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 597,
+      "cores": 1.5499004177596425,
+      "liveProcessCpuSeconds": 2015.39
+    },
+    {
+      "ms": 1253910,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7489,
+          "analyzed": 7488,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 142
+        },
+        {
+          "seq": 7434,
+          "analyzed": 7433,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 95
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1254154,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 584,
+      "cores": 1.7273558785721348,
+      "liveProcessCpuSeconds": 2032.86
+    },
+    {
+      "ms": 1264022,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7550,
+          "analyzed": 7549,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 55
+        },
+        {
+          "seq": 7495,
+          "analyzed": 7494,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 117
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1264252,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 596,
+      "cores": 1.513444587501238,
+      "liveProcessCpuSeconds": 2048.14
+    },
+    {
+      "ms": 1274016,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7610,
+          "analyzed": 7609,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 53
+        },
+        {
+          "seq": 7555,
+          "analyzed": 7555,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 117
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1274122,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 593,
+      "cores": 1.4420398135953805,
+      "liveProcessCpuSeconds": 2062.38
+    },
+    {
+      "ms": 1284179,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7671,
+          "analyzed": 7670,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 80
+        },
+        {
+          "seq": 7616,
+          "analyzed": 7615,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 77
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1284334,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 612,
+      "cores": 1.4734503525264395,
+      "liveProcessCpuSeconds": 2077.42
+    },
+    {
+      "ms": 1294397,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7731,
+          "analyzed": 7730,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 273
+        },
+        {
+          "seq": 7676,
+          "analyzed": 7676,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 296
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1294802,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 602,
+      "cores": 1.8822243981658386,
+      "liveProcessCpuSeconds": 2097.13
+    },
+    {
+      "ms": 1304451,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7792,
+          "analyzed": 7791,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 149
+        },
+        {
+          "seq": 7737,
+          "analyzed": 7737,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 147
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1304723,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 597,
+      "cores": 1.705662231629876,
+      "liveProcessCpuSeconds": 2114.05
+    },
+    {
+      "ms": 1314600,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7853,
+          "analyzed": 7852,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 159
+        },
+        {
+          "seq": 7798,
+          "analyzed": 7797,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 188
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1314877,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 612,
+      "cores": 1.534186035060075,
+      "liveProcessCpuSeconds": 2129.63
+    },
+    {
+      "ms": 1324744,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7914,
+          "analyzed": 7913,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 91
+        },
+        {
+          "seq": 7859,
+          "analyzed": 7857,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 139
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1325109,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 593,
+      "cores": 1.514855355746677,
+      "liveProcessCpuSeconds": 2145.13
+    },
+    {
+      "ms": 1334804,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 7974,
+          "analyzed": 7972,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 179
+        },
+        {
+          "seq": 7919,
+          "analyzed": 7918,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 199
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1335364,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 601,
+      "cores": 1.5312652364700146,
+      "liveProcessCpuSeconds": 2160.83
+    },
+    {
+      "ms": 1345015,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 8035,
+          "analyzed": 8035,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 253
+        },
+        {
+          "seq": 7981,
+          "analyzed": 7979,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 90
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1345274,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 598,
+      "cores": 1.4994323915237133,
+      "liveProcessCpuSeconds": 2175.69
+    },
+    {
+      "ms": 1355218,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 8097,
+          "analyzed": 8094,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 85
+        },
+        {
+          "seq": 8041,
+          "analyzed": 8040,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 309
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1355538,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 588,
+      "cores": 1.4492400623538582,
+      "liveProcessCpuSeconds": 2190.56
+    },
+    {
+      "ms": 1365369,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 8158,
+          "analyzed": 8158,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 67
+        },
+        {
+          "seq": 8103,
+          "analyzed": 8102,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 67
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1365617,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 582,
+      "cores": 1.55490376029368,
+      "liveProcessCpuSeconds": 2206.23
+    },
+    {
+      "ms": 1375458,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 8218,
+          "analyzed": 8218,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 168
+        },
+        {
+          "seq": 8164,
+          "analyzed": 8163,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 43
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1375638,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 593,
+      "cores": 1.5748178824468615,
+      "liveProcessCpuSeconds": 2222.02
+    },
+    {
+      "ms": 1385653,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 8280,
+          "analyzed": 8279,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 22
+        },
+        {
+          "seq": 8225,
+          "analyzed": 8224,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 58
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1385828,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 607,
+      "cores": 1.6790358194308146,
+      "liveProcessCpuSeconds": 2239.13
+    },
+    {
+      "ms": 1395899,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 8341,
+          "analyzed": 8340,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 130
+        },
+        {
+          "seq": 8286,
+          "analyzed": 8285,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 85
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1396151,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 524,
+      "cores": 1.4893926184248765,
+      "liveProcessCpuSeconds": 2254.5
+    },
+    {
+      "ms": 1406006,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 8402,
+          "analyzed": 8401,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 37
+        },
+        {
+          "seq": 8347,
+          "analyzed": 8346,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 98
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1406267,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 595,
+      "cores": 1.5723853301700277,
+      "liveProcessCpuSeconds": 2270.41
+    },
+    {
+      "ms": 1416179,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 8463,
+          "analyzed": 8461,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 84
+        },
+        {
+          "seq": 8408,
+          "analyzed": 8407,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 82
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1416485,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 607,
+      "cores": 1.6576140144842435,
+      "liveProcessCpuSeconds": 2287.34
+    },
+    {
+      "ms": 1426341,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 8523,
+          "analyzed": 8523,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 236
+        },
+        {
+          "seq": 8468,
+          "analyzed": 8467,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 239
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1426698,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 594,
+      "cores": 1.7337307805308002,
+      "liveProcessCpuSeconds": 2305.05
+    },
+    {
+      "ms": 1436517,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 8585,
+          "analyzed": 8584,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 86
+        },
+        {
+          "seq": 8530,
+          "analyzed": 8529,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 111
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1436786,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 594,
+      "cores": 1.5996655104063429,
+      "liveProcessCpuSeconds": 2321.19
+    },
+    {
+      "ms": 1446622,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 8645,
+          "analyzed": 8645,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 195
+        },
+        {
+          "seq": 8590,
+          "analyzed": 8590,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 212
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1446787,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 587,
+      "cores": 1.5826542345765424,
+      "liveProcessCpuSeconds": 2337.02
+    },
+    {
+      "ms": 1456811,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 8707,
+          "analyzed": 8706,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 40
+        },
+        {
+          "seq": 8651,
+          "analyzed": 8651,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 199
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1457003,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 593,
+      "cores": 1.5401698316366483,
+      "liveProcessCpuSeconds": 2352.75
+    },
+    {
+      "ms": 1466815,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 8767,
+          "analyzed": 8765,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 41
+        },
+        {
+          "seq": 8711,
+          "analyzed": 8710,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 204
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1467070,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 627,
+      "cores": 1.7181757226581902,
+      "liveProcessCpuSeconds": 2370.05
+    },
+    {
+      "ms": 1477248,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 8828,
+          "analyzed": 8824,
+          "decodedFps": 5.8,
+          "fresh": true,
+          "ageMs": 223
+        },
+        {
+          "seq": 8773,
+          "analyzed": 8770,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 306
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1478031,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 567,
+      "cores": 0.8610072073715902,
+      "liveProcessCpuSeconds": 2379.48
+    },
+    {
+      "ms": 1487162,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 8888,
+          "analyzed": 8887,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 193
+        },
+        {
+          "seq": 8833,
+          "analyzed": 8831,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 247
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1487692,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 601,
+      "cores": 0.9946563502742988,
+      "liveProcessCpuSeconds": 2389.09
+    },
+    {
+      "ms": 1497390,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 8950,
+          "analyzed": 8949,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 100
+        },
+        {
+          "seq": 8895,
+          "analyzed": 8894,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 98
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1497643,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 596,
+      "cores": 1.54036026529997,
+      "liveProcessCpuSeconds": 2404.42
+    },
+    {
+      "ms": 1507453,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9011,
+          "analyzed": 9010,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 32
+        },
+        {
+          "seq": 8956,
+          "analyzed": 8955,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 45
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1507645,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 637,
+      "cores": 1.4778294341131775,
+      "liveProcessCpuSeconds": 2419.2
+    },
+    {
+      "ms": 1517457,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9070,
+          "analyzed": 9070,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 166
+        },
+        {
+          "seq": 9016,
+          "analyzed": 9014,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 53
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1517596,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 598,
+      "cores": 1.3111119485478846,
+      "liveProcessCpuSeconds": 2432.25
+    },
+    {
+      "ms": 1527718,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9132,
+          "analyzed": 9131,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 95
+        },
+        {
+          "seq": 9077,
+          "analyzed": 9076,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 111
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1527873,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 593,
+      "cores": 1.3774691057701665,
+      "liveProcessCpuSeconds": 2446.41
+    },
+    {
+      "ms": 1537928,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9193,
+          "analyzed": 9192,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 168
+        },
+        {
+          "seq": 9139,
+          "analyzed": 9137,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 24
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1538084,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 595,
+      "cores": 1.3404661639408482,
+      "liveProcessCpuSeconds": 2460.09
+    },
+    {
+      "ms": 1548105,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9254,
+          "analyzed": 9253,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 140
+        },
+        {
+          "seq": 9199,
+          "analyzed": 9199,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 198
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1548302,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 611,
+      "cores": 1.2783812879232725,
+      "liveProcessCpuSeconds": 2473.16
+    },
+    {
+      "ms": 1558324,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9316,
+          "analyzed": 9315,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 35
+        },
+        {
+          "seq": 9261,
+          "analyzed": 9260,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 32
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1558517,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 556,
+      "cores": 1.3001713166911404,
+      "liveProcessCpuSeconds": 2486.44
+    },
+    {
+      "ms": 1568569,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9377,
+          "analyzed": 9377,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 139
+        },
+        {
+          "seq": 9322,
+          "analyzed": 9322,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 165
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1568700,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 592,
+      "cores": 1.1861067465383481,
+      "liveProcessCpuSeconds": 2498.52
+    },
+    {
+      "ms": 1578779,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9438,
+          "analyzed": 9438,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 144
+        },
+        {
+          "seq": 9383,
+          "analyzed": 9383,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 168
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1578988,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 595,
+      "cores": 1.4656031298600312,
+      "liveProcessCpuSeconds": 2513.59
+    },
+    {
+      "ms": 1588794,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9499,
+          "analyzed": 9498,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 27
+        },
+        {
+          "seq": 9443,
+          "analyzed": 9443,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 187
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1588945,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 592,
+      "cores": 1.6712488701416088,
+      "liveProcessCpuSeconds": 2530.23
+    },
+    {
+      "ms": 1599035,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9560,
+          "analyzed": 9559,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 81
+        },
+        {
+          "seq": 9505,
+          "analyzed": 9504,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 124
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1599200,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 599,
+      "cores": 1.3469039492930277,
+      "liveProcessCpuSeconds": 2544.05
+    },
+    {
+      "ms": 1609056,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9620,
+          "analyzed": 9619,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 96
+        },
+        {
+          "seq": 9565,
+          "analyzed": 9565,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 143
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1609271,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 601,
+      "cores": 1.2148123324396782,
+      "liveProcessCpuSeconds": 2556.28
+    },
+    {
+      "ms": 1619090,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9680,
+          "analyzed": 9680,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 136
+        },
+        {
+          "seq": 9625,
+          "analyzed": 9625,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 183
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1619296,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 593,
+      "cores": 1.6193890274314215,
+      "liveProcessCpuSeconds": 2572.52
+    },
+    {
+      "ms": 1629194,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9741,
+          "analyzed": 9740,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 98
+        },
+        {
+          "seq": 9686,
+          "analyzed": 9685,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 96
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1629499,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 594,
+      "cores": 1.5804175242575713,
+      "liveProcessCpuSeconds": 2588.64
+    },
+    {
+      "ms": 1639286,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9801,
+          "analyzed": 9801,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 186
+        },
+        {
+          "seq": 9746,
+          "analyzed": 9746,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 184
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1639474,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 566,
+      "cores": 1.7590852130325814,
+      "liveProcessCpuSeconds": 2606.19
+    },
+    {
+      "ms": 1649348,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9861,
+          "analyzed": 9861,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 244
+        },
+        {
+          "seq": 9806,
+          "analyzed": 9806,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 243
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1649847,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 591,
+      "cores": 1.533428130723995,
+      "liveProcessCpuSeconds": 2622.09
+    },
+    {
+      "ms": 1659571,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9923,
+          "analyzed": 9918,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 102
+        },
+        {
+          "seq": 9868,
+          "analyzed": 9863,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 167
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1660337,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 601,
+      "cores": 1.7755004766444233,
+      "liveProcessCpuSeconds": 2640.72
+    },
+    {
+      "ms": 1669664,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 9983,
+          "analyzed": 9983,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 230
+        },
+        {
+          "seq": 9929,
+          "analyzed": 9928,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 59
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1669874,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 598,
+      "cores": 1.6219723183391004,
+      "liveProcessCpuSeconds": 2656.19
+    },
+    {
+      "ms": 1679775,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 10045,
+          "analyzed": 10044,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 14
+        },
+        {
+          "seq": 9989,
+          "analyzed": 9989,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 174
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1679968,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 586,
+      "cores": 1.9380324945512186,
+      "liveProcessCpuSeconds": 2675.75
+    },
+    {
+      "ms": 1689798,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 10105,
+          "analyzed": 10104,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 37
+        },
+        {
+          "seq": 10049,
+          "analyzed": 10049,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 192
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1689939,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 622,
+      "cores": 1.3946695416708454,
+      "liveProcessCpuSeconds": 2689.66
+    },
+    {
+      "ms": 1699969,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 10166,
+          "analyzed": 10165,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 12
+        },
+        {
+          "seq": 10111,
+          "analyzed": 10110,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 60
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1700117,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 603,
+      "cores": 1.3709102967184124,
+      "liveProcessCpuSeconds": 2703.61
+    },
+    {
+      "ms": 1710162,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 10227,
+          "analyzed": 10226,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 67
+        },
+        {
+          "seq": 10172,
+          "analyzed": 10171,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 65
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1710355,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 595,
+      "cores": 1.4437634303574918,
+      "liveProcessCpuSeconds": 2718.39
+    },
+    {
+      "ms": 1720194,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 10287,
+          "analyzed": 10286,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 95
+        },
+        {
+          "seq": 10232,
+          "analyzed": 10232,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 93
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1720395,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 553,
+      "cores": 1.6325323705179282,
+      "liveProcessCpuSeconds": 2734.78
+    },
+    {
+      "ms": 1730246,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 10347,
+          "analyzed": 10347,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 155
+        },
+        {
+          "seq": 10292,
+          "analyzed": 10292,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 153
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1730632,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 573,
+      "cores": 1.6270635928494677,
+      "liveProcessCpuSeconds": 2751.44
+    },
+    {
+      "ms": 1740513,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 10409,
+          "analyzed": 10408,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 79
+        },
+        {
+          "seq": 10354,
+          "analyzed": 10353,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 112
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1740763,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 597,
+      "cores": 1.7813517915309447,
+      "liveProcessCpuSeconds": 2769.48
+    },
+    {
+      "ms": 1750613,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 10469,
+          "analyzed": 10468,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 191
+        },
+        {
+          "seq": 10414,
+          "analyzed": 10413,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 205
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1750886,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 599,
+      "cores": 1.4541345583876704,
+      "liveProcessCpuSeconds": 2784.2
+    },
+    {
+      "ms": 1760755,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 10530,
+          "analyzed": 10529,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 120
+        },
+        {
+          "seq": 10475,
+          "analyzed": 10474,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 151
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1761021,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 643,
+      "cores": 1.8159283741120757,
+      "liveProcessCpuSeconds": 2802.61
+    },
+    {
+      "ms": 1770829,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 10591,
+          "analyzed": 10590,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 75
+        },
+        {
+          "seq": 10535,
+          "analyzed": 10535,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 215
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1771014,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 595,
+      "cores": 1.5964300010007004,
+      "liveProcessCpuSeconds": 2818.56
+    },
+    {
+      "ms": 1781045,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 10652,
+          "analyzed": 10651,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 74
+        },
+        {
+          "seq": 10597,
+          "analyzed": 10597,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 139
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1781187,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 598,
+      "cores": 1.396158950162194,
+      "liveProcessCpuSeconds": 2832.77
+    },
+    {
+      "ms": 1791226,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 10713,
+          "analyzed": 10713,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 133
+        },
+        {
+          "seq": 10658,
+          "analyzed": 10658,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 130
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1791361,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 600,
+      "cores": 1.4927757027717712,
+      "liveProcessCpuSeconds": 2847.95
+    },
+    {
+      "ms": 1801511,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 10775,
+          "analyzed": 10774,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 74
+        },
+        {
+          "seq": 10720,
+          "analyzed": 10720,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 108
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 1801754,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 598,
+      "cores": 1.5351352001539647,
+      "liveProcessCpuSeconds": 2863.91
+    },
+    {
+      "ms": 1808011,
+      "event": "concurrent end",
+      "durationMs": 1800159,
+      "restored": 37174,
+      "day": {
+        "channel": "entrance",
+        "checks": 10186,
+        "groups": 7334,
+        "maxPeople": 4,
+        "loiter": 1,
+        "failures": 0,
+        "tones": 147,
+        "p50ms": 62,
+        "p95ms": 158,
+        "events": [
+          {
+            "kind": "armed",
+            "afterArmMs": 92
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 3535
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 13780
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 29367
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 39762
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 55363
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 65783
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 81425
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 82168
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 91779
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 107799
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 117760
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 133447
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 134297
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 143864
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 159415
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 169777
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 185415
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 195793
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 211412
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 212257
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 221716
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 247758
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 263447
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 273750
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 299781
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 325699
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 341529
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 342163
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 351708
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 367485
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 377841
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 393366
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 403768
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 420150
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 429775
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 445858
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 446176
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 455881
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 471996
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 472211
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 481844
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 497413
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 507729
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 523421
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 533731
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 549363
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 559798
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 575459
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 585732
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 601475
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 611748
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 627528
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 637914
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 653893
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 654103
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 663918
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 679528
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 680395
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 689778
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 705445
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 715847
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 731370
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 741804
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 768002
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 783439
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 793758
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 809603
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 819910
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 835648
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 845784
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 861482
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 871752
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 888085
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 897893
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 913358
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 924059
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 939580
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 940206
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 949727
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 976650
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 991913
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1001823
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1017425
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1027897
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1043378
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1053697
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1069451
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1079745
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1095371
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1105735
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1121388
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1122259
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1131711
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1147469
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1148205
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1157790
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1173452
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1183795
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1199439
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1209742
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1225365
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1235735
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1251360
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1261703
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1277550
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1287900
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1303629
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1313715
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1330141
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1330345
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1339870
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1355476
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1365755
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1381463
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1391761
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1407552
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1417845
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1433460
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1443807
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1470453
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1485374
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1495791
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1511506
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1521696
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1537439
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1547818
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1563468
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1573757
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1589454
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1599803
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1615373
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1625771
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1641365
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1652433
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1667474
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1677780
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1693415
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1694172
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1703685
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1719380
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1729783
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1745548
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1755979
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1771420
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1781679
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1797360
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1798214
+          }
+        ]
+      },
+      "dim": {
+        "channel": "dim",
+        "checks": 9963,
+        "groups": 7714,
+        "maxPeople": 5,
+        "loiter": 2,
+        "failures": 0,
+        "tones": 197,
+        "p50ms": 63,
+        "p95ms": 161,
+        "events": [
+          {
+            "kind": "armed",
+            "afterArmMs": 94
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 4107
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 4759
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 14271
+          },
+          {
+            "kind": "lost",
+            "afterArmMs": 17788
+          },
+          {
+            "kind": "recovered",
+            "afterArmMs": 29518
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 31785
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 32337
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 42373
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 57933
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 58546
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 68322
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 83795
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 84331
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 94280
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 109841
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 110251
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 120323
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 135825
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 136263
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 146248
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 161941
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 162264
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 172313
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 187921
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 198318
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 213794
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 214325
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 224487
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 239810
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 240359
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 250296
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 265918
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 266347
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 276286
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 291755
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 292407
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 302442
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 317804
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 318341
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 328348
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 343832
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 344274
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 354373
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 369975
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 370643
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 380498
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 395799
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 396343
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 406285
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 422254
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 432719
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 448161
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 448580
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 458331
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 474549
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 484357
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 499951
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 510508
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 525846
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 526276
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 536355
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 551796
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 552344
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 562330
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 577839
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 578273
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 588486
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 603784
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 604440
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 614384
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 629815
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 630360
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 640277
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 655803
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 656347
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 666342
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 682044
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 692329
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 707810
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 708330
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 718327
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 733828
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 734263
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 744325
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 759854
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 760274
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 770713
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 785823
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 786360
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 796474
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 811829
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 812369
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 822362
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 837871
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 838285
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 848339
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 864443
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 864775
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 874434
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 889872
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 900473
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 915794
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 916325
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 926451
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 942019
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 952271
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 968144
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 978828
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 994753
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1004587
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1020005
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1020837
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1030254
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1045795
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1046348
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1056337
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1071987
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1072644
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1082282
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1097801
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1098346
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1108391
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1123812
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1124368
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1134262
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1149763
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1150314
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1160313
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1175767
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1176325
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1186331
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1201754
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1202299
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1212270
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1227810
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1228334
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1238360
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1253760
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1254291
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1264303
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1279774
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1280322
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1290515
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1305939
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1306897
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1316456
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1332011
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1342702
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1357832
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1358491
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1368276
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1383820
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1384351
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1394355
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1409898
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1410426
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1420275
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1435861
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1436267
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1446294
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1472752
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1488333
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1488667
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1498565
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1513829
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1514270
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1524361
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1540327
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1540664
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1550323
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1565770
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1566328
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1576241
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1591769
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1592328
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1602348
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1617800
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1618336
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1628239
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1643745
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1644274
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1654477
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1669789
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1670443
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1680273
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1695833
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1696488
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1706275
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1721832
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1722380
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1732378
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1747786
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1748332
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1758318
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1773828
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1774366
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 1784311
+          }
+        ]
+      }
+    },
+    {
+      "ms": 1808112,
+      "event": "incidents",
+      "channel": "entrance",
+      "linkedEventIds": 147,
+      "linkedEntries": 147
+    },
+    {
+      "ms": 1808133,
+      "event": "incidents",
+      "channel": "dim",
+      "linkedEventIds": 198,
+      "linkedEntries": 197
+    },
+    {
+      "ms": 1808142,
+      "event": "channel",
+      "channel": "entrance",
+      "checks": 10187,
+      "groups": 7335,
+      "maxPeople": 4,
+      "loiter": 1,
+      "failures": 0,
+      "tones": 147,
+      "p50ms": 62,
+      "p95ms": 158,
+      "events": [
+        {
+          "kind": "armed",
+          "afterArmMs": 92
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 3535
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 13780
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 29367
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 39762
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 55363
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 65783
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 81425
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 82168
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 91779
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 107799
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 117760
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 133447
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 134297
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 143864
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 159415
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 169777
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 185415
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 195793
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 211412
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 212257
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 221716
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 247758
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 263447
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 273750
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 299781
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 325699
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 341529
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 342163
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 351708
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 367485
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 377841
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 393366
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 403768
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 420150
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 429775
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 445858
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 446176
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 455881
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 471996
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 472211
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 481844
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 497413
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 507729
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 523421
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 533731
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 549363
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 559798
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 575459
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 585732
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 601475
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 611748
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 627528
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 637914
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 653893
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 654103
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 663918
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 679528
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 680395
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 689778
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 705445
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 715847
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 731370
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 741804
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 768002
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 783439
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 793758
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 809603
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 819910
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 835648
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 845784
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 861482
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 871752
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 888085
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 897893
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 913358
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 924059
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 939580
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 940206
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 949727
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 976650
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 991913
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1001823
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1017425
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1027897
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1043378
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1053697
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1069451
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1079745
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1095371
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1105735
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1121388
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1122259
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1131711
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1147469
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1148205
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1157790
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1173452
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1183795
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1199439
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1209742
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1225365
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1235735
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1251360
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1261703
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1277550
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1287900
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1303629
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1313715
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1330141
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1330345
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1339870
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1355476
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1365755
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1381463
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1391761
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1407552
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1417845
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1433460
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1443807
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1470453
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1485374
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1495791
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1511506
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1521696
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1537439
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1547818
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1563468
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1573757
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1589454
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1599803
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1615373
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1625771
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1641365
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1652433
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1667474
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1677780
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1693415
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1694172
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1703685
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1719380
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1729783
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1745548
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1755979
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1771420
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1781679
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1797360
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1798214
+        }
+      ]
+    },
+    {
+      "ms": 1808319,
+      "event": "channel",
+      "channel": "dim",
+      "checks": 9965,
+      "groups": 7716,
+      "maxPeople": 5,
+      "loiter": 2,
+      "failures": 0,
+      "tones": 198,
+      "p50ms": 63,
+      "p95ms": 161,
+      "events": [
+        {
+          "kind": "armed",
+          "afterArmMs": 94
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 4107
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 4759
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 14271
+        },
+        {
+          "kind": "lost",
+          "afterArmMs": 17788
+        },
+        {
+          "kind": "recovered",
+          "afterArmMs": 29518
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 31785
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 32337
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 42373
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 57933
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 58546
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 68322
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 83795
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 84331
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 94280
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 109841
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 110251
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 120323
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 135825
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 136263
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 146248
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 161941
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 162264
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 172313
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 187921
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 198318
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 213794
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 214325
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 224487
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 239810
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 240359
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 250296
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 265918
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 266347
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 276286
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 291755
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 292407
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 302442
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 317804
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 318341
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 328348
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 343832
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 344274
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 354373
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 369975
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 370643
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 380498
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 395799
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 396343
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 406285
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 422254
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 432719
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 448161
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 448580
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 458331
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 474549
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 484357
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 499951
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 510508
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 525846
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 526276
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 536355
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 551796
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 552344
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 562330
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 577839
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 578273
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 588486
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 603784
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 604440
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 614384
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 629815
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 630360
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 640277
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 655803
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 656347
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 666342
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 682044
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 692329
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 707810
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 708330
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 718327
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 733828
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 734263
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 744325
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 759854
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 760274
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 770713
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 785823
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 786360
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 796474
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 811829
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 812369
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 822362
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 837871
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 838285
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 848339
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 864443
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 864775
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 874434
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 889872
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 900473
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 915794
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 916325
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 926451
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 942019
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 952271
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 968144
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 978828
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 994753
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1004587
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1020005
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1020837
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1030254
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1045795
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1046348
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1056337
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1071987
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1072644
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1082282
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1097801
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1098346
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1108391
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1123812
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1124368
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1134262
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1149763
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1150314
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1160313
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1175767
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1176325
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1186331
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1201754
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1202299
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1212270
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1227810
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1228334
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1238360
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1253760
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1254291
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1264303
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1279774
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1280322
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1290515
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1305939
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1306897
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1316456
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1332011
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1342702
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1357832
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1358491
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1368276
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1383820
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1384351
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1394355
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1409898
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1410426
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1420275
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1435861
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1436267
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1446294
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1472752
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1488333
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1488667
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1498565
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1513829
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1514270
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1524361
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1540327
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1540664
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1550323
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1565770
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1566328
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1576241
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1591769
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1592328
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1602348
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1617800
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1618336
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1628239
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1643745
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1644274
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1654477
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1669789
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1670443
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1680273
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1695833
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1696488
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1706275
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1721832
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1722380
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1732378
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1747786
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1748332
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1758318
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1773828
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1774366
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1784311
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1800392
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 1800602
+        }
+      ]
+    },
+    {
+      "ms": 1814526,
+      "event": "ready",
+      "channel": "presence",
+      "arm": true,
+      "firstAnalysisMs": 4833
+    },
+    {
+      "ms": 1829998,
+      "event": "loitering observed, directional alarm suppressed"
+    },
+    {
+      "ms": 1830006,
+      "event": "channel",
+      "channel": "presence",
+      "checks": 96,
+      "groups": 0,
+      "maxPeople": 1,
+      "loiter": 1,
+      "failures": 0,
+      "tones": 0,
+      "p50ms": 37,
+      "p95ms": 47,
+      "events": [
+        {
+          "kind": "armed",
+          "afterArmMs": 53
+        }
+      ]
+    },
+    {
+      "ms": 1834946,
+      "event": "ready",
+      "channel": "night",
+      "arm": false,
+      "firstAnalysisMs": 3673
+    },
+    {
+      "ms": 1846960,
+      "event": "channel",
+      "channel": "night",
+      "checks": 75,
+      "groups": 75,
+      "maxPeople": 9,
+      "loiter": 0,
+      "failures": 0,
+      "tones": 0,
+      "p50ms": 40,
+      "p95ms": 61,
+      "events": []
+    },
+    {
+      "ms": 1846991,
+      "event": "passed"
+    }
+  ]
+}

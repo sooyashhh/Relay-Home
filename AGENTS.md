@@ -116,3 +116,5 @@ Use python scripts/crowd-audit.py after all 3 split replays and both archived --
 27 Dec • Owner authorized this checkpoint and its completion on origin feature/relay-final only. No main, release, tag or force writes. Verify Git refs and scan outbound objects. Exclude private data, raw media, binaries, build trees and unrelated untracked files.
 
 27 Dec • After Test-CCTV.cmd use .\node_modules\.bin\tsx.cmd scripts/cctv-codec-study.ts for a separate 6 Hz source-time comparison. Compare .relay-cache/crowd/cctv-codec.csv to the archived rows. Encoded hashes depend on encoder versions.
+
+27 Dec • Recheck the final 1800 s evidence with python scripts/cctv-report.py run-1798367740941 in this checkout. See evidence/entry/cctv-endurance.md and cctv-endurance.json on fresh clones. Preserve the verified release ZIP.

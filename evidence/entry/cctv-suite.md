@@ -1,5 +1,9 @@
 # Relay Home virtual CCTV checks
 
+## Extended virtual test
+
+The [30-minute run](cctv-endurance.md) completed 20,152 simultaneous-channel worker checks with 344 replay intrusions linked to stored incidents. The dim channel recovered automatically 6.98 seconds after restarting its publisher. The [sanitized measurements](cctv-endurance.json) cover 178 process samples. The harness shared the laptop with offline detector research during part of the run. The original attempt ended early because a WMI resource query timed out. This fresh full run used direct Windows process counters. No overnight or physical device result is implied.
+
 ## Run from the development checkout
 
 Double-click **Test-CCTV.cmd** in the repository root on the project Windows x64 laptop. The console shows progress, then prints the path to a timestamped summary. The first run downloads public test files. Use only a development machine with the existing Node 22 project dependencies, Python 3, a local MongoDB service, FFmpeg and FFprobe with libx264 and libx265. No production camera login or phone pairing is involved.
