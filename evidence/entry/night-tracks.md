@@ -40,3 +40,22 @@ npm.cmd run test:phone -- --coverage --tracks --personpath
 The last command uses private loopback HTTPS and the same production camera worker with an unarmed replay and an isolated viewer. One run sampled 57 tentative markers on 169. Viewer timing varies. This tests transport, strong/weak separation and non-disclosure of temporary labels. It does not measure physical devices.
 
 The current --tracks commands compare all 200 crossing timelines and 12 per-view count rows to the committed files. For integration, restore local fixtures and run `npm.cmd run test:rtsp -- --browser --bundled --night` separately from the HTTPS test. It publishes the pinned 169 clip on loopback only, decodes 832×468 H.264 at 12 fps through the production camera, and requires at least 50 unique aligned reads, multiple confirmed people, tentative observations rendered in the PWA, no watch activity during preview and complete teardown. These counts depend on machine load. See TEST_RESULTS.md for the concurrent overload failure. Display hints use only matching analysis and video sequence numbers.
+
+## Directional crossings by view
+
+Both display variants use the same alarm input. A close reference has another crossing in that direction within 1.2 seconds. The close column gives matched references over eligible references. Counts cover this configured gate only. The separate [GPU endurance replay](night-tracks-soak.md) measures operational stability.
+
+| Scene | Direction | Detector | Matched | Extra | Missed | Precision | Recall | Close |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| pp169 | left | nano | 2 | 3 | 5 | 40.0% | 28.6% | 1/4 |
+| pp169 | right | nano | 3 | 0 | 0 | 100.0% | 100.0% | 2/2 |
+| pp169 | left | m | 2 | 2 | 5 | 50.0% | 28.6% | 2/4 |
+| pp169 | right | m | 2 | 0 | 1 | 100.0% | 66.7% | 1/2 |
+| pp170 | left | nano | 14 | 4 | 9 | 77.8% | 60.9% | 13/21 |
+| pp170 | right | nano | 7 | 5 | 5 | 58.3% | 58.3% | 4/8 |
+| pp170 | left | m | 14 | 1 | 9 | 93.3% | 60.9% | 14/21 |
+| pp170 | right | m | 6 | 5 | 6 | 54.5% | 50.0% | 3/8 |
+| pp173 | left | nano | 8 | 0 | 1 | 100.0% | 88.9% | 6/7 |
+| pp173 | right | nano | 5 | 2 | 0 | 71.4% | 100.0% | 2/2 |
+| pp173 | left | m | 6 | 1 | 3 | 85.7% | 66.7% | 5/7 |
+| pp173 | right | m | 5 | 0 | 0 | 100.0% | 100.0% | 2/2 |

@@ -162,3 +162,5 @@ Amber dashed rings are advisory. Night detection improved at a cost in precision
 The live view owns the screen. Keep arming and SOS easy to reach. Show entrance calibration on request, with matching visual and focus order. Reserve a scrollable region above the mobile dock. Use a compact top navigation on large displays. No second feed, extra network font request or frontend.
 
 Do not carry a tentative observation across unmatched frames to mask CPU stalls. Keep the minimum 50 aligned RTSP observations, visible uncertainty and teardown assertions. Report throughput separately from the annotated accuracy study.
+
+Retain the opt-in M path. Night display recall was higher on M but the 63 integration replay produced two entry events on M and four on Nano. Treat this as a difference in one timed run. Prefer the frozen annotated comparison for model selection.

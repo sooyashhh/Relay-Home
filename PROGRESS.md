@@ -159,3 +159,5 @@ Scored MOT20-01 and 03, independently verified 172 pairs. No changes to installe
 28 Dec • Applied DESIGN_SYSTEM.md to the shared PWA and refined live monitoring, offline onboarding, security controls and sheets. Verified recorded markers and uncluttered clear footage. Physical phone use deferred.
 
 28 Dec • Recounted all 200 deployed directional timelines and 12 display rows exactly. Added an unarmed night RTSP → ONNX → browser test and explicit per-model phone replay counters. Tested interruption, QR and worker recovery. Concurrent overload and passing isolated results recorded separately.
+
+28 Dec • Pushed reviewed source through be37889 to feature/relay-final. Final browser, theft watch, responsive monitoring, 30-minute GPU run and HTTPS CPU/M checks passed. See evidence/entry/night-tracks.md, night-tracks-soak.md and the current HANDOFF.md. Main and release tags preserved.

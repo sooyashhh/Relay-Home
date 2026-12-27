@@ -185,3 +185,5 @@ Current-evidence continuations passed display gates. Keep improving actual event
 28 Dec • Shared PWA theme and live monitoring pass implemented. Retain immediate access to an unobstructed frame, compact control deck, keyboard access and distinct uncertain observations. Next review real Safari and Android ergonomics with consent and complete detailed reviews of secondary settings and incident flows.
 
 Keep a real production-path test for uncertain observations over both bundled RTSP and phone HTTPS, and preserve strict matching. Improve display availability on a CPU under competing workloads without reusing an old position on a new image.
+
+28 Dec • Night observation and UI milestone passed isolated replay checks and the 30-minute post-integration GPU run. Next reserve fresh low-light/occlusion data and test reducing incorrect links while preserving all 200 timelines. Follow up on simultaneous CPU load, overnight monitoring, trust setup and restart recovery. Physical pairing stays deferred.

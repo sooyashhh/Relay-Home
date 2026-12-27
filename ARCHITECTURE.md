@@ -163,3 +163,5 @@ Hub previews return a separate tentative array only for current healthy frames. 
 The single homeowner PWA uses locally bundled Inter with the OFL in static assets. Live backdrop and foreground share the current in-memory bitmap. Only the uncropped foreground anchors coordinates. Clear mode removes its overlays and backdrop. The service worker remains limited to immutable app resources, never camera pixels or API responses.
 
 Research replays use one isolated MediaMTX loopback route per source. The optional --night path checks the recorded H.264 preview and actual PWA. HTTPS fixture preparation uses asynchronous FFmpeg and Python so network callbacks can keep running. Production inference and alert logic unchanged.
+
+The foreground network camera requests updates after 350 ms while visible on Home, except with data saver. Keep the 1100 ms default and 6000 ms hidden interval. No duplicate stream or inference requests. CPU Nano remains the fallback. RTX 4050 M is optional and evaluated separately.

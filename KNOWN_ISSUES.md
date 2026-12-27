@@ -144,3 +144,5 @@ Two new night views had 19/45 Nano and 21/45 M missed directional crossings. No 
 Monitor UI validation uses Chrome profiles and recorded/fixture sources. Confirm iPhone safe areas, large text, real mobile rendering and camera permission lifecycle later. At short heights some controls require scrolling above the dock. Physical devices deferred.
 
 Simultaneous CPU-intensive replays and tooling can reduce fresh aligned observations. The first night RTSP stress run missed its browser marker and 50-frame target. HTTPS reset during a concurrent run. Separate runs passed. The precise reset cause and overload limit remain unproven. No claim of guaranteed capacity, home accuracy or physical testing.
+
+Run-1798406140648 covers 30 minutes with independent virtual hubs. Overnight single-hub capacity remains unverified. Sampled phone replays differ across backends. No claim of better alarm recall. Revisit missed crossings and false links on fresh data, especially near occlusion.
