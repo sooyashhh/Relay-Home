@@ -167,3 +167,5 @@ scripts/worker-recovery-check.ts failed before the change with undefined backend
 Run 1798398942332 from 97f9344 verified by python scripts/cctv_gpu.py run-1798398942332. 1800.11 s, 178 paired samples, 10.35 s largest progress gap, 664–1642 MiB, 0.54 mean cores, 6.747 s recovery. No unanswered calls or CPU fallback.
 
 28 Dec • See evidence/entry/personpath.md. Nano 37/9/30 correct/extra/missed vs 33/10/34 before. M unchanged 35/9/32. 96/96, typecheck, lint, build, test:home, bundled RTSP browser, phone --coverage --personpath and phone-ui passed. Verified 390/1366 px views. Post-fix 60 s GPU run had 829 replies and 15 linked events.
+
+Before inference, scripts/motion-score.ts --personpath and scripts/personpath-audit.py matched both archived tables. python scripts/personpath.py --tracks verified 199, 183 and 95 samples.

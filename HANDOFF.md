@@ -1,6 +1,14 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
-## Active checkpoint • Full-height detection and recovery • 28 Dec 2026 IST
+## Active checkpoint • Night and close approaches • 28 Dec 2026 IST
+
+Repository root C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. Started from 1219d94 matching GitHub. Preserve mobile-first app, headless Windows AI, Android, electrical protection and one-click launch. Physical pairing, household CCTV, personal footage and outbound alerts deferred. Leave unrelated installer and deliverables/android alone.
+
+Previous 188 comparisons reproduced exactly including archived CSVs. python scripts/review-adapters.py confirmed 0 RTX 4050. python scripts/personpath.py --tracks verified 477 fresh test samples across PP169, 170 and 173. See evidence/entry/night-tracks.md for frozen noncommercial protocol and acceptance. Public street views only. No inference yet.
+
+Next • implement bounded one-to-one continuation in packages/core/src/person-tracks.ts. Extend scripts/night-study.ts and scripts/motion-score.ts with --tracks to capture current evidence, prove all original events unchanged and report missed, extra, overlap and linked boxes. Require synthetic tests before new inference.
+
+## Previous checkpoint • Full-height detection and recovery • 28 Dec 2026 IST
 
 Repository root C:\Users\Suyashhh\Documents\ChatGPT\CPR • feature/relay-final, 28 Dec 2026 IST. Resumed 97f9344. Latest subject “Recover clipped Nano crossings in an opt-in full-height camera zone”. No active test jobs or migrations. Preserve unrelated untracked installer and deliverables/android/. Source changes only. Keep one-click launch, headless Windows hub, shared mobile-first Phantom PWA, Android and electrical protection. No physical devices, trust changes, household data or outbound notifications.
 

@@ -150,3 +150,5 @@ Never synthesize an analysis reply or silently count CPU as GPU. Preserve the cu
 Keep the half-hour original measurements separate from post-fix smoke results. Four cold previews exceeded 1200 ms. Stale results remain unsuitable for arming.
 
 Accept bottom inclusion only on explicit full-height Nano. Reject the same change on M because MOT20-03 right lost a match and added an extra. Keep geometry at the image boundary, no extrapolation and no implicit widening of saved zones.
+
+Use only current evidence for weak track continuation. Keep identities out of research, bound track lifetime and exclude tentative points from security decisions.

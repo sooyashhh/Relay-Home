@@ -151,3 +151,5 @@ localVision tracks consecutive hard sample failures across worker replacements. 
 Half-hour measurements cover two simultaneous isolated production pipelines, separate publishers and private databases. Resource values are combined process working sets and CPU intervals, not VRAM or per-model power.
 
 cameraGateTracker wraps the baseline on live laptop, browser, RTSP and phone paths. Explicit full-height geometry moves clamped Nano feet one epsilon inside the image. No changes to other zones, confidence, dwell or M. Shared GateTools flips the preset and restores previous geometry.
+
+Night-track protocol evaluates a postprocessor of existing model output separately from gate and household classification. No new detector dependency.

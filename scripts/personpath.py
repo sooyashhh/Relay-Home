@@ -17,6 +17,13 @@ clips = {
 }
 
 
+night_clips = {
+    169: (9992943551, 28800882, 'c43ce30dc4325c985b5bdd9c89535b5a7cdc0c9f02003e3fde6a8d5b63e72416'),
+    170: (10021744480, 26818618, 'f9b1665830df03f6e555cb6f2a3e29921d9afd386ab0084df72b0ec9e7eb544c'),
+    173: (10106448333, 13981939, '1aa0f9b17225c9adfebad0eda0f0da513f3990599b2e6853b4b5ffe4a72f7aa6'),
+}
+
+
 def checked(name, size, digest, start=None):
     path = root/name
     if not path.exists():
@@ -42,13 +49,13 @@ def checked(name, size, digest, start=None):
     return path
 
 
-def prepare():
+def prepare(selection=clips):
     root.mkdir(exist_ok=True, parents=True)
     split = checked('splits.json', 6888, '2b5ab59119be4c979f1fa97522410ddbf3a60b954ec8e434e2c0402499a46b8c')
     test = json.loads(split.read_bytes())['test']
     archive = checked('anno_amodal.zip', 11246947, '14156a6f9736bcbc149cfb66ff355423e1c40e06ad6f0fbfdb6ad4687d5dd04f')
     with ZipFile(archive) as z:
-        for key, (offset, size, digest) in clips.items():
+        for key, (offset, size, digest) in selection.items():
             name = f'uid_vid_{key:05d}.mp4'
             assert name in test
             checked(name, size, digest, offset)
@@ -80,4 +87,4 @@ def prepare():
 
 
 if __name__ == '__main__':
-    prepare()
+    prepare(night_clips if '--tracks' in sys.argv else clips)

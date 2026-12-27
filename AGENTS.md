@@ -170,3 +170,5 @@ For worker supervisor changes run .\node_modules\.bin\tsx.cmd scripts/worker-rec
 The 97f9344 GPU endurance run is complete. Evidence in evidence/entry/gpu-soak.md and gpu-soak.json. Rerun the 30-minute suite for material pipeline changes, never count this as overnight.
 
 All 47 scenes now regression-only. See evidence/entry/personpath.md. Preserve all 188 deployed timelines using Nano edge and M original. Verify with tsx scripts/motion-score.ts --personpath and python scripts/personpath-audit.py. Run test:phone -- --coverage --personpath for the isolated upload path.
+
+Night tracking • PP169, 170, 173 reserved for evidence/entry/night-tracks.md. Keep raw observations, tracks and labels in ignored cache. No tuning after measurement.
