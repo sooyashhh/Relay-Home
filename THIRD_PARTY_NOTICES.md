@@ -112,3 +112,7 @@ The [EC funded CAVIAR project, IST 2001 37540](https://homepages.inf.ed.ac.uk/rb
 Additional CAVIAR inputs are pinned in evidence/entry/crowd-inputs.sha256, with the same developer-only uses, EC CAVIAR project attribution and CC BY-SA conditions as above. The new split includes both Lisbon front and corridor views.
 
 The EC CAVIAR project also supplies the Grenoble INRIA lobby recordings and XML in evidence/entry/lobby-inputs.sha256. Same CC BY-SA terms and developer-only use. [Dataset](https://homepages.inf.ed.ac.uk/rbf/CAVIARDATA1/).
+
+Developer CCTV suite • [Venice at night by Amada44](https://commons.wikimedia.org/wiki/File:Venice_at_night.webm), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). First 24 MiB of the silent original, SHA-256 2db21c559e956e617d4482c4c8c14f4fa4112369fdbbecad32855af729f36ba4. Development-only excerpt trimmed to 375 frames, resized and re-encoded. Retain attribution and share alike. CAVIAR development excerpt is trimmed and re-encoded, including a dimmed version. No media distributed.
+
+Optional remote video-only connectivity checks use the [Wowza developer stream](https://www.wowza.com/developer/rtsp-stream-test) and [Leone25 developer test pattern](https://github.com/Leone25/rtsp-test-stream). Short testing only. Neither stream is saved or shipped.

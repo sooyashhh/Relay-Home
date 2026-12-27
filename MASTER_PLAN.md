@@ -101,3 +101,5 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 
 - [x] [Recorded group study](evidence/entry/crowd-study.md) on 13 new comparison clips plus 4 new development clips. The close subset did not improve on untouched sites. Tracker-only recovery is incomplete.
 - [ ] Validate an independently licensed stronger person detector on new sites before relying on crowd counts.
+
+27 Dec • Virtual CCTV milestone implemented. Use Test-CCTV.cmd before field trials. Extend to supervised overnight endurance, more labelled night scenes, a fresh camera site and actual cameras later. Multi-stream harness uses independent hubs. Preserve one watch per production hub.

@@ -79,3 +79,5 @@ b94bd3b • Development candidate 10/11 matches, zero extras, 3/4 close vs 8/11,
 9bc8c35 first attempt preserved in crowd-first-attempt.csv. Added independent fallback and regression test. Corrected candidate archived evaluation 14/17 vs 13/17 with no extra alerts. Preparing cross-location study. MediaMTX smoke passed and five-minute soak running.
 
 ffccdf4 • Completed independent Grenoble validation and per-direction regression audit. 22 of 717 samples had any ≥.50 detection, compared with 627 containing at least one manual annotation. Only 1 of 11 crossings matched. First 300 s test highlighted a reporting issue with the last-30 event window. Fixed using periodic collection. Rerun pending in soak3.log.
+
+27 Dec • Added Test-CCTV.cmd and npm CCTV entry, dual-codec concurrent replay, delay and restart, remote preview, night and presence checks, accelerated watch policy tests and reports. See evidence/entry/cctv-suite.md. One-click release validation passed. Archive pending.

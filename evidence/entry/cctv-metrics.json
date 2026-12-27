@@ -1,0 +1,1572 @@
+{
+  "started": "2026-12-27T10:12:59.439Z",
+  "seconds": 300,
+  "physical": false,
+  "mode": "isolated replay",
+  "log": [
+    {
+      "ms": 2,
+      "event": "start",
+      "decoder": "bundled",
+      "streams": "independent replay hubs",
+      "public": false
+    },
+    {
+      "ms": 864,
+      "event": "fixture",
+      "name": "entrance",
+      "codec_name": "h264",
+      "width": 640,
+      "height": 480,
+      "avg_frame_rate": "15/1",
+      "duration": "26.000000",
+      "bit_rate": "970187"
+    },
+    {
+      "ms": 965,
+      "event": "fixture",
+      "name": "dim",
+      "codec_name": "hevc",
+      "width": 960,
+      "height": 720,
+      "avg_frame_rate": "10/1",
+      "duration": "26.000000",
+      "bit_rate": "399281"
+    },
+    {
+      "ms": 1063,
+      "event": "fixture",
+      "name": "night",
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "12/1",
+      "duration": "15.000000",
+      "bit_rate": "749803"
+    },
+    {
+      "ms": 1155,
+      "event": "fixture",
+      "name": "presence",
+      "codec_name": "h264",
+      "width": 416,
+      "height": 416,
+      "avg_frame_rate": "8/1",
+      "duration": "15.000000",
+      "bit_rate": "368788",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "ms": 9824,
+      "event": "ready",
+      "channel": "dim",
+      "arm": true,
+      "firstAnalysisMs": 5742
+    },
+    {
+      "ms": 9862,
+      "event": "ready",
+      "channel": "entrance",
+      "arm": true,
+      "firstAnalysisMs": 5781
+    },
+    {
+      "ms": 9990,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 20,
+          "analyzed": 18,
+          "decodedFps": null,
+          "fresh": true,
+          "ageMs": 244
+        },
+        {
+          "seq": 18,
+          "analyzed": 16,
+          "decodedFps": null,
+          "fresh": true,
+          "ageMs": 243
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 12202,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 689,
+      "cores": null,
+      "liveProcessCpuSeconds": 9.59
+    },
+    {
+      "ms": 20110,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 81,
+          "analyzed": 80,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 176
+        },
+        {
+          "seq": 76,
+          "analyzed": 74,
+          "decodedFps": 5.7,
+          "fresh": true,
+          "ageMs": 219
+        }
+      ],
+      "delayMs": 450
+    },
+    {
+      "ms": 25623,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 697,
+      "cores": 1.156070710081216,
+      "liveProcessCpuSeconds": 25.11
+    },
+    {
+      "ms": 26975,
+      "event": "drop",
+      "channel": "dim"
+    },
+    {
+      "ms": 30102,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 142,
+          "analyzed": 140,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 44
+        },
+        {
+          "seq": 127,
+          "analyzed": 121,
+          "decodedFps": 5.1,
+          "fresh": false,
+          "ageMs": 3069
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 32290,
+      "event": "resource",
+      "processes": 12,
+      "rssMiB": 661,
+      "cores": null,
+      "liveProcessCpuSeconds": 30.36
+    },
+    {
+      "ms": 32551,
+      "event": "loss confirmed",
+      "withinMs": 5577
+    },
+    {
+      "ms": 39059,
+      "event": "automatic recovery",
+      "afterRestartMs": 6478
+    },
+    {
+      "ms": 40167,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 202,
+          "analyzed": 200,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 84
+        },
+        {
+          "seq": 148,
+          "analyzed": 146,
+          "decodedFps": 2.1,
+          "fresh": true,
+          "ageMs": 89
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 42347,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 685,
+      "cores": null,
+      "liveProcessCpuSeconds": 42.41
+    },
+    {
+      "ms": 50364,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 263,
+          "analyzed": 262,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 107
+        },
+        {
+          "seq": 209,
+          "analyzed": 208,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 109
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 52617,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 689,
+      "cores": 1.4483933787731256,
+      "liveProcessCpuSeconds": 57.28
+    },
+    {
+      "ms": 61026,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 324,
+          "analyzed": 316,
+          "decodedFps": 5.7,
+          "fresh": true,
+          "ageMs": 549
+        },
+        {
+          "seq": 269,
+          "analyzed": 263,
+          "decodedFps": 5.6,
+          "fresh": true,
+          "ageMs": 745
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 65575,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 696,
+      "cores": 1.415522031020912,
+      "liveProcessCpuSeconds": 75.63
+    },
+    {
+      "ms": 70560,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 384,
+          "analyzed": 381,
+          "decodedFps": 6.3,
+          "fresh": true,
+          "ageMs": 153
+        },
+        {
+          "seq": 329,
+          "analyzed": 328,
+          "decodedFps": 6.3,
+          "fresh": true,
+          "ageMs": 301
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 77545,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 706,
+      "cores": 1.023391812865497,
+      "liveProcessCpuSeconds": 87.88
+    },
+    {
+      "ms": 80744,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 445,
+          "analyzed": 442,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 142
+        },
+        {
+          "seq": 391,
+          "analyzed": 388,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 163
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 84245,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 769,
+      "cores": 1.189365671641791,
+      "liveProcessCpuSeconds": 95.84
+    },
+    {
+      "ms": 90758,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 505,
+          "analyzed": 503,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 165
+        },
+        {
+          "seq": 451,
+          "analyzed": 450,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 168
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 94126,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 702,
+      "cores": 1.480113348851331,
+      "liveProcessCpuSeconds": 110.47
+    },
+    {
+      "ms": 100869,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 566,
+          "analyzed": 565,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 142
+        },
+        {
+          "seq": 512,
+          "analyzed": 511,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 104
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 102816,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 737,
+      "cores": 1.2999856156501726,
+      "liveProcessCpuSeconds": 121.77
+    },
+    {
+      "ms": 110882,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 626,
+          "analyzed": 624,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 153
+        },
+        {
+          "seq": 572,
+          "analyzed": 571,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 118
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 112654,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 731,
+      "cores": 1.7438757877617401,
+      "liveProcessCpuSeconds": 138.92
+    },
+    {
+      "ms": 120983,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 687,
+          "analyzed": 686,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 67
+        },
+        {
+          "seq": 632,
+          "analyzed": 632,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 221
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 124268,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 733,
+      "cores": 1.393791975202342,
+      "liveProcessCpuSeconds": 155.11
+    },
+    {
+      "ms": 131204,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 747,
+          "analyzed": 744,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 229
+        },
+        {
+          "seq": 693,
+          "analyzed": 688,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 226
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 134029,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 716,
+      "cores": 1.104523102141174,
+      "liveProcessCpuSeconds": 165.89
+    },
+    {
+      "ms": 141304,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 809,
+          "analyzed": 808,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 51
+        },
+        {
+          "seq": 755,
+          "analyzed": 754,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 50
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 146299,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 684,
+      "cores": 1.297626324368378,
+      "liveProcessCpuSeconds": 181.81
+    },
+    {
+      "ms": 151375,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 868,
+          "analyzed": 866,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 266
+        },
+        {
+          "seq": 815,
+          "analyzed": 812,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 110
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 153592,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 777,
+      "cores": 1.5125805566982038,
+      "liveProcessCpuSeconds": 192.84
+    },
+    {
+      "ms": 161541,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 930,
+          "analyzed": 930,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 159
+        },
+        {
+          "seq": 876,
+          "analyzed": 875,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 84
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 163942,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 711,
+      "cores": 1.4281400966183575,
+      "liveProcessCpuSeconds": 207.63
+    },
+    {
+      "ms": 171739,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 990,
+          "analyzed": 990,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 132
+        },
+        {
+          "seq": 937,
+          "analyzed": 937,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 176
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 173388,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 702,
+      "cores": 1.270378996400593,
+      "liveProcessCpuSeconds": 219.63
+    },
+    {
+      "ms": 181902,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1052,
+          "analyzed": 1050,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 171
+        },
+        {
+          "seq": 997,
+          "analyzed": 996,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 320
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 183659,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 699,
+      "cores": 1.4786778307857074,
+      "liveProcessCpuSeconds": 234.81
+    },
+    {
+      "ms": 192093,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1113,
+          "analyzed": 1109,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 152
+        },
+        {
+          "seq": 1059,
+          "analyzed": 1055,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 129
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 198737,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 670,
+      "cores": 1.1357607109696246,
+      "liveProcessCpuSeconds": 251.94
+    },
+    {
+      "ms": 202194,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1174,
+          "analyzed": 1173,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 135
+        },
+        {
+          "seq": 1120,
+          "analyzed": 1119,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 130
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 204297,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 625,
+      "cores": 1.5765512589928057,
+      "liveProcessCpuSeconds": 260.7
+    },
+    {
+      "ms": 212330,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1235,
+          "analyzed": 1234,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 79
+        },
+        {
+          "seq": 1181,
+          "analyzed": 1180,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 71
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 214703,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 594,
+      "cores": 1.5105467999231212,
+      "liveProcessCpuSeconds": 276.42
+    },
+    {
+      "ms": 222444,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1296,
+          "analyzed": 1295,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 58
+        },
+        {
+          "seq": 1241,
+          "analyzed": 1241,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 194
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 224040,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 607,
+      "cores": 1.6901842133447573,
+      "liveProcessCpuSeconds": 292.2
+    },
+    {
+      "ms": 232606,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1356,
+          "analyzed": 1356,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 218
+        },
+        {
+          "seq": 1303,
+          "analyzed": 1301,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 47
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 234602,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 577,
+      "cores": 1.665759325885249,
+      "liveProcessCpuSeconds": 309.8
+    },
+    {
+      "ms": 242781,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1417,
+          "analyzed": 1414,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 178
+        },
+        {
+          "seq": 1363,
+          "analyzed": 1360,
+          "decodedFps": 5.9,
+          "fresh": true,
+          "ageMs": 188
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 249541,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 567,
+      "cores": 0.9256392663498226,
+      "liveProcessCpuSeconds": 323.63
+    },
+    {
+      "ms": 252731,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1477,
+          "analyzed": 1473,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 135
+        },
+        {
+          "seq": 1423,
+          "analyzed": 1421,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 149
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 257436,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 545,
+      "cores": 1.023195060164661,
+      "liveProcessCpuSeconds": 331.7
+    },
+    {
+      "ms": 262874,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1538,
+          "analyzed": 1538,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 151
+        },
+        {
+          "seq": 1484,
+          "analyzed": 1483,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 120
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 264278,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 617,
+      "cores": 1.527787927506577,
+      "liveProcessCpuSeconds": 342.16
+    },
+    {
+      "ms": 273093,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1599,
+          "analyzed": 1599,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 172
+        },
+        {
+          "seq": 1546,
+          "analyzed": 1544,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 28
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 275009,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 554,
+      "cores": 1.6701029726959278,
+      "liveProcessCpuSeconds": 360.08
+    },
+    {
+      "ms": 283367,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1661,
+          "analyzed": 1659,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 100
+        },
+        {
+          "seq": 1606,
+          "analyzed": 1605,
+          "decodedFps": 5.8,
+          "fresh": true,
+          "ageMs": 305
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 286138,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 583,
+      "cores": 1.6131840237218078,
+      "liveProcessCpuSeconds": 378.03
+    },
+    {
+      "ms": 293417,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1721,
+          "analyzed": 1721,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 171
+        },
+        {
+          "seq": 1667,
+          "analyzed": 1666,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 169
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 295625,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 538,
+      "cores": 1.750751027722146,
+      "liveProcessCpuSeconds": 394.64
+    },
+    {
+      "ms": 303474,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 1782,
+          "analyzed": 1778,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 59
+        },
+        {
+          "seq": 1727,
+          "analyzed": 1724,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 164
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 306686,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 556,
+      "cores": 1.1583491546876412,
+      "liveProcessCpuSeconds": 407.45
+    },
+    {
+      "ms": 310039,
+      "event": "concurrent end",
+      "durationMs": 300174,
+      "restored": 39059,
+      "day": {
+        "channel": "entrance",
+        "checks": 1400,
+        "groups": 962,
+        "maxPeople": 4,
+        "loiter": 2,
+        "failures": 0,
+        "tones": 25,
+        "p50ms": 95,
+        "p95ms": 345,
+        "events": [
+          {
+            "kind": "armed",
+            "afterArmMs": 177
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 2797
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 13124
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 28666
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 38471
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 55063
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 64956
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 80906
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 90597
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 106473
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 117166
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 132870
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 142696
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 159698
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 168371
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 185506
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 194494
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 210363
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 220482
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 236926
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 246707
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 262513
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 272454
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 288440
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 288543
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 298460
+          }
+        ]
+      },
+      "dim": {
+        "channel": "dim",
+        "checks": 1295,
+        "groups": 1026,
+        "maxPeople": 5,
+        "loiter": 2,
+        "failures": 0,
+        "tones": 32,
+        "p50ms": 99,
+        "p95ms": 361,
+        "events": [
+          {
+            "kind": "armed",
+            "afterArmMs": 177
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 2700
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 3319
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 13786
+          },
+          {
+            "kind": "lost",
+            "afterArmMs": 17545
+          },
+          {
+            "kind": "recovered",
+            "afterArmMs": 29228
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 32132
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 33241
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 42821
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 58353
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 59568
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 68664
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 84191
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 84717
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 94602
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 110239
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 110664
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 121762
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 136877
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 146533
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 162137
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 162686
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 172783
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 188278
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 198541
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 214053
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 215126
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 224803
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 240391
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 251150
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 266224
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 276724
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 292026
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 293657
+          }
+        ]
+      }
+    },
+    {
+      "ms": 310105,
+      "event": "incidents",
+      "channel": "entrance",
+      "linkedEventIds": 25,
+      "linkedEntries": 25
+    },
+    {
+      "ms": 310106,
+      "event": "incidents",
+      "channel": "dim",
+      "linkedEventIds": 32,
+      "linkedEntries": 31
+    },
+    {
+      "ms": 310112,
+      "event": "channel",
+      "channel": "entrance",
+      "checks": 1400,
+      "groups": 962,
+      "maxPeople": 4,
+      "loiter": 2,
+      "failures": 0,
+      "tones": 25,
+      "p50ms": 95,
+      "p95ms": 345,
+      "events": [
+        {
+          "kind": "armed",
+          "afterArmMs": 177
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 2797
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 13124
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 28666
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 38471
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 55063
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 64956
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 80906
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 90597
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 106473
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 117166
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 132870
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 142696
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 159698
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 168371
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 185506
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 194494
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 210363
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 220482
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 236926
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 246707
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 262513
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 272454
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 288440
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 288543
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 298460
+        }
+      ]
+    },
+    {
+      "ms": 310426,
+      "event": "channel",
+      "channel": "dim",
+      "checks": 1297,
+      "groups": 1028,
+      "maxPeople": 5,
+      "loiter": 2,
+      "failures": 0,
+      "tones": 32,
+      "p50ms": 99,
+      "p95ms": 361,
+      "events": [
+        {
+          "kind": "armed",
+          "afterArmMs": 177
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 2700
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 3319
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 13786
+        },
+        {
+          "kind": "lost",
+          "afterArmMs": 17545
+        },
+        {
+          "kind": "recovered",
+          "afterArmMs": 29228
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 32132
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 33241
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 42821
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 58353
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 59568
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 68664
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 84191
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 84717
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 94602
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 110239
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 110664
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 121762
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 136877
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 146533
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 162137
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 162686
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 172783
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 188278
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 198541
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 214053
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 215126
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 224803
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 240391
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 251150
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 266224
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 276724
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 292026
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 293657
+        }
+      ]
+    },
+    {
+      "ms": 319604,
+      "event": "ready",
+      "channel": "presence",
+      "arm": true,
+      "firstAnalysisMs": 7768
+    },
+    {
+      "ms": 335592,
+      "event": "loitering observed, directional alarm suppressed"
+    },
+    {
+      "ms": 335603,
+      "event": "channel",
+      "channel": "presence",
+      "checks": 91,
+      "groups": 0,
+      "maxPeople": 1,
+      "loiter": 1,
+      "failures": 0,
+      "tones": 0,
+      "p50ms": 59,
+      "p95ms": 222,
+      "events": [
+        {
+          "kind": "armed",
+          "afterArmMs": 166
+        }
+      ]
+    },
+    {
+      "ms": 340848,
+      "event": "ready",
+      "channel": "night",
+      "arm": false,
+      "firstAnalysisMs": 3950
+    },
+    {
+      "ms": 352857,
+      "event": "channel",
+      "channel": "night",
+      "checks": 74,
+      "groups": 74,
+      "maxPeople": 9,
+      "loiter": 0,
+      "failures": 0,
+      "tones": 0,
+      "p50ms": 38,
+      "p95ms": 59,
+      "events": []
+    },
+    {
+      "ms": 352888,
+      "event": "passed"
+    }
+  ]
+}

@@ -82,3 +82,5 @@ Joint assignment for weaker hints preserves continuity while two subjects overla
 9bc8c35 lost an archived detection. Reject it even though it improved aggregate new counts. Preserve the independent strong path. Keep all overlap and confidence thresholds frozen. Treat Lisbon as previously seen for the revised candidate. Reserve all five Grenoble Meet recordings for a fresh location check.
 
 Keep poor cross-site results visible. Do not use Grenoble or Lisbon as a tuning set or extrapolate to installed cameras. Require stronger independent detection evidence in the next model experiment.
+
+27 Dec • Use a private loopback test relay for explicitly permitted RTSP developer streams. Do not relax production local address checks or send alerts externally. Separate simultaneous replay hubs keep the one-watch invariant. Count every replay incident by ID, including events that expire from the recent list.

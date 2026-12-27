@@ -2,7 +2,7 @@
 
 ## Active continuation • 27 Dec 2026 IST • from 01e1613
 
-ffccdf4 • See evidence/entry/crowd-study.md. Frozen results audited with python scripts/crowd-audit.py. Earlier release backup verified at .relay-cache/rollback-01e1613. Remaining tasks are isolated CCTV suite verification (.relay-cache/crowd/soak3.log), final regression and --phone checks (.relay-cache/crowd/release-*), packaging Phone-Tracking-Crowd with new evidence. No physical tests.
+Tracker ffccdf4 and study 8e1b265. Production checks and clean --phone build passed. Test-CCTV.cmd passed concurrent 300.17 s replay, 56 linked intrusions, delay, recovery, night, presence and accelerated 24 h policy. First run missed early incidents in the report due to the 30-row UI cap, corrected by polling. A repeat runs in .relay-cache/crowd/run-1798366750740. Next verify repeat, add frozen frame overlap measurements in scripts/crowd-box-audit.py and archive with python scripts/session3-archive.py Phone-Tracking-Crowd. No device pairing.
 
 ## Current checkpoint • Phone Tracking • 27 Dec 2026 IST
 

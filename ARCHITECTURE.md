@@ -91,3 +91,5 @@ VisionReply.support supplies suppressed independent 0.20–<0.50 body proposals 
 The same bounded trackPaths function evaluates strong-only and assisted assignments. Corresponding crossing confirmations consume one another one-to-one within 1250 ms. Same-hypothesis people remain distinct. Fallback track numbers use a separate namespace. Interruption flushes both histories and pending pairs.
 
 scripts/crowd-audit.py independently counts interval matches with two sorted lists. The frozen CSVs store only virtual crossing times and counts. No images, user credentials or biometric samples are included.
+
+27 Dec • Developer-only scripts/cctv.ps1 prepares pinned MediaMTX and attributed sources. scripts/cctv-check.ts connects isolated replay hubs through the production camera API, decoder, CPU worker and MongoDB. Loopback delay relay and publisher interruption exercise liveness. Collect event links throughout the run because UI history is bounded. scripts/cctv-report.py exports scrubbed summaries.

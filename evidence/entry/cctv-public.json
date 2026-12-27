@@ -1,0 +1,52 @@
+{
+  "started": "2026-12-27T10:03:10.975Z",
+  "source": "authorized developer endpoints, video only",
+  "results": [
+    {
+      "ms": 4275,
+      "event": "public unavailable",
+      "label": "Wowza",
+      "reason": "403 Forbidden"
+    },
+    {
+      "ms": 4277,
+      "event": "channel",
+      "channel": "Wowza",
+      "checks": 0,
+      "groups": 0,
+      "maxPeople": 0,
+      "loiter": 0,
+      "failures": 0,
+      "tones": 0,
+      "p50ms": null,
+      "p95ms": null,
+      "events": []
+    },
+    {
+      "ms": 12393,
+      "event": "ready",
+      "channel": "Enrico developer pattern",
+      "arm": false,
+      "firstAnalysisMs": 5932
+    },
+    {
+      "ms": 12394,
+      "event": "public decoded",
+      "label": "Enrico developer pattern"
+    },
+    {
+      "ms": 12402,
+      "event": "channel",
+      "channel": "Enrico developer pattern",
+      "checks": 1,
+      "groups": 0,
+      "maxPeople": 0,
+      "loiter": 0,
+      "failures": 0,
+      "tones": 0,
+      "p50ms": 1023,
+      "p95ms": 1023,
+      "events": []
+    }
+  ]
+}
