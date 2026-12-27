@@ -146,3 +146,5 @@ Test full-height gate treatment of clipped feet only in replay. Retain per-direc
 Group exact FFmpeg selects in sets of 16 to avoid parser failure on long clips. Do not approximate fractional frame rates by skipping every sixth frame.
 
 Never synthesize an analysis reply or silently count CPU as GPU. Preserve the current per-request watchdog and CPU default. Recover on the next sample after repeated hard DML worker exits.
+
+Keep the half-hour original measurements separate from post-fix smoke results. Four cold previews exceeded 1200 ms. Stale results remain unsuitable for arming.

@@ -166,3 +166,5 @@ PersonPath22 • scripts/personpath.py --fetch only for the noncommercial resear
 Run the two original night and motion scoring modes after modifying shared study code. Compare both cached event CSVs against evidence/entry. New evaluation requires --personpath on both TypeScript commands.
 
 For worker supervisor changes run .\node_modules\.bin\tsx.cmd scripts/worker-recovery-check.ts after the pinned RTSP fixture setup. It deliberately exits its own test children only.
+
+The 97f9344 GPU endurance run is complete. Evidence in evidence/entry/gpu-soak.md and gpu-soak.json. Rerun the 30-minute suite for material pipeline changes, never count this as overnight.

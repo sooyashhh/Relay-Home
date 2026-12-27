@@ -143,3 +143,5 @@ Scored MOT20-01 and 03, independently verified 172 pairs. No changes to installe
 28 Dec • Added exact frame selection and independent PersonPath recount. Confirmed original night and motion event CSV contents unchanged. Await the real GPU run.
 
 28 Dec • Reproduced repeated process termination leaving the third request without a backend. Fixed with scoped CPU recovery. Real person detection resumed in two fresh forks.
+
+28 Dec • GPU half-hour passed. Both workers seen on RTX 4050. 413 linked replay entries and all 20,947 checks on the required backend. Report in evidence/entry/gpu-soak.md.

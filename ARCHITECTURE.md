@@ -147,3 +147,5 @@ scripts/personpath.py verifies pinned archive ranges and selects exact source in
 --personpath reuses night-study inference and motion-score replay. Grouped FFmpeg selections follow the published frame indices. Clipped-foot handling is study-only.
 
 localVision tracks consecutive hard sample failures across worker replacements. After two, child-only CPU overrides last for that supervisor lifetime. A successful analysis resets the pre-fallback count. Intentional close does not count.
+
+Half-hour measurements cover two simultaneous isolated production pipelines, separate publishers and private databases. Resource values are combined process working sets and CPU intervals, not VRAM or per-model power.

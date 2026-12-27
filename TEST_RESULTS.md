@@ -163,3 +163,5 @@ python scripts/personpath.py passed. 75 + 153 + 141 + 87 = 456 time-aligned samp
 Historical tsx scripts/night-study.ts --score with and without --motion and scripts/motion-score.ts reproduced the archives. Flat FFmpeg select failed on 153 indices. Grouped preflight decoded exactly 456 frames.
 
 scripts/worker-recovery-check.ts failed before the change with undefined backend, passed after it on two forced child exits, actual Nano detection above 0.7 twice and unchanged parent environment. Typecheck, lint, 95/95 tests and build passed.
+
+Run 1798398942332 from 97f9344 verified by python scripts/cctv_gpu.py run-1798398942332. 1800.11 s, 178 paired samples, 10.35 s largest progress gap, 664–1642 MiB, 0.54 mean cores, 6.747 s recovery. No unanswered calls or CPU fallback.

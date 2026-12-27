@@ -128,3 +128,5 @@ PersonPath22 contains public settings. Foreground and night clutter are useful s
 A decoded frame count alone does not establish detection quality. The new archive audit must run after inference and revalidate references, historical events and per-direction extras.
 
 The crash test injects process exits, not an actual driver failure. After repeated exits the local supervisor stays on Nano until recreated. The optional M path stays disabled for that interval.
+
+30-minute replay passed on original 97f9344. Cold simultaneous previews reached 5.55 s. The samples do not exclude stalls between ticks or demonstrate overnight GPU operation.
