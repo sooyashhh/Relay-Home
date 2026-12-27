@@ -46,6 +46,12 @@ You can skip this until you are ready. No Tailscale account or VPN is required. 
 - **Valuable moved** compares the area against its initial appearance. Move a test object and wait several seconds. **Motion in a zone** looks for sustained movement. Outside directional mode, person, group, lingering and repeat-visit alerts can also occur. A changed view cannot establish theft.
 - For a feed fault test, choose **Stop sharing** while armed, review the interruption on the laptop and resume. For an obstruction check cover the lens briefly. Do not test with emergency services or unsuspecting recipients.
 
+### Check your entrance line
+
+Place the line across the entire opening. Try walking around its endpoint, then across the line. Only a crossing through the line into the protected area should trigger an entry alert. On a feed interruption the tracker starts fresh, so repeat the whole approach after recovery.
+
+Allow space around people in the frame. Overlapping people can appear as a single person. In the Phone Tracking edition, see evidence/entry/caviar-study.md for the recorded-video comparison and missed crossings. Check the placement with a consenting volunteer before relying on it.
+
 ### Connect CCTV
 
 1. Connect the laptop to the same trusted home network as your camera or recorder. The Windows app includes FFmpeg. There is no decoder download or separate installation.

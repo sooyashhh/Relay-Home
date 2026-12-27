@@ -90,3 +90,5 @@ For the offline CAVIAR study, use python scripts/caviar.py development then .\no
 Score with .\node_modules\.bin\tsx.cmd scripts/run-caviar.ts development. Use --center on both inference and scoring for the separate exploratory crop. Verify with .\node_modules\.bin\tsx.cmd --test tests/caviar.test.ts.
 
 After gate changes run .\node_modules\.bin\tsx.cmd --test tests/caviar.test.ts tests/group-tracking.test.ts tests/gate.test.ts tests/entry-evaluation.test.ts and compare scripts/tracking-study.ts output to evidence/entry/tracking-session3.csv with normalized line endings.
+
+Use [recorded-video protocol](evidence/entry/caviar-study.md) for reproduction. The development and evaluation tables are frozen at 8f8fdbd. Run python scripts/session3-archive.py Phone-Tracking for the first tracker release. The previous Phone EXE is backed up at .relay-cache/rollback-71e3563.

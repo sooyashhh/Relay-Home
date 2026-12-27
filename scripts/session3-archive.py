@@ -10,6 +10,7 @@ name=sys.argv[1] if len(sys.argv)>1 else 'Session-3'
 assert name.replace('-','').isalnum()
 dest=Path('deliverables')/('RelayHome-'+name+'.zip')
 phone=name=='Phone' or name.startswith('Phone-')
+tracking=name=='Phone-Tracking' or name.startswith('Phone-Tracking-')
 wifi=phone or name=='WiFi' or name.startswith('WiFi-')
 app=Path('.relay-cache/one-click')/('Relay Home Phone.exe' if phone else 'Relay Home WiFi.exe' if wifi else 'Relay Home Session 3.exe')
 apk=Path('apps/android/android/app/build/outputs/apk/debug/app-debug.apk')
@@ -19,6 +20,8 @@ if wifi:
     with ZipFile(app.parent/'payload.zip') as payload:
         if phone:
             assert b'phoneStart' in payload.read('demo.cjs')
+            if tracking:
+                assert b'tracker?.interrupt()' in payload.read('demo.cjs')
             assert any(b'Use this phone as a camera' in payload.read(p) for p in payload.namelist() if p.startswith('apps/web/dist/home/assets/index-') and p.endswith('.js'))
         assert payload.read('notices.txt')==(app.parent/'notices.txt').read_bytes()
         assert b'jsqr 1.4.0' in payload.read('notices.txt')
@@ -35,6 +38,17 @@ for f in ['examiner.md','hub-camera.md','session-2.md','session-3-results.md','s
     files['evidence/entry/'+f]=Path('evidence/entry')/f
 for f in ['TEST_RESULTS.md','KNOWN_ISSUES.md','THIRD_PARTY_NOTICES.md','ARCHITECTURE.md','deliverables/session-3/START-HERE.md']:
     if not wifi or 'START-HERE' not in f:files[f]=Path(f)
+if tracking:
+    study=Path('evidence/entry')
+    frozen={
+        'caviar-development.csv':'f77595696e469f23825a2e81df97b46eca3d35efd7d64e770e83f6ed57afd33e',
+        'caviar-development-center.csv':'ac349a099d44eec091a4ab4fd1d1be297dd909f17f8461d38818b1231d80df02',
+        'caviar-evaluation.csv':'7ae1030edbd501818744d2d0766a791f7ac9919dfa1cf6921535eccd679aab1f',
+    }
+    for f,expected in frozen.items():
+        assert sha256((study/f).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==expected
+    for f in ['caviar-study.md','caviar-inputs.sha256',*frozen]:
+        files['evidence/entry/'+f]=study/f
 def digest(file):
     with file.open('rb') as h:
         d=sha256()

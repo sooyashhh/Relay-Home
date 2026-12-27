@@ -2,7 +2,7 @@
 
 ## Active continuation • 27 Dec 2026 IST • from 71e3563
 
-4ab069f followed by the gate correction and explicit interruption checkpoint. 15/15 targeted tests passed, previous 144 synthetic rows and development scores unchanged. Next run python scripts/caviar.py evaluation then .\node_modules\.bin\tsx.cmd scripts/caviar-inference.ts evaluation and scripts/run-caviar.ts evaluation. No tuning on version 2. Verify the full build, isolated regressions and package separately. Hardware remains deferred.
+8f8fdbd • 78/78, typecheck, lint, build, phone, phone-ui, gate, bundled RTSP and both --phone Windows checks passed. Rollback .relay-cache/rollback-71e3563 preserved. Held-out result 13/17 CPU, no extras. Seal the evidence under evidence/entry/caviar-* and add frozen study validation to scripts/session3-archive.py for Phone-Tracking. Next run python scripts/session3-archive.py Phone-Tracking. No pending processes. Hardware deferred.
 
 ## Current checkpoint • Phone Camera edition • 27 Dec 2026 IST
 

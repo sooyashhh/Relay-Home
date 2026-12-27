@@ -1,0 +1,17 @@
+split,scene,direction,input,samples,reference_ms,observed_ms,matched,missed,extra,delay_ms
+evaluation,ThreePastShop2front,right,annotated,305,13760|23520|23760|23920,14600|24400|24600|24600,4,0,0,840|880|840|680
+evaluation,ThreePastShop2front,left,annotated,305,20720,21600,1,0,0,880
+evaluation,TwoEnterShop2front,right,annotated,321,3720|13400|15400|15960|38600,4400|14400|16200|17000|39400,5,0,0,680|1000|800|1040|800
+evaluation,TwoEnterShop2front,left,annotated,321,4520|15240|53120|53600,5600|16200|54000|54400,4,0,0,1080|960|880|800
+evaluation,EnterExitCrossingPaths2front,right,annotated,97,10240,11200,1,0,0,960
+evaluation,EnterExitCrossingPaths2front,left,annotated,97,14320,15000,1,0,0,680
+evaluation,OneStopMoveNoEnter2front,right,annotated,207,,,0,0,0,
+evaluation,OneStopMoveNoEnter2front,left,annotated,207,25880,26800,1,0,0,920
+evaluation,ThreePastShop2front,right,cpu,305,13760|23520|23760|23920,14600|24400,2,2,0,840|480
+evaluation,ThreePastShop2front,left,cpu,305,20720,,0,1,0,
+evaluation,TwoEnterShop2front,right,cpu,321,3720|13400|15400|15960|38600,4600|14400|16200|17000|39200,5,0,0,880|1000|800|1040|600
+evaluation,TwoEnterShop2front,left,cpu,321,4520|15240|53120|53600,5800|16200|54600,3,1,0,1280|960|1000
+evaluation,EnterExitCrossingPaths2front,right,cpu,97,10240,11200,1,0,0,960
+evaluation,EnterExitCrossingPaths2front,left,cpu,97,14320,15200,1,0,0,880
+evaluation,OneStopMoveNoEnter2front,right,cpu,207,,,0,0,0,
+evaluation,OneStopMoveNoEnter2front,left,cpu,207,25880,26800,1,0,0,920

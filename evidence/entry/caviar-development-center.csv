@@ -1,0 +1,9 @@
+split,scene,direction,input,samples,reference_ms,observed_ms,matched,missed,extra,delay_ms
+development,ThreePastShop1front,right,center,330,54720,55600,1,0,0,880
+development,ThreePastShop1front,left,center,330,45480|45520|45800|63480,47200|64200,2,2,0,1400|720
+development,TwoEnterShop1front,right,center,329,12000|18080|18400|25840,19200|26800,2,2,0,800|960
+development,TwoEnterShop1front,left,center,329,53920|54280,,0,2,0,
+development,EnterExitCrossingPaths1front,right,center,77,,,0,0,0,
+development,EnterExitCrossingPaths1front,left,center,77,11520,13000,1,0,0,1480
+development,OneStopMoveNoEnter1front,right,center,333,20080,21000,1,0,0,920
+development,OneStopMoveNoEnter1front,left,center,333,,,0,0,0,

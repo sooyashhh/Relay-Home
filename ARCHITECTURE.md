@@ -79,3 +79,5 @@ Development-only scripts/caviar.py verifies public input hashes and reads manual
 CAVIAR reference events use full-rate contiguous manual IDs from x ≤ 0.45 through 0.55 or mirrored. Only anonymous foot positions go to gateTracker at 5 Hz. Compare one-to-one events per direction from −400 to +1600 ms against their labelled midpoint times, maximizing matches before minimizing absolute delay.
 
 gateTracker measures dwell outside the jitter band and tests the exact observed segment moving from the line or outside to inside. A new inward crossing replaces a tentative intersection. The Windows network and phone source calls interrupt() on loss. It clears track continuity and preserves the ID sequence used by server deduplication.
+
+The Phone-Tracking archive includes three frozen CSVs, research notes and input fingerprints. Only aggregate event times and counts leave the local study cache. The one-click runtime contains the same tracker for all directional video paths and no research inputs.

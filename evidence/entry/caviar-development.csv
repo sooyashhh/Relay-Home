@@ -1,0 +1,17 @@
+split,scene,direction,input,samples,reference_ms,observed_ms,matched,missed,extra,delay_ms
+development,ThreePastShop1front,right,annotated,330,54720,55400,1,0,0,680
+development,ThreePastShop1front,left,annotated,330,45480|45520|45800|63480,46400|46400|46600|64200,4,0,0,920|880|800|720
+development,TwoEnterShop1front,right,annotated,329,12000|18080|18400|25840,5600|12800|19000|19200|26600,4,0,1,800|920|800|760
+development,TwoEnterShop1front,left,annotated,329,53920|54280,54600|55200,2,0,0,680|920
+development,EnterExitCrossingPaths1front,right,annotated,77,,,0,0,0,
+development,EnterExitCrossingPaths1front,left,annotated,77,11520,12400,1,0,0,880
+development,OneStopMoveNoEnter1front,right,annotated,333,20080,20800,1,0,0,720
+development,OneStopMoveNoEnter1front,left,annotated,333,,,0,0,0,
+development,ThreePastShop1front,right,cpu,330,54720,55600,1,0,0,880
+development,ThreePastShop1front,left,cpu,330,45480|45520|45800|63480,46600|64200,2,2,0,800|720
+development,TwoEnterShop1front,right,cpu,329,12000|18080|18400|25840,13000|19000|26600,3,1,0,1000|600|760
+development,TwoEnterShop1front,left,cpu,329,53920|54280,55000,1,1,0,720
+development,EnterExitCrossingPaths1front,right,cpu,77,,,0,0,0,
+development,EnterExitCrossingPaths1front,left,cpu,77,11520,12400,1,0,0,880
+development,OneStopMoveNoEnter1front,right,cpu,333,20080,20800,1,0,0,720
+development,OneStopMoveNoEnter1front,left,cpu,333,,,0,0,0,

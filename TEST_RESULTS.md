@@ -87,3 +87,11 @@ Development reference tests 3/3 passed, including mirrored direction, ID replace
 Development --center returned 7 matches, 6 misses, 0 extras and 920 ms median. Separate 250 ms synthetic curved paths reproduced one false alert at y=0.91 beyond the 0.88 endpoint and a miss at y=0.835 inside it. No evaluation inference run yet.
 
 Curved bypass initially failed (geometry-red.log). After fixes 15/15 tracking and reference tests passed (geometry-green.log). scripts/tracking-study.ts verified 360 historical decisions and generated 144 identical rows compared to tracking-session3.csv. Development full-view counts unaltered. No threshold tuning.
+
+## Phone Tracking • 27 Dec 2026 IST
+
+Frozen at 8f8fdbd. python scripts/caviar.py evaluation, .\node_modules\.bin\tsx.cmd scripts/caviar-inference.ts evaluation and .\node_modules\.bin\tsx.cmd scripts/run-caviar.ts evaluation passed. Independent chronological matching checked 40 output rows across development, crop and evaluation. Held-out CPU TP/FP/FN 13/0/4, 76.5% recall, median 920 ms, p95 1280 ms. Manual boxes 17/0/0. [Method and caveats](evidence/entry/caviar-study.md). No physical devices.
+
+npm.cmd run typecheck, lint, build and npm.cmd test passed 78/78, zero skipped. Existing Vite chunk warning. npm.cmd run test:gate, test:phone, test:phone-ui and test:rtsp -- --browser --bundled passed. Loopback recorder discovery to encrypted save 8228 ms. Verified independent live-view browser, H.264 inference, one loss and recovery, PIN and separate synthetic crossing. Logs .relay-cache/g27-*.log.
+
+npm.cmd run build:windows -- --phone and npm.cmd run test:windows -- --phone passed. 221656576 bytes SHA-256 2c207035be923aabfc0f2b870c4ee6947271e5f23046fd11110b5a5a3dbbf8ca. Isolated Chrome, restored Edge and tray startup passed with three clean exits in 101925 ms. Verified 495 payload entries, CRC, absence of raw study media and prior Phone ZIP digest. Original binary and payload archived under .relay-cache/rollback-71e3563.

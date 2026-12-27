@@ -64,7 +64,7 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 
 ## Phone as Wi-Fi camera
 - [x] Receive bounded video frames on authenticated HTTPS and reuse the headless Windows detector stack. Keep the native Android route.
-- [ ] Build and exercise iPhone / Android PWA capture and laptop viewing. Preserve one-click launch. No owner pairing yet.
+- [x] Build and exercise iPhone / Android PWA capture and laptop viewing with generated browser inputs. Preserve one-click launch. No owner pairing yet.
 
 - [x] Capture and monitor from the PWA with a separate laptop viewer. Verified with browser camera fixtures. Confirm both phone platforms on hardware later.
 
@@ -77,9 +77,11 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 
 ## Independent recorded motion study
 - [x] Select four development and four held-out front-camera clips from public CAVIAR, pin inputs and keep replay outside the application.
-- [ ] Compare manual positions and CPU detections on identical virtual crossings. Keep physical tests separate.
+- [x] Compare manual positions and CPU detections on identical virtual crossings. Keep physical tests separate.
 
 - [x] Development replay and independent timing scorer. Reject the centre crop on development results.
-- [ ] Correct confirmed finite line-end errors before freezing the full-view tracker for evaluation.
+- [x] Correct confirmed finite line-end errors before freezing the full-view tracker for evaluation.
 
 - [x] Use observed steps around both gate endpoints. End pending tracks on an explicit hub feed interruption while preserving per-watch crossing IDs.
+
+- [x] Verify full-view tracking on four held-out recorded clips with CPU inference. See [study](evidence/entry/caviar-study.md). Keep physical household validation open.

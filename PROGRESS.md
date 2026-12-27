@@ -67,3 +67,5 @@ Camera permission denial and revocation during active PWA capture now covered, i
 dcc1477 • Added a separately tested reference and comparison harness. Rejected a centre crop after development-only inference. Reproduced a curved path around a finite gate endpoint being counted and an actual curved crossing missed. Next correct the geometry before evaluation.
 
 4ab069f followed by corrected gate endpoint transitions and interruption handling. Tests now cover mirrored curved crossings, line contact, bypass, rapid reversals and empty feed boundaries. The 144 earlier study rows are unchanged.
+
+8f8fdbd • Recorded 930 evaluation samples from 4646 frames after freezing the method. Verified independent event counts and all three study file hashes. Typecheck, lint, 78 tests, browser, gate, bundled recorder and one-click Windows checks passed. Next seal the separate Phone-Tracking archive.

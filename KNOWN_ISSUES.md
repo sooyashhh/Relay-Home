@@ -52,3 +52,5 @@ CAVIAR is a public staged shopping-centre dataset. The frontal clips share a cam
 A temporal match is not an ID match. Close crossings can exchange order. Neither continuous trajectories nor physical detections can be established in a fully occluded group. Distinct clips use the same viewpoint.
 
 The finite-line defect is fixed in source after 71e3563. The sealed original Phone ZIP predates it. An unsampled arc between consecutive observations still cannot be reconstructed.
+
+Held-out CAVIAR CPU inference missed four of 17 virtual crossings. Three closely spaced events produced one report in ThreePastShop2front. Avoid counting people from incident totals. The study uses source-time matching and excludes end-to-end phone latency, actual theft and unattended household reliability.
