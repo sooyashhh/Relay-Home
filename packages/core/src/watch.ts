@@ -40,7 +40,7 @@ export type WatchEvent = {
 export type WatchState = {
   response?:ResponseState;
   directional?:boolean;
-  input?:'device'|'window'|'rtsp';
+  input?:'device'|'window'|'rtsp'|'wifi';
   allowUntil?:number;
   background?: boolean;
   source?: 'laptop' | 'phone';

@@ -54,3 +54,5 @@ An installed PWA can have its own storage. Offer a local camera scan in the app 
 Use deliverables/wifi/START-HERE.md for current setup. The WiFi build supersedes the Session 3 dependency instructions. Retain its evidence and historical binaries.
 
 Keep phone trust a local owner action. No public release, changes to Windows certificate trust, firewall exceptions, router configuration or hardware tests during this pass.
+
+Owner requests front and rear web camera publishing on both iPhone and Android. Keep the phone awake in the foreground. Same Home PWA, with no new cloud service or independent inference stack. The Windows hub owns detection. Ordinary presence stays quiet in directional mode.

@@ -1,6 +1,10 @@
 import {spawn,type ChildProcess} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import {z} from 'zod';
+import {phoneBitmap,phoneCommand,capturePhone,type CameraSettings} from './phone-camera';
+import {detector,measureFrame,presenceOnly,type WatchReading} from '../../packages/core/src/watch';
+import {shouldCapture} from '../../packages/core/src/protection';
+import type {incidentPhotos} from './photos';
 import {recorder} from './recorder';
 import {localIP} from './wireless';
 import {feet,gateTracker,validGate,type Gate,type Foot,type Crossing} from '../../packages/core/src/gate';
@@ -52,17 +56,25 @@ function pixels(bmp:Buffer){
   return {w,h,raw:rgba.toString('base64'),dark:mean<12||mean>246||squares/(w*h)-mean*mean<13};
 }
 
-export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVision>,'inspect'>,tone:()=>void,fixture=false,probePort?:number,decoder='ffmpeg'){
+export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVision>,'inspect'>,tone:()=>void,fixture=false,probePort?:number,decoder='ffmpeg',photos?:ReturnType<typeof incidentPhotos>){
   const setup=recorder(globalThis.process.env.RELAY_HOME_DATA??'.relay-data',probePort);
   let process:ChildProcess|undefined,address='',generation=0,seq=0;
   let image:Buffer|undefined,frameAt=0,requested=0,attempt=0,retryAt=0,started=0;
   let owner='',preview='',armedGate:Gate|undefined,tracker:ReturnType<typeof gateTracker>|undefined;
   let busy=false,pending=false,sound=false,problem='',darkSince=0,lastPulse=0,analyzed=0,checkedAt=0;
   let points:Foot[]=[],failed=false;
-  let queue:{signal:'intrusion'|'visionLost'|'obscured';crossing?:Crossing}[]=[];
+  let phone:{device:string;stream:string;serial:number;size?:string;gray?:Uint8Array;detail?:string;
+    settings?:Omit<CameraSettings,'pin'|'stream'|'action'|'gate'>;sensor?:ReturnType<typeof detector>}|undefined;
+  let queue:{signal:WatchReading;crossing?:Crossing;percent?:number;observedAt?:number;photo?:Buffer}[]=[];
+  function enqueue(signal:WatchReading,observedAt:number,percent=0){
+    if(seen.has(signal)||tracker&&presenceOnly(signal))return;
+    seen.add(signal);
+    const photo=phone?.settings&&shouldCapture(phone.settings.pictures,signal)?image:undefined;
+    queue.push({signal,observedAt,percent,photo});
+  }
   const seen=new Set<string>();
   function reset(){
-    setup.clear();generation++;address='';process?.kill();process=undefined;
+    phone=undefined;liveSince=0;setup.clear();generation++;address='';process?.kill();process=undefined;
     owner='';image=undefined;tracker=undefined;armedGate=undefined;points=[];problem='';
     frameAt=attempt=retryAt=darkSince=lastPulse=analyzed=checkedAt=0;
     queue=[];seen.clear();failed=false;
@@ -100,12 +112,21 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
     busy=true;
     try{
       const {w,h,raw,dark}=pixels(bmp);
-      const reply=await engine.inspect({action:'sample',mode:'people',session,raw});
+      const settings=phone?.settings;
+      const reply=await engine.inspect({action:'sample',mode:settings?.family?'family':'people',session,raw,
+        profile:settings?.profile,fallWatch:settings?.fallWatch});
       if(generation!==token||session!==(owner||preview)||!image||Date.now()-at>1200)return;
       if(!reply.bodies)throw Error('No analysis');
       points=feet(reply.bodies,w,h,true);
       analyzed=serial;checkedAt=Date.now();
-      if(!owner||!tracker)return;
+      if(phone)phone.detail=reply.detail;
+      if(!owner)return;
+      if(phone){
+        if(reply.degraded)enqueue('visionLost',at);
+        if(reply.signal)enqueue(reply.signal,at);
+        for(const signal of reply.extra??[])enqueue(signal,at);
+      }
+      if(!tracker)return;
       if(!dark)darkSince=0;
       else if(!darkSince)darkSince=at;
       else if(at-darkSince>=1500&&!seen.has('obscured')){
@@ -121,20 +142,22 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
     try{
       const event=live?queue[0]:undefined;
       const before=radio.read();
-      const next=await radio.desktop({action:'pulse',id:owner,percent:0,fresh:live,
+      const next=await radio.desktop({action:'pulse',id:owner,percent:event?.percent??0,fresh:live,observedAt:event?.observedAt,
         signal:live?event?.signal??null:'lost',crossing:event?.crossing});
       if(token!==generation)return;
       lastPulse=now;failed=false;
       if(event)queue.shift();
-      if(sound&&(event||(!before.feedLost&&next.feedLost)))tone();
+      if(event?.photo&&photos&&phone?.settings&&next.events.some(e=>e.id===owner&&e.kind===event.signal))
+        capturePhone(decoder,photos,event.photo,owner,event.signal,phone.settings.profile);
+      if(sound&&(event&&event.signal!=='familySeen'&&next.alarm===event.signal||!before.feedLost&&next.feedLost))tone();
     }finally{pending=false;}
   }
   let submitted=0,liveSince=0;
   function tick(){
-    if(!address)return;
+    if(!address&&!phone)return;
     const now=Date.now(),active=radio.read().id;
     if(!arming&&(owner?owner!==active:!!active||now-requested>30000)){reset();return;}
-    if(!process&&now>=retryAt)decode();
+    if(address&&!process&&now>=retryAt)decode();
     if(process&&now-Math.max(started,frameAt)>9000)process.kill();
     const live=!!image&&now-frameAt<3000;
     if(!live)liveSince=0;
@@ -143,7 +166,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       submitted=seq;void inspect(image,seq,frameAt);
     }
     if(!owner)return;
-    if(!live){points=[];darkSince=0;}
+    if(!live){points=[];darkSince=0;if(phone){image=undefined;phone.detail=undefined;}}
     if(live&&now-Math.max(checkedAt,liveSince)>3500&&!seen.has('visionLost')){
       queue.push({signal:'visionLost'});seen.add('visionLost');
     }
@@ -158,14 +181,16 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
     if(arming)deny('Wait for arming to finish.');
     if(owner&&radio.read().id!==owner)reset();
     if(c.action==='read'){
-      if(!c.observer)requested=now;
+      if(!c.observer&&!phone)requested=now;
       const ready=!!image&&now-frameAt<1500;
       const healthy=ready&&now-checkedAt<1800;
-      return {connected:!!address,ready,healthy,seq,analyzed,frameAt,gate:armedGate,fixture,
+      return {connected:!!address||!!phone,ready,healthy,seq,analyzed,frameAt,gate:armedGate,fixture,
+        phone:!!phone,detail:healthy?phone?.detail:undefined,zone:phone?.settings?.zone,
         points:healthy?points:[],issue:failed?'Watch service unavailable':problem,
         bitmap:ready&&c.after!==seq?image?.toString('base64'):undefined};
     }
     if(radio.read().id)deny('Disarm the active watch first.');
+    if(phone)deny('Stop sharing on the phone before switching cameras.');
     if(c.action==='stop'){reset();return {};}
     if(c.action==='options')return setup.options();
     if(c.action==='find'){
@@ -199,7 +224,66 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       return {id:owner};
     }finally{arming=false;}
   }
+  radio.home.setPhone({
+    owns:device=>phone?.device===device,
+    async command(device,body){
+      const parsed=phoneCommand.safeParse(body);
+      if(!parsed.success)deny('Check the phone camera settings.');
+      const c=parsed.data,now=Date.now();
+      if(arming)deny('Wait for camera setup to finish.');
+      if(owner&&radio.read().id!==owner)reset();
+      if(c.action==='phoneStart'){
+        if(address||radio.read().id&&!owner||phone&&(phone.device!==device||phone.stream&&now-requested<3000))
+          deny('Another camera is in use. Stop it before sharing.');
+        if(!phone){reset();phone={device,stream:'',serial:0};preview='preview-wifi-'+randomUUID();}
+        phone.stream=randomUUID();phone.serial=0;requested=now;
+        return {stream:phone.stream};
+      }
+      if(!phone||phone.device!==device||c.stream!==phone.stream)deny('Start sharing again from the camera phone.');
+      if(c.action==='phoneStop'){
+        if(!owner)reset();
+        else {phone.stream='';image=undefined;checkedAt=0;frameAt=0;generation++;tick();}
+        return {ok:true};
+      }
+      if(c.action==='phoneVisitor'){
+        if(!owner||c.id!==owner)deny('Watch changed.');
+        await radio.desktop({action:'visitor',id:owner,pin:c.pin});
+        return {ok:true};
+      }
+      const line=gate.safeParse(c.gate);
+      if(owner||radio.read().id||!phone.gray||!image||now-frameAt>1200||now-checkedAt>1500||
+         measureFrame(phone.gray,phone.gray,c.zone).obscured)deny('Wait for a clear, well-lit preview and fresh analysis.');
+      if(c.directional&&(c.mode!=='motion'||!line.success))deny('Check your entrance line.');
+      const sensor=detector(phone.gray,c.zone,c.mode,c.profile);
+      arming=true;
+      try{
+        const next=await radio.desktop({action:'arm',mode:c.mode,directional:c.directional,input:'wifi',pin:c.pin});
+        owner=next.id!;sound=c.sound;phone.sensor=sensor;
+        phone.settings={mode:c.mode,profile:c.profile,zone:c.zone,family:c.family,pictures:c.pictures,
+          fallWatch:c.fallWatch,directional:c.directional,sound};
+        if(c.directional&&line.success){armedGate=line.data;tracker=gateTracker(line.data);}
+        return {id:owner};
+      }finally{arming=false;}
+    },
+    frame(device,stream,serial,w,h,rgba){
+      if(!phone||!stream||phone.device!==device||phone.stream!==stream||owner&&owner!==radio.read().id||
+        !owner&&!arming&&radio.read().id)deny('Camera session ended.');
+      if(!Number.isSafeInteger(serial)||serial<=phone.serial)deny('Stale frame');
+      const size=w+'x'+h;
+      if(owner&&phone.size!==size)deny('Return the phone to its original orientation or disarm.');
+      const now=Date.now();
+      if(now-frameAt<90)return;
+      const frame=phoneBitmap(w,h,rgba);
+      if(!frame)deny('Invalid camera frame');
+      phone.size=size;phone.gray=frame.gray;phone.serial=serial;
+      image=frame.bmp;seq++;frameAt=requested=now;
+      if(phone.sensor&&owner){
+        const result=phone.sensor(frame.gray,now);
+        if(result.signal)enqueue(result.signal,now,result.percent);
+      }
+    },
+  });
   const timer=setInterval(tick,100);
   radio.registerCamera(handle);
-  return {close:()=>{clearInterval(timer);radio.registerCamera(undefined);reset();}};
+  return {close:()=>{clearInterval(timer);radio.home.setPhone();radio.registerCamera(undefined);reset();}};
 }

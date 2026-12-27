@@ -10,6 +10,7 @@
     "start": "tsx apps/server/src/main.ts",
     "start:remote": "tsx apps/server/src/remote.ts",
     "build": "vite build apps/web && vite build apps/web/home --config apps/web/home/vite.config.ts",
+    "test:phone": "tsx scripts/phone-check.ts",
     "test:qr": "tsx scripts/qr-check.ts",
     "test:home": "tsx scripts/home-check.ts",
     "test": "tsx --test tests/*.test.ts",

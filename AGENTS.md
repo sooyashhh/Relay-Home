@@ -74,3 +74,5 @@ A standalone pairing test uses generated YUV frames only. No physical camera per
 For the WiFi archive, run python scripts/session3-archive.py WiFi. Use WiFi-review2 or another new WiFi- suffix for subsequent exports. Verify source and payload immediately before export.
 
 For the current release use deliverables/wifi/START-HERE.md. The archived Session 3 documents describe earlier dependencies. Check the .zip.sha256 sidecar before transfer.
+
+For browser phone-source tests prepare the same controlled RTSP image and decoder, then npm.cmd run test:phone. Always use isolated replay storage and synthetic video.

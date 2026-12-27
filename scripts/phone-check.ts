@@ -1,0 +1,116 @@
+import assert from 'node:assert/strict';
+import {request} from 'node:https';
+import {resolve,join} from 'node:path';
+import {mkdtemp} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {setTimeout as wait} from 'node:timers/promises';
+import {build} from 'esbuild';
+import {homeFixture} from './home-fixture';
+import {localVision} from './windows/vision';
+import {networkCamera} from './windows/rtsp';
+import {incidentPhotos} from './windows/photos';
+import {defaultGate,defaultZone} from '@relay/core';
+
+export async function phoneSetup(){
+  const dir=await mkdtemp(resolve('.relay-cache/phone-'));
+  const worker=join(dir,'vision.cjs');
+  await build({entryPoints:['scripts/windows/vision-worker.ts'],bundle:true,platform:'node',
+    target:'node22',format:'cjs',external:['onnxruntime-node'],outfile:worker});
+  process.env.RELAY_HOME_DATA=dir;
+  const fx=await homeFixture(),vision=localVision(worker);
+  const photos=incidentPhotos(dir,fx.host.radio);
+  const decoder=resolve('.relay-cache/one-click/decoder/ffmpeg.exe');
+  const camera=networkCamera(fx.host.radio,vision,()=>{},true,undefined,decoder,photos);
+  return {...fx,photos,decoder,async close(){camera.close();vision.close();await photos.flush();await fx.close();}};
+}
+async function run(){
+  const {origin,host,admin,send,close,cert,photos,decoder}=await phoneSetup();
+  try{
+    async function pair(){
+      const code=(await (await admin('issue')).json()).code;
+      return (await send({action:'pair',code})).cookie.split(';')[0];
+    }
+    const cookie=await pair(),other=await pair();
+    const action=async(data:object)=>{
+      const result=await send(data,cookie);
+      if(result.status!==200)throw Error(result.body.slice(0,160));
+      return JSON.parse(result.body);
+    };
+    const frame=execFileSync(decoder,['-loglevel','error','-i',resolve('.relay-cache/rtsp27/person.png'),
+      '-vf','scale=416:416:force_original_aspect_ratio=decrease,pad=416:416:0:0:gray','-f','rawvideo','-pix_fmt','rgba','pipe:1'],{windowsHide:true});
+    const black=Buffer.alloc(frame.length);
+    let stream='',seq=0;
+    const post=(data:Buffer,who=cookie,n=++seq,key=stream,site=origin)=>new Promise<number>((ok,fail)=>{
+      const req=request(origin+'/home/frame',{method:'POST',ca:cert,headers:{Origin:site,Cookie:who,'X-Relay-Home':'1',
+        'Content-Type':'application/octet-stream','X-Relay-Stream':key,'X-Relay-Seq':n,'X-Relay-Width':'416','X-Relay-Height':'416'}},res=>{
+        res.resume();res.on('end',()=>ok(res.statusCode!));
+      });
+      req.on('error',fail);req.end(data);
+    });
+    const start=async()=>{stream=(await action({action:'phoneStart'})).stream;};
+    const read=async()=>JSON.parse((await send({action:'read'},other)).body);
+    const hold=async(image:Buffer,duration:number)=>{
+      const until=Date.now()+duration;
+      do{assert.equal(await post(image),204);await wait(200);}while(Date.now()<until);
+    };
+    await start();
+    assert.equal(await post(frame,''),401);
+    assert.equal(await post(frame,other),409);
+    assert.equal(await post(frame,cookie,++seq,'bad'),400);
+    assert.equal(await post(frame,cookie,++seq,stream,'https://wrong.example'),403);
+    assert.equal(await post(frame.subarray(0,10)),400);
+    assert.equal(await post(Buffer.alloc(frame.length+1)),413);
+    assert.equal(await post(frame),204);
+    assert.equal(await post(frame,cookie,seq),400);
+    assert.equal((await send({action:'phoneStart'},other)).status,400);
+    assert.equal((await send({action:'arm',gate:defaultGate,pin:'112233',sound:false},other)).status,400);
+    console.log('PASS owner, origin, size, replay, exclusive use and arm boundaries');
+    for(let i=0;i<35;i++){
+      await hold(frame,200);
+      if((await read()).frame.points.length)break;
+    }
+    const preview=(await read()).frame;
+    assert(preview.phone&&!preview.mine&&preview.healthy&&preview.points.length>0);
+    assert.equal(Buffer.from(preview.bitmap,'base64').toString('ascii',0,2),'BM');
+    const pin='351833';
+    const arm=async(mode:string)=>action({action:'phoneArm',stream,pin,mode,gate:defaultGate,directional:mode==='motion',
+      zone:defaultZone,profile:'Away',family:false,fallWatch:false,pictures:'priority',sound:false});
+    const {id}=await arm('motion');
+    await hold(frame,1500);
+    assert.equal(host.radio.read().alarm,null);
+    await hold(black,3000);
+    assert.equal(host.radio.read().alarm,'obscured');
+    await action({action:'phoneStop',stream});
+    await wait(800);
+    assert(host.radio.read().feedLost);
+    assert.equal(await post(frame),400);
+    await start();await hold(frame,2700);
+    assert(!host.radio.read().feedLost);
+    assert.equal(host.radio.read().events.filter(e=>e.kind==='lost').length,1);
+    assert.equal((await send({action:'disarm',id,pin:'000000'},cookie)).status,403);
+    await action({action:'disarm',id,pin});
+    await photos.flush();
+    assert.equal((await photos.access('list','')).items?.length,1);
+    console.log('PASS actual ONNX CPU over HTTPS, quiet person, obstruction, encrypted snapshot, loss, recovery, PIN');
+    for(const mode of ['item','door','window']){
+      await start();await hold(frame,1200);
+      const watch=await arm(mode);
+      if(mode==='door'){
+        await action({action:'phoneVisitor',id:watch.id,stream,pin});
+        assert(host.radio.read().allowUntil);
+      }
+      if(mode==='item'){
+        const changed=Buffer.from(frame);
+        for(let y=120;y<296;y++)for(let x=120;x<296;x++)for(let k=0;k<3;k++)changed[(y*416+x)*4+k]^=255;
+        await hold(changed,3500);
+        assert(host.radio.read().events.some(e=>e.id===watch.id&&e.kind==='changed'));
+      }
+      await action({action:'disarm',pin,id:watch.id});
+    }
+    await start();
+    await admin('revoke');
+    assert.equal(await post(frame),401);
+    console.log('PASS item removal proxy, door visitor, window arming and revoked uploader');
+  }finally{await close();}
+}
+if(!process.argv.includes('--browser'))run().catch(e=>{console.error(e);process.exitCode=1;});

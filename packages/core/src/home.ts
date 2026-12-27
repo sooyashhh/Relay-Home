@@ -4,8 +4,10 @@ import type {Gate,Foot} from './gate';
 export type PowerMode='ac'|'battery'|'unknown';
 export type PowerEvent={mode:PowerMode;at:string;previous:PowerMode};
 export type HomeFrame={ready:boolean;healthy:boolean;frameAt:number;seq:number;points:Foot[];
+  phone?:boolean;mine?:boolean;detail?:string;zone?:import('./watch').Zone;
   gate?:Gate;bitmap?:string;fixture?:boolean;connected:boolean};
 export type HomeData={
+  canPublish?:boolean;
   watch:WatchState;incidents:(Omit<WatchIncident,'evidenceRefs'>&{evidenceCount:number})[];
   frame?:HomeFrame;power:{mode:PowerMode;events:PowerEvent[]};now:number;
   emergency?:{action:'silent'|'loud'|'stop';at:number;delivery:string};

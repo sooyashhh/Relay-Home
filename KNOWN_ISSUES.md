@@ -36,3 +36,5 @@ App camera permission, iOS Safari and standalone cookie behavior still require a
 The busy-port check simulates an unavailable listener and calls its scheduled retry handler. Actual Windows sign-in with delayed network readiness remains a field check.
 
 Use only the included Windows WiFi executable for the current dependency-free decoder path. Keep the laptop awake. A newly started hub does not automatically rearm cameras. The historical study files in the archive are review drafts.
+
+Wi-Fi phone publishing needs the PWA in the foreground and adequate local bandwidth. The phone sends sampled video, without audio. Physical mobile cameras and alert delivery remain unverified.

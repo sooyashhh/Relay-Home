@@ -1,5 +1,9 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
+## Session 3 work • 27 Dec 2026 • branch feature/relay-final
+
+Added authenticated phone pixel upload to the existing Windows vision and camera pipeline. Device-bound stream, one camera, five watch options, optional family and evidence settings, shared incident and PIN logic. npm.cmd run test:phone passed on isolated TLS and Mongo with CPU person inference, quiet presence, obstruction, protected JPEG, interruption, restart, PIN, changed-area proxy, door visitor, window arming, owner/size/sequence rejection and revocation. No physical camera. See .relay-cache/phone2-test-phone.log. Next • Build phone publishing controls in apps/web/home, check both Chrome profiles and desktop viewing, package separately with --phone.
+
 ## Current checkpoint • WiFi edition • 27 Dec 2026 IST
 
 Root C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. This phase resumed 8d0ae9d. The latest code checkpoint is a34a98e. The closing checkpoint records the verified WiFi ZIP. No outstanding migration, launch process or network configuration. Keep Opensky-0.9.18-win-x64-Setup.exe and deliverables/android/ untracked and untouched. No external publication.

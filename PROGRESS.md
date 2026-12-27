@@ -51,3 +51,5 @@ Fixed pairing button hover contrast and keyboard focus. Added retry coverage for
 ## WiFi release • 27 Dec 2026
 
 9a1ab62 bundled the decoder. 1c69a5a added LAN QR approval. bc84cfd completed standalone scanning and delayed startup. a34a98e fixed contrast, validated reconnection and documented the WiFi package. The 26-entry [local ZIP](deliverables/RelayHome-WiFi.zip) and all 495 extracted app files passed verification. Use the [current guide](deliverables/wifi/START-HERE.md). Physical acceptance is the next open milestone. No user pairing, GitHub push or public release.
+
+Added authenticated phone pixel upload to the existing Windows vision and camera pipeline. Device-bound stream, one camera, five watch options, optional family and evidence settings, shared incident and PIN logic. Next • Build phone publishing controls in apps/web/home, check both Chrome profiles and desktop viewing, package separately with --phone.

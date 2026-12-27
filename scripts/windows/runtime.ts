@@ -174,7 +174,8 @@ async function show(host:Host) {
     if(frame.toString('ascii',0,2)!=='BM'||frame.length!==frame.readUInt32LE(2))throw Error('Decoder check failed');
     console.log('PASS bundled decoder');
   }
-  const network=networkCamera(host.radio,vision,()=>console.log('TONE'),false,undefined,decoder);
+  const photos=incidentPhotos(data,host.radio);
+  const network=networkCamera(host.radio,vision,()=>console.log('TONE'),false,undefined,decoder,photos);
   let mobile=check?undefined:await startHomeListener(host.radio.home).catch(()=>{console.log('STATUS Mobile HTTPS configuration unavailable');return undefined;});
   const preference=join(data,'phone-link.json');
   const local=!mobile?lanPhone(host.radio.home,data,check?0:undefined):undefined;
@@ -202,14 +203,13 @@ async function show(host:Host) {
   const retry=setInterval(()=>{
     if(local?.needsRestore)void host.radio.home.retryLan(local.restore).catch(()=>undefined);
   },30000);
-  try{await runWindows(host,vision,()=>!!mobile||!!local?.origin||!!local?.needsRestore);}
+  try{await runWindows(host,vision,photos,()=>!!mobile||!!local?.origin||!!local?.needsRestore);}
   finally{clearInterval(retry);network.close();vision.close();await local?.close();await mobile?.close();}
 }
 
-async function runWindows(host:Host,vision:ReturnType<typeof localVision>,serving:()=>boolean){
+async function runWindows(host:Host,vision:ReturnType<typeof localVision>,photos:ReturnType<typeof incidentPhotos>,serving:()=>boolean){
   let browser:Browser|undefined,viewer:Page|undefined,examiner:Page|undefined;
   let camera:ReturnType<typeof background>|undefined;
-  const photos=incidentPhotos(data,host.radio);
   const internet=await internetAlerts(data,host.radio.delivery);
   let loudUntil=0,stoppedAt=0;
   let wifi:Awaited<ReturnType<typeof wireless>>|undefined;

@@ -9,7 +9,7 @@ const derive=promisify(scrypt);
 const pin=z.string().regex(/^\d{6}$/);
 const command=z.discriminatedUnion('action',[
   z.strictObject({action:z.literal('arm'),mode:z.enum(watchModes),pin,directional:z.boolean().optional(),
-    input:z.enum(['device','rtsp','window']).optional()}),
+    input:z.enum(['device','rtsp','window','wifi']).optional()}),
   z.strictObject({action:z.literal('visitor'),id:z.uuid(),pin}),
   z.strictObject({action:z.literal('pulse'),id:z.uuid(),percent:z.int().min(0).max(100),
     fresh:z.boolean().optional(),crossing:z.strictObject({trackId:z.int().positive(),ordinal:z.int().positive(),
@@ -95,6 +95,7 @@ export async function createWatch(store:Pick<Store,'recordWatch'|'watchEvents'> 
       if(c.action==='arm'){
         if(state.id) reject(409,'Another watch is already active');
         if(c.directional&&(source!=='laptop'||c.mode!=='motion'))reject(400,'Use an entrance camera on the hub');
+        if(c.input==='wifi'&&(!background||source!=='laptop'))reject(400,'Use the paired Wi-Fi camera');
         if(c.input==='rtsp'&&(!background||!c.directional))reject(400,'Use hub setup for a network camera');
         salt=randomBytes(16);
         secret=await derive(c.pin,salt,32) as Buffer;

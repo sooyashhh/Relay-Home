@@ -19,9 +19,15 @@ const api=z.discriminatedUnion('action',[
   z.strictObject({action:z.literal('logout')}),
 ]);
 type Emergency=NonNullable<HomeData['emergency']>;
+export type PhoneFeed={
+  command:(device:string,request:unknown)=>Promise<unknown>;
+  frame:(device:string,stream:string,seq:number,width:number,height:number,rgba:Buffer)=>void;
+  owns:(device:string)=>boolean;
+};
 type Actions={read:()=>WatchState;ack:(id:string)=>Promise<void>;disarm:(id:string,pin:string)=>Promise<void>;
   camera:(body:unknown)=>Promise<unknown>|undefined};
 export async function homeowner(store:Store,actions:Actions){
+  let phone:PhoneFeed|undefined;
   const power=powerMonitor(await store.powerEvents());
   let origin='',challenge='',validUntil=0,attempts=0,emergency:Emergency|undefined;
   let alarm:((mode:Emergency['action'])=>string)|undefined;
@@ -88,6 +94,24 @@ export async function homeowner(store:Store,actions:Actions){
         'Content-Security-Policy':"default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"});
       next();
     });
+    // Authenticate before allocating a frame. Only the hub interprets pixel data.
+    app.post('/frame',async(req,res,next)=>{
+      const site='https://'+req.get('host');
+      if(!remote||!req.secure||!phone||req.get('origin')!==site||req.get('X-Relay-Home')!=='1'||!req.is('application/octet-stream'))
+        return res.sendStatus(403);
+      const token=req.headers.cookie?.split(/;\s*/).find(v=>v.startsWith('__Host-relay-home='))?.slice(18);
+      if(!token||token.length>64||!await store.authorized(digest(token),site))return res.sendStatus(401);
+      const device=digest(token);
+      if(!phone.owns(device))return res.sendStatus(409);
+      res.locals.device=device;
+      next();
+    },express.raw({type:'application/octet-stream',limit:416*416*4,inflate:false}),async(req,res)=>{
+      const device=res.locals.device;
+      if(!phone||!await store.authorized(device,'https://'+req.get('host')))return res.sendStatus(401);
+      phone.frame(device,req.get('X-Relay-Stream')??'',Number(req.get('X-Relay-Seq')),
+        Number(req.get('X-Relay-Width')),Number(req.get('X-Relay-Height')),req.body);
+      res.sendStatus(204);
+    });
     app.use(express.json({limit:'3kb'}));
     app.post('/api',async(req,res)=>{
       if(remote&&lan?.enabled)res.set('X-Relay-Pairing','qr');
@@ -132,6 +156,10 @@ export async function homeowner(store:Store,actions:Actions){
       }
       const raw=req.headers.cookie?.split(/;\s*/).find(v=>v.startsWith(name+'='))?.slice(name.length+1);
       if(!raw||raw.length>64||!await store.authorized(digest(raw),site))return error(401,'Connect this device');
+      if(['phoneStart','phoneStop','phoneArm','phoneVisitor'].includes(req.body?.action)){
+        if(!remote||!phone)return error(403,'Pair this device with the Windows hub over HTTPS first.');
+        return res.json(await phone.command(digest(raw),req.body));
+      }
       const parsed=api.safeParse(req.body);
       if(!parsed.success)return error(400,'Check the request and PIN');
       const c=parsed.data;
@@ -141,7 +169,8 @@ export async function homeowner(store:Store,actions:Actions){
       if(c.action==='read'){
         const frame=await actions.camera({action:'read',after:c.after}) as HomeFrame|undefined;
         const incidents=(await store.watchIncidents()).map(({evidenceRefs,...i})=>({...i,evidenceCount:evidenceRefs.length}));
-        const data:HomeData={frame,incidents,watch:actions.read(),now:Date.now(),power:power.read(),emergency};
+        if(frame?.phone)frame.mine=phone?.owns(digest(raw));
+        const data:HomeData={canPublish:remote&&!!phone,frame,incidents,watch:actions.read(),now:Date.now(),power:power.read(),emergency};
         return res.json(data);
       }
       if(c.action==='ack')await actions.ack(c.id);
@@ -171,6 +200,7 @@ export async function homeowner(store:Store,actions:Actions){
     return app;
   }
   return {router,setup,
+    setPhone:(controller?:PhoneFeed)=>{phone=controller;},
     setOrigin:(address:string)=>{origin=address;invitation=undefined;},
     setLan:(controller:NonNullable<typeof lan>)=>{lan=controller;},
     retryLan:(restore:()=>Promise<void>)=>exclusive(async()=>{if(!origin&&lan?.status().unavailable)await restore();}),
