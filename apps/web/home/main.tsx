@@ -49,7 +49,7 @@ function App(){
   const [aspect,setAspect]=useState(1);
   const [editing,editZone]=useState(false);
   const [clearView,setClearView]=useState(false);
-  const [tool,pickTool]=useState<'electrical'|'home'|'recording'>('electrical');
+  const [tool,pickTool]=useState<Tool>('electrical');
   const [approval,setApproval]=useState(invitation?'Connecting…':'');
   const [tab,choose]=useState<typeof tabs[number]>('Home'),[sheet,open]=useState<Sheet>('');
   const [data,set]=useState<HomeData>(),[phase,change]=useState<'loading'|'pair'|'online'|'offline'>('loading');
@@ -270,13 +270,7 @@ function App(){
         <details className="placement"><summary>Connection help</summary><p>Keep the laptop awake and both devices on the same private network. If you use Tailscale, reconnect it on both devices. Keep this page open to retry automatically. Never continue past a certificate warning.</p></details>
         <p>Browser alerts update while open. Use the native Android receiver for background notifications.</p>
         <button disabled={!online} onClick={()=>open('logout')}>Disconnect this browser</button></section></div></>}
-    {tab==='Lab'&&<><div className="switcher study" role="group" aria-label="Practice tools">
-      <button aria-pressed={tool==='electrical'} onClick={()=>pickTool('electrical')}>Electrical lab</button>
-      <button aria-pressed={tool==='home'} onClick={()=>pickTool('home')}>3D home</button>
-      <button aria-pressed={tool==='recording'} onClick={()=>pickTool('recording')}>Recording</button></div>
-      <div hidden={tool!=='electrical'}><Lab/></div>
-      {tool==='recording'&&<React.Suspense fallback={<p>Opening local review…</p>}><Recorded/></React.Suspense>}
-      {tool==='home'&&<React.Suspense fallback={<p>Opening practice home…</p>}><Practice/></React.Suspense>}</>}
+    {tab==='Lab'&&<LabTools tool={tool} pickTool={pickTool}/>}
     <nav aria-label="Main navigation">{tabs.map(t=><button key={t} disabled={!data&&t!=='Lab'&&t!=='Home'} aria-pressed={t===tab} onClick={()=>choose(t)}><Icon name={t}/>{t}</button>)}</nav>
     </main>}
     <dialog ref={dialog} onCancel={close} aria-labelledby="sheet-title">
@@ -313,5 +307,25 @@ function Detail({item,data,disabled,ack}:{item:Item;data:HomeData;disabled:boole
     {item.acknowledgedAt?<p className="mint">Acknowledged · {time(item.acknowledgedAt)}</p>:<button className="main-action" disabled={disabled} onClick={ack}>Acknowledge</button>}
     <small>Acknowledging keeps the watch active.</small></>;
 }
-createRoot(document.getElementById('root')!).render(<App/>);
-if('serviceWorker' in navigator)void navigator.serviceWorker.register('/home/sw.js',{scope:'/home/'}).catch(()=>undefined);
+
+type Tool='electrical'|'home'|'recording'|'results';
+const Results=React.lazy(()=>import('./Results'));
+function LabTools({tool,pickTool}:{tool:Tool;pickTool:(t:Tool)=>void}){
+  return <><div className="switcher study" role="group" aria-label="Practice tools">
+      <button aria-pressed={tool==='electrical'} onClick={()=>pickTool('electrical')}>Electrical lab</button>
+      <button aria-pressed={tool==='home'} onClick={()=>pickTool('home')}>3D home</button>
+      <button aria-pressed={tool==='recording'} onClick={()=>pickTool('recording')}>Recording</button>
+      <button aria-pressed={tool==='results'} onClick={()=>pickTool('results')}>Results</button></div>
+      <div hidden={tool!=='electrical'}><Lab/></div>
+      {tool==='recording'&&<React.Suspense fallback={<p>Opening local review…</p>}><Recorded/></React.Suspense>}
+      {tool==='home'&&<React.Suspense fallback={<p>Opening practice home…</p>}><Practice/></React.Suspense>}
+      {tool==='results'&&<React.Suspense fallback={<p>Opening measurements…</p>}><Results/></React.Suspense>}</>;
+}
+function ExamLab(){
+  const [tool,pickTool]=useState<Tool>(location.hash==='#recording'?'recording':'electrical');
+  return <div className="shell exam"><header><Brand/><span className="badge">Offline lab</span></header>
+    <main><LabTools tool={tool} pickTool={pickTool}/></main></div>;
+}
+const isolated=location.hostname==='127.0.0.1'&&!!document.querySelector('meta[name="relay-exam-lab"]');
+createRoot(document.getElementById('root')!).render(isolated?<ExamLab/>:<App/>);
+if(!isolated&&'serviceWorker' in navigator)void navigator.serviceWorker.register('/home/sw.js',{scope:'/home/'}).catch(()=>undefined);

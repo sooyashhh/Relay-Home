@@ -191,3 +191,5 @@ Trade CPU inference latency for lower contention, subject to identical recorded 
 The second view contributes only uncertain observations supported by the two models already running on optional M. No change to alarm eligibility or CPU-only detection decisions. No detector replacement based on academic street views.
 
 28 Dec • Keep public regression, private residential evaluation, live alarms and virtual circuit results separate. Use one-to-one ordered entry matches from 400 ms early through 1600 ms late. Blank labels mean unscored, explicit none means an independently verified negative clip. Subsequent setup changes are exploratory.
+
+Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. Stop both simulated relay clocks at the earliest deadline, give current priority only on exact ties and require safe manual reset. Freeze test inputs separately from breaker state. Results charts pair CPU, latency and night errors with limitations.

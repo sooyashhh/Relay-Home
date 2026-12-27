@@ -52,3 +52,5 @@ Implement incrementally alongside critical engineering without interrupting acti
 28 Dec • Final cadence check, rendered night RTSP stream, homeowner camera release, QR approval, emergency sheet, electrical lab and 3D drill verified in Chrome. The GPU test measures the worker separately. Keep the preview labelled as sampled footage and uncertain tracks separate from alerts.
 
 28 Dec • Lab > Recording uses the shared gate overlay, compact source label, frame stepping and event list. Preserve central video visibility at 390 px, separate local file choices and the unobstructed toggle. Browser checks at 320, 390, 768 and 1366 px.
+
+28 Dec • Single shared LabTools for production and examination. The electrical view uses a responsive power triangle, two duration meters and three explicit fault presets. Results shows one experiment at a time with zero-based paired bars and textual equivalents. Reviewed .relay-cache/exam-check images at phone and projection scale.

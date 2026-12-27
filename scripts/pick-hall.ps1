@@ -11,4 +11,6 @@ try {
 } finally { $dialog.Dispose() }
 & node --import tsx scripts/hall-review.ts $video
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
-Write-Output 'Keep the analysis private alongside the original. Use the recorded review in the updated Home app.'
+Write-Output 'Keep the analysis private alongside the original. Opening the offline lab.'
+& .\Open-Exam-Lab.cmd --recording
+exit $LASTEXITCODE

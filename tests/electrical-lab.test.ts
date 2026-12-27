@@ -30,3 +30,26 @@ test('independent timers reject transients, require a safe manual reset, latch s
   assert.equal(stepBreaker(first,{vrms:260,irms:5},100).cause,undefined);
   assert.equal(stepBreaker(closedBreaker,{vrms:255,irms:10},1000).cause,undefined);
 });
+
+test('the earliest relay deadline wins even when a large step spans both deadlines',()=>{
+  const low={vrms:185,irms:5},both={vrms:185,irms:14};
+  for(const delay of [0,100,200,201,400,499]){
+    const start=stepBreaker(closedBreaker,low,delay);
+    const end=stepBreaker(start,both,500);
+    let fine=start;
+    for(let i=0;i<500;i++)fine=stepBreaker(fine,both,1);
+    assert.deepEqual(end,fine);
+    assert.equal(end.cause,delay>200?'Undervoltage':'Overcurrent');
+    assert.equal(end.current,Math.min(500-delay,300));
+    assert.equal(end.elapsed,Math.min(500,300+delay));
+  }
+});
+test('the AC power triangle conserves apparent power over leading and lagging loads',()=>{
+  for(const phase of [-90,-30,0,30,60,90]){
+    const m=measureCircuit({...referenceCircuit,phase});
+    assert.ok(Math.abs(Math.hypot(m.watts,m.vars)-m.va)<1e-8);
+    assert.equal(Math.sign(m.vars),Math.sign(phase));
+    if(phase===60)assert.ok(Math.abs(m.vars-575*Math.sqrt(3))<1e-8);
+  }
+  assert.equal(measureCircuit({...referenceCircuit,amps:0}).vars,0);
+});

@@ -29,6 +29,10 @@ Low light • see evidence/entry/low-light.md for 7f45bd5 protocol, 36184ac cand
 
 Offline hall workflow • Review-Hall.cmd / scripts/hall-review.ts / Lab > Recording using a local recording + .relay.json. npm run build, test:hall (75 samples, 4 events, mismatch rejection, offline playback, scoring, no alerts), typecheck and lint passed. Next verify 900 seconds of looped public PP63 for duration only, check electrical timing, prepare a shared offline Lab route and the examiner runbook. No residential footage yet.
 
+5ecca64 • build, revised test:hall, lint and typecheck passed. At 101379 ms in dual GPU endurance, entrance had a fresh decoder frame but no matched analysis within 500 ms, outside planned loss. Current work in scripts/windows/rtsp.ts submits new RTSP pixels on arrival and coalesces during busy work. Preserve strict 500 ms limit. Check slow-worker and independent sustained replay again. Next fix electrical first-deadline timing in packages/core/src/electrical-lab.ts, add measured graphs and a loopback-only offline examiner route.
+
+28 Dec 03:54 • Verified first push 5ecca64. npm run build, typecheck, lint, test (111/111), test:exam passed for the shared offline lab, electrical timing, graphs and interactive controls. The initial 900.2 s loop had an inconsistent final timestamp, re-encoding public-exact.mp4 to 9,000 frames at 10 Hz, then run npm run test:exam -- --duration recorded-<id>.relay.json. Pending RTSP scheduler changes remain separate. Next add isolated decision/evidence comparison to Lab, timed route and updated academic materials.
+
 ## Previous checkpoint • Night and close approaches • 28 Dec 2026 IST
 
 Repository root C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. Started from 1219d94 matching GitHub. Preserve mobile-first app, headless Windows AI, Android, electrical protection and one-click launch. Physical pairing, household CCTV, personal footage and outbound alerts deferred. Leave unrelated installer and deliverables/android alone.

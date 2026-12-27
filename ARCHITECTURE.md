@@ -177,3 +177,5 @@ Camera preview serves one matching analyzed frame for at most 500 ms with its ti
 secondView uses an independent in-memory Nano association. Match an unambiguous current weak M proposal to a current Nano detection with two prior matches. Clear on reset. No secondary identifier goes to the client.
 
 28 Dec • Local hall analysis runs the existing CPU Nano in a separate offline process at 5 Hz. The PWA reads selected local blobs, checks 4 MiB SHA-256 block fingerprints and applies shared directional tracking. The media CSP permits local blob playback. No recording endpoint, account, upload or incident route. Fingerprints detect wrong files, not report authenticity.
+
+Open-Exam-Lab.cmd → scripts/exam-lab.ts serves allowlisted built PWA assets on a random loopback port with a static-only policy. A local page marker mounts the same LabTools component without App, API calls, device storage or service worker. Production entrypoints and authorization unchanged. The file picker opens this route after analysis.

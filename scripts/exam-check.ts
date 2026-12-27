@@ -1,0 +1,89 @@
+import {chromium,expect} from '@playwright/test';
+import {mkdirSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {examLab} from './exam-lab';
+
+async function check(){
+  const server=await examLab();
+  const browser=await chromium.launch({channel:'chrome',headless:true});
+  try{
+    const dir=resolve('.relay-cache/exam-check');
+    mkdirSync(dir,{recursive:true});
+    const p=await browser.newPage({hasTouch:true,viewport:{width:390,height:844},reducedMotion:'reduce'});
+    const errors:string[]=[];
+    const btn=(name:string)=>p.getByRole('button',{name,exact:true});
+    const click=(name:string)=>btn(name).click();
+    const shot=async(name:string,w=390,h=844)=>{
+      await p.setViewportSize({width:w,height:h});
+      await p.evaluate(()=>window.scrollTo(0,0));
+      await p.waitForTimeout(200);
+      await p.screenshot({path:join(dir,name+'.png')});
+      expect(await p.evaluate(()=>Array.from(document.querySelectorAll('button,input,.shell,.panel,.columns,.metric,.study'))
+        .filter(e=>e.clientWidth&&(e.scrollWidth>e.clientWidth+1||e.matches('button,input')&&e.getBoundingClientRect().height<44))
+        .map(e=>e.tagName+' '+e.className+' '+e.textContent?.slice(0,22))),name).toEqual([]);
+    };
+    p.on('request',r=>{
+      if(r.url().startsWith('blob:')||r.url().startsWith('data:'))return;
+      if(!r.url().startsWith(server.url)||r.method()!=='GET'||r.url().includes('/api'))errors.push('Unexpected request');
+    });
+    p.on('pageerror',e=>errors.push(e.message));
+    p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,180));});
+    for(const path of ['api','sw.js','../.relay-cache/hall/','../AGENTS.md'])
+      expect((await fetch(server.url+path)).status).toBe(404);
+    expect((await fetch(server.url,{method:'POST'})).status).toBe(404);
+    await p.goto(server.url);
+    await expect(p.getByText('Offline lab')).toBeVisible();
+    await expect(p.getByText('Q · 995.9 var')).toBeVisible();
+    for(const [width,height] of [[320,700],[390,844],[768,1024],[1366,768]])
+      await shot('lab-'+width,width,height);
+    await p.getByLabel('Phase lag').press('Home');
+    await expect(p.getByText('P · 1150.0 W')).toBeVisible();
+    await expect(p.getByText('Q · 0.0 var')).toBeVisible();
+    await click('Overload');await click('Step 100 ms');await click('Step 100 ms');
+    await expect(p.getByText('200 / 300 ms')).toBeVisible();
+    await expect(p.getByRole('status')).toHaveText('Closed');
+    await click('Restore normal load');
+    await expect(p.getByText('0 / 300 ms')).toBeVisible();
+    for(const [choice,cause,deadline] of [['Sag','Undervoltage',500],['Swell','Overvoltage',500],['Overload','Overcurrent',300]] as const){
+      await click(choice);await click('Step 500 ms');
+      await expect(p.getByRole('status')).toHaveText('Tripped · '+cause);
+      await expect(btn('Reset breaker')).toBeDisabled();
+      await expect(p.getByText('Trip after '+deadline+' ms',{exact:false}).first()).toBeVisible();
+      await click('Restore normal load');
+      await expect(p.getByRole('status')).toHaveText('Tripped · '+cause);
+      await click('Reset breaker');
+    }
+    await click('Run entry & overload drill');
+    await expect(p.getByText('Simulated · Overcurrent trip')).toBeVisible();
+    await shot('trip',1366,850);
+    await click('Results');
+    await expect(p.getByText('19% less')).toBeVisible();
+    await shot('cpu',1366,860);
+    await click('Night');
+    await expect(p.getByText('+10')).toBeVisible();
+    await shot('night',390,844);
+    await click('Delay');
+    await expect(p.getByText('177',{exact:true}).first()).toBeVisible();
+    await shot('delay',320,700);
+    await click('3D home');await expect(p.locator('canvas').first()).toBeVisible();
+    await click('Night view');await expect(btn('Day view')).toBeVisible();
+    await p.goto(server.url+'#recording');await p.reload();
+    await expect(btn('Choose video and analysis')).toBeVisible();
+    if(process.argv.includes('--duration')){
+      const path=process.argv.at(-1)!;
+      expect(/^recorded-\d+\.relay\.json$/.test(path)).toBeTruthy();
+      await p.getByLabel('Recording and analysis files').setInputFiles([
+        resolve('.relay-cache/hall-test/public-exact.mp4'),resolve('.relay-cache/hall',path)]);
+      await btn('Reveal analysis').click({timeout:30000});
+      await expect(p.getByText(/Unscored/)).toBeVisible();
+      await p.getByLabel('Recording position').press('End');
+      await expect(p.getByText('14:59.8 / 15:00.0')).toBeVisible();
+      await p.locator('.event-list button').last().click();
+      await expect(p.getByText(/Inward crossing ·/)).toBeVisible();
+      await shot('long',1366,850);
+    }
+    expect(errors).toEqual([]);
+    console.log('PASS isolated lab, electrical limits, drill, comparison charts, 3D practice, recording intake, responsive layout and network isolation');
+  }finally{await browser.close();server.close();}
+}
+check().catch(e=>{console.error(e);process.exitCode=1;});

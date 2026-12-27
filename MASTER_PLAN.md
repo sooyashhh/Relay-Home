@@ -214,3 +214,5 @@ CPU preview starvation resolved in the bounded concurrent test. Maintain the exi
 Low-light experiment complete. Stop comparing crowded benchmarks. Focus next on residential intrusions, electrical depth, live and offline demonstration reliability and current assessment materials.
 
 28 Dec • Prepared Review-Hall.cmd and the shared Lab recording viewer. Remaining acceptance requires actual authorized residential material, independent labels, a held-out result and an offline rehearsal. Public duration fixtures do not satisfy it.
+
+Examiner lab • Reuse the existing PWA for fault injection, power triangle, timing and benchmarks. Complete the timed route with evidence, recorded hall and viva preparation before the 8 January cutoff.

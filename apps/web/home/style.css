@@ -338,3 +338,25 @@ dialog::backdrop{background:#02040cc9}
 .reviewing .section-title h1{font-size:1.5rem;margin:0}
 .recorded .intake{overflow-wrap:anywhere}
 @media(max-width:480px){.reviewing .section-title h1{font-size:1.125rem}}
+
+.power-triangle{display:grid;grid-template-columns:minmax(80px,144px) minmax(136px,1fr);align-items:center;gap:16px}
+.power-triangle svg,.trip-meters progress{width:100%;display:block}
+.power-triangle>div,.trip-meters{display:grid;gap:8px}
+.trip-meters progress{accent-color:var(--amber);height:12px}
+.lab input[type=range]{height:44px;margin-top:0}
+.faults{display:flex;gap:8px}
+.faults button{flex:1;padding-inline:8px;font-size:var(--caption)}
+.faults button[aria-pressed=true]{background:var(--lav);color:var(--midnight)}
+@media(max-width:400px){.lab .values b{font-size:1rem}.lab .power-triangle{gap:8px}.lab .twins button{padding-inline:8px}}
+
+.study{max-width:544px}
+.study-results .metric{font-size:.9rem;font-variant-numeric:tabular-nums}
+.study-results .metric span{white-space:nowrap}
+.study-results .metric i{display:block;border-radius:8px;height:8px;background:#80889e;margin-top:8px}
+.study-results .metric i+i{background:var(--lav)}
+.finding strong{display:block;font-weight:600;letter-spacing:-.05em;color:var(--lav);font-size:clamp(3rem,9vw,4rem);line-height:1.15;margin:8px 0}
+.exam .section-title,.reviewing .section-title{padding:8px 0 16px}
+.exam header{height:64px}
+.exam .study{margin:0 0 16px}
+@media(max-width:400px){.study button{padding:4px;font-size:.78rem}.study-results .metric .spread{flex-wrap:wrap}.exam .brand{font-size:1rem}}
+@media(min-width:940px){.exam .review-grid .review-film{max-width:min(100%,75vh)}.exam .section-title h1{font-size:2.5rem}}

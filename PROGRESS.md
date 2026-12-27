@@ -188,3 +188,5 @@ Pinned four unmeasured PersonPath22 recordings at 408 labelled grid samples, wit
 28 Dec • Evidence in evidence/entry/low-light.md. Bounded second view passed the frozen gate and is connected to the M preview only. Concurrent CPU checks passed with binary frames and a one-thread CPU profile.
 
 28 Dec • Built the offline recording intake, independent labeling, gate placement, overlays, playback, event seeking and scoring in the existing Lab. Reviewed mobile, tablet and desktop. Next check long input and address the RTSP scheduling gap.
+
+28 Dec • First GitHub push verified through 5ecca64. Reused Lab for offline exam launch, sag, swell, overload, independent timers, power triangle and three selectable experimental comparisons. One 900.2 s stream-copy fixture decoded to 900.6 s because the final frame timestamp exceeded container duration. Re-encoding the public timing fixture to exactly 900 seconds. Never relax timing checks.
