@@ -27,11 +27,11 @@ $flags=@()
 if(!$Offline){$flags+='--public'}
 & .\node_modules\.bin\tsx.cmd --test tests/cctv-policy.test.ts
 if($LASTEXITCODE){throw 'Accelerated controller checks failed.'}
-& .\node_modules\.bin\tsx.cmd scripts/cctv-check.ts @flags
+$runId=[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+& .\node_modules\.bin\tsx.cmd scripts/cctv-check.ts "--run-id=$runId" @flags
 if($LASTEXITCODE){throw 'CCTV integration checks failed. Inspect the timestamped report.'}
-$latest=Get-ChildItem -LiteralPath '.relay-cache/crowd' -Directory -Filter 'run-*' |
-    Where-Object Name -match '^run-[0-9]+$' | Sort-Object Name -Descending | Select-Object -First 1
-if(!$latest){throw 'Report directory missing.'}
-python scripts/cctv-report.py $latest.Name
-Write-Output "Performance report: $($latest.FullName)\summary.md"
-exit $LASTEXITCODE
+$report=Get-Item -LiteralPath ".relay-cache/crowd/run-$runId"
+python scripts/cctv-report.py $report.Name
+if($LASTEXITCODE){throw 'CCTV report verification failed.'}
+Write-Output "Performance report: $($report.FullName)\summary.md"
+exit 0

@@ -1,0 +1,147 @@
+{
+  "started": "2026-12-27T15:13:44.241Z",
+  "seconds": 65,
+  "physical": false,
+  "mode": "isolated replay",
+  "log": [
+    {
+      "ms": 5,
+      "event": "start",
+      "decoder": "bundled",
+      "streams": "independent replay hubs",
+      "public": false
+    },
+    {
+      "ms": 11121,
+      "event": "worker delay or failure",
+      "channel": "Browse2",
+      "check": 1,
+      "durationMs": 5370,
+      "analysis": true,
+      "preview": true
+    },
+    {
+      "ms": 11504,
+      "event": "worker delay or failure",
+      "channel": "LeftBag",
+      "check": 1,
+      "durationMs": 5505,
+      "analysis": true,
+      "preview": true
+    },
+    {
+      "ms": 12038,
+      "event": "ready",
+      "channel": "Browse2",
+      "arm": true,
+      "firstAnalysisMs": 8446
+    },
+    {
+      "ms": 12102,
+      "event": "ready",
+      "channel": "LeftBag",
+      "arm": true,
+      "firstAnalysisMs": 8508
+    },
+    {
+      "ms": 77203,
+      "event": "incidents",
+      "channel": "Browse2",
+      "linkedEventIds": 2,
+      "linkedEntries": 2
+    },
+    {
+      "ms": 77233,
+      "event": "Grenoble replay",
+      "clip": "Browse2",
+      "linked": 2,
+      "elapsedMs": 65130
+    },
+    {
+      "ms": 77404,
+      "event": "channel",
+      "channel": "Browse2",
+      "checks": 393,
+      "backends": {
+        "cpu": 0,
+        "dml": 393,
+        "directionalM": 393
+      },
+      "groups": 1,
+      "maxPeople": 2,
+      "loiter": 0,
+      "failures": 0,
+      "tones": 2,
+      "p50ms": 68,
+      "p95ms": 116,
+      "events": [
+        {
+          "kind": "armed",
+          "afterArmMs": 361
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 11358
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 34630
+        }
+      ]
+    },
+    {
+      "ms": 77408,
+      "event": "incidents",
+      "channel": "LeftBag",
+      "linkedEventIds": 3,
+      "linkedEntries": 3
+    },
+    {
+      "ms": 77421,
+      "event": "Grenoble replay",
+      "clip": "LeftBag",
+      "linked": 3,
+      "elapsedMs": 65318
+    },
+    {
+      "ms": 77541,
+      "event": "channel",
+      "channel": "LeftBag",
+      "checks": 389,
+      "backends": {
+        "cpu": 0,
+        "dml": 389,
+        "directionalM": 389
+      },
+      "groups": 0,
+      "maxPeople": 1,
+      "loiter": 0,
+      "failures": 0,
+      "tones": 3,
+      "p50ms": 68,
+      "p95ms": 116,
+      "events": [
+        {
+          "kind": "armed",
+          "afterArmMs": 200
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 12303
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 27420
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 43436
+        }
+      ]
+    },
+    {
+      "ms": 77543,
+      "event": "passed"
+    }
+  ]
+}

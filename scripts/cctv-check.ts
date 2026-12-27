@@ -16,12 +16,15 @@ import {networkCamera} from './windows/rtsp';
 import type {VisionRequest} from '../packages/core/src/camera-sample';
 
 const source=resolve('.relay-cache/crowd'),fixture=resolve('.relay-cache/rtsp27');
-const dir=join(source,'run-'+Date.now()),worker=join(dir,'vision.cjs');
+const runId=process.argv.find(arg=>arg.startsWith('--run-id='))?.slice(9)??String(Date.now());
+assert.match(runId,/^\d{13}$/);
+const dir=join(source,'run-'+runId),worker=join(dir,'vision.cjs');
 const decoder=join(source,'tools/decoder/ffmpeg.exe');
 const grenoble=process.argv.includes('--grenoble-only');
 const seconds=grenoble?65:Number(process.env.RELAY_CCTV_SECONDS??180);
 assert.ok(Number.isInteger(seconds)&&seconds>=60&&seconds<=86400);
-mkdirSync(dir,{recursive:true});
+mkdirSync(source,{recursive:true});
+mkdirSync(dir);
 process.env.RELAY_HOME_DATA=dir;
 const started=Date.now(),elapsed=()=>Date.now()-started;
 const log:object[]=[],children=new Set<ChildProcess>();
@@ -77,11 +80,14 @@ const quantile=(a:number[],p:number)=>[...a].sort((x,y)=>x-y)[Math.ceil(p*a.leng
 async function hub(channel:string){
   const host=await testService(1000,0,undefined,undefined,'replay');
   const vision=localVision(worker);
+  let lastAnalysis:ReturnType<typeof vision.inspect>|undefined;
   const backends={cpu:0,dml:0,directionalM:0};
   let tones=0,checks=0,groups=0,loiter=0,maxPeople=0,failures=0;
   const times:number[]=[];
   const camera=networkCamera(host.radio,{async inspect(req:VisionRequest){
-    const start=performance.now(),reply=await vision.inspect(req);
+    const start=performance.now();
+    lastAnalysis=vision.inspect(req);
+    const reply=await lastAnalysis;
     if(reply.personBackend)backends[reply.personBackend]++;
     if(reply.directionalBodies)backends.directionalM++;
     const durationMs=Math.round(performance.now()-start);
@@ -142,7 +148,13 @@ async function hub(channel:string){
       try{
         if(id&&state().id===id)await api('watch',{action:'disarm',id,pin});
         else if(!state().id)await send({action:'stop'});
-      }finally{camera.close();vision.close();await host.close();}
+      }finally{
+        // Stop accepting frames, then let the worker finish its last sample.
+        // Killing it before the reply creates a phantom failure after reporting.
+        camera.close();
+        try{await lastAnalysis;}
+        finally{vision.close();await host.close();}
+      }
     },
     async verify(){
       await sample();
@@ -156,13 +168,14 @@ type Hub=Awaited<ReturnType<typeof hub>>;
 const active=new Set<Hub>();
 async function open(name:string){const h=await hub(name);active.add(h);return h;}
 async function finish(h:Hub){
+  try{await h.close();}finally{active.delete(h);}
   const stats=h.stats();
   record('channel',stats);
   assert.ok(stats.checks>0);
+  assert.equal(stats.failures,0);
   assert.equal(stats.backends.cpu+stats.backends.dml,stats.checks);
   if(process.env.RELAY_CCTV_REQUIRE_DML==='1')assert.equal(stats.backends.dml,stats.checks);
   if(process.env.RELAY_REQUIRE_M==='1')assert.equal(stats.backends.directionalM,stats.checks);
-  await h.close();active.delete(h);
 }
 
 // Delay complete server->client TCP chunks in order, including RTSP control.

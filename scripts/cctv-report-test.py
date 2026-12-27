@@ -42,6 +42,21 @@ class ReportChecks(unittest.TestCase):
         self.run_data['log'].remove(self.rows('resource')[4])
         self.generate()
 
+    def test_unanswered_worker_after_channel_totals(self):
+        self.run_data['log'].insert(-1, dict(event='worker delay or failure', analysis=False))
+        self.generate()
+
+    def test_missing_backend_sample(self):
+        for channel in self.rows('channel'):
+            channel['backends'] = dict(cpu=channel['checks'], dml=0)
+        self.rows('channel')[0]['backends']['cpu'] -= 1
+        self.generate()
+
+    def test_wide_requires_directml(self):
+        for channel in self.rows('channel'):
+            channel['backends'] = dict(cpu=channel['checks'], dml=0, directionalM=1)
+        self.generate()
+
     def test_stale_outside_interruption(self):
         self.rows('progress')[-1]['channels'][1]['fresh'] = False
         self.generate()

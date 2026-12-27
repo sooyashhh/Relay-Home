@@ -1,0 +1,590 @@
+{
+  "started": "2026-12-27T15:13:10.149Z",
+  "seconds": 60,
+  "physical": false,
+  "mode": "isolated replay",
+  "log": [
+    {
+      "ms": 2,
+      "event": "start",
+      "decoder": "bundled",
+      "streams": "independent replay hubs",
+      "public": false
+    },
+    {
+      "ms": 731,
+      "event": "fixture",
+      "name": "entrance",
+      "codec_name": "h264",
+      "width": 640,
+      "height": 480,
+      "avg_frame_rate": "15/1",
+      "duration": "26.000000",
+      "bit_rate": "970187"
+    },
+    {
+      "ms": 815,
+      "event": "fixture",
+      "name": "dim",
+      "codec_name": "hevc",
+      "width": 960,
+      "height": 720,
+      "avg_frame_rate": "10/1",
+      "duration": "26.000000",
+      "bit_rate": "399281"
+    },
+    {
+      "ms": 909,
+      "event": "fixture",
+      "name": "night",
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "12/1",
+      "duration": "15.000000",
+      "bit_rate": "749803"
+    },
+    {
+      "ms": 999,
+      "event": "fixture",
+      "name": "presence",
+      "codec_name": "h264",
+      "width": 416,
+      "height": 416,
+      "avg_frame_rate": "8/1",
+      "duration": "15.000000",
+      "bit_rate": "368788",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "ms": 11664,
+      "event": "worker delay or failure",
+      "channel": "dim",
+      "check": 1,
+      "durationMs": 4344,
+      "analysis": true,
+      "preview": true
+    },
+    {
+      "ms": 11679,
+      "event": "worker delay or failure",
+      "channel": "entrance",
+      "check": 1,
+      "durationMs": 4480,
+      "analysis": true,
+      "preview": true
+    },
+    {
+      "ms": 12257,
+      "event": "ready",
+      "channel": "dim",
+      "arm": true,
+      "firstAnalysisMs": 8385
+    },
+    {
+      "ms": 12299,
+      "event": "ready",
+      "channel": "entrance",
+      "arm": true,
+      "firstAnalysisMs": 8430
+    },
+    {
+      "ms": 12365,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 37,
+          "analyzed": 35,
+          "decodedFps": null,
+          "fresh": true,
+          "ageMs": 33
+        },
+        {
+          "seq": 34,
+          "analyzed": 33,
+          "decodedFps": null,
+          "fresh": true,
+          "ageMs": 167
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 12661,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 1595,
+      "cores": null,
+      "liveProcessCpuSeconds": 12.13
+    },
+    {
+      "ms": 22595,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 98,
+          "analyzed": 97,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 132
+        },
+        {
+          "seq": 93,
+          "analyzed": 92,
+          "decodedFps": 5.8,
+          "fresh": true,
+          "ageMs": 163
+        }
+      ],
+      "delayMs": 450
+    },
+    {
+      "ms": 22819,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 1692,
+      "cores": 0.7737128371726718,
+      "liveProcessCpuSeconds": 19.98
+    },
+    {
+      "ms": 29519,
+      "event": "drop",
+      "channel": "dim"
+    },
+    {
+      "ms": 32655,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 158,
+          "analyzed": 158,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 193
+        },
+        {
+          "seq": 146,
+          "analyzed": 137,
+          "decodedFps": 5.3,
+          "fresh": false,
+          "ageMs": 3096
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 32965,
+      "event": "resource",
+      "processes": 12,
+      "rssMiB": 1541,
+      "cores": null,
+      "liveProcessCpuSeconds": 25.13
+    },
+    {
+      "ms": 34776,
+      "event": "loss confirmed",
+      "withinMs": 5258
+    },
+    {
+      "ms": 41581,
+      "event": "automatic recovery",
+      "afterRestartMs": 6789
+    },
+    {
+      "ms": 42932,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 220,
+          "analyzed": 219,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 141
+        },
+        {
+          "seq": 170,
+          "analyzed": 169,
+          "decodedFps": 2.3,
+          "fresh": true,
+          "ageMs": 110
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 43195,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 1615,
+      "cores": null,
+      "liveProcessCpuSeconds": 30
+    },
+    {
+      "ms": 52910,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 280,
+          "analyzed": 279,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 115
+        },
+        {
+          "seq": 230,
+          "analyzed": 229,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 105
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 53168,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 1633,
+      "cores": 0.7253233406857831,
+      "liveProcessCpuSeconds": 37.23
+    },
+    {
+      "ms": 62991,
+      "event": "progress",
+      "channels": [
+        {
+          "seq": 340,
+          "analyzed": 339,
+          "decodedFps": 6,
+          "fresh": true,
+          "ageMs": 195
+        },
+        {
+          "seq": 291,
+          "analyzed": 290,
+          "decodedFps": 6.1,
+          "fresh": true,
+          "ageMs": 63
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "ms": 63248,
+      "event": "resource",
+      "processes": 16,
+      "rssMiB": 1700,
+      "cores": 0.6417410714285714,
+      "liveProcessCpuSeconds": 43.7
+    },
+    {
+      "ms": 72320,
+      "event": "concurrent end",
+      "durationMs": 60018,
+      "restored": 41581,
+      "day": {
+        "channel": "entrance",
+        "checks": 356,
+        "backends": {
+          "cpu": 0,
+          "dml": 356,
+          "directionalM": 356
+        },
+        "groups": 251,
+        "maxPeople": 4,
+        "loiter": 1,
+        "failures": 0,
+        "tones": 6,
+        "p50ms": 76,
+        "p95ms": 134,
+        "events": [
+          {
+            "kind": "armed",
+            "afterArmMs": 143
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 9707
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 24962
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 25948
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 35757
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 51095
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 51842
+          }
+        ]
+      },
+      "dim": {
+        "channel": "dim",
+        "checks": 286,
+        "backends": {
+          "cpu": 0,
+          "dml": 286,
+          "directionalM": 286
+        },
+        "groups": 235,
+        "maxPeople": 5,
+        "loiter": 2,
+        "failures": 0,
+        "tones": 7,
+        "p50ms": 71,
+        "p95ms": 132,
+        "events": [
+          {
+            "kind": "armed",
+            "afterArmMs": 142
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 10800
+          },
+          {
+            "kind": "lost",
+            "afterArmMs": 17581
+          },
+          {
+            "kind": "recovered",
+            "afterArmMs": 29266
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 31968
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 32481
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 42439
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 57937
+          },
+          {
+            "kind": "intrusion",
+            "afterArmMs": 58472
+          }
+        ]
+      }
+    },
+    {
+      "ms": 72458,
+      "event": "incidents",
+      "channel": "entrance",
+      "linkedEventIds": 6,
+      "linkedEntries": 6
+    },
+    {
+      "ms": 72460,
+      "event": "incidents",
+      "channel": "dim",
+      "linkedEventIds": 7,
+      "linkedEntries": 6
+    },
+    {
+      "ms": 72770,
+      "event": "channel",
+      "channel": "entrance",
+      "checks": 358,
+      "backends": {
+        "cpu": 0,
+        "dml": 358,
+        "directionalM": 358
+      },
+      "groups": 253,
+      "maxPeople": 4,
+      "loiter": 1,
+      "failures": 0,
+      "tones": 6,
+      "p50ms": 76,
+      "p95ms": 135,
+      "events": [
+        {
+          "kind": "armed",
+          "afterArmMs": 143
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 9707
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 24962
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 25948
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 35757
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 51095
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 51842
+        }
+      ]
+    },
+    {
+      "ms": 72974,
+      "event": "channel",
+      "channel": "dim",
+      "checks": 290,
+      "backends": {
+        "cpu": 0,
+        "dml": 290,
+        "directionalM": 290
+      },
+      "groups": 239,
+      "maxPeople": 5,
+      "loiter": 2,
+      "failures": 0,
+      "tones": 7,
+      "p50ms": 71,
+      "p95ms": 132,
+      "events": [
+        {
+          "kind": "armed",
+          "afterArmMs": 142
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 10800
+        },
+        {
+          "kind": "lost",
+          "afterArmMs": 17581
+        },
+        {
+          "kind": "recovered",
+          "afterArmMs": 29266
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 31968
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 32481
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 42439
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 57937
+        },
+        {
+          "kind": "intrusion",
+          "afterArmMs": 58472
+        }
+      ]
+    },
+    {
+      "ms": 82338,
+      "event": "worker delay or failure",
+      "channel": "presence",
+      "check": 1,
+      "durationMs": 3998,
+      "analysis": true,
+      "preview": true
+    },
+    {
+      "ms": 82821,
+      "event": "ready",
+      "channel": "presence",
+      "arm": true,
+      "firstAnalysisMs": 8544
+    },
+    {
+      "ms": 98150,
+      "event": "loitering observed, directional alarm suppressed"
+    },
+    {
+      "ms": 98351,
+      "event": "channel",
+      "channel": "presence",
+      "checks": 96,
+      "backends": {
+        "cpu": 0,
+        "dml": 96,
+        "directionalM": 96
+      },
+      "groups": 0,
+      "maxPeople": 1,
+      "loiter": 1,
+      "failures": 0,
+      "tones": 0,
+      "p50ms": 61,
+      "p95ms": 104,
+      "events": [
+        {
+          "kind": "armed",
+          "afterArmMs": 83
+        }
+      ]
+    },
+    {
+      "ms": 105618,
+      "event": "worker delay or failure",
+      "channel": "night",
+      "check": 1,
+      "durationMs": 3044,
+      "analysis": true,
+      "preview": true
+    },
+    {
+      "ms": 105934,
+      "event": "ready",
+      "channel": "night",
+      "arm": false,
+      "firstAnalysisMs": 6355
+    },
+    {
+      "ms": 118065,
+      "event": "channel",
+      "channel": "night",
+      "checks": 76,
+      "backends": {
+        "cpu": 0,
+        "dml": 76,
+        "directionalM": 76
+      },
+      "groups": 76,
+      "maxPeople": 10,
+      "loiter": 0,
+      "failures": 0,
+      "tones": 0,
+      "p50ms": 67,
+      "p95ms": 101,
+      "events": []
+    },
+    {
+      "ms": 118067,
+      "event": "passed"
+    }
+  ]
+}

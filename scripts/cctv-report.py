@@ -61,6 +61,7 @@ for i in range(2):
 assert any(f['delayMs']==450 for f in frames)
 assert one('drop')['ms'] < one('loss confirmed')['ms'] < one('automatic recovery')['ms']
 assert one('loitering observed, directional alarm suppressed')
+assert all(r['analysis'] is True for r in events('worker delay or failure')), 'Unanswered worker request'
 assert len(events('incidents'))==2
 assert [f['name'] for f in events('fixture')]==['entrance','dim','night','presence']
 lines = ['# Virtual CCTV test results', '',
@@ -79,6 +80,7 @@ if any('backends' in r for r in events('channel')):
     lines += table(['Channel', 'Nano CPU', 'Nano DirectML', 'Directional M'])
     for stats in events('channel'):
         counts = stats['backends']
+        assert min(counts['cpu'], counts['dml']) >= 0
         assert counts['cpu'] + counts['dml'] == stats['checks']
         wide = counts.get('directionalM', 0)
         assert 0 <= wide <= counts['dml']
