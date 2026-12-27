@@ -97,3 +97,5 @@ scripts/crowd-audit.py independently counts interval matches with two sorted lis
 27 Dec • scripts/crowd-box-audit.py operates offline on cached proposals and hash-checked manual XML. No runtime labels, identities or scoring thresholds enter the product. Both tracker variants use identical strong boxes.
 
 27 Dec • Detector experiment uses separate processes and a private working directory for Tiny. The Windows server, production model file and public PWA remain unchanged.
+
+27 Dec • scripts/cctv-resources.py takes Toolhelp snapshots and reads process counters for only the calling Node harness and its children, excluding the helper itself. No WMI, extra service or Python package. Failure to measure, missing samples or stale analysis outside the planned interruption fails the report.

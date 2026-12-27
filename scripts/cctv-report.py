@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 import sys
-from statistics import mean
+from statistics import mean, median
 
 root = Path('.relay-cache/crowd')
 if len(sys.argv) != 2 or not sys.argv[1].startswith('run-') or not sys.argv[1][4:].isdigit():
@@ -39,6 +39,25 @@ end = one('concurrent end')
 assert end['durationMs'] >= report['seconds']*1000
 samples = events('resource')
 frames = events('progress')
+start_ms = end['ms'] - end['durationMs']
+assert len(frames) == len(samples) >= 5, 'Missing resource checks'
+for series in (frames, samples):
+    ticks = [start_ms] + [f['ms'] for f in series] + [end['ms']]
+    assert all(0 <= b-a < 25000 for a, b in zip(ticks, ticks[1:])), 'Monitoring gap'
+assert all(s['rssMiB'] > 0 and s['processes'] >= 3 for s in samples)
+assert any(s.get('cores') is not None for s in samples)
+drop, recovered = one('drop')['ms'], one('automatic recovery')['ms']
+for i in range(2):
+    previous = None
+    for f in frames:
+        ch = f['channels'][i]
+        if i == 1 and drop <= f['ms'] <= recovered:
+            previous = None
+            continue
+        assert ch['fresh'], ('Unexpected stale analysis', i, f['ms'])
+        if previous:
+            assert ch['seq'] > previous['seq'] and ch['analyzed'] > previous['analyzed'], 'No frame progress'
+        previous = ch
 assert any(f['delayMs']==450 for f in frames)
 assert one('drop')['ms'] < one('loss confirmed')['ms'] < one('automatic recovery')['ms']
 assert one('loitering observed, directional alarm suppressed')
@@ -72,12 +91,20 @@ lines += ['', 'The dim channel received a configured 450 ms one-way TCP delay, t
           '', '## Resource samples', '']
 rss = [s['rssMiB'] for s in samples]
 cpu = [s['cores'] for s in samples if s.get('cores') is not None]
+window = max(1,len(rss)//5)
 lines += [f'Across {len(rss)} samples the combined working set ranged from {min(rss)} to {max(rss)} MiB, starting at {rss[0]} and ending at {rss[-1]} MiB.',
+          f'Median working set for the first and last {window} samples was {median(rss[:window]):g} and {median(rss[-window:]):g} MiB respectively.',
+          f'Largest interval between progress samples was {seconds(max(b["ms"]-a["ms"] for a,b in zip(frames,frames[1:])))}. Both streams showed fresh analysis at every sample outside the planned interruption. Between-sample stalls may go unseen.',
           f'Average CPU consumption was {mean(cpu):.2f} core equivalents over {len(cpu)} intervals with unchanged process membership.' if cpu else 'No comparable CPU intervals available.',
           'Samples include the local test harness, publishers, MediaMTX, workers and decoders. Excludes the system MongoDB service and other tasks on the PC. Summed working sets may count shared pages more than once.',
           '', '## Boundaries', '',
           'The entry clip loops and the dim feed is a darkened copy. Night video is an independent outdoor recording. Loop counts do not estimate field accuracy. This short stress check does not verify overnight stability or phone delivery. See the separate recorded crossing study for labelled metrics.']
-if not one('start').get('public'):
+if one('start').get('public'):
+    lines += ['', '## Public developer previews', '']
+    for event in rows:
+        if event['event'] in ('public decoded','public unavailable'):
+            lines.append('- '+event['label']+' · '+event['event']+' '+event.get('reason','video confirmed'))
+else:
     lines += ['', 'Remote developer streams were disabled during this run.']
 (folder/'summary.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
 # Strip absolute local working directory and keep only the known metric rows.

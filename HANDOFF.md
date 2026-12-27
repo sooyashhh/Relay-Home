@@ -2,7 +2,7 @@
 
 ## Active continuation • 27 Dec 2026 IST • from 01e1613
 
-From 01e1613. ffccdf4 tracker, 8e1b265 crossing study, 4031a53 virtual suite, 99845a1 overlap. Two corrected 5-min runs passed. .\Test-CCTV.cmd -Offline 1800 s run in .relay-cache/crowd/run-1798367117460 (endurance.log), launched ~15:55 IST. Independent development-only comparison of YOLOX Tiny vs Nano same 416 CPU path, no tuning. Six previously unused CAVIAR Walk1–3, Fight_RunAway1–2 and Fight_Chase clips at a known site. Compare unchanged scores on prior recordings, reject any per-scene lost matches or additional extras. scripts/detector-* and ignored cache only. No real devices. Next archive after testing.
+Resume at 0b98ab9 on feature/relay-final, production ffccdf4 unchanged. Two 300 s local replays and 7/7 report checks passed. WMI timeout fixed, native dependency-free process sample checks running in run-1798367740941. 1800 s test began 16:05 IST, see .relay-cache/crowd/endurance2.log. Inspect summary after 16:36 IST. Detector comparison still active, see .relay-cache/detector-check/study.log. Run python scripts/detector-audit.py after both models finish, review per-direction deltas before packaging. Never publish or pair.
 
 ## Current checkpoint • Phone Tracking • 27 Dec 2026 IST
 

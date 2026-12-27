@@ -168,12 +168,13 @@ const proxy=createServer(client=>{
 const memory:number[]=[],cpuRates:number[]=[],fps:number[][]=[[],[]];
 let lastCpu:{cpu:number;at:number;ids:string}|undefined;
 async function resources(){
-  const command='$a=Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,WorkingSetSize,KernelModeTime,UserModeTime;'+
-    '$ids=@('+process.pid+');do{$n=$ids.Count;$ids+=@($a|Where-Object {$_.ParentProcessId -in $ids -and $_.ProcessId -notin $ids -and $_.ProcessId -ne $PID}|ForEach-Object {$_.ProcessId})}while($ids.Count -gt $n);'+
-    '$a|Where-Object {$_.ProcessId -in $ids}|ConvertTo-Json -Compress';
-  const {stdout}=await promisify(execFile)('powershell.exe',['-NoProfile','-NonInteractive','-Command',command],
+  // Toolhelp enumerates parent links without blocking the event collector on
+  // a system-wide WMI query. Fail the run if a required sample is missing.
+  const {stdout}=await promisify(execFile)('python',['scripts/cctv-resources.py',String(process.pid)],
     {windowsHide:true,timeout:15000});
-  const list=[JSON.parse(stdout)].flat();
+  const list=JSON.parse(stdout) as {ProcessId:number;WorkingSetSize:number;UserModeTime:number;KernelModeTime:number}[];
+  assert.ok(list.some(p=>p.ProcessId===process.pid&&p.WorkingSetSize>0));
+  assert.ok(list.length>=3,'Expected decoder and worker processes in the resource sample');
   const bytes=list.reduce((n,p)=>n+Number(p.WorkingSetSize),0);
   const cpu=list.reduce((n,p)=>n+Number(p.UserModeTime)+Number(p.KernelModeTime),0);
   const at=elapsed(),ids=list.map(p=>p.ProcessId).sort().join(',');

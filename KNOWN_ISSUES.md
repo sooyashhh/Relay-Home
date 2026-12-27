@@ -70,3 +70,5 @@ Final cross-site results did not improve the known close-count limitation. Greno
 27 Dec • Poor lobby coverage limits tracking. 12/1407 manual boxes matched and just 2/366 overlapping labels. A strong detection is needed to begin an approach. The current system is unsuitable as a reliable people counter.
 
 27 Dec • An additional recording from a known camera is not an independent site. Elapsed detector experiment times include FFmpeg startup, concurrent endurance load and file reads. Treat them as indicative only.
+
+27 Dec • Initial long run aborted during Windows resource sampling. Its earlier fresh frames do not constitute a pass. The report now checks fresh and advancing frames about every ten seconds. Subinterval faults need the continuous incident log.

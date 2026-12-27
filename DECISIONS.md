@@ -88,3 +88,5 @@ Keep poor cross-site results visible. Do not use Grenoble or Lisbon as a tuning 
 27 Dec • Evaluate box overlap at reference IoU ≥ 0.10 and match at IoU ≥ 0.50 as a post-hoc diagnostic. Report independently of same-direction close crossing timing. Never use the lobby as another unseen test.
 
 27 Dec • Preselect official YOLOX Tiny 0.1.1rc0 as the sole challenger, with the same input dimensions, CPU settings, unchanged gate timing, proposal cutoff and suppression. Use new Walk1–3, Fight_RunAway1–2 and Fight_Chase as confirmation on a known site. No tuning.
+
+27 Dec • Keep CPU samples mandatory. The original 60 s public smoke test predates stable-process CPU rates. Use it only as a source connectivity check. Never substitute zero for missing resource measurements.

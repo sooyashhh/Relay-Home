@@ -108,3 +108,5 @@ Use python scripts/crowd-audit.py after all 3 split replays and both archived --
 27 Dec • Keep crowd-boxes.csv and the three labelled splits frozen. Use fresh scenes for the next detector experiment. Report box overlap separately from crossing times.
 
 27 Dec • Run python scripts/detector-study.py in an ordinary development checkout only. No production model writes. Keep .relay-cache/detector-check out of Git and product packaging.
+
+27 Dec • python scripts/cctv-report-test.py verifies the report writer using saved evidence and deliberate errors. Reproduce prolonged runs with RELAY_CCTV_SECONDS=1800 in the development checkout. Do not present interrupted reports as results.

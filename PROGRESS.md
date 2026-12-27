@@ -85,3 +85,5 @@ ffccdf4 • Completed independent Grenoble validation and per-direction regressi
 27 Dec • Repeated event and frame audits. All historical scene-direction counts retained. See evidence/entry/crowd-study.md and crowd-boxes.csv for the diagnosis of missed groups. No changes after opening the holdout.
 
 27 Dec • Second Test-CCTV.cmd -Offline repeat passed in 300.02 s. Started extended local 1800 s run. Pinned six new Grenoble clips for a fixed detector comparison before scoring.
+
+27 Dec • Reconciled the nine root documents and Git history at 0b98ab9. Replaced stalled WMI sampling during the 1800 s trial. Added timed freshness and analysis progress checks to the report, plus seven regression tests. Extended trial restarted.
