@@ -15,11 +15,11 @@ export async function homeFixture(){
   const listener=await startHomeListener(host.radio.home,'127.0.0.1','127.0.0.1',0,tls);
   if(!listener)throw Error('Listener unavailable');
   const {origin}=listener;
-  async function admin(action:string,role:'examiner'|'viewer'='examiner'){
+  async function admin(action:string,role:'examiner'|'viewer'='examiner',id?:string){
     const pair=await fetch(host.url+'/api/pair',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({role,code:host.code(role)})});
     return fetch(host.url+'/api/home-devices',{method:'POST',headers:{'Content-Type':'application/json',
-      Authorization:'Bearer '+(await pair.json()).token},body:JSON.stringify({action})});
+      Authorization:'Bearer '+(await pair.json()).token},body:JSON.stringify({action,id})});
   }
   const send=(data:object,cookie='',site=origin,path='/home/api')=>new Promise<{status:number;cookie:string;body:string}>((ok,fail)=>{
     const req=request(origin+path,{method:'POST',ca:tls.cert,headers:{Origin:site,Cookie:cookie,

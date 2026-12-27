@@ -25,21 +25,40 @@ export async function homeowner(store:Store,actions:Actions){
   const power=powerMonitor(await store.powerEvents());
   let origin='',challenge='',validUntil=0,attempts=0,emergency:Emergency|undefined;
   let alarm:((mode:Emergency['action'])=>string)|undefined;
+  let invitation:{hash:string;until:number;claim?:{id:string;proof:string;label:string;digits:string;approved:boolean}}|undefined;
+  let autoSetup:(()=>Promise<void>)|undefined;
   let pending=Promise.resolve();
+  const label=(agent='')=>/iPhone|iPad/i.test(agent)?'iPhone or iPad':/Android/i.test(agent)?'Android':/Windows/i.test(agent)?'Windows browser':'Web browser';
   function exclusive<T>(fn:()=>Promise<T>){
     const job=pending.then(fn);pending=job.then(()=>{},()=>{});return job;
   }
   async function setup(req:express.Request,res:express.Response){
     if(!loopback(req.socket.remoteAddress)||res.locals.role!=='examiner')return res.sendStatus(403);
     const action=req.body?.action;
-    if(!['issue','status','revoke','cancel'].includes(action))return res.sendStatus(400);
+    if(!['issue','status','revoke','cancel','invite','approve','deny','forget','enable'].includes(action))return res.sendStatus(400);
+    if(action==='enable'&&autoSetup&&!origin){
+      try{await autoSetup();}catch{return res.status(409).json({error:'Connect both devices to Tailscale and enable HTTPS for this network, then try again.'});}
+    }
+    res.set('Cache-Control','no-store');
     const reply=await exclusive(async()=>{
+      if(invitation&&Date.now()>=invitation.until)invitation=undefined;
       if(action!=='status')challenge='';
+      if(['issue','revoke','cancel','deny','invite'].includes(action))invitation=undefined;
+      let link:string|undefined;
+      if(action==='invite'&&origin){
+        const nonce=randomBytes(32).toString('hex');
+        invitation={hash:digest(nonce),until:Date.now()+90000};
+        link=origin+'/home/#join='+nonce;
+      }
+      if(action==='approve'&&invitation?.claim&&invitation.claim.id===req.body.id)invitation.claim.approved=true;
+      if(action==='forget'&&typeof req.body.id==='string'&&/^[a-f0-9]{24}$/.test(req.body.id))await store.forgetDevice(req.body.id);
       if(action==='revoke')await store.revoke();
       if(action==='issue'){
         challenge=String(randomInt(100000,1000000));validUntil=Date.now()+300000;attempts=5;
       }
-      return {url:origin?origin+'/home/':null,count:await store.countOwners(),
+      const claim=invitation?.claim,devices=await store.devices();
+      return {url:origin?origin+'/home/':null,count:devices.length,devices,link,until:invitation?.until,canEnable:!!autoSetup,
+        claim:claim?{id:claim.id,label:claim.label,digits:claim.digits,approved:claim.approved}:undefined,
         ...(action==='issue'?{code:challenge,validUntil}:{})};
     });
     res.json(reply);
@@ -61,6 +80,26 @@ export async function homeowner(store:Store,actions:Actions){
       if(req.get('origin')!==site||!req.is('application/json')||req.get('X-Relay-Home')!=='1')return error(403,'Use the home app');
       const name=req.secure?'__Host-relay-home':'relay-local-home';
       const cookie={httpOnly:true,sameSite:'strict' as const,secure:req.secure,path:'/'};
+      if(req.body?.action==='join'||req.body?.action==='collect'){
+        if(!remote||!req.secure)return error(403,'Use the private phone link');
+        return exclusive(async()=>{
+          const {action,proof,nonce}=req.body;
+          if(!invitation||invitation.until<=Date.now()||typeof proof!=='string'||!/^[a-f0-9]{64}$/.test(proof))
+            return error(410,'This invitation ended. Show a new QR code on the laptop.');
+          if(action==='join'&&!invitation.claim&&typeof nonce==='string'&&digest(nonce)===invitation.hash){
+            invitation.hash='';
+            invitation.claim={id:randomBytes(16).toString('hex'),digits:String(randomInt(100000,1000000)),
+              proof:digest(proof),label:label(req.get('user-agent')),approved:false};
+          }
+          const claim=invitation.claim;
+          if(!claim||claim.proof!==digest(proof))return error(410,'Request another QR code on the laptop.');
+          if(!claim.approved||action==='join')return res.json({digits:claim.digits,until:invitation.until});
+          invitation=undefined;
+          const value=randomBytes(32).toString('base64url');
+          await store.grant(digest(value),site,new Date(Date.now()+30*86400000),claim.label+' · '+claim.digits.slice(-3));
+          res.cookie(name,value,{...cookie,maxAge:30*86400000});return res.json({ok:true});
+        });
+      }
       if(req.body?.action==='pair'){
         const token=await exclusive(async()=>{
           if(!challenge||attempts<=0||Date.now()>=validUntil)return;
@@ -68,7 +107,7 @@ export async function homeowner(store:Store,actions:Actions){
           if(req.body.code!==challenge)return;
           challenge='';
           const value=randomBytes(32).toString('base64url');
-          await store.grant(digest(value),site,new Date(Date.now()+30*86400000));
+          await store.grant(digest(value),site,new Date(Date.now()+30*86400000),label(req.get('user-agent')));
           return value;
         });
         if(!token)return error(401,'Code expired or incorrect. Request another on the hub.');
@@ -115,7 +154,8 @@ export async function homeowner(store:Store,actions:Actions){
     return app;
   }
   return {router,setup,
-    setOrigin:(address:string)=>{origin=address;},
+    setOrigin:(address:string)=>{origin=address;invitation=undefined;},
+    setAutoSetup:(fn:()=>Promise<void>)=>{autoSetup=fn;},
     setAlarm:(fn:typeof alarm)=>{alarm=fn;},
     async samplePower(mode:PowerMode,at=Date.now()){
       const change=power.sample(mode,at);

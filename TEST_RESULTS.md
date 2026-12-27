@@ -40,3 +40,5 @@ Session 3 preview 97b89cd • npm.cmd run typecheck, lint and test:rtsp -- --bro
 10/10 restart tests passed. .\\node_modules\\.bin\\tsx.cmd scripts/tracking-study.ts checked the 360 previous decisions, 1e-8 lab reference and 144 new cases. First run imported legacy electrical model. Corrected to electrical-lab.ts. Baseline saved without tuning.
 
 10/10 group-tracking, gate and entry-evaluation tests passed including two-way movement, changed order, gaps, displacement and scale replacement.
+
+144 identical hashed inputs. Exact scene counts rose 105 to 120. Correct crossings rose 117 to 120 of 132. Extras fell 24 to 12. Legacy replay TP/FP/FN/TN 33/10/17/60. 3/3 homeowner tests and QR browser workflow passed for two Chrome device profiles after opening Theft watch in the test console. No real phones.

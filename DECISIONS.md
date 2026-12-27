@@ -34,3 +34,5 @@ Use the verified local Preview executable for the new demonstration. Keep Start-
 27 Dec continuation. Prioritize multiple people and entry reliability, retain original model thresholds and separate baseline data from tuning tests. No physical pairing.
 
 Keep 0.5 person confirmation, 180 ms outside and 220 ms inside. Reject scale jumps beyond 1.7×, permit unmatched points, never use body scale for identity. These costs are engineering assumptions.
+
+Owner requires WhatsApp Web-style scan with approval, no manual address in normal onboarding, automatic ONVIF on authorized LAN, encrypted recall, advanced manual fallback, iPhone install help and reconnection. Keep trusted HTTPS. No unapproved certificate requests, LAN discovery or hardware tests during development.

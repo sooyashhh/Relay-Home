@@ -27,3 +27,5 @@ Physical pairing remains deferred. See [hardware checks](KNOWN_ISSUES.md).
 Session 3 resumed at a01e5a8. Froze independent synthetic group replay before tracker edits. Next • Implement bounded person NMS, global association and track scale continuity in scripts/windows/models.ts and packages/core/src/gate.ts. Compare after code freeze.
 
 Implemented shared multi-person association, a bounded 12-body detector and continuous-time confirmation. Next • Freeze implementation before comparing scripts/tracking-study.ts to 31da005. Check .relay-cache/s3track-*.log.
+
+Tracking results frozen. Added laptop-approved PWA QR sessions with per-device management and an optional Tailscale HTTPS path. Next • Finish local-only WS-Discovery in scripts/windows/recorder.ts, wire rtsp.ts and NetworkWatch.tsx, verify discovery, preview and deletion with loopback and Windows DPAPI.

@@ -2,7 +2,7 @@
 
 ## Session 3 work • 27 Dec 2026 • branch feature/relay-final
 
-Implemented shared multi-person association, a bounded 12-body detector and continuous-time confirmation. 10/10 group-tracking, gate and entry-evaluation tests passed including two-way movement, changed order, gaps, displacement and scale replacement. Next • Freeze implementation before comparing scripts/tracking-study.ts to 31da005. Check .relay-cache/s3track-*.log.
+Tracking results frozen. Added laptop-approved PWA QR sessions with per-device management and an optional Tailscale HTTPS path. 144 identical hashed inputs. Exact scene counts rose 105 to 120. Correct crossings rose 117 to 120 of 132. Extras fell 24 to 12. Legacy replay TP/FP/FN/TN 33/10/17/60. 3/3 homeowner tests and QR browser workflow passed for two Chrome device profiles after opening Theft watch in the test console. No real phones. Next • Finish local-only WS-Discovery in scripts/windows/recorder.ts, wire rtsp.ts and NetworkWatch.tsx, verify discovery, preview and deletion with loopback and Windows DPAPI.
 
 ## Current checkpoint • 27 Dec 2026 IST • Session 3 in progress
 

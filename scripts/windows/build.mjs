@@ -8,7 +8,8 @@ import { createHash } from 'node:crypto';
 if (process.platform!=='win32'||process.arch!=='x64') throw Error('Use Windows x64');
 const cache = resolve('.relay-cache/one-click');
 mkdirSync(cache,{recursive:true});
-const out = process.argv.includes('--preview')?join(cache,'Relay Home Preview.exe'):
+const out = process.argv.includes('--session3')?join(cache,'Relay Home Session 3.exe'):
+  process.argv.includes('--preview')?join(cache,'Relay Home Preview.exe'):
   process.argv.includes('--session2')?join(cache,'Relay Home Session 2.exe'):
   process.argv.includes('--candidate')?join(cache,'Relay Home candidate.exe'):resolve('deliverables/Relay Home 1.14.exe');
 await build({
@@ -25,7 +26,7 @@ for (const file of Object.keys(bundled.metafile.inputs)) {
   const match = file.replaceAll('\\','/').match(/^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//);
   if (match) licenses.add(match[1]);
 }
-for (const name of ['react','react-dom','scheduler','three','socket.io-client','engine.io-client','socket.io-parser','engine.io-parser','@socket.io/component-emitter'])
+for (const name of ['qrcode-generator','react','react-dom','scheduler','three','socket.io-client','engine.io-client','socket.io-parser','engine.io-parser','@socket.io/component-emitter'])
   licenses.add('node_modules/'+name);
 let notices = '';
 for (const dir of Array.from(licenses).sort()) {
@@ -34,6 +35,7 @@ for (const dir of Array.from(licenses).sort()) {
   notices += '\n'+info.name+' '+info.version+' ('+(info.license??'see package')+')\n';
   for (const file of files) notices+=readFileSync(join(dir,file),'utf8')+'\n';
 }
+notices+='\n'+readFileSync('THIRD_PARTY_NOTICES.md','utf8');
 writeFileSync(join(cache,'notices.txt'),notices);
 const node = process.env.npm_node_execpath || process.execPath;
 const version = execFileSync(node,['--version'],{encoding:'utf8'}).trim();

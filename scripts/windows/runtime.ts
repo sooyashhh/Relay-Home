@@ -12,7 +12,7 @@ import {connectUsb} from './usb';
 import {interfaces,privateAdapter,wireless} from './wireless';
 import {background} from './background';
 import {networkCamera} from './rtsp';
-import {startHomeListener} from './home-listener';
+import {startHomeListener,startPrivatePhone} from './home-listener';
 import {localVision} from './vision';
 import {incidentPhotos} from './photos';
 import {internetAlerts} from './internet-alerts';
@@ -167,12 +167,28 @@ async function verify(host:Host, viewer:Page, examiner:Page) {
 async function show(host:Host) {
   const vision=localVision();
   const network=networkCamera(host.radio,vision,()=>console.log('TONE'));
-  const mobile=check?undefined:await startHomeListener(host.radio.home).catch(()=>{console.log('STATUS Mobile HTTPS configuration unavailable');return undefined;});
-  try{await runWindows(host,vision,!!mobile);}
+  let mobile=check?undefined:await startHomeListener(host.radio.home).catch(()=>{console.log('STATUS Mobile HTTPS configuration unavailable');return undefined;});
+  const preference=join(data,'phone-link.json');
+  if(!check&&!mobile){
+    let configuring=false;
+    const enable=async()=>{
+      if(mobile||configuring)return;
+      configuring=true;
+      try{
+        const link=await startPrivatePhone(host.radio.home);
+        try{await writeFile(preference,JSON.stringify({enabled:true}));}catch(e){await link.close();throw e;}
+        mobile=link;
+      }finally{configuring=false;}
+    };
+    host.radio.home.setAutoSetup(enable);
+    if(await readFile(preference,'utf8').then(s=>JSON.parse(s).enabled===true).catch(()=>false))
+      await enable().catch(()=>console.log('STATUS Reconnect private phone network'));
+  }
+  try{await runWindows(host,vision,()=>!!mobile);}
   finally{network.close();vision.close();await mobile?.close();}
 }
 
-async function runWindows(host:Host,vision:ReturnType<typeof localVision>,serving:boolean){
+async function runWindows(host:Host,vision:ReturnType<typeof localVision>,serving:()=>boolean){
   let browser:Browser|undefined,viewer:Page|undefined,examiner:Page|undefined;
   let camera:ReturnType<typeof background>|undefined;
   const photos=incidentPhotos(data,host.radio);
@@ -192,7 +208,7 @@ async function runWindows(host:Host,vision:ReturnType<typeof localVision>,servin
   const closed=()=>{
     if(opening||(viewer&&!viewer.isClosed())||(examiner&&!examiner.isClosed()))return;
     const state=host.radio.read();
-    if(serving||backgroundMode||wifi||state.background||state.source==='phone'&&state.id){
+    if(serving()||backgroundMode||wifi||state.background||state.source==='phone'&&state.id){
       console.log('TRAY');
     }else finish();
   };

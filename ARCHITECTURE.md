@@ -43,3 +43,5 @@ The [examiner guide](evidence/entry/examiner.md) diagrams the hub, browser and i
 The separate tracking study supplies the same foot positions and optional box heights to both trackers. Expected track IDs derive from initial observation order. All inputs are synthetic.
 
 RTSP, foreground and tray gateTracker inputs include normalized detection height. Minimum-cost one-to-one assignment considers predicted position, displacement, age and log scale. Up to 12 observations and 64 recent tracks. Face cap remains two. Fast approaches may interpolate crossing time after two outside samples.
+
+BrowserAccess generates QR in the local console. A 256-bit URL fragment is removed immediately, consumed once and bound to an in-memory claimant proof. Match displayed digits and approve locally within 90 s. Grants use the existing browser cookie and Mongo expiry. Removing a grant denies subsequent API calls. A trusted HTTPS endpoint can use private LAN or opt-in Tailscale CLI setup.

@@ -16,3 +16,5 @@ The walkthrough uses recorded fixture evidence for the gate and interruption plu
 The previous person postprocessor returned at most two bodies. This limit precedes tracking. The group study supplies all observations to both versions and isolates tracker behavior.
 
 The two-body cap is now twelve. Overlapping boxes may still merge. Scale changes can break genuine tracks. Similar-size replacements can look continuous. Native Android sensor gate editing remains separate.
+
+Tailscale needs both devices joined, HTTPS enabled and Windows permission for cert. Its name can enter public certificate logs. No live certificate was requested. Existing trusted private HTTPS remains supported. Physical timing targets remain unverified. Similar-scale hidden replacements and inside-only arrivals still fail.

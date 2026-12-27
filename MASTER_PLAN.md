@@ -34,3 +34,6 @@ Follow [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for hardware dependencies and [TEST_RE
 - [x] Audit historic labels, lab reference and freeze independent 144-case group study before modifying tracking.
 
 - [x] Retain multiple people from detector to tracker, handle opposing movement and verify scale discontinuity. Keep field calibration pending.
+
+- [x] QR scan, laptop confirmation, revocable remembered grants, HTTPS access options and browser profile tests.
+- [ ] Confirm under 60 seconds on phones and under two minutes for compatible cameras. Test actual hardware later per owner.

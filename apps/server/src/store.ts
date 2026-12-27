@@ -24,7 +24,7 @@ export async function openStore(uri: string) {
   const audits = db.collection('audit');
   const watches = db.collection<WatchEvent>('watch_events');
   const incidents = db.collection<WatchIncident>('watch_incidents');
-  const owners=db.collection<{hash:string;origin:string;expires:Date}>('home_devices');
+  const owners=db.collection<{hash:string;origin:string;expires:Date;label?:string}>('home_devices');
   const power=db.collection<PowerEvent>('hub_power');
   await owners.createIndex({expires:1},{expireAfterSeconds:0});
   await incidents.createIndex({incidentId:1},{unique:true});
@@ -33,7 +33,12 @@ export async function openStore(uri: string) {
   return {
     powerEvents:()=>power.find({},{projection:{_id:0}}).sort({_id:-1}).limit(12).toArray(),
     async recordPower(event:PowerEvent){await power.insertOne({...event});},
-    async grant(hash:string,origin:string,expires:Date){await owners.insertOne({hash,origin,expires});},
+    async grant(hash:string,origin:string,expires:Date,label='Browser'){await owners.insertOne({hash,origin,expires,label});},
+    async devices(){
+      return (await owners.find({expires:{$gt:new Date()}},{projection:{hash:0}}).sort({_id:-1}).toArray())
+        .map(d=>({id:d._id.toHexString(),label:d.label??'Browser',created:d._id.getTimestamp(),expires:d.expires}));
+    },
+    async forgetDevice(id:string){await owners.deleteOne({_id:new mongoose.Types.ObjectId(id)});},
     async authorized(hash:string,origin:string){return !!await owners.findOne({hash,origin,expires:{$gt:new Date()}});},
     async revoke(hash?:string){await owners.deleteMany(hash?{hash}:{});},
     async countOwners(){return owners.countDocuments({expires:{$gt:new Date()}});},

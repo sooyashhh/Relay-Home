@@ -54,3 +54,5 @@ Follow [examiner walkthrough](evidence/entry/examiner.md) for fixture evidence a
 Run .\node_modules\.bin\tsx.cmd scripts/tracking-study.ts. Compare cache output to evidence/entry/tracking-baseline.csv. Do not refresh the baseline.
 
 Run .\node_modules\.bin\tsx.cmd --test tests/group-tracking.test.ts tests/gate.test.ts tests/entry-evaluation.test.ts for matching changes.
+
+Run npm.cmd run test:qr after build. Use --session3 for build:windows and test:windows. Never capture QR codes, names or credentials in artifacts.

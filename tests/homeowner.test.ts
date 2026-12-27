@@ -43,3 +43,39 @@ test('laptop power debounce, transient rejection, unknown and recovery',()=>{
   p.sample('ac',16000);p.sample('ac',19000);assert.equal(p.read().mode,'ac');
   assert.equal(p.read().events.length,4);
 });
+
+test('QR challenges bind to a single browser, require approval and allow selective revocation',async()=>{
+  const {admin,send,close}=await homeFixture();
+  try{
+    const issue=async()=>new URL((await (await admin('invite')).json()).link).hash.slice(6);
+    const proof='1'.repeat(64);
+    const join=(nonce:string)=>send({action:'join',nonce,proof});
+    const collect=()=>send({action:'collect',proof});
+    const no=await issue();
+    assert.equal((await join(no)).status,200);
+    await admin('deny');
+    assert.equal((await collect()).status,410);
+    const nonce=await issue();
+    const request=await join(nonce);
+    assert.equal(request.cookie,'');
+    assert.equal((await collect()).cookie,'');
+    const state=await (await admin('status')).json();
+    assert.equal(state.link,undefined);
+    assert.equal(state.claim.digits,JSON.parse(request.body).digits);
+    await admin('approve','examiner','wrong');
+    assert.equal((await collect()).cookie,'');
+    await admin('approve','examiner',state.claim.id);
+    const responses=await Promise.all([collect(),collect()]);
+    assert.deepEqual(responses.map(r=>r.status).sort(),[200,410]);
+    const grant=responses.find(r=>r.cookie)!.cookie.split(';')[0];
+    assert.equal((await join(nonce)).status,410);
+    const {devices}=await (await admin('status')).json();
+    assert.equal(devices.length,1);
+    assert.equal(devices[0].hash,undefined);
+    const {code}=await (await admin('issue')).json();
+    const second=(await send({action:'pair',code})).cookie.split(';')[0];
+    await admin('forget','examiner',devices[0].id);
+    assert.equal((await send({action:'read'},grant)).status,401);
+    assert.equal((await send({action:'read'},second)).status,200);
+  }finally{await close();}
+});

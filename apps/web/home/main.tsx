@@ -36,7 +36,10 @@ async function api(body:object){
   return result;
 }
 function Brand(){return <strong className="brand"><img src="/home/icon-192.png" width="32" height="32" alt=""/>Relay Home</strong>;}
+const invitation=/^#join=([a-f0-9]{64})$/.exec(location.hash)?.[1];
+if(invitation)history.replaceState(null,'',location.pathname);
 function App(){
+  const [approval,setApproval]=useState(invitation?'Connecting…':'');
   const [tab,choose]=useState<typeof tabs[number]>('Home'),[sheet,open]=useState<Sheet>('');
   const [data,set]=useState<HomeData>(),[phase,change]=useState<'loading'|'pair'|'online'|'offline'>('loading');
   const [error,warn]=useState(''),[busy,wait]=useState(false),[gate,edit]=useState(defaultGate);
@@ -81,7 +84,25 @@ function App(){
     refresh.current=()=>void poll();
     window.addEventListener('online',resume);window.addEventListener('offline',disconnect);
     document.addEventListener('visibilitychange',resume);
-    void poll();
+    async function join(nonce:string){
+      const proof=Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('');
+      const deadline=Date.now()+90000;
+      let claimed=false;
+      while(active&&Date.now()<deadline){
+        try{
+          const reply=await api(claimed?{action:'collect',proof}:{action:'join',nonce,proof});
+          if(!active)return;
+          if(reply.ok){setApproval('');notify('Phone connected');void poll();return;}
+          claimed=true;setApproval(reply.digits);
+        }catch(e){
+          if((e as {status?:number}).status)break;
+          setApproval('Reconnecting…');
+        }
+        await new Promise(resolve=>setTimeout(resolve,950));
+      }
+      setApproval('');warn('Connection ended. Ask the laptop to show a new QR code, then scan again.');void poll();
+    }
+    if(invitation)void join(invitation);else void poll();
     return ()=>{active=false;clearTimeout(timer);window.removeEventListener('online',resume);window.removeEventListener('offline',disconnect);document.removeEventListener('visibilitychange',resume);};
   },[]);
   useEffect(()=>{if(sheet)dialog.current?.showModal();else dialog.current?.close();},[sheet]);
@@ -122,6 +143,10 @@ function App(){
         <Icon name="Arrow"/></button>)}
     </section>;
   }
+  if(approval)return <div className="shell"><header><Brand/></header><main className="welcome panel">
+    <h1>Approve on your laptop</h1><h2 role="status">{approval}</h2>
+    <p>Check that both numbers match, then choose Approve device on your laptop. Keep this screen open.</p>
+    <button onClick={()=>location.reload()}>Cancel</button></main></div>;
   return <div className="shell">
     <header><Brand/>{data&&<button className="sos" disabled={!online} onClick={()=>open('sos')}><Icon name="SOS"/> SOS</button>}</header>
     {offline&&<div role="alert" className="banner">Hub offline · {last.current?'Last update '+time(last.current):'Waiting to reconnect'}. Live controls paused.</div>}
@@ -137,6 +162,7 @@ function App(){
       <label>Six-digit browser code<input name="code" autoComplete="one-time-code" inputMode="numeric" maxLength={6} pattern="[0-9]{6}" required/></label>
       <button className="main-action" disabled={busy}>Connect to hub</button></form>}
       {offline&&<><button onClick={()=>refresh.current()}>Retry connection</button><button onClick={()=>choose('Lab')}>Open offline lab</button></>}
+      <small>On a phone, scan the QR code from your laptop with the Camera app. Stay on the same network. If the link expired, request a new one.</small>
       <small>Smart Home Security and Emergency Alert System</small>
     </main>:<main>
     {tab==='Home'&&data&&watch&&<>

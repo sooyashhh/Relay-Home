@@ -17,7 +17,7 @@ type Device={hash:string;since:number};
 const hash=(s:string)=>createHash('sha256').update(s).digest('hex');
 export const localIP=(ip:string)=>isIPv4(ip)&&/^(?:192\.168\.|10\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(ip);
 // Shared carrier space alone is not evidence of a trusted overlay.
-const overlayIP=(ip:string)=>isIPv4(ip)&&ip.startsWith('100.')&&Number(ip.split('.')[1])>=64&&Number(ip.split('.')[1])<=127;
+export const overlayIP=(ip:string)=>isIPv4(ip)&&ip.startsWith('100.')&&Number(ip.split('.')[1])>=64&&Number(ip.split('.')[1])<=127;
 export function privateAdapter(){
   const matches=Object.entries(networkInterfaces()).filter(([name])=>/^Tailscale(?:\s+\d+)?$/i.test(name))
     .flatMap(([,items])=>(items??[]).filter(e=>!e.internal&&overlayIP(e.address)).map(e=>e.address));
