@@ -2,7 +2,7 @@
 
 **Smart Home Security and Emergency Alert System**
 
-The question for this demonstration is whether an entrance camera can tell a pass-by from an inward crossing and explain when its view fails. Use the [operator guide](session-2.md) to start the local build. The latest executable is `.relay-cache\one-click\Relay Home Preview.exe`. Keep the older builds for rollback.
+The question for this demonstration is whether an entrance camera can tell a pass-by from an inward crossing and explain when its view fails. Use the [operator guide](session-2.md) to start the local build. The latest executable is `.relay-cache\one-click\Relay Home Session 3.exe`. Keep the older builds for rollback.
 
 ## Prepare before the demonstration
 
@@ -19,7 +19,7 @@ For an equipment-free presentation, prepare two named pieces of evidence on the 
 | 1:35–2:25 | Open the captured incident detail. Read the direction, person confidence and delivery state. If working on a separately authorized test watch, review its real Activity detail and choose **Acknowledge**. | Acknowledgement records review. It leaves the watch armed. A device receipt, a provider accepting a message and somebody reading it are different events. A locked phone was not tested. Do not press SOS. |
 | 2:25–3:00 | Point out the stationary hold and recovery lines in the RTSP test log. | A camera loss is a separate fault. An unchanged image alone proves neither intrusion nor failure. Reconnection leaves a prior intrusion in history. |
 | 3:00–4:20 | Open **Lab**. Read the default 230 V, 5 A and 60° lag. Set load to 14 A, step 100 ms once and restore normal load. Run **Run entry & overload drill**. Ask the examiner to restore normal load, then reset the breaker. | A short transient stays below the 300 ms trip delay. Sustained overcurrent latches the virtual breaker. The simultaneous entry is labelled replay. No alert goes out and no hardware switches. |
-| 4:20–5:00 | Show the [comparison table](synthetic-policy.md) and the two-person failure example. | Of 50 staged entries, 31 triggered. Ten of 70 negatives triggered. All ten false alarms linked two different people into a single track. Real footage and an independent evaluation set are required before deployment. |
+| 4:20–5:00 | Show the [comparison table](session-3-results.md) and the two-person failure example. | Of 50 staged entries, 33 triggered. Ten of 70 negatives triggered. All ten false alarms linked two different people into a single track. Real footage and an independent evaluation set are required before deployment. |
 
 ## Architecture
 

@@ -7,7 +7,7 @@
 - A finite line, normalized foot positions, 3.5% deadband, 180 ms outside and 220 ms inside confirmation and 1.25 s maximum association gap are provisional engineering choices. Confirm with real trials. Keep independent obstruction and feed-loss reporting. Do not infer a failed camera solely from identical pixels.
 - Maintain eight root memory files and frequent local Git checkpoints. No release, remote writes or messages during this development phase.
 
-Use external FFmpeg on PATH with no extra production listener. Limit manual RTSP to private numeric IPv4 on trusted networks and a channel address supplied by the owner. Credentials stay in memory until stopped. No persistent camera login or automatic rearm after hub restart. ONVIF deferred until an authorized recorder is available. See THIRD_PARTY_NOTICES.md.
+Use external FFmpeg on PATH with no extra production listener. Limit manual RTSP to private numeric IPv4 on trusted networks and a channel address supplied by the owner. Credentials stay in memory by default. Session 3 adds explicit encrypted save for one verified stream and scoped ONVIF discovery. Restart remains disarmed. See THIRD_PARTY_NOTICES.md.
 
 RTSP starts with a directional entrance watch. Put the white line across the threshold and aim its arrow into the shaded polygon. Keep person confidence separate from intent. Do not equate a responsive viewport with a paired mobile browser.
 
@@ -29,7 +29,7 @@ Freeze the synthetic comparison before altering thresholds. Treat late detection
 
 Only the watch displayed when a disarm sheet opened may be disarmed. Close the sheet if the hub changes watches. Present limitations beside the relevant camera and incident controls.
 
-Use the verified local Preview executable for the new demonstration. Keep Start-Demo.cmd tied to the published 1.14 distribution. Keep fixture logs, replay results and pending field validation explicit in academic work.
+Use the verified Session 3 executable for the new demonstration. Keep Preview for rollback. Keep Start-Demo.cmd tied to the published 1.14 distribution. Keep fixture logs, replay results and pending field validation explicit in academic work.
 
 27 Dec continuation. Prioritize multiple people and entry reliability, retain original model thresholds and separate baseline data from tuning tests. No physical pairing.
 
@@ -40,3 +40,5 @@ Owner requires WhatsApp Web-style scan with approval, no manual address in norma
 Never scan automatically on startup. Find my cameras authorizes discovery on the selected adapter only. Keep all camera credentials off the phone and command line. Use the actual preview before saving. No automatic rearm.
 
 Keep offline electrical lab and 3D floor plan interactive but separate from live alerts. A quiet hub is an audible alarm choice. The monitor still detects and records entries.
+
+The engineering report, research paper and seven-slide viva deck are separate review drafts. Prior academic outputs, Preview, Session 2 and 1.14 remain unchanged. The optional native debug APK is for later local testing.

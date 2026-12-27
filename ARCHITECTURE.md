@@ -16,7 +16,7 @@ Keep current loopback administration and native paired TLS separate. The optiona
 
 ## Implemented hub paths
 
-Windows registers networkCamera through service.radio.registerCamera. POST /api/watch/camera accepts local examiner connect, read, arm and stop only. Disarm uses the existing PIN route. GET /api/watch/incidents is examiner-only. The FFmpeg child reads an in-memory channel over stdin, emits one BMP stream, and supplies the exact same pixels to the authorized preview and localVision. Only metadata enters Mongo. Idle previews expire after 30 seconds. Armed RTSP monitoring survives browser closure. Decoder retry backs off to 12 seconds. Tests create a replay-only service.
+Windows registers networkCamera through service.radio.registerCamera. POST /api/watch/camera accepts local examiner connect, read, arm and stop only. Disarm uses the existing PIN route. GET /api/watch/incidents is examiner-only. The FFmpeg child reads a channel over stdin (in memory unless the owner explicitly saves it under Windows DPAPI), emits one BMP stream, and supplies the exact same pixels to the authorized preview and localVision. Only metadata enters Mongo. Idle previews expire after 30 seconds. Armed RTSP monitoring survives browser closure. Decoder retry backs off to 12 seconds. Tests create a replay-only service.
 
 scripts/windows/runtime.ts show() owns networkCamera and localVision and closes both in a finally block around runWindows(). This also covers early returns during package checks. The app uses the existing launcher, private database and automatic tray path. The dedicated package test uses an isolated temporary database.
 
@@ -49,3 +49,5 @@ BrowserAccess generates QR in the local console. A 256-bit URL fragment is remov
 Camera setup remains on the loopback examiner. User-selected interface sends one WS-Discovery probe. Response IDs and IPs are checked. Media1 capabilities, profiles and stream lookup use a UsernameToken digest. The preview address stays in memory unless the operator chooses encrypted CurrentUser DPAPI storage. One saved stream can be reopened or forgotten.
 
 The PWA uses React.lazy to reuse Plan on the secondary practice route. The service worker stores its static assets only. Hub settings display device status and install steps. The sound selector controls the actual arm request.
+
+Versioned academic outputs use separate scripts and the archived CSV inputs. results.json retains normalized file hashes. Packaging allowlists only the reviewed runtime, debug APK, public test data and guides. No database, credentials, snapshots, certificates or face profiles are copied.

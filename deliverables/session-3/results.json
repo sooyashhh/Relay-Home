@@ -1,0 +1,84 @@
+{
+  "groups": [
+    [
+      "Tracker",
+      "Hits",
+      "Misses",
+      "Extra",
+      "Exact",
+      "Precision",
+      "Recall"
+    ],
+    [
+      "Prior",
+      "117",
+      "15",
+      "24",
+      "105",
+      "83.0%",
+      "88.6%"
+    ],
+    [
+      "Revised",
+      "120",
+      "12",
+      "12",
+      "120",
+      "90.9%",
+      "90.9%"
+    ]
+  ],
+  "policy": [
+    [
+      "Rule",
+      "TP",
+      "FP",
+      "FN",
+      "TN",
+      "Precision",
+      "Recall"
+    ],
+    [
+      "Motion",
+      "50",
+      "60",
+      "0",
+      "10",
+      "45.5%",
+      "100.0%"
+    ],
+    [
+      "Person",
+      "50",
+      "50",
+      "0",
+      "20",
+      "50.0%",
+      "100.0%"
+    ],
+    [
+      "Gate v1",
+      "31",
+      "10",
+      "19",
+      "60",
+      "75.6%",
+      "62.0%"
+    ],
+    [
+      "Gate v2",
+      "33",
+      "10",
+      "17",
+      "60",
+      "76.7%",
+      "66.0%"
+    ]
+  ],
+  "sha256_lf": {
+    "tracking-baseline.csv": "4bddff80a4bfac0b63493e0d78f8c87278d3dcb54222f2ff313fdcf18de4a10b",
+    "tracking-session3.csv": "e76d40d28278ac72b4eebd067f091bbb55251af07c0e00c98be9e499a6c2aabd",
+    "synthetic-policy-trials.csv": "bf8606983b896b914b7fccc340b68a8501203d22fc1ed2c551c8403cd5b84876",
+    "policy-session3.csv": "f3d15624871739c0d81872860ece402b4a0c65c140af083fe4c99c323c94e62c"
+  }
+}

@@ -2,7 +2,7 @@
 
 ## Session 3 work • 27 Dec 2026 • branch feature/relay-final
 
-Completed secondary PWA Hub device and install settings, sound choice, desktop sidebar and interactive practice using existing Plan. Verified Session 3 Windows build. 67/67 automated tests. npm.cmd run build, typecheck, lint, test:gate, test:watch, test:tray, test:launch, test:browser, test:home, test:qr and both --session3 Windows commands passed. 148986368 bytes, SHA-256 70b20b4fed6679180db8f4b06392967da236b62be48a1a86bdaf239afc716cee. Chrome, Edge and tray exited zero in 68575 ms total. QR 6290/4637 ms in final emulated run. Real ONNX on four copies of a still returned four quadrants 0.897/0.890/0.858/0.855, no motion proof. Logs .relay-cache/final3-*, s3bundle-* and last3tests.log. Next • Complete versioned editable deck and documentation, archive the verified build for easy access. Draft Word and PDF outputs in deliverables/session-3 passed six-page visual review.
+8eafab3 followed by reviewed academic exports, current examiner evidence and a Windows storage retention check. No public changes. Final Android debug build succeeded in 63 s (153063792 bytes). scripts/evidence-check.ts passed real user-scoped Windows encryption, opt-in restrictions, deduplication, 21 saves, 20 retained, reopen, expiration and removal. Final recorder timing 5204 ms on loopback. Word exported four engineering and two research pages. Reviewed six page renders and seven deck renders. Deck passed layout and package validators after fixing subtitle punctuation. Post-export typecheck and lint passed. Next • Run python scripts/session3-archive.py and verify exact ZIP membership, CRC and SHA-256. Finalize release checklist and handoff.
 
 ## Current checkpoint • 27 Dec 2026 IST • Session 3 in progress
 

@@ -47,7 +47,7 @@ Run npm.cmd run build:windows -- --session2 then npm.cmd run test:windows -- --s
 
 Run npm.cmd run evaluate:entry to write fresh synthetic trial data under .relay-cache/entry-evaluation. Compare with the frozen CSV in evidence/entry. Never overwrite a prior experiment or use its evaluation set to tune thresholds.
 
-Use npm.cmd run build:windows -- --preview and npm.cmd run test:windows -- --preview for subsequent preview changes. Never replace a known good Session 2 candidate with unverified source.
+Reserve --preview for the earlier Preview checkpoint. Use --session3 for the current source and keep a verified rollback copy before rebuilding. Never replace a known good Session 2 candidate with unverified source.
 
 Follow [examiner walkthrough](evidence/entry/examiner.md) for fixture evidence and safe demonstration steps. Keep new academic outputs versioned separately from results-v1.json and all legacy exports.
 
@@ -60,3 +60,5 @@ Run npm.cmd run test:qr after build. Use --session3 for build:windows and test:w
 Run npm.cmd run test:rtsp -- --browser with the fixture to test recorder discovery and DPAPI recall. The test uses loopback UDP and a temporary HTTP recorder, never the household LAN.
 
 Use .\node_modules\.bin\tsx.cmd scripts/group-inference.ts after the RTSP fixture is available. It runs real CPU inference on a repeated still.
+
+Authoring uses scripts/session3-docs.py with python-docx, Windows Word export and scripts/session3-slides.mjs with the local presentation runtime as in scripts/build-viva.ps1. Render and inspect every page. Run .\node_modules\.bin\tsx.cmd scripts/evidence-check.ts for isolated Windows snapshot retention. python scripts/session3-archive.py NAME creates a new local bundle only.

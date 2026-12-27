@@ -1,5 +1,7 @@
 # Relay Home • Session 2 operator guide
 
+For the current build start with [Session 3 onboarding](../../deliverables/session-3/START-HERE.md). This older guide describes the saved Preview build and the managed private HTTPS option. With Session 3, the hub can infer a matching private interface from the configured hostname if RELAY_HOME_BIND is omitted. Use --session3 for the current package.
+
 **Smart Home Security and Emergency Alert System**
 
 ## Start on the Windows laptop

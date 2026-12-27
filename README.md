@@ -1,6 +1,6 @@
 # Relay Home
 
-**Local development preview** · On this development laptop, open `.relay-cache\one-click\Relay Home Preview.exe`. Follow the [homeowner setup](evidence/entry/session-2.md), [examiner walkthrough](evidence/entry/examiner.md) and [entry policy comparison](evidence/entry/synthetic-policy.md). The published 1.14 release below is separate.
+**Session 3 local build** · On the development laptop, open `.relay-cache\one-click\Relay Home Session 3.exe`. Follow the [homeowner guide](deliverables/session-3/START-HERE.md) for QR approval and CCTV setup. See [examiner walkthrough](evidence/entry/examiner.md), [controlled comparisons](evidence/entry/session-3-results.md) and [draft academic files](deliverables/session-3/). The published 1.14 release below is separate.
 
 ## One-click Windows app
 

@@ -1,19 +1,19 @@
 # Open checks • 27 Dec 2026
 
 - The owner deferred physical pairing. Chrome profiles and the TLS simulator confirm the protocol. Android lock-screen delivery, battery restrictions, iPhone Safari and Android Chrome installation, reconnect and overnight monitoring need device trials. Browser alerts refresh while open. A blocked or dismissed Android notification can have no receipt. Service acceptance never proves delivery.
-- The [access guide](evidence/entry/session-2.md) requires a private address and trusted certificate for mobile HTTPS. No real ntfy recipient, SOS destination, household camera or router was used. HTTPS tests used a temporary local certificate and SOS stub.
+- The [current guide](deliverables/session-3/START-HERE.md) covers optional Tailscale setup and managed local HTTPS. No real ntfy recipient, SOS destination, household camera or router was used. HTTPS tests used a temporary local certificate and SOS stub.
 - Only AC Online was read from this laptop. Debounce, battery and unknown transitions used test inputs. Verify unplug and reconnect separately. An actual reboot and sleep/wake test remain open. The automatic tray startup check launches camera-off. RTSP credentials are memory-only and an operator must reconnect after hub restart.
 - Verify the packaged executable with a real authorized DVR/NVR and FFmpeg on PATH. Use a dedicated read-only account on a trusted network because RTSP can be unencrypted. A failed foreground source may need reopening. Check actual orientation, firmware, clock, frozen video, occlusion, tracking swaps and recovery. Identical frames can be a stationary room. Desktop capture, single watch and native sensor limitations remain.
-- The real CPU detector saw a public-domain still through H.264. Movement decisions used labelled synthetic coordinates. No field calibration, end-to-end accuracy or latency claim. Physical evidence retention, extended operation and independent trials remain pending.
+- The real CPU detector saw a public-domain still through H.264. Movement decisions used labelled synthetic coordinates. No field calibration, end-to-end accuracy or latency claim. Storage limits were verified separately using test payloads. Physical capture, extended operation and independent trials remain pending.
 - The older simulator bundle still gives a Vite size warning. Keep it separate from the PWA shell. Preserve the untracked installer and old APKs. No new release published.
 
 The [synthetic comparison](evidence/entry/synthetic-policy.md) exposed 10 identity-swap false positives and 19 misses, including missed approach, short outside dwell and reduced confidence. Do not lower thresholds based on this test set. Validate on separately labelled footage.
 
 The 320 px, 390 px and desktop checks are Chromium emulation. Verify native Safari safe-area insets and the on-screen PIN keyboard on physical phones later.
 
-The walkthrough uses recorded fixture evidence for the gate and interruption plus an interactive lab. A full physical rehearsal, further device settings work and current academic exports are pending. The earlier academic files cover different experiments.
+The walkthrough uses recorded fixture evidence for the gate and interruption plus an interactive lab. Full physical rehearsal and review of the exported academic drafts remain pending. The earlier academic files cover different experiments.
 
-The previous person postprocessor returned at most two bodies. This limit precedes tracking. The group study supplies all observations to both versions and isolates tracker behavior.
+The previous person postprocessor returned at most two bodies before tracking. The group study supplies all observations to both versions and isolates tracker behavior.
 
 The two-body cap is now twelve. Overlapping boxes may still merge. Scale changes can break genuine tracks. Similar-size replacements can look continuous. Native Android sensor gate editing remains separate.
 
@@ -22,3 +22,5 @@ Tailscale needs both devices joined, HTTPS enabled and Windows permission for ce
 The recorder must support WS-Discovery, ONVIF Media1 UsernameToken and private IPv4 RTSP on the same host. HTTP Digest-only, cloud-only, multicast-isolated, clock-skewed and different-host streams may require manual setup. No Hikvision, CP Plus or Mi model verified.
 
 The public shell includes additional Three.js and offline floor-plan assets, with a Vite chunk warning. Repeated identical people demonstrate output capacity only. Physical phone and moving group checks remain deferred.
+
+Academic drafts require owner review. Automated timing excludes manual scanning, installation and network provisioning. A real recorder must be checked on-site. DPAPI retention used non-camera test payloads.

@@ -1,0 +1,42 @@
+"""Package only reviewed local outputs. Never traverse a user-data directory."""
+from hashlib import sha256
+from pathlib import Path
+from zipfile import ZipFile, ZIP_STORED
+import json
+import sys
+
+folder=Path('deliverables/session-3')
+name=sys.argv[1] if len(sys.argv)>1 else 'Session-3'
+assert name.replace('-','').isalnum()
+dest=Path('deliverables')/('RelayHome-'+name+'.zip')
+app=Path('.relay-cache/one-click/Relay Home Session 3.exe')
+apk=Path('apps/android/android/app/build/outputs/apk/debug/app-debug.apk')
+files={app.name:app,app.name+'.sha256':Path(str(app)+'.sha256'),
+       'Optional Android/Relay Home debug.apk':apk,'START HERE.txt':folder/'START-HERE.md'}
+for f in ['Engineering-report.docx','Engineering-report.pdf','Research-paper.docx','Research-paper.pdf','Relay-Home-viva.pptx','results.json']:
+    files['deliverables/session-3/'+f]=folder/f
+for f in ['examiner.md','hub-camera.md','session-2.md','session-3-results.md','synthetic-policy.md',
+          'tracking-baseline.csv','tracking-session3.csv','synthetic-policy-trials.csv','policy-session3.csv']:
+    files['evidence/entry/'+f]=Path('evidence/entry')/f
+for f in ['TEST_RESULTS.md','KNOWN_ISSUES.md','THIRD_PARTY_NOTICES.md','ARCHITECTURE.md','deliverables/session-3/START-HERE.md']:
+    files[f]=Path(f)
+def digest(file):
+    with file.open('rb') as h:
+        d=sha256()
+        for b in iter(lambda:h.read(1024*1024),b''):d.update(b)
+        return d.hexdigest()
+assert digest(app)==Path(str(app)+'.sha256').read_text().strip().lower()
+for f,expected in json.loads((folder/'results.json').read_text())['sha256_lf'].items():
+    assert sha256((Path('evidence/entry')/f).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==expected
+hashes={k:digest(p) for k,p in files.items()}
+with ZipFile(dest,'x',compression=ZIP_STORED) as zipfile:
+    for k,f in files.items():zipfile.write(f,k)
+    zipfile.writestr('SHA256SUMS.txt',''.join(v+'  '+k+'\n' for k,v in hashes.items()))
+with ZipFile(dest) as check:
+    assert check.testzip() is None and set(check.namelist())==set(files)|{'SHA256SUMS.txt'}
+    for k,h in hashes.items():
+        assert sha256(check.read(k)).hexdigest()==h
+    print('Archive verified',len(check.namelist()),dest.stat().st_size)
+value=digest(dest)
+Path(str(dest)+'.sha256').write_text(value+'\n')
+print(dest,value)

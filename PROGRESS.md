@@ -18,11 +18,11 @@ Read [HANDOFF.md](HANDOFF.md) for the active checkpoint and [TEST_RESULTS.md](TE
 
 Physical pairing remains deferred. See [hardware checks](KNOWN_ISSUES.md).
 
-## Session 3 started
+## Session 3 software and academic evidence
 
 - cf8f1f7 measured 120 scripted scenes across three policies, froze [raw data and results](evidence/entry/synthetic-policy.md) and added two repeatability and scoring tests.
 - 97b89cd added camera and incident guidance, a disarm guard, keyboard and narrow layout checks and separate preview packaging.
-- Verified preview restart, recovered state, browser-independent video and automatic tray startup. Added [examiner walkthrough and diagrams](evidence/entry/examiner.md). Continue from HANDOFF.md for release preparation and physical limitations.
+- Verified preview restart, recovered state, browser-independent video and automatic tray startup. Added [examiner walkthrough and diagrams](evidence/entry/examiner.md). The Preview was retained as a rollback candidate.
 
 Session 3 resumed at a01e5a8. Froze independent synthetic group replay before tracker edits. Next • Implement bounded person NMS, global association and track scale continuity in scripts/windows/models.ts and packages/core/src/gate.ts. Compare after code freeze.
 
@@ -33,3 +33,5 @@ Tracking results frozen. Added laptop-approved PWA QR sessions with per-device m
 Added guided Windows camera setup with a recorder channel picker, protected single-camera save and the existing manual input under Advanced. Next • Finish PWA secondary routes and check final builds. Preserve older builds. Generate versioned academic drafts with frozen counts.
 
 Completed secondary PWA Hub device and install settings, sound choice, desktop sidebar and interactive practice using existing Plan. Verified Session 3 Windows build. Next • Complete versioned editable deck and documentation, archive the verified build for easy access. Draft Word and PDF outputs in deliverables/session-3 passed six-page visual review.
+
+8eafab3 followed by reviewed academic exports, current examiner evidence and a Windows storage retention check. No public changes. Next • Run python scripts/session3-archive.py and verify exact ZIP membership, CRC and SHA-256. Finalize release checklist and handoff.
