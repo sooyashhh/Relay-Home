@@ -47,3 +47,7 @@ Home Wi-Fi QR works on isolated loopback without an overlay. Explicit enable, of
 After 1c69a5a • preserved in-progress scanner, delayed Wi-Fi restore, packaged HTTPS self-check, switching from optional overlay. All nine project documents and working diff reviewed after resume. Next • Fix laptop hover contrast in security.css, add targeted assertion and correct jsQR runtime notice. Finish recorder/tray tests and package a fresh WiFi ZIP.
 
 Fixed pairing button hover contrast and keyboard focus. Added retry coverage for a busy HTTPS port. Updated the WiFi homeowner guide, release notes and allowlist ZIP checks. Next • Confirm final --lan build and executable checks in .relay-cache/ship-package.log and ship-check.log, verify archive and record SHA-256.
+
+## WiFi release • 27 Dec 2026
+
+9a1ab62 bundled the decoder. 1c69a5a added LAN QR approval. bc84cfd completed standalone scanning and delayed startup. a34a98e fixed contrast, validated reconnection and documented the WiFi package. The 26-entry [local ZIP](deliverables/RelayHome-WiFi.zip) and all 495 extracted app files passed verification. Use the [current guide](deliverables/wifi/START-HERE.md). Physical acceptance is the next open milestone. No user pairing, GitHub push or public release.

@@ -52,3 +52,5 @@ Require a trusted direct transfer of the hub-specific root before scanning on an
 An installed PWA can have its own storage. Offer a local camera scan in the app and require laptop approval again. Do not restore remote access via a laptop code.
 
 Use deliverables/wifi/START-HERE.md for current setup. The WiFi build supersedes the Session 3 dependency instructions. Retain its evidence and historical binaries.
+
+Keep phone trust a local owner action. No public release, changes to Windows certificate trust, firewall exceptions, router configuration or hardware tests during this pass.

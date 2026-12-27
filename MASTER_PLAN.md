@@ -57,3 +57,7 @@ Home Wi-Fi is now primary for phone pairing. No Tailscale account needed. Same-n
 - [x] Test the installed-app fresh-session path with local scanning, laptop approval and a controlled camera feed. Physical Home Screen installation pending.
 
 - [x] Guided local certificate trust and QR, standalone camera scan, restore after delayed startup, disconnect and embedded video decoder on isolated fixtures.
+
+- [x] Verified one-click WiFi application on Windows x64 with PATH restricted to System32. Browser setup works on loopback without an overlay, and the bundled decoder runs independently.
+
+- [x] [WiFi ZIP](deliverables/RelayHome-WiFi.zip) with setup, optional Android debug receiver, notices, evidence and one-click Windows executable verified. Field acceptance remains open.

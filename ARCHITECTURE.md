@@ -61,3 +61,5 @@ lan.ts generates a unique transient Windows CNG issuer and 365-day server certif
 ScanInvite.tsx lazy loads jsQR for an explicit in-app scan. Only a same-origin /home/#join invitation is accepted. Capture stops on backgrounding, cancellation, match or timeout. The Windows hub retries unavailable saved Wi-Fi setup every 30 seconds.
 
 The WiFi package includes the lazy scanner chunk, per-component notices and the shared decoder with its LGPL v3 license. The release allowlist excludes generated keys, profiles and certificate files.
+
+The packaged hub extracts a hash-versioned runtime under the user profile. The verifier checks the decoder with a generated frame in an isolated data directory. The Android debug receiver remains independent of the browser.

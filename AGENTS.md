@@ -72,3 +72,5 @@ Use npm.cmd run test:qr -- --wifi for the isolated Windows certificate + browser
 A standalone pairing test uses generated YUV frames only. No physical camera permissions for automated tests. Keep --lan as the current build flag.
 
 For the WiFi archive, run python scripts/session3-archive.py WiFi. Use WiFi-review2 or another new WiFi- suffix for subsequent exports. Verify source and payload immediately before export.
+
+For the current release use deliverables/wifi/START-HERE.md. The archived Session 3 documents describe earlier dependencies. Check the .zip.sha256 sidecar before transfer.

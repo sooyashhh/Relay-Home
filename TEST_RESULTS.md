@@ -60,3 +60,9 @@ python scripts/session3-archive.py passed 25-entry membership, CRC and per-entry
 27 Dec • typecheck and lint passed. 67/67, test:home, gate, watch, browser, launch, debug Android build and isolated --lan EXE (68,296 ms) passed. test:qr -- --wifi used generated camera frames for standalone approval. Physical phone still deferred.
 
 27 Dec • npm.cmd run build, lint, typecheck, test:qr -- --wifi passed. 4546 ms and 3406 ms for Chrome iPhone and Android user agents after trust setup. Standalone scan, busy port recovery, restart, revocation and disabled restart passed. Reviewed both corrected images. test:tray, test:rtsp -- --browser --bundled passed including loss and recovery, 5183 ms through DPAPI save. See .relay-cache/ship-qr.log and wfinal-test-*.log.
+
+## WiFi release • 27 Dec 2026
+
+The final app at a34a98e passed npm.cmd run build:windows -- --lan and npm.cmd run test:windows -- --lan. Windows x64 executable 221649408 bytes, SHA-256 7f0c3c8feecd7b6cdbabca3894ed5cc8a03e3ea43fd9ee4b7025706606b959b1. PATH restricted to Windows System32. Fresh Chrome, restored Edge and camera-off tray exited zero in 89619 ms total. Verified generated BMP from bundled FFmpeg, HTTPS enable and turn off on loopback, homeowner lab and revocation, persistence, 3D, local Mongo and shutdown. Compared all 495 extracted files byte-for-byte. Previous Session 3 archive and 1.14 executable hashes unchanged. Logs .relay-cache/ship-{package,check,bytes}.log. Debug Android APK rebuilt in 39 s, 153063792 bytes. Physical Android, Safari, household recorder, charger changes, overnight and field timing pending.
+
+python scripts/session3-archive.py WiFi verified 26 entries, CRC and per-file hashes. ZIP 375888005 bytes, SHA-256 619521b6eb3f969faba165337656a005687e5b0c6c203a4c79319f3d38343ffc. See .relay-cache/ship-archive.log.
