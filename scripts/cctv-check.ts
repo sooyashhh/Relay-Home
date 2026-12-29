@@ -21,6 +21,9 @@ assert.match(runId,/^\d{13}$/);
 const dir=join(source,'run-'+runId),worker=join(dir,'vision.cjs');
 const decoder=join(source,'tools/decoder/ffmpeg.exe');
 const grenoble=process.argv.includes('--grenoble-only');
+const concurrent=process.argv.includes('--concurrent');
+if(concurrent)assert.ok(!grenoble&&!process.argv.includes('--public')&&
+  process.env.RELAY_CCTV_REQUIRE_DML==='1'&&process.env.RELAY_REQUIRE_M==='1');
 const seconds=grenoble?65:Number(process.env.RELAY_CCTV_SECONDS??180);
 assert.ok(Number.isInteger(seconds)&&seconds>=60&&seconds<=86400);
 mkdirSync(source,{recursive:true});
@@ -198,6 +201,23 @@ const proxy=createServer(client=>{
     },Math.max(0,due-Date.now()));
   });
 });
+// Test-only competing work. Count encoded frames and process CPU time,
+// independently of the detector. Null output never writes a copy of video.
+let load:ChildProcess|undefined,encoded=0;
+async function startEncoder(){
+  const {proc}=launch('ffmpeg',['-nostdin','-nostats','-loglevel','error','-stats_period','1','-progress','pipe:2',
+    '-stream_loop','-1','-threads','1','-i',join(source,'night.mp4'),'-an','-threads','4',
+    '-c:v','libx264','-preset','veryfast','-f','null','-']);
+  load=proc;
+  let partial='';
+  proc.stderr.on('data',b=>{
+    const lines=(partial+b.toString()).split('\n');
+    partial=lines.pop()!.slice(-100);
+    for(const line of lines)if(/^frame=\d+\s*$/.test(line))encoded=Number(line.slice(6));
+  });
+  await until(async()=>encoded>0,12000,'background encoder');
+  record('encoder ready',{frames:encoded});
+}
 const memory:number[]=[],cpuRates:number[]=[],fps:number[][]=[[],[]];
 let lastCpu:{cpu:number;at:number;ids:string}|undefined;
 async function resources(){
@@ -215,7 +235,10 @@ async function resources(){
   if(cores!==null)cpuRates.push(cores);
   lastCpu={cpu,ids,at};
   const rssMiB=Math.round(bytes/1048576);memory.push(rssMiB);
-  record('resource',{processes:list.length,rssMiB,cores,liveProcessCpuSeconds:Math.round(cpu/1e5)/100});
+  const job=load&&list.find(p=>p.ProcessId===load?.pid);
+  if(concurrent)assert.ok(job&&load?.exitCode===null&&encoded>0,'Missing background encoder');
+  const encoder=job?{frames:encoded,cpuMs:(Number(job.UserModeTime)+Number(job.KernelModeTime))/10000}:undefined;
+  record('resource',{processes:list.length,rssMiB,cores,liveProcessCpuSeconds:Math.round(cpu/1e5)/100,encoder});
 }
 const external=[
   ['Wowza','rtsp://9627b0bf2a7b.entrypoint.cloud.wowza.com:1935/app-p5260J38/66abe4b9_stream1'],
@@ -276,7 +299,7 @@ async function lobbyRegression(){
 }
 
 async function run(){
-  record('start',{dir,alignedPreview:true,decoder:'bundled',streams:'independent replay hubs',public:process.argv.includes('--public')});
+  record('start',{dir,workload:concurrent?'h264-4':undefined,alignedPreview:true,decoder:'bundled',streams:'independent replay hubs',public:process.argv.includes('--public')});
   if(!grenoble)for(const name of ['entrance','dim','night','presence']){
     const meta=JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries','stream=codec_name,width,height,avg_frame_rate,bit_rate,duration',
       '-of','json',join(source,name+'.mp4')],{encoding:'utf8',windowsHide:true})).streams[0];
@@ -298,6 +321,7 @@ async function run(){
   let dim=publish('dim','dim');
   await wait(1200);
   await Promise.all([a.start(address('entrance')),b.start(address('dim',port+1))]);
+  if(concurrent)await startEncoder();
   const start=elapsed();
   let prev=start,previous=[0,0],nextStats=0,cut=0,restart=0,restored=0;
   while(elapsed()-start<seconds*1000){
@@ -327,6 +351,11 @@ async function run(){
     await wait(250);
   }
   record('concurrent end',{durationMs:elapsed()-start,restored,day:a.stats(),dim:b.stats()});
+  if(concurrent){
+    assert.ok(load&&load.exitCode===null&&load.signalCode===null,'Encoder interrupted');
+    record('encoder end',{frames:encoded});
+    load.kill();
+  }
   assert.ok(restored&&a.stats().maxPeople>=2&&a.stats().tones>0);
   assert.equal(a.stats().failures+b.stats().failures,0);
   assert.ok((await a.read()).healthy&&(await b.read()).healthy);

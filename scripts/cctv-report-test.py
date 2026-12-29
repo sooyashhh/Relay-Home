@@ -133,6 +133,34 @@ class GpuChecks(unittest.TestCase):
             for c in f['channels']:
                 c.update(previewSeq=c['analyzed'], waitMs=0)
 
+    def add_encoder(self):
+        self.add_alignment_fields()
+        self.rows('start')[0]['workload'] = 'h264-4'
+        end = self.rows('concurrent end')[0]
+        self.data['log'].insert(1, dict(event='encoder ready', ms=self.rows('start')[0]['ms'], frames=1))
+        self.data['log'].insert(self.data['log'].index(end)+1, dict(event='encoder end', ms=end['ms'], frames=999))
+        for i, r in enumerate(self.rows('resource')):
+            r['encoder'] = dict(frames=i+1, cpuMs=r['ms']*2)
+
+    def test_isolated_cannot_pass_as_concurrent(self):
+        with self.assertRaisesRegex(ValueError, 'measured encoder'):
+            validate(self.data, self.folder, 60, concurrent=True)
+
+    def test_concurrent_requires_progress_and_load(self):
+        self.add_encoder()
+        self.assertGreater(validate(self.data, self.folder, 60, concurrent=True), 0)
+        self.rows('resource')[1]['encoder']['frames'] = 1
+        self.reject('stopped advancing')
+        self.rows('resource')[1]['encoder']['frames'] = 2
+        for r in self.rows('resource'):
+            r['encoder']['cpuMs'] = r['ms'] / 2
+        self.reject('one competing CPU core')
+
+    def test_missing_concurrent_sample(self):
+        self.add_encoder()
+        del self.rows('resource')[2]['encoder']
+        self.reject('Missing encoder counters')
+
     def test_missing_aligned_preview(self):
         self.rows('start')[0]['alignedPreview'] = True
         self.reject('preview')

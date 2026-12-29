@@ -229,3 +229,5 @@ Examiner preflight • Use Open-Exam-Lab.cmd from this prepared checkout, the sa
 29 Dec evening • Current examiner route and numeric proof are in deliverables/report/examiner-10-min.md and evidence/entry/exam-rehearsal-interactive.json. Use the blank deliverables/academic-29/residential-evaluation.md outside Git before first reveal. No housing results until authorized labels and footage exist.
 
 29 Dec evening • Latest isolated GPU proof and its boundaries are in evidence/entry/preview-endurance.md. Use the separate failure record for concurrent load. Keep 500 ms, exact serial, no unexpected outage and strict DirectML criteria. Avoid another endurance run unless the pipeline changes or a new failure needs investigation.
+
+29 Dec • Owner time-boxed the concurrent investigation. Test-CCTV-GPU.cmd -Concurrent adds a measured four-thread encoder to the original offline profile. Check python scripts/cctv_gpu.py run-NUMBER --concurrent without loosening the original tests. Retain the host-stall limitation and proceed to academic RC, no soak loop. Keep pairing deferred.

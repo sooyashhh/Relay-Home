@@ -195,3 +195,5 @@ Open-Exam-Lab.cmd → scripts/exam-lab.ts serves allowlisted built PWA assets on
 29 Dec evening • Review-Hall.cmd starts the existing local CPU pipeline and opens only the offline recording route. Recording scores the full input with ordered, single-use crossing matches. The worksheet records incomplete coverage before reveal. No changes to runtime, data retention, dispatch or pairing.
 
 29 Dec • RTSP now submits a finished decode immediately, coalesces intermediate frames during one in-flight analysis and schedules the newest available frame on completion. Phone scheduling remains separate. Source reset wakes waiting readers and invalidates prior results. No marker is healthy unless the exact analyzed bitmap is selected within 500 ms. A shared 180 ms reader timer can await work, without blocking the watch. Test counters keep decoded throughput distinct from preview serials.
+
+29 Dec • Optional -Concurrent runs an actual x264 transcode to null alongside the two independent RTSP hubs. Each resource record also samples encoder CPU time and frame progress. The isolated controller and product contain no background stress process.

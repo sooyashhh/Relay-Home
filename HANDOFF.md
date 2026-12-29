@@ -2,6 +2,18 @@
 
 ## Current work • 29 December 2026 IST
 
+C:\Users\Suyashhh\Documents\ChatGPT\CPR • feature/relay-final 8324b22 • 29 Dec 22:43 IST. Current request prioritizes academic RC, UI/QR, viva and installation docs. Only feature/relay-final push. Keep unrelated installer, deliverables/android, releases and owner media untouched. No physical pairing.
+
+GPU time box • 90 s baseline run-1798564200648 passed under real competing x264 work (2.877 sampled cores, 1217 M checks including controls). Baseline did not reproduce a host freeze. Unit reproduction showed a 440 ms preview would expire during 80 ms transport. Prefer an incoming newer decode after 320 ms and recheck after encoding. No threshold change. Six preview and 24 validator tests pass. Run exactly one .\Test-CCTV-GPU.cmd -Concurrent, env RELAY_CCTV_UNATTENDED=1. Log .relay-cache/review/rc-gpu-load.log, require both original acceptance and continuous encoder proof. Avoid unrelated heavy tests while running. No further soak loop. Document remaining mixed-load limits.
+
+Next • Refine existing mobile pairing and lab. Verify one-click Windows RC from a distinct output folder, browser and CPU tests, detailed viva and local ZIP with existing academic docs, installation and troubleshooting. Preserve residential workflow and private material. No physical claims.
+
+22:44 IST • run-1798564383900 is the only 1800 s -Concurrent attempt, started 22:43, dim recovered in 5714 ms, wait for finish around 23:14. Use python scripts/cctv_gpu.py run-1798564383900 --concurrent. No more load experiments if unrelated host pause. Do not edit measured camera pipeline until completion.
+
+UI brief • For homeowners pairing at the front door and an examiner using the offline lab, keep the first view calm, clear and direct. Use the existing Relay Home monitoring screen and Phantom reference in DESIGN_SYSTEM.md. Preserve Inter, navy, lavender, explicit trust and one-use laptop approval. Refine apps/web/home, apps/web/src/BrowserAccess.tsx and CSS. Check 320/390/768/1366 px, operation and accessibility, no token images. Prepare separate --phone --academic Windows outputs, private allowlist export and test the archive after extraction.
+
+22:48 IST • Five minutes of measured concurrent monitoring. No unexpected samples yet. QR and lab styling and isolated --academic Windows build paths in progress. Need browser QA before committing those. Next add self-contained offline hall review using the same test-only loopback lab and locally bundled decoder/runtime. Package no video or owner results.
+
 C:\Users\Suyashhh\Documents\ChatGPT\CPR • feature/relay-final • 29 December 2026, 22:27 IST. Reviewed checkpoint by subject “Align RTSP inference with decoded frames and verify the isolated RTX endurance run”. No test jobs or migrations pending. Preserve the untracked Opensky installer, deliverables/android, releases, local deck and private data. No physical pairing, live dispatch or household video used.
 
 **GPU acceptance passed in isolation.** Test-CCTV-GPU.cmd on RTX 4050 adapter 0 and python scripts/cctv_gpu.py run-1798561452941 passed the full 1800.076 s loop plus controls. 21701 DirectML + directional M checks, no CPU fallback. All 353 channel observations outside the intentional interruption matched their own analysis within 277 ms. Planned recovery took 6689 ms. See [isolated counters](evidence/entry/preview-endurance.md) and [failed concurrent run](evidence/entry/preview-interruptions.md). The concurrent host stall remains a limitation. No claim of overnight reliability. No need to repeat this suite on unchanged code.

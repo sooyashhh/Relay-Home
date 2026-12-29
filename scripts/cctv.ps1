@@ -1,4 +1,4 @@
-param([switch]$Offline,[switch]$GpuEndurance,[ValidateRange(0,31)][int]$Adapter=0)
+param([switch]$Offline,[switch]$GpuEndurance,[switch]$Concurrent,[ValidateRange(0,31)][int]$Adapter=0)
 $ErrorActionPreference='Stop'
 $env:PSModulePath="$PSHOME\Modules;"+$env:PSModulePath
 Set-Location -LiteralPath (Split-Path $PSScriptRoot)
@@ -39,6 +39,12 @@ if($Offline){
 python scripts/cctv-media.py
 if($LASTEXITCODE){throw 'Test recording verification failed.'}
 $flags=@()
+$checks=@()
+if($Concurrent){
+    if(!$GpuEndurance){throw 'Concurrent requires the offline GPU endurance profile.'}
+    $flags+='--concurrent'
+    $checks+='--concurrent'
+}
 if(!$Offline){$flags+='--public'}
 & .\node_modules\.bin\tsx.cmd --test tests/cctv-policy.test.ts
 if($LASTEXITCODE){throw 'Accelerated controller checks failed.'}
@@ -49,7 +55,7 @@ $report=Get-Item -LiteralPath ".relay-cache/crowd/run-$runId"
 python scripts/cctv-report.py $report.Name
 if($LASTEXITCODE){throw 'CCTV report verification failed.'}
 if($GpuEndurance){
-    python scripts/cctv_gpu.py $report.Name
+    python scripts/cctv_gpu.py $report.Name @checks
     if($LASTEXITCODE){throw 'GPU endurance verification failed.'}
 }
 Write-Output "Performance report: $($report.FullName)\summary.md"

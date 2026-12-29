@@ -10,7 +10,7 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def validate(report, folder, seconds=1800):
+def validate(report, folder, seconds=1800, concurrent=False):
     rows = report['log']
 
     def events(name):
@@ -44,6 +44,21 @@ def validate(report, folder, seconds=1800):
     require(all(f['ms'] <= r['ms'] < f['ms']+5000 and r['processes'] >= 3 and r['rssMiB'] > 0
                 for f, r in zip(frames, resources)) and any(r['cores'] is not None for r in resources),
             'Missing paired process measurements')
+    if concurrent or 'workload' in start or any('encoder' in r for r in resources):
+        require(start.get('workload') == 'h264-4' and start.get('alignedPreview') is True,
+                'Concurrent run requires a measured encoder and matching frames')
+        first, last = one('encoder ready'), one('encoder end')
+        require(first['ms'] <= begin and last['ms'] >= end['ms'] and first['frames'] > 0,
+                'Encoder did not span monitoring')
+        jobs = [r.get('encoder') for r in resources]
+        require(all(isinstance(j, dict) and type(j.get('frames')) is int and j['frames'] > 0
+                    and isinstance(j.get('cpuMs'), (int, float)) and j['cpuMs'] > 0 for j in jobs),
+                'Missing encoder counters')
+        require(first['frames'] <= jobs[0]['frames'] and jobs[-1]['frames'] <= last['frames']
+                and all(b['frames'] > a['frames'] and b['cpuMs'] > a['cpuMs'] for a,b in zip(jobs,jobs[1:])),
+                'Encoder stopped advancing')
+        require(jobs[-1]['cpuMs'] - jobs[0]['cpuMs'] >= resources[-1]['ms'] - resources[0]['ms'],
+                'Expected at least one competing CPU core on average')
     require(all(len(f['channels']) == 2 for f in frames), 'Expected simultaneous cameras')
     require(all(r['analysis'] is True for r in events('worker delay or failure')), 'Unanswered worker call')
     names = ['entrance', 'dim', 'presence', 'night']
@@ -99,11 +114,11 @@ def validate(report, folder, seconds=1800):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2 or not re.fullmatch(r'run-[0-9]{13}', sys.argv[1]):
-        raise SystemExit('Usage: python scripts/cctv_gpu.py run-NUMBER')
+    if len(sys.argv) < 2 or sys.argv[2:] not in ([], ['--concurrent']) or not re.fullmatch(r'run-[0-9]{13}', sys.argv[1]):
+        raise SystemExit('Usage: python scripts/cctv_gpu.py run-NUMBER [--concurrent]')
     folder = Path('.relay-cache/crowd')/sys.argv[1]
     data = json.loads((folder/'report.json').read_text(encoding='utf8'))
-    count = validate(data, folder)
+    count = validate(data, folder, concurrent='--concurrent' in sys.argv)
     for row in data['log']:
         row.pop('dir', None)
     require(data == json.loads((folder/'metrics.json').read_text(encoding='utf8')), 'Different published run')

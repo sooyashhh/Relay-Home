@@ -209,3 +209,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 29 Dec evening • Keep both replay proofs. The latest 600007 ms trace includes interactive smoke changes. Use a private copy of the residential worksheet, independent labels and a fixed gate. Do not trim bad intervals after seeing results or infer a residential result from PP63.
 
 29 Dec evening • Accept the isolated production-path replay after 21701 strict GPU checks. Keep the failed mixed-load evidence equally accessible. Never extrapolate sampled ages to continuous availability. Preserve CPU fallback, separate phone path, entry rules and deliberate missing-analysis indication if the decoder freezes.
+
+29 Dec • A bounded CPU transcode provides measurable competition without inducing an OS freeze. Require advancing frame and CPU counts on every interval plus at least one competing core on average. Never exempt a stale sample or suppress a feed-loss warning. Extreme host contention may remain a documented limit.
