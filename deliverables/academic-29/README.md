@@ -1,0 +1,20 @@
+# Relay Home | Examiner materials, 29 December 2026
+
+Start with the [ten-minute guide](../report/examiner-10-min.md). Open `Open-Exam-Lab.cmd` on the prepared Windows laptop. Select the source before speaking. The isolated lab has no household monitoring or dispatch route.
+
+| Material | Use during the review |
+|---|---|
+| Engineering report • [PDF](Engineering-report.pdf) · [Word](Engineering-report.docx) | Explain the decision path, sensor limitations, electrical calculations, protection timing and CPU tradeoff. |
+| Research paper draft • [PDF](Research-paper.pdf) · [Word](Research-paper.docx) | Compare person observations with crossing events. Check false positives and misses before quoting recall. |
+| [Experiment data](../../evidence/entry/preview-stress.md) | Reconcile the earlier and current CPU measurements, including the timed-out control. |
+| [Night study](../../evidence/entry/low-light.md) | Check the held-out recording selection, denominators, licence and uncertainty. |
+
+## Evidence boundaries
+
+The hardware and footage checks remain separate. Timed automation checks the controls and archived test receipts. A presenter still needs to rehearse on the examination-room display. The residential study needs an authorized recording and independent labels fixed before predictions. Keep personal video, observations, evidence and credentials local.
+
+## Reproduction
+
+Use the repository root. The authoring script `python scripts/academic-docs.py` needs python-docx and DOC_SKILL_DIR pointing to the document toolkit with its note insertion and audit scripts. It reads the archived tables and creates new working copies under `.relay-cache/academic29`. Export the final DOCX files with Word, check the nine footnotes, all source links and the six rendered pages. Preserve earlier editions.
+
+The prepared developer checkout also supports `npm.cmd run test:rehearsal` for a quick traversal and `npm.cmd run test:rehearsal -- --timed` for the full ten-minute schedule. Build first. Use the pinned PP63 research clip, bundled decoder, CPU model and Chrome. Preparation time is outside the ten minutes. The tool validates the recording hash, generates its own local analysis and checks for unexpected requests. It cannot send a live incident.

@@ -183,3 +183,5 @@ Open-Exam-Lab.cmd → scripts/exam-lab.ts serves allowlisted built PWA assets on
 29 Dec • The original pure perimeter state transitions now live in packages/core/src/perimeter-simulation.ts. apps/server/src/perimeter.ts re-exports them. Practice runs these transitions one observation per simulated second and calls assessPerimeter on the observed prefix. Back removes the latest step. Only virtual residents and room alarm state reach Plan. The lab has no new delivery path.
 
 29 Dec • The development harness measures decoded FPS using decodedSeq. New reports also carry previewSeq and waitMs. Strict GPU checks reject absent serials, mismatched pixels and previews older than 500 ms. Legacy evidence retains its original checks.
+
+29 Dec • scripts/exam-rehearsal.ts reads the published cue boundaries, pins the PP63 hash, runs the CPU hall pipeline and drives the existing offline lab. Archived alert receipts and counterfactual checks run in Node. No additional server or household database.

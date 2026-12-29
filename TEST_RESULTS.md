@@ -203,3 +203,7 @@ CPU baseline 45be07c • tsx scripts/cpu-load.ts on Windows with separate real C
 29 Dec • npm.cmd run test:exam -- --duration recorded-1798410446286.relay.json passed at bb874bc with the existing exact public 900 s PP63 loop, 4,500 samples, 277.2 s processing, seek to 899.8 s and last event. Ten focused checks passed with TSX_DISABLE_CACHE=1. After the perimeter change, npm.cmd run build, test:exam, test:home, typecheck and lint passed. Reviewed Chrome 320, 390, 768 and 1366 pixel renders in .relay-cache/exam-check. No real camera or notification. npm.cmd test passed all 111 tests. python -B scripts/cctv_gpu.py run-1798409279222 independently rejected the earlier endurance report with Stream stalled outside planned outage.
 
 29 Dec • Four preview tests and 21 Python report tests passed. CPU stress with a forced 200 ms minimum real inference round trip returned 200 aligned previews in 45.033 s, 74 tentative observations and all 199 phone uploads. Peak combined process working set 1,729 MiB. No hardware or real dispatch.
+
+29 Dec • npm.cmd run typecheck and lint, npm.cmd test 113/113, test:home, test:qr -- --wifi, test:phone-ui and node --import tsx scripts/managed-phone-check.ts passed. Word PDF render reviewed, four report and two research pages, six plus three footnotes. Accelerated test:rehearsal took 5862 ms after analysis.
+
+29 Dec • npm.cmd run test:rehearsal -- --timed passed all ten slots over 600010 ms. Earlier CPU charts. Evidence in evidence/entry/exam-rehearsal.json.

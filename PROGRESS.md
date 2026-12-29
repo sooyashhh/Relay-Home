@@ -194,3 +194,5 @@ Pinned four unmeasured PersonPath22 recordings at 408 labelled grid samples, wit
 29 Dec • Reconciled bb874bc, confirmed the full 900 s recording workflow and added the four interactive 3D exercises, backwards comparison, time-stamped evidence and [examiner route](deliverables/report/examiner-10-min.md). Retained the room quiz. Pending camera scheduling work remains separate.
 
 29 Dec • Reconciled pending camera candidate and ran both CPU profiles. Added report validation, then queued a final native CPU pass before the GPU soak. Leave the previous failed run intact.
+
+29 Dec • Created deliverables/academic-29 report and research draft from frozen data in editable and PDF formats. Repaired a references-only page, verified six rendered Word pages, added the ten-cue rehearsal and waited for dialog opacity before the incident screenshot.

@@ -26,7 +26,7 @@ Can an entrance monitor distinguish a crossing from a warning, and can the homeo
 | 08:40–09:25 | **Measured replay** · Results → CPU, Delay, Night. | Read both CPU and elapsed seconds. Ask why ten extra matched person observations do not prove ten more intrusions were detected. |
 | 09:25–10:00 | **Simulation** · Run entry & overload drill. | The entry is a synthetic track. The breaker is virtual. Neither controls mains or sends a message. Close with one limitation and the next field check. |
 
-The clock is a rehearsal target. Browser checks cover individual interactions. A presenter still needs to perform the timed run in the examination room.
+The [timed automated run](../../evidence/entry/exam-rehearsal.json) exercised ten cues over 600.010 seconds using PP63, the earlier CPU charts, archived test receipts and simulation. Each action finished inside its slot. The clock includes pauses between cues. A presenter still needs to rehearse in the examination room. See the [report and research paper](../academic-29/README.md).
 
 ## Signal and control paths
 

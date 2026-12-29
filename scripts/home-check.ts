@@ -25,6 +25,11 @@ async function run(){
         const bounds=await warning.boundingBox(),nav=await p.locator('nav').boundingBox();
         if(width===390)expect(bounds!.y+bounds!.height).toBeLessThan(nav!.y);
       }
+      if(name.startsWith('incident')){
+        const detail=p.getByRole('dialog',{name:'Incident details'});
+        await detail.evaluate(async el=>{await Promise.all(el.getAnimations().map(a=>a.finished));});
+        await expect(detail).toHaveCSS('opacity','1');
+      }
       await p.screenshot({path:join(dir,name+'.png'),fullPage:!coverage});
     };
     await p.goto(origin+'/home/');

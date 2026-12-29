@@ -1,0 +1,8 @@
+version,condition,passed,aligned,observation_ms,first_50_ms,tentative,rendered,phone_calls,entry_events,cpu_s,wall_ms,peak_MiB
+baseline,native,1,187,45004,15903,80,true,199,4,160.09,97742,1712
+first alignment,native,1,222,45061,14300,106,true,197,4,129.89,104891,1710
+arrival only,native,1,237,45021,11323,100,true,199,4,93.97,97002,1750
+revised,native,1,249,45033,10765,103,true,199,4,117.19,106525,1690
+baseline,200 ms floor,0,9,65010,,2,false,199,4,186.81,97026,1957
+first alignment,200 ms floor,1,177,45037,15746,53,true,199,4,126.81,102548,1741
+revised,200 ms floor,1,200,45033,13503,74,true,199,4,108.42,98507,1729

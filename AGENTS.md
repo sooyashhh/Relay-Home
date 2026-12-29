@@ -217,3 +217,5 @@ Examiner preflight • Use Open-Exam-Lab.cmd from this prepared checkout, the sa
 29 Dec • Existing offline examiner route is in [the ten-minute guide](deliverables/report/examiner-10-min.md). After changing virtual perimeter actions, verify both test:exam and test:home. Use the shared transitions and decision rules. Do not present virtual contacts as camera measurements.
 
 29 Dec • Owner authorized CPU and GPU stress replay. New GPU logs must include matching preview and analysis serials, reported wait and age ≤500 ms. Run python scripts/cctv-report-test.py before publishing any new result.
+
+29 Dec • Run npm.cmd run test:rehearsal after build with the pinned local PP63 clip. Add -- --timed to follow all ten minutes. Browser actions, archived receipts and measured presenter performance are distinct. See deliverables/academic-29/README.md.

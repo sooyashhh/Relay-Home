@@ -13,6 +13,7 @@
     "test:phone-ui": "tsx scripts/phone-browser.ts --browser",
     "test:phone": "tsx scripts/phone-check.ts",
     "test:qr": "tsx scripts/qr-check.ts",
+    "test:rehearsal": "tsx scripts/exam-rehearsal.ts",
     "test:exam": "tsx scripts/exam-check.ts",
     "test:hall": "tsx scripts/hall-check.ts",
     "test:home": "tsx scripts/home-check.ts",

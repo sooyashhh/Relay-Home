@@ -197,3 +197,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 29 Dec • The examiner can compare adjacent decisions in Visitor, Door, Window and Sensor. One simulated pass is approved, a second pass requires review. A glass signal differs from a crossing, and lost contact reports unknown position. Use simulated inputs, never infer these physical contact states from a picture.
 
 29 Dec • Reject expired matches even if the decoder has stopped advancing. Record the actual preview serial and waiting time separately from decoded throughput. Preserve every earlier report requirement.
+
+29 Dec • Publish the measured CPU tradeoff including wall time, delayed failure and variable workload. Keep the prior comparison available. Separate simulation, recorded inputs and archived receipts throughout the academic material. Do not substitute scripted timing for presenter timing.
