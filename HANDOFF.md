@@ -2,6 +2,8 @@
 
 ## Current work • 29 December 2026 IST
 
+Academic RC1 verified • 29 Dec 23:27 IST. Code checkpoint 98644e6 pushed and verified at origin/feature/relay-final. Final project memory checkpoint follows on the same branch. No active tests or migrations. Original 115 tests plus two new cases passed on final source, no skips. Gitleaks and object checks passed. Main and v1.14 unchanged.
+
 C:\Users\Suyashhh\Documents\ChatGPT\CPR • feature/relay-final • 29 December 2026 IST. Owner authorizes publishing reviewed source and sanitized evidence to feature/relay-final only. Preserve unrelated Opensky installer, deliverables/android, earlier binaries, ZIPs, owner profiles and recordings. No physical phone or CCTV pairing.
 
 GPU time box complete. .\Test-CCTV-GPU.cmd -Concurrent run-1798564383900 passed 1,800.248 s with 21,728 DML+M checks, no CPU fallback, 355/355 eligible reads within 500 ms, planned recovery 5714 ms. See evidence/entry/concurrent-rc.md. The prior 16.462 s host gap was not reproduced. No additional soak reruns. npm.cmd run typecheck, lint, test (117 including original 115), build, 25 cctv-report-test.py and 4 preview-diagnostics-test.py checks passed. fde0262 contains the 30-question academic viva and installation guide, audited via python scripts/academic-audit.py --viva.
@@ -10,7 +12,9 @@ UI and academic checks • guided QR, first-time trust disclosure, approval coun
 
 Release candidate sealed • deliverables/RelayHome-Academic-RC1.zip (510456124 bytes, SHA-256 d6ca182e3f5ebb0abcadc1787e459517149e65538706b11c8aa1d4d165a1d835), matching .zip.sha256. See evidence/entry/academic-rc.md for all commands. npm.cmd run build:windows -- --phone --academic and test:windows -- --phone --academic passed isolated Chrome/Edge, auto-start invocation and shutdown. First extraction stopped on an unrelated profile folder. python scripts/academic-archive.py RC1 --verify verified the existing archive, 168 files. RELAY_EXAM_RELEASE was set to the fresh TEMP directory printed in .relay-cache/review/rc-zipverify.log. test:hall resolved both ONNX packages in the extraction and matched 75 CPU samples byte for byte. test:exam -- --duration recorded-1798410446286.relay.json passed via the extracted launcher. Keep deck, ZIP, media, personal profiles, raw device and recording files outside Git. New packages must use a new number.
 
-23:23 IST • test:browser and test:rtsp -- --browser --bundled --night passed. Check .relay-cache/review/rc-native.log and rc-slow.log for node --import tsx scripts/cpu-load.ts with and without --slow-worker. Final root typecheck, lint, tests, outbound review, push verified branch only.
+CPU and browser follow-up • npm.cmd run test:browser, npm.cmd run test:rtsp -- --browser --bundled --night, node --import tsx scripts/cpu-load.ts and node --import tsx scripts/cpu-load.ts --slow-worker passed. Simultaneous RTSP and HTTPS upload, native 239 aligned reads/45.069 s, delayed 185/45.119 s, 199 HTTPS checks and four PP63 replay entries each. Injected 200 ms minimum is a stress condition. No real alert, phone pairing or private footage. Local logs .relay-cache/review/rc-*.log.
+
+Next action • Await authorized residential footage and permission before processing. Copy deliverables/academic-29/residential-evaluation.md privately, independently label true entries, fix the gate, then use Review-Hall.cmd and Recording → Reveal analysis once. Keep identifiable data outside Git. Until then use the 3D quiz, Electrical lab and Results in Open-Exam-Lab.cmd per deliverables/report/examiner-10-min.md. Presenter still needs room rehearsal. First-time phone trust, physical Wi-Fi pairing, real CCTV, background delivery, actual restarts and overnight operation remain separate owner-supervised checks. No reason to rerun sealed trials or replace RC1 without a new issue.
 
 ## Active checkpoint • 29 December 2026 IST
 

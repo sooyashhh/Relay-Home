@@ -219,3 +219,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 29 Dec • Keep certificate verification visible as first-time help on the existing QR screen. Leave the QR action immediately available to returning phones. Stop camera capture after publishing permission is lost and remove the unused video element.
 
 29 Dec • Verify the existing RC against every staged hash after extraction outside the checkout. Check both ONNX dependency paths explicitly. An unrelated node_modules directory on the user profile must never supply missing runtime files. Keep the earlier sealed Android debug build optional.
+
+29 Dec • Close the time-boxed reliability investigation with all three workload checks passing. Preserve the sealed academic candidate and known limits. Await owner field inputs before reporting home results. Keep GitHub source and evidence separate from the private handover ZIP.

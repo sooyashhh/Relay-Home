@@ -205,3 +205,5 @@ Open-Exam-Lab.cmd → scripts/exam-lab.ts serves allowlisted built PWA assets on
 29 Dec • BrowserAccess shows first-time certificate help and expires invitations on the existing hub schedule. PWA polling pauses during proof exchange. Only a device with publish permission mounts the hidden media element. Shared Lab and Results routes retain the same controls and input model.
 
 29 Dec • The academic ZIP contains a separate Windows hub and the shared offline PWA assets. The offline launcher uses bundled Node on IPv4 loopback with static GET only. Offline/hall.cjs loads bundled FFmpeg, CPU Nano and ONNX, writing private .relay.json under LOCALAPPDATA/Relay Home/Recorded reviews. No new frontend or public listener. See scripts/academic-archive.py and scripts/release-check.ts.
+
+29 Dec • RC1 acceptance covers independent production RTSP and HTTPS replay paths sharing CPU resources. The optional injected worker delay exists only in the test harness. No change to protection logic or shared mobile UI architecture.

@@ -216,3 +216,5 @@ Pinned four unmeasured PersonPath22 recordings at 408 labelled grid samples, wit
 29 Dec 23:19 • Guided pairing, expiration feedback, mobile help, permission-scoped phone capture and refined electrical waveforms complete. Confirmed generated scanner, reconnect, revocation, offline lab and ten-cue examiner flow. Academic hub built separately under .relay-cache/academic-rc.
 
 29 Dec 23:23 • RC1 packed, 168 files verified. Chrome/Edge startup and persistence, automatic tray invocation, offline launcher, portable recorded analysis, original browser case and bundled night RTSP passed. Added current README entry and evidence/entry/academic-rc.md. Earlier installers and releases unchanged.
+
+29 Dec 23:27 IST • Verified GitHub feature/relay-final at 98644e6 after a clean secret and object scan. No main or v1.14 change. Final root suite 117/117. Native and delayed CPU overlapping camera tests passed alongside completed GPU, examiner and release acceptance. Final handoff follows this code checkpoint.

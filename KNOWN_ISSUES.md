@@ -186,3 +186,5 @@ Low-light improvement is small. 3,727 night misses remain on two densely labelle
 29 Dec • QR timing excludes OS trust setup and physical camera behavior. Direct LAN first use still needs trusted certificate installation. Browser timings and screenshots came from controlled local Chrome profiles.
 
 29 Dec • RC1 is an unsigned Windows x64 academic package. The automated launcher test uses verification mode and the recorded test supplies a public file directly. The native file chooser and default browser handoff still need a presenter check. Windows script policy can restrict the optional recording picker. Lab exercises work without that picker or an APK.
+
+29 Dec • No outstanding automated RC failure. First-use certificate trust, foreground phone-camera restrictions, heavy host stalls, missed people in low light, and absent physical and overnight trials remain limitations. No sensitivity or field reliability estimate should be inferred from the passing RC checks.

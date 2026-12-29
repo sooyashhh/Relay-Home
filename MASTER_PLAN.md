@@ -242,3 +242,5 @@ Examiner lab • Reuse the existing PWA for fault injection, power triangle, tim
 29 Dec • Three-step Connect / Scan / Confirm and the academic lab refinement verified across breakpoints. Approved QR and camera features retained. One-click candidate packaging and extraction are the remaining independent release checks.
 
 29 Dec • RC1 sealed. Use Open-Exam-Lab.cmd for the offline examination, Relay Home.exe for the live hub and Review-Hall.cmd for an authorized local video. No videos supplied. The next study requires the owner’s private reference and permissions.
+
+29 Dec • RC1 independent release gates complete at 98644e6. Remaining academic work depends on authorized hall footage, presenter and room rehearsal, and later owner-supervised field verification. Keep physical claims pending.
