@@ -233,3 +233,5 @@ Examiner preflight • Use Open-Exam-Lab.cmd from this prepared checkout, the sa
 29 Dec • Owner time-boxed the concurrent investigation. Test-CCTV-GPU.cmd -Concurrent adds a measured four-thread encoder to the original offline profile. Check python scripts/cctv_gpu.py run-NUMBER --concurrent without loosening the original tests. Retain the host-stall limitation and proceed to academic RC, no soak loop. Keep pairing deferred.
 
 29 Dec • Academic candidates keep the local PowerPoint and archived measurements. Check deliverables/academic-29/VIVA.md and paper totals with python scripts/academic-audit.py --viva. Keep the 30 worked questions and timing guide aligned with the actual controls.
+
+29 Dec • The concurrent time box is closed. Verify archived run-1798564383900 via python scripts/cctv-report-test.py. Keep the prior rejected observations. Do not repeat endurance testing without a material change.

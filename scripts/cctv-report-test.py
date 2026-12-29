@@ -39,6 +39,15 @@ class ReportChecks(unittest.TestCase):
         self.generate(True)
         self.assertEqual(json.loads((self.out/'metrics.json').read_text()), reference)
 
+    def test_concurrent_candidate(self):
+        saved = json.loads(Path('evidence/entry/concurrent-rc.json').read_text())
+        self.assertNotIn('dir', saved['log'][0])
+        self.run_data = deepcopy(saved)
+        self.rows('start')[0]['dir'] = str(self.out.resolve())
+        self.assertEqual(validate(self.run_data, self.out, concurrent=True), 21728)
+        self.generate(True)
+        self.assertEqual(json.loads((self.out/'metrics.json').read_text()), saved)
+
     def test_missing_sample(self):
         self.run_data['log'].remove(self.rows('resource')[4])
         self.generate()

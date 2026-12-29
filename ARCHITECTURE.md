@@ -199,3 +199,5 @@ Open-Exam-Lab.cmd → scripts/exam-lab.ts serves allowlisted built PWA assets on
 29 Dec • Optional -Concurrent runs an actual x264 transcode to null alongside the two independent RTSP hubs. Each resource record also samples encoder CPU time and frame progress. The isolated controller and product contain no background stress process.
 
 29 Dec • The examiner route separates the three source modes, interactive electrical and perimeter simulations, local recorded review and read-only measured comparisons. See deliverables/academic-29/VIVA.md for the viva mapping.
+
+29 Dec • scripts/windows/rtsp.ts prefers pending analysis when a newer frame exists and the old result exceeds 320 ms. The same shared 180 ms maximum wait applies. After base64 encoding recheck exact image identity and 500 ms age. No change to detection, phone controls or alarm thresholds.

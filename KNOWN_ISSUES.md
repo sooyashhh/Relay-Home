@@ -180,3 +180,5 @@ Low-light improvement is small. 3,727 night misses remain on two densely labelle
 29 Dec • A loaded replay is distinct from system-wide suspension or a storage freeze. Keep the original host outage in the evidence. The short control cannot qualify as the 30-minute check.
 
 29 Dec • Residential material, room rehearsal and phone pairing remain outstanding. The examiner fallback without projection consent uses the virtual room, waveforms and measured comparisons. The PowerPoint is local only.
+
+29 Dec • A real Windows scheduling pause may still interrupt frames despite the successful two-stream x264 stress test. Sampling every ten seconds cannot exclude shorter gaps. Avoid concurrent maintenance during the examination.

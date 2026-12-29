@@ -5,7 +5,7 @@ import {phoneBitmap,phoneCommand,capturePhone,type CameraSettings} from './phone
 import {detector,measureFrame,presenceOnly,type WatchReading} from '../../packages/core/src/watch';
 import {shouldCapture} from '../../packages/core/src/protection';
 import type {incidentPhotos} from './photos';
-import {matchesAnalysis,previewSignal,previewFrame,type Bitmap} from './preview-frame';
+import {matchesAnalysis,preferIncoming,previewSignal,previewFrame,type Bitmap} from './preview-frame';
 import {secondView} from '../../packages/core/src/second-view';
 import {personTracks} from '../../packages/core/src/person-tracks';
 import {recorder} from './recorder';
@@ -220,24 +220,25 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
     if(owner&&radio.read().id!==owner)reset();
     if(c.action==='read'){
       if(!c.observer&&!phone)requested=now;
-      // If a newly decoded frame is waiting on inference and there is
-      // no usable overlay, join that work for at most one camera interval.
-      // Recheck the source and true capture time after every wait.
+      // Prefer a pending, newer result if the previous overlay is close
+      // to expiry. A slow viewer never delays capture or the watch.
       let readAt=now;
       const epoch=sourceEpoch;
-      if(address&&image&&busy&&now-frameAt<=500&&
-        (!completed||now-completed.at>500||completed.seq<(c.after??0))){
+      if(address&&image&&busy&&preferIncoming({seq,at:frameAt,image},completed,now,c.after)){
         await signal.wait();
         readAt=Date.now();
       }
       const ready=epoch===sourceEpoch&&!!image&&readAt>=frameAt&&readAt-frameAt<1500;
       const frame=ready&&image?previewFrame({seq,at:frameAt,image},completed,readAt,c.after):undefined;
-      const healthy=matchesAnalysis(frame,completed,readAt);
+      const bitmap=frame&&c.after!==frame.seq?frame.image.toString('base64'):undefined;
+      // Serialization also consumes time when the host is under load.
+      const sentAt=Date.now();
+      const healthy=matchesAnalysis(frame,completed,sentAt);
       return {connected:!!address||!!phone,ready,healthy,seq:frame?.seq??seq,decodedSeq:seq,waitMs:readAt-now,
         analyzed,frameAt:frame?.at??frameAt,gate:armedGate,fixture,
         phone:!!phone,detail:healthy?phone?.detail:undefined,zone:phone?.settings?.zone,
-        tentative:healthy?tentative:[],points:healthy?points:[],limited:healthy&&now<limitedUntil,issue:failed?'Watch service unavailable':problem,
-        bitmap:frame&&c.after!==frame.seq?frame.image.toString('base64'):undefined};
+        tentative:healthy?tentative:[],points:healthy?points:[],limited:healthy&&sentAt<limitedUntil,issue:failed?'Watch service unavailable':problem,
+        bitmap};
     }
     if(radio.read().id)deny('Disarm the active watch first.');
     if(phone)deny('Stop sharing on the phone before switching cameras.');

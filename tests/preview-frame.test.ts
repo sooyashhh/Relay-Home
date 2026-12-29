@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {matchesAnalysis,previewSignal,previewFrame} from '../scripts/windows/preview-frame';
+import {matchesAnalysis,preferIncoming,previewSignal,previewFrame} from '../scripts/windows/preview-frame';
 
 const image=(seq:number,at:number)=>({seq,at,image:Buffer.of(seq)});
 test('a result slower than one decode interval stays bound to its own pixels and timestamp',()=>{
@@ -39,4 +39,26 @@ test('concurrent viewers share one wait, wake on a result or disconnect, and exp
   await ready.wait();
   assert.ok(performance.now()-started>=165);
   ready.release();
+});
+
+test('a pending analysis can prevent an apparently healthy overlay expiring in transit',()=>{
+  const old=image(7,1000),next=image(9,1334),requested=1440;
+  const selected=previewFrame(next,old,requested);
+  assert.equal(matchesAnalysis(selected,old,requested),true);
+  assert.equal(matchesAnalysis(selected,old,requested+80),false);
+  assert.equal(preferIncoming(next,old,requested),true);
+  const result=previewFrame(next,next,requested+60);
+  assert.equal(matchesAnalysis(result,next,requested+60+80),true);
+  assert.equal(matchesAnalysis(result,next,1835),false);
+});
+test('wait only for a usable newer decode and preserve the reader cursor',()=>{
+  const a=image(5,1000),b=image(6,1167);
+  assert.equal(preferIncoming(b,a,1320),false);
+  assert.equal(preferIncoming(b,a,1321),true);
+  assert.equal(preferIncoming(b,a,1200,6),true);
+  assert.equal(preferIncoming(b,a,1200,7),false);
+  assert.equal(preferIncoming(b,undefined,1200),true);
+  assert.equal(preferIncoming(b,b,1600),false);
+  assert.equal(preferIncoming(b,a,1668),false);
+  assert.equal(preferIncoming(b,a,100),false);
 });
