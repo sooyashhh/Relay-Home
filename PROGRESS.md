@@ -190,3 +190,5 @@ Pinned four unmeasured PersonPath22 recordings at 408 labelled grid samples, wit
 28 Dec • Built the offline recording intake, independent labeling, gate placement, overlays, playback, event seeking and scoring in the existing Lab. Reviewed mobile, tablet and desktop. Next check long input and address the RTSP scheduling gap.
 
 28 Dec • First GitHub push verified through 5ecca64. Reused Lab for offline exam launch, sag, swell, overload, independent timers, power triangle and three selectable experimental comparisons. One 900.2 s stream-copy fixture decoded to 900.6 s because the final frame timestamp exceeded container duration. Re-encoding the public timing fixture to exactly 900 seconds. Never relax timing checks.
+
+29 Dec • Reconciled bb874bc, confirmed the full 900 s recording workflow and added the four interactive 3D exercises, backwards comparison, time-stamped evidence and [examiner route](deliverables/report/examiner-10-min.md). Retained the room quiz. Pending camera scheduling work remains separate.

@@ -216,3 +216,5 @@ Low-light experiment complete. Stop comparing crowded benchmarks. Focus next on 
 28 Dec • Prepared Review-Hall.cmd and the shared Lab recording viewer. Remaining acceptance requires actual authorized residential material, independent labels, a held-out result and an offline rehearsal. Public duration fixtures do not satisfy it.
 
 Examiner lab • Reuse the existing PWA for fault injection, power triangle, timing and benchmarks. Complete the timed route with evidence, recorded hall and viva preparation before the 8 January cutoff.
+
+29 Dec • Implemented interactive offline perimeter exercises and the ten-minute runbook. Rehearse against a real clock before the 5 January candidate. Secure consent and independently mark residential events before evaluation, then update the academic exports and viva by 7 January. Keep physical checks deferred until authorized.

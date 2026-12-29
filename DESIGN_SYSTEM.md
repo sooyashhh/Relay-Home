@@ -54,3 +54,5 @@ Implement incrementally alongside critical engineering without interrupting acti
 28 Dec • Lab > Recording uses the shared gate overlay, compact source label, frame stepping and event list. Preserve central video visibility at 390 px, separate local file choices and the unobstructed toggle. Browser checks at 320, 390, 768 and 1366 px.
 
 28 Dec • Single shared LabTools for production and examination. The electrical view uses a responsive power triangle, two duration meters and three explicit fault presets. Results shows one experiment at a time with zero-based paired bars and textual equivalents. Reviewed .relay-cache/exam-check images at phone and projection scale.
+
+29 Dec • Lab → 3D home keeps the existing room quiz and adds Visitor, Door, Window and Sensor. Use status text, a time-stamped decision list and the room highlight together. Reviewed forced entry at 390 px, contact loss at 320 px, window at 768 px and visitor at 1366 px. Transitions use one shared plan and its existing static fallback.

@@ -360,3 +360,17 @@ dialog::backdrop{background:#02040cc9}
 .exam .study{margin:0 0 16px}
 @media(max-width:400px){.study button{padding:4px;font-size:.78rem}.study-results .metric .spread{flex-wrap:wrap}.exam .brand{font-size:1rem}}
 @media(min-width:940px){.exam .review-grid .review-film{max-width:min(100%,75vh)}.exam .section-title h1{font-size:2.5rem}}
+
+.practice .resident{position:absolute;pointer-events:none;z-index:1;width:calc(var(--metre)*2);margin:calc(-1 * var(--metre));filter:drop-shadow(1px 3px 2px #201a1966)}
+.practice .resident svg{display:block;width:100%}
+.practice .plan canvas{position:absolute;inset:0}
+.practice .switcher{max-width:544px}
+.practice .switcher button{padding:4px;font-size:var(--caption)}
+.practice .exercise-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.practice.exercise{max-width:none}
+.practice .exercise-detail [role=status]{gap:8px}
+.exercise-detail ol{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:var(--caption);color:var(--muted)}
+.exercise-detail li:last-child{color:var(--white);font-weight:600}
+@media(min-width:940px){.exercise .exercise-layout{grid-template-columns:minmax(0,1.7fr) minmax(336px,1fr);gap:24px}}
+@media(max-width:939px){.exercise .roomNav{display:none}.exercise .plan{height:clamp(192px,30dvh,384px)}}
+@media(max-width:380px){.practice .switcher button{font-size:.75rem;padding:4px 2px}}

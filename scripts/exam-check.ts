@@ -67,6 +67,29 @@ async function check(){
     await shot('delay',320,700);
     await click('3D home');await expect(p.locator('canvas').first()).toBeVisible();
     await click('Night view');await expect(btn('Day view')).toBeVisible();
+    await expect(p.locator('.practice .plan[aria-busy="false"] canvas')).toBeVisible({timeout:20000});
+    const signal=p.locator('.exercise-detail [role=status]');
+    async function next(button:string,expected:string){
+      await click(button);await expect(signal).toContainText(expected);
+    }
+    await click('Visitor');await next('Approach door','Visitor outside');await next('Ring bell','Doorbell rang');
+    await next('Approve one visitor','Visitor confirmed');await click('Unlock door');await next('Enter home','Approved arrival');
+    await expect(signal).not.toContainText('Simulated alert');
+    await next('Second person follows','Second person entered');await expect(signal).toContainText('3 inside');
+    await expect(p.locator('.practice .resident')).toHaveCount(3);
+    await shot('visitor',1366,850);
+    await next('Back one step','Approved arrival');
+    await click('Door');await click('Approach door');await next('Knock once','One impact');
+    await next('Repeat impact','Repeated door impacts');await next('Damage latch','Lock damage detected');
+    await next('Force door open','Damaged door opened');await next('Cross threshold','Forced entry');
+    await shot('forced',390,844);
+    await click('Window');await next('Approach window','Movement by the window');
+    await next('Break glass','Glass damage detected');await next('Cross window','Window crossing');
+    await shot('window',768,1024);
+    await click('Sensor');await next('Disconnect contact','Window sensor offline');
+    await expect(signal).toContainText('Window unknown');await shot('sensor',320,700);
+    await next('Restore contact','Perimeter closed');await click('Room quiz');
+    await expect(p.getByText('Find the entrance')).toBeVisible();
     await p.goto(server.url+'#recording');await p.reload();
     await expect(btn('Choose video and analysis')).toBeVisible();
     if(process.argv.includes('--duration')){

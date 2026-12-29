@@ -193,3 +193,5 @@ The second view contributes only uncertain observations supported by the two mod
 28 Dec • Keep public regression, private residential evaluation, live alarms and virtual circuit results separate. Use one-to-one ordered entry matches from 400 ms early through 1600 ms late. Blank labels mean unscored, explicit none means an independently verified negative clip. Subsequent setup changes are exploratory.
 
 Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. Stop both simulated relay clocks at the earliest deadline, give current priority only on exact ties and require safe manual reset. Freeze test inputs separately from breaker state. Results charts pair CPU, latency and night errors with limitations.
+
+29 Dec • The examiner can compare adjacent decisions in Visitor, Door, Window and Sensor. One simulated pass is approved, a second pass requires review. A glass signal differs from a crossing, and lost contact reports unknown position. Use simulated inputs, never infer these physical contact states from a picture.

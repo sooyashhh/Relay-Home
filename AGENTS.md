@@ -213,3 +213,5 @@ All 54 recordings through low-light.md are regression-only. Before local hall wo
 28 Dec • Keep the hall workflow local and unpaired. Obtain consent, mark true inward crossings before reveal, separate exploratory replays and never commit recordings or .relay.json observations. No real dispatch for rehearsals.
 
 Examiner preflight • Use Open-Exam-Lab.cmd from this prepared checkout, the same PWA lab isolated from live services. Keep the physical watch and real recipients outside simulations. Label measurements by source.
+
+29 Dec • Existing offline examiner route is in [the ten-minute guide](deliverables/report/examiner-10-min.md). After changing virtual perimeter actions, verify both test:exam and test:home. Use the shared transitions and decision rules. Do not present virtual contacts as camera measurements.

@@ -1,6 +1,16 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
-## Active checkpoint • CPU contention and low light • 28 Dec 2026 IST
+## Active checkpoint • 29 December 2026 IST
+
+Working directory C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. Resumed bb874bc. Latest checkpoint by subject “Explain perimeter decisions in the shared 3D lab and prepare the timed examiner route”. No active test jobs. Keep the unrelated installer and deliverables/android untouched. No physical pairing, household video, private credentials or real messages used.
+
+Open Open-Exam-Lab.cmd from this prepared checkout. See [the ten-minute runbook](deliverables/report/examiner-10-min.md). Lab → 3D home now uses the original shared contact transitions and assessment for Visitor, Door, Window and Sensor with reversible steps, occupancy and decision history. The room quiz is still present. npm.cmd run build, test:exam, test:home, typecheck, lint and npm.cmd test (111/111) passed. Screenshots local under .relay-cache/exam-check. npm.cmd run test:exam -- --duration recorded-1798410446286.relay.json passed on the exact 900-second repeated PP63 clip, including last seek and event. 4500 observations processed in 277.2 seconds. Duration only. No residential accuracy claim.
+
+Unfinished work carried across sessions • scripts/windows/rtsp.ts and scripts/cctv-check.ts still contain the arrival-driven scheduling candidate and decoded-FPS correction. The earlier GPU run 1798409279222 failed strict validation, first error Unexpected stale analysis, channel 0 at 101379 ms. Five channel samples outside planned loss in total. See KNOWN_ISSUES.md. Preserve the 500 ms alignment bound. The user declined the new load run, so do not repeat it without authorization. When approved, run node --import tsx scripts/cpu-load.ts and its --slow-worker variant sequentially, check adapter with python scripts/review-adapters.py, then .\Test-CCTV-GPU.cmd and python scripts/cctv_gpu.py run-<new-id>. Keep failed evidence. Only commit camera scheduling after validation.
+
+Next independent action • Use the residential protocol in deliverables/report/examiner-10-min.md once authorized footage arrives. Otherwise finish the offline presentation rehearsal and integrate verified findings into the academic deliverables, preserving historic editions. Keep the actual timed rehearsal, household accuracy, mobile pairing and hardware checks open.
+
+## Previous checkpoint • CPU contention and low light • 28 Dec 2026 IST
 
 ## Permanent academic priority • 28 December 2026 • essential work due before 8 January 2027
 
