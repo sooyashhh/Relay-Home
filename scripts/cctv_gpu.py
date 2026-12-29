@@ -59,6 +59,8 @@ def validate(report, folder, seconds=1800):
                 stats['backends'] == dict(cpu=0, dml=n, directionalM=n), 'Incomplete GPU coverage')
 
     total = 0
+    aligned = start.get('alignedPreview') or any(
+        'previewSeq' in channel for f in frames for channel in f['channels'])
     for i, name in enumerate(names):
         final, = [r for r in events('channel') if r['channel'] == name]
         ready, = [r for r in events('ready') if r['channel'] == name]
@@ -75,6 +77,10 @@ def validate(report, folder, seconds=1800):
             require(ch['fresh'] is True and 0 <= ch['ageMs'] < 1500 and
                     ch['seq'] > previous[0] and previous[1] < ch['analyzed'] <= ch['seq'],
                     'Stream stalled outside planned outage')
+            if aligned:
+                require(ch.get('previewSeq') == ch['analyzed'] and
+                        isinstance(ch.get('waitMs'), int) and ch['waitMs'] >= 0 and
+                        ch['ageMs'] <= 500, 'Missing, expired or mismatched preview')
             previous = ch['seq'], ch['analyzed']
         before = end['day' if not i else 'dim']
         gpu(before)

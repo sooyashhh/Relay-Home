@@ -218,3 +218,5 @@ Low-light experiment complete. Stop comparing crowded benchmarks. Focus next on 
 Examiner lab • Reuse the existing PWA for fault injection, power triangle, timing and benchmarks. Complete the timed route with evidence, recorded hall and viva preparation before the 8 January cutoff.
 
 29 Dec • Implemented interactive offline perimeter exercises and the ten-minute runbook. Rehearse against a real clock before the 5 January candidate. Secure consent and independently mark residential events before evaluation, then update the academic exports and viva by 7 January. Keep physical checks deferred until authorized.
+
+29 Dec • Resume strict camera endurance at owner request. Run native and delayed CPU, followed by the full offline GPU profile. Keep physical checks deferred. Next automate the timed examiner route.

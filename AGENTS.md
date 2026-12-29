@@ -215,3 +215,5 @@ All 54 recordings through low-light.md are regression-only. Before local hall wo
 Examiner preflight • Use Open-Exam-Lab.cmd from this prepared checkout, the same PWA lab isolated from live services. Keep the physical watch and real recipients outside simulations. Label measurements by source.
 
 29 Dec • Existing offline examiner route is in [the ten-minute guide](deliverables/report/examiner-10-min.md). After changing virtual perimeter actions, verify both test:exam and test:home. Use the shared transitions and decision rules. Do not present virtual contacts as camera measurements.
+
+29 Dec • Owner authorized CPU and GPU stress replay. New GPU logs must include matching preview and analysis serials, reported wait and age ≤500 ms. Run python scripts/cctv-report-test.py before publishing any new result.

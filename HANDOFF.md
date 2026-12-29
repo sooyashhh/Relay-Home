@@ -1,5 +1,13 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
+## Current work • 29 December 2026 IST
+
+C:\Users\Suyashhh\Documents\ChatGPT\CPR • feature/relay-final from f30b9d1. Owner explicitly authorized both CPU stress tests and GPU endurance rerun on 29 Dec, superseding previous deferral. No physical pairing or household camera access. DXGI 0 verified RTX 4050. Preserve unrelated installer and deliverables/android. Review scripts/windows/rtsp.ts (submitNetwork) and scripts/cctv-check.ts (decodedSeq). Keep 500 ms limit, strict validators and original failed run. Run node --import tsx scripts/cpu-load.ts and --slow-worker in sequence with isolated fixtures. Logs .relay-cache/review/{native,delayed}-29dec.log. Next run .\Test-CCTV-GPU.cmd with RELAY_CCTV_UNATTENDED=1. Prepare new academic materials and timed offline rehearsal while retaining legacy exports.
+
+11:32 IST • First native run on arrival scheduling passed, 237 aligned reads / 45.021 s, first 50 in 11.323 s, 199 Nano uploads, 4 entries, 93.97 sampled CPU s / 97.002 wall s. Fixed the stale same-serial edge in scripts/windows/preview-frame.ts and scripts/windows/rtsp.ts. Readers may share an in-flight result for at most 180 ms when no aligned current overlay exists. Preserve source epochs and capture timestamps. Four preview tests passed. Delayed CPU running on revised code. Next verify native again on this exact source and then GPU. No camera or IPC edits during either test.
+
+11:34 IST • CPU delayed passed 200 aligned reads in 45.033 s, first 50 in 13.503 s and 74 hints. 199/199 uploads and 4 PP63 entries. 108.42 sampled CPU s, 1729 MiB peak. Native repeated for latest freshness change followed by GPU test automatically, logs .relay-cache/review/{native-final,gpu}-29dec.log. 21/21 Python report tests passed including new strict checks. Do not restart MediaMTX or edit production camera code during endurance. Next scripts/exam-rehearsal.ts will exercise the 600 s route on local test inputs only.
+
 ## Active checkpoint • 29 December 2026 IST
 
 Working directory C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. Resumed bb874bc. Latest checkpoint by subject “Explain perimeter decisions in the shared 3D lab and prepare the timed examiner route”. No active test jobs. Keep the unrelated installer and deliverables/android untouched. No physical pairing, household video, private credentials or real messages used.

@@ -162,3 +162,5 @@ Low-light improvement is small. 3,727 night misses remain on two densely labelle
 28 Dec • Static examiner launcher needs Node, dependencies and the current source build. Old executables lack these features. Development pages cannot directly control a circuit. Tests exercise digital inputs and local Chrome. The native file picker and double-click flow still need hands-on rehearsal.
 
 29 Dec • Run 1798409279222 FAILED strict freshness. The 1,800.022 s two-camera run had 178 paired checks. One dim sample was stale during planned loss. Five other channel samples were stale at 101379, 882039, 892271 and 912515 ms (both channels at the last time). Zero worker failures and recovery in 5.880 s after restart do not override the failure. Stress rerun declined, so the pending arrival-driven scheduler remains unverified under load.
+
+29 Dec • Stress tests now authorized. Do not infer endurance from a short check. Continue with the full new report and exact run ID before closing the failed preview issue.

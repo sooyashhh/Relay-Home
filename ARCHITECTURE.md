@@ -181,3 +181,5 @@ secondView uses an independent in-memory Nano association. Match an unambiguous 
 Open-Exam-Lab.cmd → scripts/exam-lab.ts serves allowlisted built PWA assets on a random loopback port with a static-only policy. A local page marker mounts the same LabTools component without App, API calls, device storage or service worker. Production entrypoints and authorization unchanged. The file picker opens this route after analysis.
 
 29 Dec • The original pure perimeter state transitions now live in packages/core/src/perimeter-simulation.ts. apps/server/src/perimeter.ts re-exports them. Practice runs these transitions one observation per simulated second and calls assessPerimeter on the observed prefix. Back removes the latest step. Only virtual residents and room alarm state reach Plan. The lab has no new delivery path.
+
+29 Dec • The development harness measures decoded FPS using decodedSeq. New reports also carry previewSeq and waitMs. Strict GPU checks reject absent serials, mismatched pixels and previews older than 500 ms. Legacy evidence retains its original checks.

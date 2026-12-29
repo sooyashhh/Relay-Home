@@ -127,6 +127,26 @@ class GpuChecks(unittest.TestCase):
         self.rows('channel')[1]['events'].pop(0)
         self.reject('history')
 
+    def add_alignment_fields(self):
+        self.rows('start')[0]['alignedPreview'] = True
+        for f in self.rows('progress'):
+            for c in f['channels']:
+                c.update(previewSeq=c['analyzed'], waitMs=0)
+
+    def test_missing_aligned_preview(self):
+        self.rows('start')[0]['alignedPreview'] = True
+        self.reject('preview')
+
+    def test_preview_must_use_matching_pixels(self):
+        self.add_alignment_fields()
+        self.rows('progress')[0]['channels'][0]['previewSeq'] += 1
+        self.reject('preview')
+
+    def test_expired_preview_even_with_fresh_flag(self):
+        self.add_alignment_fields()
+        self.rows('progress')[0]['channels'][0]['ageMs'] = 501
+        self.reject('preview')
+
     def test_false_fresh_frame(self):
         self.rows('progress')[-1]['channels'][0]['ageMs'] = 1600
         self.reject('stalled')
