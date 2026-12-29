@@ -185,3 +185,5 @@ Open-Exam-Lab.cmd → scripts/exam-lab.ts serves allowlisted built PWA assets on
 29 Dec • The development harness measures decoded FPS using decodedSeq. New reports also carry previewSeq and waitMs. Strict GPU checks reject absent serials, mismatched pixels and previews older than 500 ms. Legacy evidence retains its original checks.
 
 29 Dec • scripts/exam-rehearsal.ts reads the published cue boundaries, pins the PP63 hash, runs the CPU hall pipeline and drives the existing offline lab. Archived alert receipts and counterfactual checks run in Node. No additional server or household database.
+
+29 Dec • The existing PWA Results view keeps CPU and delayed profiles for both revisions. Night changes units explicitly between person observations and directional events. No network requests or live data feed the comparison. scripts/academic-audit.py verifies native Office tables against frozen CSV and receipt evidence.

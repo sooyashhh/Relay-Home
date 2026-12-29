@@ -166,3 +166,5 @@ Low-light improvement is small. 3,727 night misses remain on two densely labelle
 29 Dec • Stress tests now authorized. Do not infer endurance from a short check. Continue with the full new report and exact run ID before closing the failed preview issue.
 
 29 Dec • The rehearsal uses PP63 and a simulated home. No room projector, live devices, real contacts, residential accuracy, physical circuit or overnight guarantee. Word and the document toolkit are authoring dependencies only.
+
+29 Dec • Run-1798524352767 showed a 16462 ms monitoring interval and both serials frozen at 780615 ms, during a restore point and Windows Update events. Timing is not proof of causality. Further late samples appeared during concurrent checks. Require a complete isolated rerun without changing limits. Do not count a recovered interruption as an uninterrupted pass.

@@ -64,3 +64,6 @@ paired-receiver.json
 night-check.json
 night-check.json.tmp
 *.log
+
+# Keep browser test renders embedded in the local examination deck private.
+/deliverables/academic-29/Relay-Home-viva.pptx

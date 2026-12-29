@@ -199,3 +199,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 29 Dec • Reject expired matches even if the decoder has stopped advancing. Record the actual preview serial and waiting time separately from decoded throughput. Preserve every earlier report requirement.
 
 29 Dec • Publish the measured CPU tradeoff including wall time, delayed failure and variable workload. Keep the prior comparison available. Separate simulation, recorded inputs and archived receipts throughout the academic material. Do not substitute scripted timing for presenter timing.
+
+29 Dec • Keep CPU timing to millisecond precision and show elapsed cost. Compare ten extra supported observations with ten of twenty matched crossings separately. Native presentation tables are editable. The local 3.5 MB deck embeds isolated browser captures, so publish its source only.

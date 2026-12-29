@@ -58,3 +58,5 @@ Implement incrementally alongside critical engineering without interrupting acti
 29 Dec • Lab → 3D home keeps the existing room quiz and adds Visitor, Door, Window and Sensor. Use status text, a time-stamped decision list and the room highlight together. Reviewed forced entry at 390 px, contact loss at 320 px, window at 768 px and visitor at 1366 px. Transitions use one shared plan and its existing static fallback.
 
 29 Dec • Wait for the completed incident dialog animation before capturing the 390 px browser fixture. Keep private browser renders outside Git. Preserve the distinction between recorded results and active monitoring.
+
+29 Dec • Results reuses the current chart, typography and switcher. One inline action with a 44 px touch target changes the run or unit. Labels name each detector on the event view. Checked 320, 390, 768 and 1366 px, including precision, misses and timing qualifiers.

@@ -104,7 +104,9 @@ async function run(){
       await click('Restore normal load','Reset breaker');
     });
     await cue('Bench comparisons',async()=>{
-      await click('Results');await see('19% less');await click('Delay');await see('177');await click('Night');await see('+10');
+      await click('Results');await see('27% less');await click('See earlier run');await see('19% less');
+      await click('Delay');await see('177');await click('See latest run');await see('200');
+      await click('Night');await see('+10');await click('See crossings');await see('10 of 20');
     });
     await cue('Combined drill',async()=>{
       await click('Electrical lab','Run entry & overload drill');

@@ -351,6 +351,7 @@ dialog::backdrop{background:#02040cc9}
 
 .study{max-width:544px}
 .study-results .metric{font-size:.9rem;font-variant-numeric:tabular-nums}
+.study-results .comparison{min-height:44px;padding:8px;background:transparent;color:var(--lav);font-size:var(--caption);text-decoration:underline;text-underline-offset:4px}
 .study-results .metric span{white-space:nowrap}
 .study-results .metric i{display:block;border-radius:8px;height:8px;background:#80889e;margin-top:8px}
 .study-results .metric i+i{background:var(--lav)}

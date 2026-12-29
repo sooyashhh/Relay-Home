@@ -219,3 +219,5 @@ Examiner preflight • Use Open-Exam-Lab.cmd from this prepared checkout, the sa
 29 Dec • Owner authorized CPU and GPU stress replay. New GPU logs must include matching preview and analysis serials, reported wait and age ≤500 ms. Run python scripts/cctv-report-test.py before publishing any new result.
 
 29 Dec • Run npm.cmd run test:rehearsal after build with the pinned local PP63 clip. Add -- --timed to follow all ten minutes. Browser actions, archived receipts and measured presenter performance are distinct. See deliverables/academic-29/README.md.
+
+29 Dec • Check publication tables with python scripts/academic-audit.py. Use --viva only on the prepared laptop with the local screenshot deck. See deliverables/academic-29 for the authoring procedure. Never commit test screenshots or the local deck.
