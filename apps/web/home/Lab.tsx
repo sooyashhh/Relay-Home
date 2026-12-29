@@ -27,14 +27,14 @@ export function Lab(){
     <div className="section-title"><span className="badge">Simulation only</span><h1>Electrical protection</h1>
       <p>Single-phase test circuit. No mains control or alerts.</p>
       {replay&&<div className="drill-result"><b>Simulated · {breaker.cause} trip</b><span>Replay · One inward crossing · No dispatch</span></div>}</div>
-    <div className="columns"><section className="panel">
+    <div className="columns"><section className="panel scope">
       <h2>Voltage & current</h2>
       <svg className="wave" viewBox="0 0 512 170" role="img" aria-label="Simulated voltage and current over four cycles">
         <path d="M0 85H512M128 0V170M256 0V170M384 0V170" stroke="#49474f" fill="none"/>
         <polyline points={path('v')} fill="none" stroke="#bcadff" strokeWidth="3"/>
         <polyline points={path('a')} fill="none" stroke="#74dcbd" strokeWidth="3"/>
       </svg>
-      <div className="spread"><b className="lav">{m.vrms.toFixed(1)} V RMS</b><b className="mint">{m.irms.toFixed(1)} A RMS</b></div>
+      <div className="spread wave-key"><b className="lav">{m.vrms.toFixed(1)} V RMS</b><b className="mint">{m.irms.toFixed(1)} A RMS</b></div>
       <div className="values">{[[m.watts.toFixed(1),'W'],[m.va.toFixed(1),'VA'],[m.pf?.toFixed(2)??'—','PF']].map(([v,u])=><div key={u}><b>{v}</b><small>{u}</small></div>)}</div>
       <div className="power-triangle">
         <svg viewBox="0 0 152 152" role="img" aria-label="Power triangle with real, reactive and apparent power">
@@ -57,7 +57,7 @@ export function Lab(){
           <input type="range" min={min} max={max} aria-label={label} value={c[key]} onChange={e=>set({...c,[key]:Number(e.target.value)})}/></label>)}
       <small>{m.rate} samples/s · 128 per cycle · 4 cycles · Separate vertical scales</small>
     </section>
-    <section className="panel"><h2>Virtual breaker</h2>
+    <section className="panel breaker"><h2>Virtual breaker</h2>
       <h3 role="status" className={breaker.cause?'amber':'mint'}>{breaker.cause?'Tripped · '+breaker.cause:'Closed'}</h3>
       <p>Trip below 190 V or above 255 V for 500 ms, or above 10 A for 300 ms. Readings show the applied test input.</p>
       <div className="trip-meters">{([['Voltage',breaker.elapsed,limits.voltageDelay],['Current',breaker.current,limits.currentDelay]] as const).map(([label,n,total])=>

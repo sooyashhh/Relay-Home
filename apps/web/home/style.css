@@ -380,3 +380,47 @@ dialog::backdrop{background:#02040cc9}
 @media(min-width:940px){.exercise .exercise-layout{grid-template-columns:minmax(0,1.7fr) minmax(336px,1fr);gap:24px}}
 @media(max-width:939px){.exercise .roomNav{display:none}.exercise .plan{height:clamp(192px,30dvh,384px)}}
 @media(max-width:380px){.practice .switcher button{font-size:.75rem;padding:4px 2px}}
+
+/* Local approval and the shared examiner workspace */
+.pairing .welcome{
+  margin:clamp(16px,6vh,64px) auto 32px;padding:clamp(16px,5vw,40px);
+  gap:var(--s4);background:linear-gradient(145deg,#222840,#12182b 72%);
+  border:1px solid #ffffff14;box-shadow:0 24px 64px #02051066;
+}
+.pairing .symbol{background:#ab9ff21c;box-shadow:inset 0 0 0 1px #ab9ff22e;color:var(--lavender)}
+.pairing .match-code{font-size:clamp(1.75rem,8vw,2.5rem);font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--lavender);overflow-wrap:anywhere}
+.pairing .welcome form{gap:var(--s4)}
+.pairing input[name=code]{font-size:1.5rem;letter-spacing:.2em;text-align:center;font-variant-numeric:tabular-nums}
+.pairing .project-name{max-width:34ch;font-size:var(--caption);line-height:1.4}
+.pair-help summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;color:var(--lavender);cursor:pointer;font-weight:560}
+.pair-help summary::after{content:'+';font-size:1.25rem}
+.pair-help[open] summary::after{content:'−'}
+.pair-help p{font-size:var(--caption);margin:8px 0 16px}
+.exam .study{border:1px solid #ffffff14;box-shadow:0 8px 24px #02040d40}
+.study [aria-pressed=true]{background:#ab9ff22e;color:#e2dcff}
+.lab .scope{background:linear-gradient(155deg,#1d233b 0%,#121829 60%);box-shadow:inset 0 1px 0 #ffffff12}
+.lab .wave{background:radial-gradient(ellipse at 50% 50%,#181e35,#090e1d 86%)}
+.lab .scope .values{border:0;padding:8px 0 16px;align-items:end;font-variant-numeric:tabular-nums}
+.lab .values>div:first-child b{color:var(--white);font-size:clamp(1.5rem,5vw,3rem);line-height:1.12;letter-spacing:-.045em}
+.lab .scope .values>div{min-width:0}
+.lab .scope .values small{display:block;margin-top:4px}
+.lab .wave-key{font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.lab .wave-key b{font-size:var(--caption)}
+.lab .breaker{background:#161b2d;border:1px solid #ffffff0f}
+.lab .breaker [role=status]{font-size:clamp(1.5rem,3vw,2rem);line-height:1.16;letter-spacing:-.025em}
+.lab .trip-meters progress{height:12px}
+.lab .faults button{min-height:48px}
+@media(min-width:940px){
+  .exam .study{margin:0 0 32px}
+  .lab .panel{padding:24px}
+  .lab .wave{max-height:256px}
+  .lab .breaker{gap:16px}
+}
+@media(max-width:380px){
+  .pairing .welcome{gap:16px}
+  .lab .scope .values{gap:8px}
+  .lab .values>div:first-child b{font-size:1.25rem}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
+  .pairing .welcome,.lab .scope,.lab .wave,.lab .breaker{background:var(--charcoal);box-shadow:none}
+}

@@ -28,7 +28,13 @@ export async function lanFixture(){
     if(!await desktop.getByRole('button',{name:'Home app & browser access'}).count())await click('Theft watch');
     await click('Home app & browser access');
     await click('Enable home Wi-Fi');
-    await expect(desktop.getByText('First time on this phone?')).toBeVisible({timeout:30000});
+    const firstTime=desktop.getByText('First time on this phone?');
+    await expect(firstTime).toBeVisible({timeout:30000});
+    await firstTime.click();
+    await expect(desktop.getByRole('button',{name:'Show certificate file'})).toBeVisible();
+    await expect(desktop.getByText('Android setup')).toBeVisible();
+    await expect(desktop.getByText('iPhone setup')).toBeVisible();
+    await firstTime.click();
     const origin=link.origin!;
     const info=link.status().active!;
     const ca=new X509Certificate(await readFile(info.file));

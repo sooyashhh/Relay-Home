@@ -235,3 +235,5 @@ Examiner preflight • Use Open-Exam-Lab.cmd from this prepared checkout, the sa
 29 Dec • Academic candidates keep the local PowerPoint and archived measurements. Check deliverables/academic-29/VIVA.md and paper totals with python scripts/academic-audit.py --viva. Keep the 30 worked questions and timing guide aligned with the actual controls.
 
 29 Dec • The concurrent time box is closed. Verify archived run-1798564383900 via python scripts/cctv-report-test.py. Keep the prior rejected observations. Do not repeat endurance testing without a material change.
+
+29 Dec • QR and offline lab validation includes the disconnected no-media assertion. Never record a QR or active claim in a screenshot. Use npm.cmd run test:qr -- --wifi, test:phone-ui and test:home after changes to camera mounting.

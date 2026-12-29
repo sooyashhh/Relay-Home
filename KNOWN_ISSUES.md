@@ -182,3 +182,5 @@ Low-light improvement is small. 3,727 night misses remain on two densely labelle
 29 Dec • Residential material, room rehearsal and phone pairing remain outstanding. The examiner fallback without projection consent uses the virtual room, waveforms and measured comparisons. The PowerPoint is local only.
 
 29 Dec • A real Windows scheduling pause may still interrupt frames despite the successful two-stream x264 stress test. Sampling every ten seconds cannot exclude shorter gaps. Avoid concurrent maintenance during the examination.
+
+29 Dec • QR timing excludes OS trust setup and physical camera behavior. Direct LAN first use still needs trusted certificate installation. Browser timings and screenshots came from controlled local Chrome profiles.

@@ -64,3 +64,5 @@ Implement incrementally alongside critical engineering without interrupting acti
 29 Dec • Results → Alert extends the existing experiment switcher. One dominant outcome, four aligned readings, separate receipt area and disabled dispatch by construction. Reviewed 320, 390, 768 and 1366 px in the shared lab.
 
 29 Dec evening • The final guide follows the existing responsive Results → Alert and Night controls. Keep the captured PowerPoint views local. No visual redesign required for the field worksheet.
+
+29 Dec • First-time trust, QR scan and explicit approval now have a single primary action, tabular comparison digits, countdown and expandable help. The lab emphasizes the waveform, active power and breaker state with quiet navy surfaces. Reviewed the 320/390/768/1366 px onboarding views, phone/tablet/desktop lab and monitoring renders, clear footage, focus, contrast, touch sizes and reduced motion. Keep QR claims and live images out of public artifacts.

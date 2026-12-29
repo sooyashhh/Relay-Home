@@ -201,3 +201,5 @@ Open-Exam-Lab.cmd → scripts/exam-lab.ts serves allowlisted built PWA assets on
 29 Dec • The examiner route separates the three source modes, interactive electrical and perimeter simulations, local recorded review and read-only measured comparisons. See deliverables/academic-29/VIVA.md for the viva mapping.
 
 29 Dec • scripts/windows/rtsp.ts prefers pending analysis when a newer frame exists and the old result exceeds 320 ms. The same shared 180 ms maximum wait applies. After base64 encoding recheck exact image identity and 500 ms age. No change to detection, phone controls or alarm thresholds.
+
+29 Dec • BrowserAccess shows first-time certificate help and expires invitations on the existing hub schedule. PWA polling pauses during proof exchange. Only a device with publish permission mounts the hidden media element. Shared Lab and Results routes retain the same controls and input model.

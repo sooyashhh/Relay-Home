@@ -25,6 +25,7 @@ async function run(){
       await button('Show QR code').click();
       const qr=desktop.locator('.home-access canvas');
       await expect(qr).toBeVisible();
+      await expect(desktop.locator('.device-link [role=timer]')).toHaveText(/Expires in [1-9]\d? s/);
       const image=await qr.evaluate((el:HTMLCanvasElement)=>({width:el.width,pixels:Array.from(el.getContext('2d')!.getImageData(0,0,el.width,el.height).data)}));
       const url=jsQR(new Uint8ClampedArray(image.pixels),image.width,image.width)?.data;
       if(!url||!url.startsWith(origin+'/home/#join='))throw Error('QR failed to decode');
@@ -44,7 +45,20 @@ async function run(){
       await expect(phone.getByRole('heading',{name:'Disarmed'})).toBeVisible();
       await button('Remove device').click();await button('Confirm removal').click();
       await expect(phone.getByRole('heading',{name:'Connect your home'})).toBeVisible();
-      if(wifi)await expect(phone.getByLabel('Six-digit browser code')).toHaveCount(0);
+      if(wifi){
+        await expect(phone.getByLabel('Six-digit browser code')).toHaveCount(0);
+        await expect(phone.getByRole('button',{name:'Scan laptop QR'})).toBeVisible();
+        await phone.getByText('Having trouble connecting?').click();
+        await expect(phone.getByText(/For a certificate warning/)).toBeVisible();
+        await phone.getByText('Having trouble connecting?').click();
+        if(label==='iPhone')for(const width of [320,390,768,1366]){
+          await phone.setViewportSize({width,height:width===390?844:width===768?1024:768});
+          await expect.poll(()=>phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+          // This is a disconnected screen. No QR, claim, address or profile information.
+          await expect(phone.locator('canvas,video,input,[role=status]')).toHaveCount(0);
+          await phone.screenshot({path:resolve('.relay-cache/pair-ready-'+width+'.png'),fullPage:true});
+        }
+      }
       await phone.close();
     }
     if(wifi){

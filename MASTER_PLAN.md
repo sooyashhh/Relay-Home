@@ -238,3 +238,5 @@ Examiner lab • Reuse the existing PWA for fault injection, power triangle, tim
 29 Dec • Owner time-boxes the loaded GPU follow-up to one controlled endurance attempt after the short control. Finish the academic RC, secure QR and lab refinement, 30 worked viva questions, tested one-click ZIP and troubleshooting. No new unbounded benchmarks. Keep field work deferred.
 
 29 Dec • Controlled GPU concurrency passed and time box is complete. Preserve strict freshness and disclose residual system stalls. Focus remaining work on candidate usability, extracted tests and academic readiness.
+
+29 Dec • Three-step Connect / Scan / Confirm and the academic lab refinement verified across breakpoints. Approved QR and camera features retained. One-click candidate packaging and extraction are the remaining independent release checks.

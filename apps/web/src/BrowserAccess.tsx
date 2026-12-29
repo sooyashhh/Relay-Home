@@ -18,6 +18,15 @@ function PairCode({link}:{link:string}){
   },[link]);
   return <canvas ref={ref} aria-label="Scan to request access" style={{width:'min(235px,100%)',height:'auto'}}/>;
 }
+function Expiry({until}:{until:number}){
+  const remaining=()=>Math.max(0,Math.ceil((until-Date.now())/1000));
+  const [seconds,set]=useState(remaining);
+  useEffect(()=>{
+    const timer=setInterval(()=>set(remaining()),500);
+    return ()=>clearInterval(timer);
+  },[until]);
+  return <small role="timer">{seconds?'Expires in '+seconds+' s':'Invitation expired. Show a new QR code.'}</small>;
+}
 export function BrowserAccess({token}:{token:string}){
   const [info,show]=useState<Info>(),[error,warn]=useState(''),[busy,wait]=useState(false);
   const [confirm,ask]=useState(''),version=useRef(0);
@@ -36,7 +45,7 @@ export function BrowserAccess({token}:{token:string}){
   }
   useEffect(()=>{
     if(!info||busy)return;
-    if(info.validUntil){
+    if(info.validUntil&&!info.until){
       const timer=setTimeout(()=>void request('status'),Math.max(0,info.validUntil-Date.now()));
       return ()=>clearTimeout(timer);
     }
@@ -49,14 +58,19 @@ export function BrowserAccess({token}:{token:string}){
   const selected=lan?.choices.find(c=>c.id===adapter)??lan?.choices[0];
   return <div className="home-access">
     <button disabled={busy} onClick={()=>void request(info?'cancel':'status')}>{info?'Close browser access':'Home app & browser access'}</button>
-    {info&&<div><h2>Connect your phone</h2>
+    {info&&<div className="device-link">
+      <div className="link-stage">{claim?'3 of 3 · Confirm':info.link?'2 of 3 · Scan':'1 of 3 · Connect'}</div>
+      <h2>{claim?'Check the number':info.link?'Scan with your camera':'Connect your phone'}</h2>
+      {info.until&&<Expiry key={info.until} until={info.until}/>}
       {claim?<><p>{claim.label} wants to connect. Only approve if both screens show this number.</p><b>{claim.digits}</b>
-        <button disabled={busy||claim.approved} onClick={()=>void request('approve',claim.id)}>{claim.approved?'Waiting for phone…':'Approve device'}</button>
-        <button onClick={()=>void request('deny')}>Decline</button></>:info.link?<><p>Open your phone camera and scan. Approve the matching number here within 90 seconds.</p>
-          <PairCode link={info.link}/><p>Keep this code private.</p><button onClick={()=>void request('deny')}>Cancel invitation</button></>:
-        info.url?<>{active&&<section className="wifi-guide">
+        <button className="wifi-action" disabled={busy||claim.approved} onClick={()=>void request('approve',claim.id)}>{claim.approved?'Waiting for phone…':'Approve device'}</button>
+        <button onClick={()=>void request('deny')}>Decline</button></>:info.link?<><p>Keep your phone on the same Wi-Fi. Open the link, then compare the numbers.</p>
+          <PairCode link={info.link}/><p>Keep this code private. Stop if the browser shows a security warning.</p><button onClick={()=>void request('deny')}>Cancel invitation</button></>:
+        info.url?<><p>Use a phone on your trusted home network.</p>
+          <button className="wifi-action" disabled={busy} onClick={()=>void request('invite')}>Show QR code</button>
+          {active&&<section className="wifi-guide">
           <div className="wifi-state">Wi-Fi access on · {active.name}</div>
-          <h3>First time on this phone?</h3>
+          <details className="first-trust"><summary>First time on this phone?</summary>
           <p>Copy the certificate directly from this laptop to your phone using a trusted transfer. It lets your browser verify this hub.</p>
           <button disabled={busy} onClick={()=>void request('certificate')}>Show certificate file</button>
           <details><summary>Android setup</summary><p>In Settings, search for Install certificate. Select CA certificate and choose the copied file. Check the name below. Use Chrome to open the QR link.</p></details>
@@ -64,9 +78,9 @@ export function BrowserAccess({token}:{token:string}){
           <details><summary>Check the certificate</summary><p>Only trust your own file. Check the name and SHA-256 fingerprint where available. Stop at any browser warning.</p>
             <strong>{active.issuer}</strong><code>{active.fingerprint}</code><small>{active.file}</small>
             <p>Renew by turning Wi-Fi access off and setting it up again before {new Date(active.expires).toLocaleDateString()}. Remove the old certificate on your phone.</p></details>
-          <p>Once trusted, scan the code and approve the matching number here.</p>
-        </section>}
-          <button className="wifi-action" disabled={busy} onClick={()=>void request('invite')}>Show QR code</button></>:
+          <p>Once trusted, scan the code and approve the matching number here.</p></details>
+          <small>New phone? Set up trust above before scanning. Never continue past a certificate warning.</small>
+        </section>}</>:
         <>{lan&&!lan.unavailable?<section className="wifi-guide"><div className="wifi-state">Same home network</div>
           <h3>Use your home Wi-Fi</h3>
           <p>Connect both devices to your trusted home network. Set up trust once on the phone, then scan to pair. No VPN needed.</p>

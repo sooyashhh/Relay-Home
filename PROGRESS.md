@@ -212,3 +212,5 @@ Pinned four unmeasured PersonPath22 recordings at 408 labelled grid samples, wit
 29 Dec • Added 30 worked viva answers, testable numerical references, extracted startup and troubleshooting instructions and clarified the offline ten-minute guide. Reviewed the existing report, paper and deck against source evidence. Candidate assembly pending.
 
 29 Dec 23:15 • Concurrent run-1798564383900 passed. Fixed a near-expiry preview selection case with two regression tests. The earlier failure evidence stays published. Started browser and offline acceptance.
+
+29 Dec 23:19 • Guided pairing, expiration feedback, mobile help, permission-scoped phone capture and refined electrical waveforms complete. Confirmed generated scanner, reconnect, revocation, offline lab and ten-cue examiner flow. Academic hub built separately under .relay-cache/academic-rc.

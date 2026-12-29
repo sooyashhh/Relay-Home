@@ -61,16 +61,17 @@ function App(){
   const refresh=useRef<()=>void>(()=>{}),last=useRef(0);
   const monitoring=useRef(tab==='Home');
   useEffect(()=>{monitoring.current=tab==='Home';},[tab]);
-  const camera=usePhoneCamera(api,!!data);
+  const camera=usePhoneCamera(api,!!data?.canPublish);
   const online=phase==='online',offline=phase==='offline';
   function close(){open('');warn('');}
   useEffect(()=>{
-    let active=true,timer:number,after=0,image='';
+    let active=true,joining=false,timer:number,after=0,image='';
     function stale(){
       generation.current++;after=0;image='';change('offline');close();
       set(old=>old?{...old,frame:undefined}:undefined);
     }
     async function poll(){
+      if(joining)return;
       clearTimeout(timer);
       const token=++generation.current;
       let interval=1100;
@@ -105,6 +106,8 @@ function App(){
     window.addEventListener('online',resume);window.addEventListener('offline',disconnect);
     document.addEventListener('visibilitychange',resume);
     async function join(nonce:string){
+      if(joining)return;
+      joining=true;clearTimeout(timer);generation.current++;
       const proof=Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('');
       const deadline=Date.now()+90000;
       let claimed=false;
@@ -112,7 +115,7 @@ function App(){
         try{
           const reply=await api(claimed?{action:'collect',proof}:{action:'join',nonce,proof});
           if(!active)return;
-          if(reply.ok){setApproval('');notify('Phone connected');void poll();return;}
+          if(reply.ok){joining=false;setApproval('');notify('Phone connected');void poll();return;}
           claimed=true;setApproval(reply.digits);
         }catch(e){
           if((e as {status?:number}).status)break;
@@ -120,7 +123,8 @@ function App(){
         }
         await new Promise(resolve=>setTimeout(resolve,950));
       }
-      setApproval('');warn('Connection ended. Ask the laptop to show a new QR code, then scan again.');void poll();
+      if(!active)return;
+      joining=false;setApproval('');warn('Connection ended. Ask the laptop to show a new QR code, then scan again.');void poll();
     }
     scan.current=nonce=>{setApproval('Connecting…');warn('');void join(nonce);};
     if(invitation)void join(invitation);else void poll();
@@ -175,12 +179,13 @@ function App(){
         <Icon name="Arrow"/></button>)}
     </section>;
   }
-  if(approval)return <div className="shell"><header><Brand/></header><main className="welcome panel">
-    <h1>Approve on your laptop</h1><h2 role="status">{approval}</h2>
-    <p>Check that both numbers match, then choose Approve device on your laptop. Keep this screen open.</p>
+  if(approval)return <div className="shell pairing"><header><Brand/></header><main className="welcome panel">
+    <span className="symbol"><Icon name="Shield"/></span>
+    <h1>Approve on your laptop</h1><h2 className="match-code" role="status">{approval}</h2>
+    <p>{/^\d{6}$/.test(approval)?'Choose Approve device on the laptop only if both numbers match. Keep this screen open.':'Keep both devices on the same Wi-Fi. Waiting for the laptop…'}</p>
     <button onClick={()=>location.reload()}>Cancel</button></main></div>;
-  return <div className={'shell'+(pairing?'':' connected')+(tab==='Home'&&data?' monitoring':'')+(alarm&&!ack?' critical':'')}>
-    {camera.source}
+  return <div className={'shell'+(pairing?' pairing':' connected')+(tab==='Home'&&data?' monitoring':'')+(alarm&&!ack?' critical':'')}>
+    {data?.canPublish&&camera.source}
     {tab==='Home'&&video&&!clearView&&<div aria-hidden="true" className="live-backdrop" style={{backgroundImage:'url(data:image/bmp;base64,'+f!.bitmap+')'}}/>}
     <header><Brand/>{data&&<button className="sos" disabled={!online} onClick={()=>open('sos')}><Icon name="SOS"/> SOS</button>}</header>
     {camera.stream&&<div className="camera-on"><span><i className="dot"/> {armed?'Camera on · Stopping triggers a fault':'Camera on · Keep this screen open'}</span>{camera.stop}</div>}
@@ -192,7 +197,12 @@ function App(){
     {pairing?<main className="welcome panel">
       <span className="symbol"><Icon name="Shield"/></span>
       <h1>{offline?'Hub offline':phase==='loading'?'Checking the hub…':'Connect your home'}</h1>
-      {phase==='pair'&&qrOnly&&<><p>On your laptop, open <b>Home app & browser access</b> and choose <b>Show QR code</b>. Scan it with this phone and check that both numbers match.</p><ScanInvite join={scan.current}/></>}
+      {phase==='pair'&&qrOnly&&<><p>On the laptop, open <b>Home app & browser access</b> and choose <b>Show QR code</b>.</p>
+        <ScanInvite join={scan.current}/>
+        <details className="pair-help"><summary>Having trouble connecting?</summary>
+          <p>Use the same trusted Wi-Fi. Request a fresh code if the last one expired. If the camera is blocked, allow camera access in your browser settings.</p>
+          <p>For a certificate warning, stop and follow the first-time setup on your laptop. Approve only matching numbers.</p>
+        </details></>}
       {phase==='pair'&&!qrOnly&&<form onSubmit={e=>{
         e.preventDefault();const code=new FormData(e.currentTarget).get('code');e.currentTarget.reset();void act({action:'pair',code},'Browser connected');
       }}><p>On the laptop, open <b>Home app & browser access</b> and choose <b>Show browser code</b>.</p>
@@ -200,7 +210,7 @@ function App(){
       <button className="main-action" disabled={busy}>Connect to hub</button></form>}
       {offline&&<><button onClick={()=>refresh.current()}>Retry connection</button><button onClick={()=>choose('Lab')}>Open offline lab</button></>}
       {!qrOnly&&<small>On a phone, scan the QR code from your laptop with the Camera app. Stay on the same network. If the link expired, request a new one.</small>}
-      <small>Smart Home Security and Emergency Alert System</small>
+      <small className="project-name">Smart Home Security and Emergency Alert System</small>
     </main>:<main>
     {tab==='Home'&&data&&watch&&<>
       <div className="section-title protection"><div className="eyeline"><span className={'dot '+(online?'':'down')}/>{online?'Hub online':'Last known state'}{f?.fixture||watch.events[0]?.observation?.sourceKind==='replay'?' · Test replay':''}</div>

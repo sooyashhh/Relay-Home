@@ -215,3 +215,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 29 Dec • Preserve reviewed report, paper and local deck. Supplement them with worked answers and a plain-text startup guide. Publish source and reviewed evidence only on feature/relay-final. The release archive is for local handover.
 
 29 Dec • Treat the loaded pass as evidence for the measured workload alone. The prior machine-wide interruption was not reproduced. No positive waits were sampled, so do not attribute the pass to the timing fix.
+
+29 Dec • Keep certificate verification visible as first-time help on the existing QR screen. Leave the QR action immediately available to returning phones. Stop camera capture after publishing permission is lost and remove the unused video element.

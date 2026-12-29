@@ -48,7 +48,7 @@ export default function Recorded(){
       {!source&&<p>Local playback only. The live watch runs separately.</p>}</div>
     {source?<Player {...source} clear={()=>set(undefined)}/>:<section className="panel intake">
       <h2>Review a local recording</h2>
-      <p>On the laptop, run <b>Review-Hall.cmd</b> and choose a video. Find the analysis file in <b>.relay-cache/hall</b>.</p>
+      <p>On the laptop, run <b>Review-Hall.cmd</b> and choose a video. Select the analysis file from the folder shown in the launcher.</p>
       <input ref={picker} type="file" hidden multiple accept=".mp4,.m4v,.mov,.json" aria-label="Recording and analysis files"
         onChange={e=>{const files=Array.from(e.target.files??[]);e.target.value='';if(files.length)void select(files);}}/>
       <button className="main-action" disabled={!!pending} onClick={()=>picker.current?.click()}>{pending||(first?first.name.endsWith('.json')?'Choose original video':'Choose analysis file':'Choose video and analysis')}</button>
