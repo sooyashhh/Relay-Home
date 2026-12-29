@@ -276,7 +276,7 @@ async function lobbyRegression(){
 }
 
 async function run(){
-  record('start',{dir,decoder:'bundled',streams:'independent replay hubs',public:process.argv.includes('--public')});
+  record('start',{dir,alignedPreview:true,decoder:'bundled',streams:'independent replay hubs',public:process.argv.includes('--public')});
   if(!grenoble)for(const name of ['entrance','dim','night','presence']){
     const meta=JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries','stream=codec_name,width,height,avg_frame_rate,bit_rate,duration',
       '-of','json',join(source,name+'.mp4')],{encoding:'utf8',windowsHide:true})).streams[0];
@@ -319,8 +319,8 @@ async function run(){
       const now=elapsed();
       frames.forEach((f,i)=>{if(previous[i])fps[i].push(1000*(f.decodedSeq-previous[i])/(now-prev));});
       record('progress',{channels:frames.map((f,i)=>({seq:f.decodedSeq,analyzed:f.analyzed,
-        decodedFps:previous[i]?Math.round(10000*(f.seq-previous[i])/(now-prev))/10:null,
-        fresh:f.healthy,ageMs:f.frameAt?Date.now()-f.frameAt:null})),delayMs:delay});
+        decodedFps:previous[i]?Math.round(10000*(f.decodedSeq-previous[i])/(now-prev))/10:null,
+        previewSeq:f.seq,waitMs:f.waitMs,fresh:f.healthy,ageMs:f.frameAt?Date.now()-f.frameAt:null})),delayMs:delay});
       previous=frames.map(f=>f.decodedSeq);prev=now;
       await resources();
     }

@@ -174,3 +174,5 @@ Low-light improvement is small. 3,727 night misses remain on two densely labelle
 29 Dec • The 1800.030 s concurrent run rejected both streams losing coverage during a 16.462 s sampling gap. Both recovered. A further three channel samples failed age or alignment. See evidence/entry/preview-interruptions.md. An isolated run cannot establish stability under concurrent workload, OS stalls or overnight operation.
 
 29 Dec evening • Strict M HTTPS replay produced two PP63 entry events versus four on Nano. This is a model-path difference on a known recording. No residential conclusion. In-room presenter timing, private field evaluation and physical phone delivery remain open. The full-file scorer has no gap exclusion control.
+
+29 Dec evening • The previous isolated GPU acceptance blocker is cleared for run-1798561452941 only. The simultaneous host stall and extra late observations in run-1798524352767 are still a demonstrated reliability limit. The successful samples did not exercise the optional wait. The separate unit test covers it. No guarantees for between-sample stalls, overnight use, home footage or physical delivery.

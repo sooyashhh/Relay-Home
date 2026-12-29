@@ -207,3 +207,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 29 Dec • Attribute neither timing gap to a specific operating system component without causal evidence. Do not suppress incident reporting for host stalls or relax the 500 ms limit. Keep failed and clean benchmarks separate.
 
 29 Dec evening • Keep both replay proofs. The latest 600007 ms trace includes interactive smoke changes. Use a private copy of the residential worksheet, independent labels and a fixed gate. Do not trim bad intervals after seeing results or infer a residential result from PP63.
+
+29 Dec evening • Accept the isolated production-path replay after 21701 strict GPU checks. Keep the failed mixed-load evidence equally accessible. Never extrapolate sampled ages to continuous availability. Preserve CPU fallback, separate phone path, entry rules and deliberate missing-analysis indication if the decoder freezes.

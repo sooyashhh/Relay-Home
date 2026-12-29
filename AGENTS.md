@@ -227,3 +227,5 @@ Examiner preflight • Use Open-Exam-Lab.cmd from this prepared checkout, the sa
 29 Dec • Use python scripts/preview-diagnostics.py run-NUMBER on a completed offline report to explain stalls. Diagnostics never grant a pass. Preserve rejected observations. Run the strict GPU endurance profile without competing builds, UI automation or inference benchmarks and record concurrent limitations separately.
 
 29 Dec evening • Current examiner route and numeric proof are in deliverables/report/examiner-10-min.md and evidence/entry/exam-rehearsal-interactive.json. Use the blank deliverables/academic-29/residential-evaluation.md outside Git before first reveal. No housing results until authorized labels and footage exist.
+
+29 Dec evening • Latest isolated GPU proof and its boundaries are in evidence/entry/preview-endurance.md. Use the separate failure record for concurrent load. Keep 500 ms, exact serial, no unexpected outage and strict DirectML criteria. Avoid another endurance run unless the pipeline changes or a new failure needs investigation.

@@ -5,7 +5,7 @@ import {phoneBitmap,phoneCommand,capturePhone,type CameraSettings} from './phone
 import {detector,measureFrame,presenceOnly,type WatchReading} from '../../packages/core/src/watch';
 import {shouldCapture} from '../../packages/core/src/protection';
 import type {incidentPhotos} from './photos';
-import {previewFrame,type Bitmap} from './preview-frame';
+import {matchesAnalysis,previewSignal,previewFrame,type Bitmap} from './preview-frame';
 import {secondView} from '../../packages/core/src/second-view';
 import {personTracks} from '../../packages/core/src/person-tracks';
 import {recorder} from './recorder';
@@ -68,7 +68,8 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
   const display=personTracks(),secondary=secondView();
   let tentative:Foot[]=[];
   let completed:Bitmap|undefined,sourceEpoch=0;
-  function clearDisplay(){sourceEpoch++;display.clear();secondary.clear();tentative=[];completed=undefined;}
+  const signal=previewSignal();
+  function clearDisplay(){signal.release();sourceEpoch++;display.clear();secondary.clear();tentative=[];completed=undefined;}
   let points:Foot[]=[],failed=false,limitedUntil=0;
   let phone:{device:string;stream:string;serial:number;size?:string;gray?:Uint8Array;detail?:string;
     settings?:Omit<CameraSettings,'pin'|'stream'|'action'|'gate'>;sensor?:ReturnType<typeof detector>}|undefined;
@@ -105,6 +106,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
         image=buf.subarray(0,size);buf=buf.subarray(size);
         seq++;frameAt=Date.now();attempt=0;problem='';
       }
+      submitNetwork();
     });
     proc.on('error',()=>{if(process===proc)problem='Video tools missing. Reopen the original Windows app to repair it.';});
     proc.on('close',()=>{
@@ -136,7 +138,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       if(!wide)secondary.clear();
       tentative=feet([...tracked.filter(p=>p.tentative),...extra],w,h);
       completed={seq:serial,at,image:bmp};
-      analyzed=serial;checkedAt=Date.now();
+      analyzed=serial;checkedAt=Date.now();signal.release();
       // Let a homeowner read the warning through momentary count fluctuations.
       if(points.length>=personLimit)limitedUntil=checkedAt+3000;
       if(phone)phone.detail=reply.detail;
@@ -155,7 +157,18 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       const paths=wide?points:trackingFeet(points,reply.support,w,h);
       for(const crossing of tracker(paths,at,wide?'wide':'nano'))queue.push({signal:'intrusion',crossing});
     }catch{if(sourceEpoch===token){checkedAt=0;clearDisplay();}}
-    finally{busy=false;}
+    finally{
+      busy=false;
+      // At most one inference in flight. Skip superseded frames when
+      // the worker takes longer than the 6 Hz decoder interval.
+      if(address&&submitted!==seq)setImmediate(submitNetwork);
+    }
+  }
+  function submitNetwork(){
+    if(!address||!image||busy||submitted===seq||Date.now()-frameAt>=1200)return;
+    if(owner&&radio.read().id!==owner)return;
+    submitted=seq;
+    void inspect(image,seq,frameAt);
   }
   async function pulse(now:number,live:boolean){
     const token=generation;
@@ -183,7 +196,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
     const live=!!image&&now-frameAt<3000;
     if(!live)liveSince=0;
     else liveSince||=now;
-    if(live&&image&&!busy&&submitted!==seq){
+    if(phone&&live&&image&&!busy&&submitted!==seq){
       submitted=seq;void inspect(image,seq,frameAt);
     }
     if(!owner)return;
@@ -207,10 +220,20 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
     if(owner&&radio.read().id!==owner)reset();
     if(c.action==='read'){
       if(!c.observer&&!phone)requested=now;
-      const ready=!!image&&now-frameAt<1500;
-      const frame=ready&&image?previewFrame({seq,at:frameAt,image},completed,now,c.after):undefined;
-      const healthy=!!frame&&frame.seq===analyzed&&now-checkedAt<1800;
-      return {connected:!!address||!!phone,ready,healthy,seq:frame?.seq??seq,decodedSeq:seq,
+      // If a newly decoded frame is waiting on inference and there is
+      // no usable overlay, join that work for at most one camera interval.
+      // Recheck the source and true capture time after every wait.
+      let readAt=now;
+      const epoch=sourceEpoch;
+      if(address&&image&&busy&&now-frameAt<=500&&
+        (!completed||now-completed.at>500||completed.seq<(c.after??0))){
+        await signal.wait();
+        readAt=Date.now();
+      }
+      const ready=epoch===sourceEpoch&&!!image&&readAt>=frameAt&&readAt-frameAt<1500;
+      const frame=ready&&image?previewFrame({seq,at:frameAt,image},completed,readAt,c.after):undefined;
+      const healthy=matchesAnalysis(frame,completed,readAt);
+      return {connected:!!address||!!phone,ready,healthy,seq:frame?.seq??seq,decodedSeq:seq,waitMs:readAt-now,
         analyzed,frameAt:frame?.at??frameAt,gate:armedGate,fixture,
         phone:!!phone,detail:healthy?phone?.detail:undefined,zone:phone?.settings?.zone,
         tentative:healthy?tentative:[],points:healthy?points:[],limited:healthy&&now<limitedUntil,issue:failed?'Watch service unavailable':problem,

@@ -230,3 +230,5 @@ Examiner lab • Reuse the existing PWA for fault injection, power triangle, tim
 29 Dec • Require an isolated strict GPU rerun and preserve the concurrent Windows outage as a residual limitation. Use evidence/entry/preview-interruptions.md to discuss why median inference alone cannot establish continuous monitoring.
 
 29 Dec evening • All ten interactive automated cues met their deadlines. Academic report and paper, local PowerPoint, guide with diagram and viva prompts, and blank residential evaluation form reviewed together. Remaining human acceptance requires the presentation room and a separate consented residential trial.
+
+29 Dec evening • Isolated GPU acceptance passed on the unchanged candidate. The concurrent workload interruption stays open as a limit. Prioritize a consented first residential evaluation using deliverables/academic-29/residential-evaluation.md, a human rehearsal and accurate presentation of the measured limitations. No additional detector comparisons or release replacement are required for this checkpoint.
