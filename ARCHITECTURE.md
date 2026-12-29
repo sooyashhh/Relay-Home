@@ -191,3 +191,5 @@ Open-Exam-Lab.cmd → scripts/exam-lab.ts serves allowlisted built PWA assets on
 29 Dec • The existing Results lazy bundle reuses smokeDecision from @relay/core. Its argument type now states the two fields it always needed (seq and smokeIndex). No change to the incident rule. The four anonymous readings and two rounded test receipts live in alert-study.ts. The altered and missing samples cannot inherit any measured receipt.
 
 29 Dec • Separate frame health at selection from paired response age in the test coordinator. The offline diagnostics read only local counters after completion. They do not change the scheduler, reclassify observations or suppress degradation.
+
+29 Dec evening • Review-Hall.cmd starts the existing local CPU pipeline and opens only the offline recording route. Recording scores the full input with ordered, single-use crossing matches. The worksheet records incomplete coverage before reveal. No changes to runtime, data retention, dispatch or pairing.

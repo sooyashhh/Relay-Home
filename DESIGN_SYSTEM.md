@@ -62,3 +62,5 @@ Implement incrementally alongside critical engineering without interrupting acti
 29 Dec • Results reuses the current chart, typography and switcher. One inline action with a 44 px touch target changes the run or unit. Labels name each detector on the event view. Checked 320, 390, 768 and 1366 px, including precision, misses and timing qualifiers.
 
 29 Dec • Results → Alert extends the existing experiment switcher. One dominant outcome, four aligned readings, separate receipt area and disabled dispatch by construction. Reviewed 320, 390, 768 and 1366 px in the shared lab.
+
+29 Dec evening • The final guide follows the existing responsive Results → Alert and Night controls. Keep the captured PowerPoint views local. No visual redesign required for the field worksheet.

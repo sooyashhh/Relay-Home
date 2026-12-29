@@ -2,11 +2,15 @@
 
 ## Current work • 29 December 2026 IST
 
-C:\Users\Suyashhh\Documents\ChatGPT\CPR • feature/relay-final from f30b9d1. Owner authorized stress and reviewed push to this branch. Keep unrelated installer and deliverables/android untouched. Preserve local releases and screenshot deck. No physical pairing, household camera or live recipients.
+C:\Users\Suyashhh\Documents\ChatGPT\CPR • feature/relay-final df0d77f. Owner requests reviewed push to this branch only. Leave Opensky installer, deliverables/android, release executables, household data and local screenshot deck untouched. Physical pairing deferred.
 
-12:07 IST • Completed 1800.030 s concurrent GPU run-1798524352767, rejected for unexpected entrance feed loss, assertion 1 !== 0. See evidence/entry/preview-interruptions.md and diagnostic CSV. Two recoveries after a host timing gap, plus three other late or misaligned samples. Keep the original report. CPU native 249 and delayed 200 aligned previews in 45.033 s each, four entries and 199 uploads in both. Four candidate camera files remain uncommitted until strict isolated GPU verification. Do not weaken validation. Strict M HTTPS test currently running with dml:0 on verified RTX 4050. See .relay-cache/review/reg29-gpuphone.log.
+21:53 IST • Recovered complete logs from earlier session. Strict GPU HTTPS replay passed, PP169 198 M / 0 base requests, 70 hints, PP63 two entry events versus four on CPU. Interactive ten-cue exam passed 600007 ms, .relay-cache/exam-check/rehearsal-1798526448158.json. 115 tests passed. Retain both rejected endurance runs (see evidence/entry/preview-interruptions.md). CPU runs passed at 249 and 200 aligned frames. Adapter 0 confirmed RTX 4050, MongoDB available and replay ports clear. Pending four files scripts/windows/rtsp.ts, scripts/windows/preview-frame.ts, scripts/cctv-check.ts and tests/preview-frame.test.ts.
 
-Engineering and research drafts at 97413c5. Academic comparisons and PowerPoint ca62d7d. Emergency drill e22c5af with 115 tests and all browser checks. Wait for interactive29-test-rehearsal.log completion and save its numeric-only rehearsal summary under evidence/entry. Then run .\Test-CCTV-GPU.cmd with RELAY_CCTV_UNATTENDED=1, no competing workloads. Verify python scripts/cctv_gpu.py run-<id> and inspect timing, counters, incidents and privacy. Commit only verified paths and verify remote main and tags.
+Run .\Test-CCTV-GPU.cmd with RELAY_CCTV_UNATTENDED=1 and log .relay-cache/review/gpu-alone-29dec.log. Do not launch a second run, browser automation, inference or build during this 1800 s test. Check python scripts/cctv_gpu.py run-<id> and python scripts/cctv-report-test.py after. Save numeric timed proof, audit academic exports, review residential workflow and push only verified paths.
+
+21:54 IST • Current isolated test ID run-1798561452941. Strict 1800 s loopback, offline, bundled decoder, adapter 0. Check .relay-cache/review/gpu-alone-29dec.log and .relay-cache/crowd/run-1798561452941/report.json. Never use older results to issue a pass. During the soak only review static evidence, reconcile the guide and prepare a blank residential worksheet.
+
+21:56 IST • Archived evidence/entry/exam-rehearsal-interactive.json, every cue matched the guide. All academic links and python scripts/academic-audit.py --viva checked. Private worksheet ready in deliverables/academic-29. GPU planned dim restart recovered in 6689 ms. Await terminal result and both validators. No competing builds, browser automation, benchmarks or camera edits.
 
 ## Active checkpoint • 29 December 2026 IST
 

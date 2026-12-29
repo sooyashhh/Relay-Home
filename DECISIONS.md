@@ -205,3 +205,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 29 Dec • Prefer an interactive replay over relying on screenshots in the emergency cue. The original smoke index has no calibrated units. Missing data is inconclusive. Only the archived sample sequence has matching receipt measurements.
 
 29 Dec • Attribute neither timing gap to a specific operating system component without causal evidence. Do not suppress incident reporting for host stalls or relax the 500 ms limit. Keep failed and clean benchmarks separate.
+
+29 Dec evening • Keep both replay proofs. The latest 600007 ms trace includes interactive smoke changes. Use a private copy of the residential worksheet, independent labels and a fixed gate. Do not trim bad intervals after seeing results or infer a residential result from PP63.

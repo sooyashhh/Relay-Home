@@ -9,6 +9,13 @@ Start with the [ten-minute guide](../report/examiner-10-min.md). Open `Open-Exam
 | [Experiment data](../../evidence/entry/preview-stress.md) | Reconcile the earlier and current CPU measurements, including the timed-out control. |
 | [Night study](../../evidence/entry/low-light.md) | Check the held-out recording selection, denominators, licence and uncertainty. |
 
+## Examiner route and supporting evidence
+
+- Follow the [timed guide and signal diagram](../report/examiner-10-min.md). In Results → Alert, change the final reading and check that both device receipts disappear. Restore 56 to return to the archived drill.
+- The [interactive run log](../../evidence/entry/exam-rehearsal-interactive.json) records the ten automated cue deadlines. The [viva prompts](../report/examiner-10-min.md#viva-prompts) cover the underlying reasoning.
+- Print or privately copy the [blank residential worksheet](residential-evaluation.md) before a household study. Keep the filled form and all private results outside the repository.
+- Disclose the [rejected GPU observations](../../evidence/entry/preview-interruptions.md) alongside the CPU comparison. Inference timing, uninterrupted monitoring and detection accuracy are different measurements.
+
 ## Evidence boundaries
 
 The hardware and footage checks remain separate. Timed automation checks the controls and archived test receipts. A presenter still needs to rehearse on the examination-room display. The residential study needs an authorized recording and independent labels fixed before predictions. Keep personal video, observations, evidence and credentials local.

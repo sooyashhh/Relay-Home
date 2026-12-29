@@ -1,0 +1,69 @@
+{
+  "timed": true,
+  "elapsedMs": 600007,
+  "physical": false,
+  "liveDispatch": false,
+  "recording": "PP63",
+  "result": [
+    {
+      "name": "Source labels",
+      "startMs": 0,
+      "finishMs": 23,
+      "deadlineMs": 40000
+    },
+    {
+      "name": "Recorded PP63",
+      "startMs": 40007,
+      "finishMs": 44602,
+      "deadlineMs": 130000
+    },
+    {
+      "name": "Visitor",
+      "startMs": 130009,
+      "finishMs": 131297,
+      "deadlineMs": 190000
+    },
+    {
+      "name": "Door",
+      "startMs": 190011,
+      "finishMs": 190335,
+      "deadlineMs": 250000
+    },
+    {
+      "name": "Window and contact",
+      "startMs": 250003,
+      "finishMs": 250321,
+      "deadlineMs": 300000
+    },
+    {
+      "name": "Archived drill evidence",
+      "startMs": 300004,
+      "finishMs": 300541,
+      "deadlineMs": 360000
+    },
+    {
+      "name": "Power factor",
+      "startMs": 360012,
+      "finishMs": 360137,
+      "deadlineMs": 435000
+    },
+    {
+      "name": "Trip and latch",
+      "startMs": 435010,
+      "finishMs": 435510,
+      "deadlineMs": 520000
+    },
+    {
+      "name": "Bench comparisons",
+      "startMs": 520012,
+      "finishMs": 520241,
+      "deadlineMs": 565000
+    },
+    {
+      "name": "Combined drill",
+      "startMs": 565015,
+      "finishMs": 565099,
+      "deadlineMs": 600000
+    }
+  ]
+}

@@ -26,7 +26,7 @@ Can an entrance monitor distinguish a crossing from a warning, and can the homeo
 | 08:40–09:25 | **Measured replay** · Results → CPU, Delay, Night → See crossings. | Read both CPU and elapsed seconds. Use See earlier run for the original comparison. Explain why ten extra matched observations left crossing recall at 50% on two night streets. |
 | 09:25–10:00 | **Simulation** · Run entry & overload drill. | The entry is a synthetic track. The breaker is virtual. Neither controls mains or sends a message. Close with one limitation and the next field check. |
 
-The [timed automated run](../../evidence/entry/exam-rehearsal.json) exercised ten cues over 600.010 seconds using PP63, the earlier CPU charts, archived test receipts and simulation. Each action finished inside its slot. The clock includes pauses between cues. A presenter still needs to rehearse in the examination room. See the [report and research paper](../academic-29/README.md).
+The [final automated rehearsal](../../evidence/entry/exam-rehearsal-interactive.json) completed ten cues in 600.007 seconds, including the scheduled pauses. It used recorded PP63, simulated contacts, the interactive Alert experiment, archived receipts, electrical logic and both CPU comparisons. Each action finished inside its slot. The [earlier rehearsal](../../evidence/entry/exam-rehearsal.json) predates the interactive alert. A presenter still needs to rehearse in the examination room. See the [report and research paper](../academic-29/README.md).
 
 ## Signal and control paths
 
@@ -49,6 +49,8 @@ flowchart LR
 Only the live watch has an incident dispatch path. The analysis viewer applies the shared directional tracker to saved observations. It checks the selected video against block hashes. Matching hashes protect against pairing the wrong file with an analysis. They cannot authenticate edited predictions.
 
 ## Residential protocol
+
+Use the [blank private evaluation worksheet](../academic-29/residential-evaluation.md) before opening predictions.
 
 - Obtain consent for evaluation and separate permission for projection. Prefer a stable, fixed H.264 MP4 with the approach and feet visible. Keep the original on a private local drive outside Git. No names are needed. The analysis file also reveals movement and belongs in private storage.
 - Before viewing predictions, choose the entrance line, inward arrow, protected area and time origin. Fix the scoring method in advance. If placement needs calibration, use a separate pilot clip. Treat the 15-minute evaluation as held out. Record lighting, duration, visibility problems and planned exclusions before revealing output.
