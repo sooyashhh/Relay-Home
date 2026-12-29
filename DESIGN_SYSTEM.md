@@ -60,3 +60,5 @@ Implement incrementally alongside critical engineering without interrupting acti
 29 Dec • Wait for the completed incident dialog animation before capturing the 390 px browser fixture. Keep private browser renders outside Git. Preserve the distinction between recorded results and active monitoring.
 
 29 Dec • Results reuses the current chart, typography and switcher. One inline action with a 44 px touch target changes the run or unit. Labels name each detector on the event view. Checked 320, 390, 768 and 1366 px, including precision, misses and timing qualifiers.
+
+29 Dec • Results → Alert extends the existing experiment switcher. One dominant outcome, four aligned readings, separate receipt area and disabled dispatch by construction. Reviewed 320, 390, 768 and 1366 px in the shared lab.

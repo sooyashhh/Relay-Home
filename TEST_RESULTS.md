@@ -209,3 +209,5 @@ CPU baseline 45be07c • tsx scripts/cpu-load.ts on Windows with separate real C
 29 Dec • npm.cmd run test:rehearsal -- --timed passed all ten slots over 600010 ms. Earlier CPU charts. Evidence in evidence/entry/exam-rehearsal.json.
 
 29 Dec • Build, 900 s test:exam, test:home, test:hall, test:gate, test:watch, test:rtsp -- --browser --bundled --night (50 aligned, 24 hints), worker-recovery-check.ts and monitor-layout.ts passed. Monitor p50/p95 6.9/7.1 ms locally. python scripts/academic-audit.py --viva passed with 4 PowerPoint tables, 9 notes and both Word documents. Native PowerPoint opened 9 slides and exported 9 PNGs for inspection.
+
+29 Dec • Smoke projection and server parity 2/2, npm.cmd test 115/115, typecheck, lint, build, test:exam -- --duration recorded-1798410446286.relay.json and test:home passed. Checked 320, 390, 768 and 1366 px renders. Prior updated-chart rehearsal 600016 ms, new interactive accelerated 13063 ms. Both use isolated inputs.

@@ -187,3 +187,5 @@ Open-Exam-Lab.cmd → scripts/exam-lab.ts serves allowlisted built PWA assets on
 29 Dec • scripts/exam-rehearsal.ts reads the published cue boundaries, pins the PP63 hash, runs the CPU hall pipeline and drives the existing offline lab. Archived alert receipts and counterfactual checks run in Node. No additional server or household database.
 
 29 Dec • The existing PWA Results view keeps CPU and delayed profiles for both revisions. Night changes units explicitly between person observations and directional events. No network requests or live data feed the comparison. scripts/academic-audit.py verifies native Office tables against frozen CSV and receipt evidence.
+
+29 Dec • The existing Results lazy bundle reuses smokeDecision from @relay/core. Its argument type now states the two fields it always needed (seq and smokeIndex). No change to the incident rule. The four anonymous readings and two rounded test receipts live in alert-study.ts. The altered and missing samples cannot inherit any measured receipt.

@@ -214,8 +214,8 @@ export interface Snapshot {
 export const smokeLimit = 45;
 // Evaluate only the observed prefix. Missing samples break a consecutive sequence.
 export function smokeDecision(
-  previous: Sample | undefined,
-  current: Sample,
+  previous: Pick<Sample, 'seq' | 'smokeIndex'> | undefined,
+  current: Pick<Sample, 'seq' | 'smokeIndex'>,
 ): boolean {
   return (
     !!previous &&

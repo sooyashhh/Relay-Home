@@ -1,4 +1,5 @@
 import React,{useState} from 'react';
+import AlertStudy from './AlertStudy';
 
 // Fixed run pair and held-out audit in evidence/entry. Do not mix these
 // counts with any household's recordings or the currently active camera.
@@ -39,14 +40,18 @@ export default function Results(){
   const [events,showEvents]=useState(false);
   const night=index===1;
   const byDetector=night&&events;
+  const alert=index===latest.length;
   const p=byDetector?crossings:(archive?earlier:latest)[index];
   return <section className="study-results">
-    <div className="section-title"><span className="badge">Measured · Recorded inputs</span>
+    <div className="section-title"><span className="badge">{alert?'Simulation · Archived drill':'Measured · Recorded inputs'}</span>
       <h1>Bench results</h1></div>
     <div className="columns">
-      <div className="stack">
+      <div className={alert?"with-alert":"stack"}>
         <div className="switcher" role="group" aria-label="Experiment">{latest.map((r,i)=>
-          <button key={r.name} aria-pressed={i===index} onClick={()=>select(i)}>{r.name}</button>)}</div>
+          <button key={r.name} aria-pressed={i===index} onClick={()=>select(i)}>{r.name}</button>)}
+          <button aria-pressed={alert} onClick={()=>select(latest.length)}>Alert</button>
+        </div>
+        {alert?<AlertStudy/>:<>
         <div aria-live="polite" className="finding"><h2>{p.title}</h2><strong>{p.value}</strong><p>{p.sub}</p></div>
         <div className="spread"><small>{byDetector?'Nano':night?'M alone':'Baseline'}</small>
           <button className="comparison" onClick={()=>night?showEvents(!events):showArchive(!archive)}>
@@ -57,11 +62,11 @@ export default function Results(){
           <div className="spread"><b>{label}</b><span>{a} → <b className="lav">{b}</b></span></div>
           <div aria-hidden="true"><i style={{width:(100*a/Math.max(a,b))+'%'}}/><i style={{width:(100*b/Math.max(a,b))+'%'}}/></div>
         </div>)}
-        <small>Each pair uses its own scale starting at zero.</small>
+        <small>Each pair uses its own scale starting at zero.</small></>}
       </div>
-      <aside className="panel"><h2>How we measured</h2><p>{p.method}</p>
+      {!alert&&<aside className="panel"><h2>How we measured</h2><p>{p.method}</p>
         <h2>What this means</h2><p>{p.note}</p>
-        <small>{night||archive?'28':'29'} December 2026 · Local experiment archive</small></aside>
+        <small>{night||archive?'28':'29'} December 2026 · Local experiment archive</small></aside>}
     </div>
   </section>;
 }

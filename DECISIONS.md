@@ -201,3 +201,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 29 Dec • Publish the measured CPU tradeoff including wall time, delayed failure and variable workload. Keep the prior comparison available. Separate simulation, recorded inputs and archived receipts throughout the academic material. Do not substitute scripted timing for presenter timing.
 
 29 Dec • Keep CPU timing to millisecond precision and show elapsed cost. Compare ten extra supported observations with ten of twenty matched crossings separately. Native presentation tables are editable. The local 3.5 MB deck embeds isolated browser captures, so publish its source only.
+
+29 Dec • Prefer an interactive replay over relying on screenshots in the emergency cue. The original smoke index has no calibrated units. Missing data is inconclusive. Only the archived sample sequence has matching receipt measurements.

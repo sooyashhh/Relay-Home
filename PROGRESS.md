@@ -198,3 +198,5 @@ Pinned four unmeasured PersonPath22 recordings at 408 labelled grid samples, wit
 29 Dec • Created deliverables/academic-29 report and research draft from frozen data in editable and PDF formats. Repaired a references-only page, verified six rendered Word pages, added the ten-cue rehearsal and waited for dialog opacity before the incident screenshot.
 
 29 Dec • Added latest versus previous CPU and delayed results and a Night crossing view, plus reproducible academic slide source and table audit. Viewed all nine slides in the renderer and Microsoft PowerPoint. Saved local deliverables/academic-29/Relay-Home-viva.pptx. Physical pairing deferred.
+
+29 Dec • Implemented the interactive 05:00 cue. Restore 56 replays the warning and original receipts. Try 44 prevents the warning. Missing reports uncertainty. Revised guide and timed automation. No changes to live policies or dispatch.

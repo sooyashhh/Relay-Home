@@ -87,6 +87,9 @@ async function run(){
       await click('Restore contact');await state('Perimeter closed');
     });
     await cue('Archived drill evidence',async()=>{
+      await click('Results','Alert');await see('259 ms');await see('423 ms');
+      await click('Try 44');await see('No alert');await click('Missing');await see('No data');
+      await click('Restore 56');await see('Device receipts');
       checkReceipts(receipts.records,incident);
       const {recorded,changed}=comparisons(incident,44);
       expect(evaluate(recorded)[0].evidence).toEqual(incident.incidents[0].evidence);

@@ -8,6 +8,8 @@ C:\Users\Suyashhh\Documents\ChatGPT\CPR • feature/relay-final. Owner 29 Dec au
 
 The ten-cue offline rehearsal passed 600010 ms, report and research paper at 97413c5. Results now includes latest metrics and archived comparison on the shared PWA. Latest 900 s replay and browser tests, worker recovery, monitor QA and python scripts/academic-audit.py --viva all passed. Local PowerPoint has nine inspected slides and stays ignored. Current test:rehearsal -- --timed running on updated charts, log .relay-cache/review/final29-test-rehearsal.log. Next preserve updated timing in evidence/entry and isolate GPU diagnostics. See deliverables/academic-29/README.md. Presenter, residential recording and physical devices deferred.
 
+12:01 IST • Source now includes interactive Results → Alert. tests/alert-study.test.ts checks shared rule against archived smoke inputs and receipts. All 115 tests, typecheck, lint, build, test:exam (including 900s repeated public recording), test:home, test:rehearsal accelerated passed. Final interactive timed route started 12:00:48, see .relay-cache/review/interactive29-test-rehearsal.log. Next preserve final timings and verify preview-diagnostics.py against the completed rejected report. Run strict phone DirectML exercise separately and then GPU with no extra workloads.
+
 ## Active checkpoint • 29 December 2026 IST
 
 Working directory C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. Resumed bb874bc. Latest checkpoint by subject “Explain perimeter decisions in the shared 3D lab and prepare the timed examiner route”. No active test jobs. Keep the unrelated installer and deliverables/android untouched. No physical pairing, household video, private credentials or real messages used.
