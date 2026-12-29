@@ -226,3 +226,5 @@ Examiner lab • Reuse the existing PWA for fault injection, power triangle, tim
 29 Dec • Current CPU and directional crossing comparisons now accompany archived charts. Nine-slide PowerPoint with native tables, sourced notes and labelled replay/simulation views stays local. Remaining acceptance includes a human presentation in the room and genuine home footage with consent.
 
 29 Dec • The emergency walkthrough now runs in the existing app, with a choice of archived, changed or missing smoke input and linked test-device times. Keep real Android delivery, physical sensors and human acknowledgement separate.
+
+29 Dec • Require an isolated strict GPU rerun and preserve the concurrent Windows outage as a residual limitation. Use evidence/entry/preview-interruptions.md to discuss why median inference alone cannot establish continuous monitoring.

@@ -203,3 +203,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 29 Dec • Keep CPU timing to millisecond precision and show elapsed cost. Compare ten extra supported observations with ten of twenty matched crossings separately. Native presentation tables are editable. The local 3.5 MB deck embeds isolated browser captures, so publish its source only.
 
 29 Dec • Prefer an interactive replay over relying on screenshots in the emergency cue. The original smoke index has no calibrated units. Missing data is inconclusive. Only the archived sample sequence has matching receipt measurements.
+
+29 Dec • Attribute neither timing gap to a specific operating system component without causal evidence. Do not suppress incident reporting for host stalls or relax the 500 ms limit. Keep failed and clean benchmarks separate.

@@ -170,3 +170,5 @@ Low-light improvement is small. 3,727 night misses remain on two densely labelle
 29 Dec • Run-1798524352767 showed a 16462 ms monitoring interval and both serials frozen at 780615 ms, during a restore point and Windows Update events. Timing is not proof of causality. Further late samples appeared during concurrent checks. Require a complete isolated rerun without changing limits. Do not count a recovered interruption as an uninterrupted pass.
 
 29 Dec • Alert experiment uses simulated readings and earlier emulator/browser receipt data. It cannot establish human acknowledgement or physical notification latency. Keep physical pairing deferred.
+
+29 Dec • The 1800.030 s concurrent run rejected both streams losing coverage during a 16.462 s sampling gap. Both recovered. A further three channel samples failed age or alignment. See evidence/entry/preview-interruptions.md. An isolated run cannot establish stability under concurrent workload, OS stalls or overnight operation.

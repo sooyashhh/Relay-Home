@@ -200,3 +200,5 @@ Pinned four unmeasured PersonPath22 recordings at 408 labelled grid samples, wit
 29 Dec • Added latest versus previous CPU and delayed results and a Night crossing view, plus reproducible academic slide source and table audit. Viewed all nine slides in the renderer and Microsoft PowerPoint. Saved local deliverables/academic-29/Relay-Home-viva.pptx. Physical pairing deferred.
 
 29 Dec • Implemented the interactive 05:00 cue. Restore 56 replays the warning and original receipts. Try 44 prevents the warning. Missing reports uncertainty. Revised guide and timed automation. No changes to live policies or dispatch.
+
+29 Dec • The overlapping GPU session ended after 1800.030 s with a failure on unplanned entrance loss. Recorded counters for two rejected runs and implemented a read-only diagnostic with four unit tests. No owner media used.

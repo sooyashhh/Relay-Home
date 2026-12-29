@@ -223,3 +223,5 @@ Examiner preflight • Use Open-Exam-Lab.cmd from this prepared checkout, the sa
 29 Dec • Check publication tables with python scripts/academic-audit.py. Use --viva only on the prepared laptop with the local screenshot deck. See deliverables/academic-29 for the authoring procedure. Never commit test screenshots or the local deck.
 
 29 Dec • Exercise Results → Alert with npm.cmd run test:exam and test:rehearsal. tests/alert-study.test.ts checks each reading and rounded receipt against evidence/rehearsal20. No projected identifiers or live dispatch.
+
+29 Dec • Use python scripts/preview-diagnostics.py run-NUMBER on a completed offline report to explain stalls. Diagnostics never grant a pass. Preserve rejected observations. Run the strict GPU endurance profile without competing builds, UI automation or inference benchmarks and record concurrent limitations separately.
