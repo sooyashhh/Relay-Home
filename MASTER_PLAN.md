@@ -234,3 +234,5 @@ Examiner lab • Reuse the existing PWA for fault injection, power triangle, tim
 29 Dec evening • Isolated GPU acceptance passed on the unchanged candidate. The concurrent workload interruption stays open as a limit. Prioritize a consented first residential evaluation using deliverables/academic-29/residential-evaluation.md, a human rehearsal and accurate presentation of the measured limitations. No additional detector comparisons or release replacement are required for this checkpoint.
 
 29 Dec • Latest owner priority is academic release readiness. Time-box GPU to one controlled acceptance run, preserve tests, refine cinematic pairing and lab, verify one-click Windows and offline startup, prepare detailed viva and a private RC ZIP with setup and troubleshooting. No architectural rewrite. Household footage and physical pairing later.
+
+29 Dec • Owner time-boxes the loaded GPU follow-up to one controlled endurance attempt after the short control. Finish the academic RC, secure QR and lab refinement, 30 worked viva questions, tested one-click ZIP and troubleshooting. No new unbounded benchmarks. Keep field work deferred.

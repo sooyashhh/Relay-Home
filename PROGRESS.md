@@ -208,3 +208,5 @@ Pinned four unmeasured PersonPath22 recordings at 408 labelled grid samples, wit
 29 Dec 22:27 IST • Completed the pending arrival-based RTSP preview change and exact-frame validity checks. Test-CCTV-GPU.cmd run-1798561452941 passed the full isolated loop and controls. Reviewed sanitized counters and linked both outcomes from deliverables/academic-29. Academic rehearsal and worksheet checkpoint bc1ce7b. No regeneration of the approved presentations, installers or APKs.
 
 29 Dec 22:48 • Added and checked the GPU concurrent profile. 90 s pre-change control run-1798564200648 met strict criteria for the shorter duration. Full 1800 s test run-1798564383900 in progress. Academic candidate will be staged separately.
+
+29 Dec • Added 30 worked viva answers, testable numerical references, extracted startup and troubleshooting instructions and clarified the offline ten-minute guide. Reviewed the existing report, paper and deck against source evidence. Candidate assembly pending.

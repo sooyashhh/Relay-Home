@@ -33,3 +33,7 @@ Open `Relay-Home-viva.pptx` in this folder on the prepared laptop. The file cont
 Run `python scripts/academic-audit.py` from the root for the published tables and cue times. Add `--viva` to check the four editable PowerPoint tables and all nine notes locally. The audit uses only the Python standard library.
 
 For a new local edition, build and run test:home and test:exam first. Verify that incident.png, trip.png and visitor.png came from those isolated fixtures. In the existing authoring runtime set SKILL_DIR to the presentation toolkit root and RUNTIME_PYTHON to the bundled interpreter. Copy scripts/academic-slides.mjs into .relay-cache/defence-slides with access to the bundled @oai/artifact-tool. Execute the copy with the bundled Node from the repository root. Inspect the timestamped file in .relay-cache/defence-output and all nine renders before presenting. Keep successive exports separate.
+
+## Academic release candidate
+
+See [installation and recovery](INSTALL.md) and the [question bank with worked answers](VIVA.md). On the extracted candidate, double-click Open-Exam-Lab.cmd. Start the live Windows hub separately only when needed. Keep the deck, recordings and ZIP local. The [controlled concurrent workload](../../evidence/entry/concurrent-rc.md) supplements the earlier isolated and interrupted tests. Reproduction commands on this page refer to the developer checkout.

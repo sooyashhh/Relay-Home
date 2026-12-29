@@ -178,3 +178,5 @@ Low-light improvement is small. 3,727 night misses remain on two densely labelle
 29 Dec evening • The previous isolated GPU acceptance blocker is cleared for run-1798561452941 only. The simultaneous host stall and extra late observations in run-1798524352767 are still a demonstrated reliability limit. The successful samples did not exercise the optional wait. The separate unit test covers it. No guarantees for between-sample stalls, overnight use, home footage or physical delivery.
 
 29 Dec • A loaded replay is distinct from system-wide suspension or a storage freeze. Keep the original host outage in the evidence. The short control cannot qualify as the 30-minute check.
+
+29 Dec • Residential material, room rehearsal and phone pairing remain outstanding. The examiner fallback without projection consent uses the virtual room, waveforms and measured comparisons. The PowerPoint is local only.

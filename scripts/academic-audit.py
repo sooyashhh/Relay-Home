@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import re
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
@@ -58,6 +59,20 @@ def audit(viva):
     crossings = [detections('low-light-events.csv', m) for m in ('nano', 'm')]
     check([r[1:] for r in study[0][1:]], boxes, 'Observation counts')
     check([r[1:] for r in study[1][1:]], crossings, 'Crossings')
+    viva_text = (out/'VIVA.md').read_text(encoding='utf8')
+    questions = re.split(r'(?m)^\*\*(\d+)\. ', viva_text)
+    check(questions[1::2], [str(i) for i in range(1, 31)], 'Viva question order')
+    for i, answer in enumerate(questions[2::2], 1):
+        check(len(answer.partition('?**')[2].strip()) > 60, True, f'Missing worked answer {i}')
+    for value in boxes[2]:
+        check(value in questions[30], True, 'Question 15 observation '+value)
+    for hit, extra, missed, precision, recall in crossings:
+        for value in (f'{hit} of {int(hit)+int(missed)}', precision, recall.replace('.00%', '%')):
+            check(value in questions[32], True, 'Question 16 crossing '+value)
+    for index in (0, 2):
+        for value in samples[index][2:4]:
+            check(value in questions[50], True, 'Question 25 CPU '+value)
+    print('PASS 30 viva answers and reported low-light and CPU comparisons')
     for path in sorted(evidence.glob('exam-rehearsal*.json')):
         run = json.loads(path.read_text(encoding='utf8'))
         check([run[k] for k in ('timed', 'physical', 'liveDispatch', 'recording')], [True, False, False, 'PP63'], path.name)

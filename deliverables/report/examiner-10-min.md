@@ -6,7 +6,7 @@ Can an entrance monitor distinguish a crossing from a warning, and can the homeo
 
 ## Before the room opens
 
-1. On the prepared development laptop, use the current web build. Open **Open-Exam-Lab.cmd** and leave its window open. The offline lab runs on this laptop only. Its four tools are Electrical lab, 3D home, Recording and Results. Existing release executables predate these tools.
+1. Extract the full academic ZIP or use the prepared development checkout. Open **Open-Exam-Lab.cmd** and leave its window open. The offline lab runs on this laptop only. Its four tools are Electrical lab, 3D home, Recording and Results. For this route keep the separate live hub closed unless it is already needed for household monitoring.
 2. In a separate tab, prepare a second copy of the local lab page on **Recording**. Changing tools closes the recording. Keep the authorized video and matching analysis local. Rehearse with the network disconnected after the build. Avoid projecting personal images, addresses, QR codes, PINs, alert topics or device labels.
 3. Open **Results → Alert** and check the archived device receipts. For an optional camera example use slide 2 in the local viva deck. It shows a captured browser test incident with no linked photo or confirmed delivery. Keep pairing deferred and do not play a real alarm.
 4. Keep the [existing short walkthrough](../../evidence/entry/examiner.md) available. A failed video, missing consent or unavailable hardware is a reason to switch to explicitly labelled simulation. Do not infer a pass.
