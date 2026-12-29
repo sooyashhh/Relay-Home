@@ -1,10 +1,11 @@
 import {chromium,expect} from '@playwright/test';
 import {mkdirSync} from 'node:fs';
 import {join,resolve} from 'node:path';
+import {releaseLab} from './release-check';
 import {examLab} from './exam-lab';
 
 async function check(){
-  const server=await examLab();
+  const server=await (process.env.RELAY_EXAM_RELEASE?releaseLab():examLab());
   const browser=await chromium.launch({channel:'chrome',headless:true});
   try{
     const dir=resolve('.relay-cache/exam-check');
@@ -136,6 +137,6 @@ async function check(){
     }
     expect(errors).toEqual([]);
     console.log('PASS isolated lab, electrical limits, drill, comparison charts, 3D practice, recording intake, responsive layout and network isolation');
-  }finally{await browser.close();server.close();}
+  }finally{await browser.close();await server.close();}
 }
 check().catch(e=>{console.error(e);process.exitCode=1;});

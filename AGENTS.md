@@ -237,3 +237,5 @@ Examiner preflight • Use Open-Exam-Lab.cmd from this prepared checkout, the sa
 29 Dec • The concurrent time box is closed. Verify archived run-1798564383900 via python scripts/cctv-report-test.py. Keep the prior rejected observations. Do not repeat endurance testing without a material change.
 
 29 Dec • QR and offline lab validation includes the disconnected no-media assertion. Never record a QR or active claim in a screenshot. Use npm.cmd run test:qr -- --wifi, test:phone-ui and test:home after changes to camera mounting.
+
+29 Dec • See evidence/entry/academic-rc.md. Always use --phone --academic together for candidate builds and Windows checks. Use python scripts/academic-archive.py RC2 or a new unused number, never replace RC1. Verify isolated extraction with RELAY_EXAM_RELEASE, test:hall and test:exam. Keep release binaries and PowerPoint local.

@@ -35,7 +35,13 @@ export async function examLab(){
   return {url:'http://'+host+'/home/',close:()=>server.close()};
 }
 
-if(process.argv.includes('--open'))void examLab().then(({url})=>{
+if(process.argv.includes('--open')||process.argv.includes('--verify'))void examLab().then(({url,close})=>{
+  if(process.argv.includes('--verify')){
+    console.log('VERIFY '+url);
+    process.stdin.once('data',()=>{close();process.stdin.pause();});
+    process.stdin.once('end',close);
+    return;
+  }
   const page=url+(process.argv.includes('--recording')?'#recording':'');
   console.log('Relay Home | Offline lab | No dispatch\n'+page+'\nKeep this window open. Press Ctrl+C to finish.');
   spawn('explorer.exe',[page],{windowsHide:true,stdio:'ignore'}).on('error',()=>console.log('Open the local link above.'));

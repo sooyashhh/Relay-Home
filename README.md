@@ -5,13 +5,19 @@ The mobile-first PWA shares one headless Windows AI hub with desktop browsers. T
 
 Start with the [latest handoff](HANDOFF.md), [architecture](ARCHITECTURE.md) and [remaining milestones](MASTER_PLAN.md). The [tracking comparison](evidence/entry/crowd-study.md) and [independent detector check](evidence/entry/detector-study.md) document missed people and false alerts. For virtual cameras, see the [one-click CCTV suite](evidence/entry/cctv-suite.md). The [30-minute replay](evidence/entry/cctv-endurance.md) verified two independent test hubs. Physical recorder and phone checks are pending.
 
-**Current local Crowd build** · Extract RelayHome-Phone-Tracking-Crowd.zip and double-click **Relay Home Phone.exe**. Pair an iPhone or Android browser over trusted home Wi-Fi, then choose **Use this phone as a camera**. Keep the camera page visible and unlocked. Windows handles detection. See the [setup and safe test guide](deliverables/phone/START-HERE.md). Physical device acceptance is pending.
+## Academic release candidate
+
+Extract the full local **RelayHome-Academic-RC1.zip**. Double-click **Open-Exam-Lab.cmd** for the offline examiner experience or **Relay Home.exe** for the separate Windows hub. See [installation and troubleshooting](deliverables/academic-29/INSTALL.md), [ten-minute demonstration](deliverables/report/examiner-10-min.md), [30 viva answers](deliverables/academic-29/VIVA.md) and [academic materials](deliverables/academic-29/README.md). The [RC verification record](evidence/entry/academic-rc.md) includes the expected ZIP checksum. The [concurrent GPU replay](evidence/entry/concurrent-rc.md) covers a specific test workload. The [prior interruptions](evidence/entry/preview-interruptions.md) remain relevant.
+
+## Previous local builds
+
+**Earlier local Crowd build** · Extract RelayHome-Phone-Tracking-Crowd.zip and double-click **Relay Home Phone.exe**. Pair an iPhone or Android browser over trusted home Wi-Fi, then choose **Use this phone as a camera**. Keep the camera page visible and unlocked. Windows handles detection. See the [setup and safe test guide](deliverables/phone/START-HERE.md). Physical device acceptance is pending.
 
 **Earlier Windows WiFi edition** · Extract the local RelayHome-WiFi.zip and open **Relay Home WiFi.exe**. The [current homeowner guide](deliverables/wifi/START-HERE.md) covers the one-time phone certificate, home Wi-Fi QR approval, device removal and included CCTV decoder. The native receiver is optional. Physical phone and recorder tests are pending.
 
 **Earlier Session 3 local build** · On the development laptop, open `.relay-cache\one-click\Relay Home Session 3.exe`. Follow the [homeowner guide](deliverables/session-3/START-HERE.md) for QR approval and CCTV setup. See [examiner walkthrough](evidence/entry/examiner.md), [controlled comparisons](evidence/entry/session-3-results.md) and [draft academic files](deliverables/session-3/). The published 1.14 release below is separate.
 
-## One-click Windows app
+## Earlier one-click Windows app (1.14)
 
 Extract the whole ZIP and double-click **Start-Demo.cmd**. It launches **deliverables/Relay Home 1.14.exe** on Windows x64 with Chrome or Edge. Allow the first launch to prepare its local files. If an older copy is active, disarm any watch and choose **Exit Relay Home** from its tray menu before opening 1.14. The older desktop shortcut may still open 1.6.
 

@@ -28,7 +28,9 @@ async function run(){
   }finally{await input.close();}
   process.env.RELAY_PERSON_PROVIDER='cpu';
   const {proposals,personBoxes,personProvider}=await import('./windows/models');
-  const local=resolve('.relay-cache/one-click/decoder/ffmpeg.exe');
+  const portable=process.argv.includes('--portable');
+  const local=resolve(portable?'decoder/ffmpeg.exe':'.relay-cache/one-click/decoder/ffmpeg.exe');
+  if(portable&&(!existsSync(local)||!process.env.LOCALAPPDATA))throw Error('Incomplete offline package');
   const decoder=spawn(existsSync(local)?local:'ffmpeg',['-nostdin','-v','error','-xerror',
     '-protocol_whitelist','file,pipe','-threads','2','-filter_threads','1','-f','mov','-i',file,
     '-map','0:v:0','-an','-sn','-dn','-vf','setpts=PTS-STARTPTS,fps=5:start_time=0,scale=416:416:force_original_aspect_ratio=decrease',
@@ -64,12 +66,15 @@ async function run(){
     }
     if(!await closed||pending.length||(await stat(file)).mtimeMs!==metadata.mtimeMs)throw Error('Incomplete video.');
     parseRecording(data);
-    const folder=resolve('.relay-cache/hall');
+    const folder=portable?resolve(process.env.LOCALAPPDATA!,'Relay Home','Recorded reviews'):resolve('.relay-cache/hall');
     await mkdir(folder,{recursive:true});
     const name='recorded-'+Date.now()+'.relay.json';
     await writeFile(join(folder,name),JSON.stringify(data),{flag:'wx'});
     console.log('RECORDED | No alerts |',data.frames.length,'samples at 5 Hz | processing seconds',((performance.now()-started)/1000).toFixed(1));
-    console.log('Open Lab > Recording. Select the original video and .relay-cache/hall/'+name);
+    if(portable){
+      console.log('In Recording, select the original and this result from %LOCALAPPDATA%/Relay Home/Recorded reviews');
+      console.log(name);
+    }else console.log('Open Lab > Recording. Select the original video and .relay-cache/hall/'+name);
   }finally{if(decoder.exitCode===null)decoder.kill();}
 }
 run().catch(()=>{console.error('No analysis saved. Use a readable local MP4 up to 30 minutes with a constant aspect ratio, installed project dependencies and a local decoder.');process.exitCode=1;});

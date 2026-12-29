@@ -4,6 +4,7 @@ import {readFileSync,mkdirSync} from 'node:fs';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {resolve,join} from 'node:path';
+import {checkReleaseRecording} from './release-check';
 import {homeFixture} from './home-fixture';
 
 async function run(){
@@ -18,6 +19,7 @@ async function run(){
   const report=resolve('.relay-cache/hall',name!);
   const data=JSON.parse(readFileSync(report,'utf8'));
   expect(data.frames.length).toBe(75);
+  if(process.env.RELAY_EXAM_RELEASE)await checkReleaseRecording(file,report);
   const {host,origin,cert,close}=await homeFixture();
   const trust=createHash('sha256').update(new X509Certificate(cert).publicKey.export({format:'der',type:'spki'})).digest('base64');
   const browser=await chromium.launch({channel:'chrome',headless:true,args:['--ignore-certificate-errors-spki-list='+trust]});

@@ -217,3 +217,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 29 Dec • Treat the loaded pass as evidence for the measured workload alone. The prior machine-wide interruption was not reproduced. No positive waits were sampled, so do not attribute the pass to the timing fix.
 
 29 Dec • Keep certificate verification visible as first-time help on the existing QR screen. Leave the QR action immediately available to returning phones. Stop camera capture after publishing permission is lost and remove the unused video element.
+
+29 Dec • Verify the existing RC against every staged hash after extraction outside the checkout. Check both ONNX dependency paths explicitly. An unrelated node_modules directory on the user profile must never supply missing runtime files. Keep the earlier sealed Android debug build optional.

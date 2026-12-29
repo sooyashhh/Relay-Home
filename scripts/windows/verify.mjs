@@ -8,7 +8,10 @@ import { join, resolve } from 'node:path';
 import { createServer } from 'node:net';
 
 const phone=process.argv.includes('--phone');
-const app = phone?resolve('.relay-cache/one-click/Relay Home Phone.exe'):
+const academic=process.argv.includes('--academic');
+if(academic&&!phone)throw Error('Use --phone --academic to check the complete candidate');
+const cache=academic?'.relay-cache/academic-rc':'.relay-cache/one-click';
+const app = academic?resolve(cache,'Relay Home Academic RC.exe'):phone?resolve('.relay-cache/one-click/Relay Home Phone.exe'):
   process.argv.includes('--lan')?resolve('.relay-cache/one-click/Relay Home WiFi.exe'):
   process.argv.includes('--session3')?resolve('.relay-cache/one-click/Relay Home Session 3.exe'):
   process.argv.includes('--preview')?resolve('.relay-cache/one-click/Relay Home Preview.exe'):
@@ -61,12 +64,12 @@ try {
       assert.match(lines,/RESTORED /);
     }
   }
-  await mkdir('.relay-cache/one-click',{recursive:true});
-  if(phone)await copyFile(join(data,'phone-preview.png'),'.relay-cache/one-click/phone-preview.png');
-  await copyFile(join(data,'check.png'),'.relay-cache/one-click/check.png');
+  await mkdir(cache,{recursive:true});
+  if(phone)await copyFile(join(data,'phone-preview.png'),join(cache,'phone-preview.png'));
+  await copyFile(join(data,'check.png'),join(cache,'check.png'));
   for(const theme of ['light','dark'])for(const width of [1366,390]){
     const name='home-'+theme+'-'+width+'.png';
-    await copyFile(join(data,name),join('.relay-cache/one-click',name));
+    await copyFile(join(data,name),join(cache,name));
   }
   const startup=spawn(exe,['--check','--auto'],{env,cwd:dir,windowsHide:true});
   const [startupCode]=await once(startup,'exit');

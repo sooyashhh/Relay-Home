@@ -1,14 +1,27 @@
 // Build on the project Windows x64 PC using the already installed, pinned tools.
 import { build } from 'esbuild';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
 if (process.platform!=='win32'||process.arch!=='x64') throw Error('Use Windows x64');
-const cache = resolve('.relay-cache/one-click');
+const academic=process.argv.includes('--academic');
+if(academic&&!process.argv.includes('--phone'))throw Error('Use --phone --academic for the academic candidate');
+const cache = resolve(academic?'.relay-cache/academic-rc':'.relay-cache/one-click');
 mkdirSync(cache,{recursive:true});
-const out = process.argv.includes('--phone')?join(cache,'Relay Home Phone.exe'):
+if(academic){
+  // Stage separately from sealed editions, reusing the previously verified inputs.
+  for(const name of ['ffmpeg-lan.zip','node-'+process.version+'-license.txt']){
+    const original=resolve('.relay-cache/one-click',name);
+    if(existsSync(original)&&!existsSync(join(cache,name)))copyFileSync(original,join(cache,name));
+  }
+  await build({entryPoints:['scripts/exam-lab.ts'],bundle:true,platform:'node',target:'node22',
+    format:'cjs',outfile:join(cache,'lab.cjs')});
+  await build({entryPoints:['scripts/hall-review.ts'],bundle:true,platform:'node',target:'node22',
+    external:['onnxruntime-node'],format:'cjs',outfile:join(cache,'hall.cjs')});
+}
+const out = academic?join(cache,'Relay Home Academic RC.exe'):process.argv.includes('--phone')?join(cache,'Relay Home Phone.exe'):
   process.argv.includes('--lan')?join(cache,'Relay Home WiFi.exe'):
   process.argv.includes('--session3')?join(cache,'Relay Home Session 3.exe'):
   process.argv.includes('--preview')?join(cache,'Relay Home Preview.exe'):

@@ -203,3 +203,5 @@ Open-Exam-Lab.cmd → scripts/exam-lab.ts serves allowlisted built PWA assets on
 29 Dec • scripts/windows/rtsp.ts prefers pending analysis when a newer frame exists and the old result exceeds 320 ms. The same shared 180 ms maximum wait applies. After base64 encoding recheck exact image identity and 500 ms age. No change to detection, phone controls or alarm thresholds.
 
 29 Dec • BrowserAccess shows first-time certificate help and expires invitations on the existing hub schedule. PWA polling pauses during proof exchange. Only a device with publish permission mounts the hidden media element. Shared Lab and Results routes retain the same controls and input model.
+
+29 Dec • The academic ZIP contains a separate Windows hub and the shared offline PWA assets. The offline launcher uses bundled Node on IPv4 loopback with static GET only. Offline/hall.cjs loads bundled FFmpeg, CPU Nano and ONNX, writing private .relay.json under LOCALAPPDATA/Relay Home/Recorded reviews. No new frontend or public listener. See scripts/academic-archive.py and scripts/release-check.ts.
