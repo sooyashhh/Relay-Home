@@ -218,3 +218,5 @@ Pinned four unmeasured PersonPath22 recordings at 408 labelled grid samples, wit
 29 Dec 23:23 • RC1 packed, 168 files verified. Chrome/Edge startup and persistence, automatic tray invocation, offline launcher, portable recorded analysis, original browser case and bundled night RTSP passed. Added current README entry and evidence/entry/academic-rc.md. Earlier installers and releases unchanged.
 
 29 Dec 23:27 IST • Verified GitHub feature/relay-final at 98644e6 after a clean secret and object scan. No main or v1.14 change. Final root suite 117/117. Native and delayed CPU overlapping camera tests passed alongside completed GPU, examiner and release acceptance. Final handoff follows this code checkpoint.
+
+30 Dec • Verified RC1 hash against rollback 1242982. Reviewed all six pages and nine slides and notes. Corrected fault timing log and added analytical grid and boundary checks. No detector or stress rerun.

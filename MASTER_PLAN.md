@@ -244,3 +244,5 @@ Examiner lab • Reuse the existing PWA for fault injection, power triangle, tim
 29 Dec • RC1 sealed. Use Open-Exam-Lab.cmd for the offline examination, Relay Home.exe for the live hub and Review-Hall.cmd for an authorized local video. No videos supplied. The next study requires the owner’s private reference and permissions.
 
 29 Dec • RC1 independent release gates complete at 98644e6. Remaining academic work depends on authorized hall footage, presenter and room rehearsal, and later owner-supervised field verification. Keep physical claims pending.
+
+30 Dec • Final audit before fieldwork. Correct misleading displays, assess evidence boundaries, prepare FINAL_AUDIT.md and TEAM.md for three presenters, verify local independent operation. Preserve the existing release.

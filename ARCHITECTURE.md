@@ -207,3 +207,5 @@ Open-Exam-Lab.cmd → scripts/exam-lab.ts serves allowlisted built PWA assets on
 29 Dec • The academic ZIP contains a separate Windows hub and the shared offline PWA assets. The offline launcher uses bundled Node on IPv4 loopback with static GET only. Offline/hall.cjs loads bundled FFmpeg, CPU Nano and ONNX, writing private .relay.json under LOCALAPPDATA/Relay Home/Recorded reviews. No new frontend or public listener. See scripts/academic-archive.py and scripts/release-check.ts.
 
 29 Dec • RC1 acceptance covers independent production RTSP and HTTPS replay paths sharing CPU resources. The optional injected worker delay exists only in the test harness. No change to protection logic or shared mobile UI architecture.
+
+30 Dec • The same single-phase simulation rejects negative RMS values before evaluating resets. The electrical display now separates elapsed time since fault inception from time into the current step. The four-cycle time axis adapts with frequency.

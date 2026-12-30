@@ -24,6 +24,7 @@ export type Breaker={cause?:Trip;pending?:Trip;elapsed:number;current:number};
 export const closedBreaker:Breaker={elapsed:0,current:0};
 export function stepBreaker(b:Breaker,reading:{vrms:number;irms:number},dtMs:number,reset=false):Breaker{
   if(![reading.vrms,reading.irms,dtMs].every(Number.isFinite)||dtMs<0)throw Error('Missing measurement');
+  if(reading.vrms<0||reading.irms<0)throw Error('RMS values cannot be negative');
   const voltage=reading.vrms>limits.high+1e-8?'Overvoltage':reading.vrms<limits.low-1e-8?'Undervoltage':undefined;
   const overload=reading.irms>limits.current+1e-8;
   if(reset&&!voltage&&!overload)return closedBreaker;

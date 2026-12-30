@@ -53,3 +53,43 @@ test('the AC power triangle conserves apparent power over leading and lagging lo
   }
   assert.equal(measureCircuit({...referenceCircuit,amps:0}).vars,0);
 });
+
+test('an invalid RMS measurement cannot clear a latched trip',()=>{
+  const latched=stepBreaker(closedBreaker,{vrms:230,irms:14},300);
+  assert.equal(latched.cause,'Overcurrent');
+  for(const [vrms,irms] of [[230,-1],[-1,5],[NaN,0],[230,Infinity]]){
+    assert.throws(()=>stepBreaker(latched,{vrms,irms},0,true));
+    assert.equal(latched.cause,'Overcurrent');
+  }
+});
+
+test('alternating voltage faults and limit equality do not accumulate a trip',()=>{
+  for(const vrms of [190,255]){
+    assert.equal(stepBreaker(closedBreaker,{vrms,irms:10},10000).cause,undefined);
+  }
+  const sag=stepBreaker(closedBreaker,{vrms:189,irms:10},499);
+  const swell=stepBreaker(sag,{vrms:256,irms:10},499);
+  assert.equal(swell.cause,undefined);
+  assert.equal(stepBreaker(swell,{vrms:256,irms:10},1).cause,'Overvoltage');
+});
+
+test('four-cycle sample grid agrees with sinusoidal RMS, energy, phase and apparent power',()=>{
+  let count=0;
+  for(const frequency of [40,47,50,60,65])for(const voltage of [0,190,230,255,300])
+    for(const amps of [0,5,10,14,20])for(const phase of [0,30,60,90]){
+      const m=measureCircuit({frequency,voltage,amps,phase});
+      const angle=phase*Math.PI/180,s=voltage*amps;
+      const near=(a:number,b:number)=>assert.ok(Math.abs(a-b)<1e-8,`${a} vs ${b}`);
+      assert.equal(m.rate,frequency*128);
+      near(m.waves.at(-1)!.t+1/m.rate,4/frequency);
+      near(m.waves[32].v,Math.SQRT2*voltage);
+      near(m.waves[0].a,-Math.SQRT2*amps*Math.sin(angle));
+      near(m.vrms,voltage);near(m.irms,amps);near(m.va,s);
+      near(m.watts,s*Math.cos(angle));near(m.vars,s*Math.sin(angle));
+      near(Math.hypot(m.watts,m.vars),m.va);
+      near(m.waves.reduce((j,p)=>j+p.v*p.a/m.rate,0),s*Math.cos(angle)*4/frequency);
+      if(s)near(m.pf!,Math.cos(angle));else assert.equal(m.pf,null);
+      count++;
+    }
+  assert.equal(count,500);
+});

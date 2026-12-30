@@ -66,3 +66,5 @@ Implement incrementally alongside critical engineering without interrupting acti
 29 Dec evening • The final guide follows the existing responsive Results → Alert and Night controls. Keep the captured PowerPoint views local. No visual redesign required for the field worksheet.
 
 29 Dec • First-time trust, QR scan and explicit approval now have a single primary action, tabular comparison digits, countdown and expandable help. The lab emphasizes the waveform, active power and breaker state with quiet navy surfaces. Reviewed the 320/390/768/1366 px onboarding views, phone/tablet/desktop lab and monitoring renders, clear footage, focus, contrast, touch sizes and reduced motion. Keep QR claims and live images out of public artifacts.
+
+30 Dec • Exam audit paired phone and projection widths. Keep four-cycle time span, separate RMS scales, undefined PF at zero VA and actual fault duration legible. An active SOS action in the connected lab needs visible feedback even though local simulation controls do not dispatch.
