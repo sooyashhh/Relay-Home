@@ -5,7 +5,11 @@ The mobile-first PWA shares one headless Windows AI hub with desktop browsers. T
 
 Start with the [latest handoff](HANDOFF.md), [architecture](ARCHITECTURE.md) and [remaining milestones](MASTER_PLAN.md). The [tracking comparison](evidence/entry/crowd-study.md) and [independent detector check](evidence/entry/detector-study.md) document missed people and false alerts. For virtual cameras, see the [one-click CCTV suite](evidence/entry/cctv-suite.md). The [30-minute replay](evidence/entry/cctv-endurance.md) verified two independent test hubs. Physical recorder and phone checks are pending.
 
-## Academic release candidate
+## Final academic audit and demonstration
+
+Use the separately extracted **RelayHome-Academic-RC3.zip** on the prepared laptop. Start **Open-Exam-Lab.cmd** and confirm **Offline lab**. The connected hub runs separately. Read the [examiner audit](FINAL_AUDIT.md), [three-speaker script](deliverables/academic-29/TEAM.md) and [worked questions](deliverables/academic-29/VIVA.md). The ten-minute route requires no home video, account or phone. The ZIP, slides and private recordings stay off this branch.
+
+## Academic RC1 rollback
 
 Extract the full local **RelayHome-Academic-RC1.zip**. Double-click **Open-Exam-Lab.cmd** for the offline examiner experience or **Relay Home.exe** for the separate Windows hub. See [installation and troubleshooting](deliverables/academic-29/INSTALL.md), [ten-minute demonstration](deliverables/report/examiner-10-min.md), [30 viva answers](deliverables/academic-29/VIVA.md) and [academic materials](deliverables/academic-29/README.md). The [RC verification record](evidence/entry/academic-rc.md) includes the expected ZIP checksum. The [concurrent GPU replay](evidence/entry/concurrent-rc.md) covers a specific test workload. The [prior interruptions](evidence/entry/preview-interruptions.md) remain relevant.
 

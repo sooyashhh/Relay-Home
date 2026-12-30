@@ -46,7 +46,7 @@ Use the [ten-minute guide](../report/examiner-10-min.md) for the sequence. For a
 
 ## Emergency response and security
 
-**19. How do a threshold, missing sample and receipt interact?** Open Results → Alert. The archived readings are 23, 33, 45 and 56 one simulated second apart. The consecutive high readings confirm the warning after three simulated seconds. Change 56 to 44 or remove the final sample. No qualifying pair remains. Try 45 to test equality. A changed experiment cannot inherit a device receipt.
+**19. How do a threshold, missing sample and receipt interact?** Open Results → Alert. The archived readings are 23, 33, 45 and 56 one simulated second apart. The consecutive high readings confirm the warning after three simulated seconds. Change 56 to 44 or remove the final sample. No qualifying pair remains. The third reading of 45 already counts at equality. The automated test also checks a final 45. The controls offer 56, 44 and Missing. A changed experiment cannot inherit a device receipt.
 
 **20. Can you quote the emergency response time?** The archived Android emulator and browser round trips were approximately 259 ms and 423 ms. They come from the original drill. Simulated detection time, measured receipt delay and human response use different clocks. Adding them into one field performance claim would be invalid. A receipt confirms a software event, not that a person acted on it.
 

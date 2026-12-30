@@ -225,3 +225,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 30 Dec • Preserve the dated paper, report and slides as measured evidence. Explain their scope and any superseded phrasing with a companion audit. Retain the exact RC1 files. A distinct RC2 is warranted for the integrated SOS and electrical corrections.
 
 30 Dec • Keep dated benchmark labels and annotate them in the examiner audit. Prefer a separate candidate over changing RC1 or requiring manual replacement of files. The offline launcher is the default for class. Connected SOS is live even on the Lab tab.
+
+30 Dec • Select RC3 for the handoff because link verification found missing local evidence in RC2. No application changes between the two. Retain the original evidence and deck, include the audit and ten-minute three-person route in the ZIP, and send only reviewed source and memory to feature/relay-final.

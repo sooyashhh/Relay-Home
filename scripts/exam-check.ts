@@ -118,6 +118,9 @@ async function check(){
     await click('Restore 56');await expect(smoke.getByText('259 ms')).toBeVisible();
     await shot('receipts-mobile',390,844);await shot('receipts',1366,768);
     await click('3D home');await expect(p.locator('canvas').first()).toBeVisible();
+    await click('Living & dining');await click('Check Living & dining');
+    await expect(p.getByText(/Correct. The entrance/)).toBeVisible();
+    await shot('quiz',390,844);await shot('quiz-desktop',1366,768);
     await click('Night view');await expect(btn('Day view')).toBeVisible();
     await expect(p.locator('.practice .plan[aria-busy="false"] canvas')).toBeVisible({timeout:20000});
     const signal=p.locator('.exercise-detail [role=status]');

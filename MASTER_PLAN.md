@@ -248,3 +248,5 @@ Examiner lab • Reuse the existing PWA for fault injection, power triangle, tim
 30 Dec • Final audit before fieldwork. Correct misleading displays, assess evidence boundaries, prepare FINAL_AUDIT.md and TEAM.md for three presenters, verify local independent operation. Preserve the existing release.
 
 30 Dec • Usability audit complete. Preserve the guided camera choices, explicit live SOS warning, and original offline route. Use a separate RC2 to present the corrections. The remaining evidence must be obtained with physical equipment and a consenting owner.
+
+30 Dec • FINAL ACADEMIC AUDIT AND POLISH complete. Remaining work is owner and team dependent. Assign speakers, confirm department format, rehearse on actual projection, obtain consent and independent labels, then perform physical acceptance. Preserve all three local candidates. No residential rating or 24/7 assurance.

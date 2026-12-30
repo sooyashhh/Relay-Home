@@ -70,3 +70,5 @@ Implement incrementally alongside critical engineering without interrupting acti
 30 Dec • Exam audit paired phone and projection widths. Keep four-cycle time span, separate RMS scales, undefined PF at zero VA and actual fault duration legible. An active SOS action in the connected lab needs visible feedback even though local simulation controls do not dispatch.
 
 30 Dec • Inspected paired mobile/desktop screenshots of onboarding, monitor, setup, coverage, editor, alerts, incident sheet, settings and all lab tools. Retested 390 px edit completion and Arm entrance above the dock. Noncritical permission denial uses amber. The connected Lab now shows initial SOS status. Up-to-date desktop and mobile screenshots remain in .relay-cache/monitor-layout and .relay-cache/exam-check.
+
+30 Dec • Final RC review inspected the Windows setup light and dark views, recorder, denial and sharing, offline room quiz and alert views. Preserve local projector-readable screenshots for QA only. Further presentation-room verification requires the students.

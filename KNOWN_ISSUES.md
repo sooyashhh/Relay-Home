@@ -192,3 +192,5 @@ Low-light improvement is small. 3,727 night misses remain on two densely labelle
 30 Dec • Original RC1 could describe the final step of a 300 ms trip as 100 ms. It also hid SOS feedback on the connected Lab tab. Use the correction or disclose those limitations. No actual protection relay, meter or household evidence is claimed.
 
 30 Dec • Confirm arm exceeded 12 s once during concurrent build and browser activity. Unchanged isolated permission, sharing, PIN and revocation checks passed. Keep builds out of class. Legacy Windows setup still has earlier light and dark themes. Large web bundle warnings remain.
+
+30 Dec • The timed script is a budget, not a human performance. Physical permission and delivery, projector visibility, institutional submission requirements, private hall evaluation, power and overnight coverage remain open. The paper is a draft. Date the CPU pair, disclose night misses and avoid unverified field claims. See FINAL_AUDIT.md.

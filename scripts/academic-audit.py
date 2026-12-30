@@ -73,11 +73,25 @@ def audit(viva):
         for value in samples[index][2:4]:
             check(value in questions[50], True, 'Question 25 CPU '+value)
     print('PASS 30 viva answers and reported low-light and CPU comparisons')
+    team = (out/'TEAM.md').read_text(encoding='utf8')
+    cues = re.findall(r'(?m)^\| (\d{2}):(\d{2})–(\d{2}):(\d{2}) \| ([ABC])', team)
+    check(len(cues), 10, 'Team presentation cues')
+    deadlines = []
+    for sm, ss, em, es, speaker in cues:
+        start, stop = int(sm)*60+int(ss), int(em)*60+int(es)
+        check(start*1000, deadlines[-1] if deadlines else 0, 'Handover gap')
+        check(stop > start, True, 'Invalid handover')
+        deadlines.append(stop*1000)
+    check(deadlines[-1], 600000, 'Team duration')
+    check({r[-1] for r in cues}, {'A', 'B', 'C'}, 'All presenters')
+    print('PASS three speakers, ten continuous slots, 600 seconds budgeted')
     for path in sorted(evidence.glob('exam-rehearsal*.json')):
         run = json.loads(path.read_text(encoding='utf8'))
         check([run[k] for k in ('timed', 'physical', 'liveDispatch', 'recording')], [True, False, False, 'PP63'], path.name)
         start = 0
         check(len(run['result']), 10, path.name)
+        if path.stem.endswith('interactive'):
+            check([c['deadlineMs'] for c in run['result']], deadlines, 'Interactive slot boundaries')
         for cue in run['result']:
             check(start <= cue['startMs'] <= cue['finishMs'] < cue['deadlineMs'], True, cue['name'])
             start = cue['deadlineMs']
