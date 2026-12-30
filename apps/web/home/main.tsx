@@ -62,6 +62,11 @@ function App(){
   const monitoring=useRef(tab==='Home');
   useEffect(()=>{monitoring.current=tab==='Home';},[tab]);
   const camera=usePhoneCamera(api,!!data?.canPublish);
+  const noticeButton=useRef<HTMLButtonElement>(null);
+  useEffect(()=>{if(notice.startsWith('SOS requested'))noticeButton.current?.scrollIntoView({block:'nearest'});},[notice]);
+  useEffect(()=>{
+    if(camera.stream||camera.error)notify(old=>old==='Phone connected'?'':old);
+  },[camera.stream,camera.error]);
   const online=phase==='online',offline=phase==='offline';
   function close(){open('');warn('');}
   useEffect(()=>{
@@ -95,7 +100,7 @@ function App(){
         }
       }catch(e){
         if(!active||token!==generation.current)return;
-        if((e as {status?:number}).status===401){set(undefined);change('pair');after=0;image='';open('');return;}
+        if((e as {status?:number}).status===401){notify('');set(undefined);change('pair');after=0;image='';open('');return;}
         stale();
       }
       if(active)timer=window.setTimeout(poll,document.hidden?6000:interval);
@@ -189,9 +194,9 @@ function App(){
     {tab==='Home'&&video&&!clearView&&<div aria-hidden="true" className="live-backdrop" style={{backgroundImage:'url(data:image/bmp;base64,'+f!.bitmap+')'}}/>}
     <header><Brand/>{data&&<button className="sos" disabled={!online} onClick={()=>open('sos')}><Icon name="SOS"/> SOS</button>}</header>
     {camera.stream&&<div className="camera-on"><span><i className="dot"/> {armed?'Camera on · Stopping triggers a fault':'Camera on · Keep this screen open'}</span>{camera.stop}</div>}
-    {camera.error&&<p role="alert">{camera.error}</p>}
+    {camera.error&&<p role="alert" className={armed?'urgent':'amber'}>{camera.error}</p>}
     {offline&&<div role="alert" className="banner">Hub offline · {last.current?'Last update '+time(last.current):'Waiting to reconnect'}. Live controls paused.</div>}
-    {notice&&online&&tab!=='Lab'&&<button className="banner" onClick={()=>notify('')}>{notice} <Icon name="Close"/></button>}
+    {notice&&online&&<button ref={noticeButton} className="banner" aria-live="polite" onClick={()=>notify('')}>{notice} <Icon name="Close"/></button>}
     {tab!=='Home'&&online&&alarm&&active&&<button className="banner" onClick={()=>open(active.incidentId)}>{active.sourceKind==='live'?'Live alert':'Replay'} · {title(active)} <Icon name="Arrow"/></button>}
     {error&&!sheet&&<p role="alert">{error}</p>}
     {pairing?<main className="welcome panel">
@@ -231,7 +236,7 @@ function App(){
             <div className="phone-launch"><div className="symbol"><Icon name="Video"/></div>
             <h2>{f?.mine?'Resume sharing':'Watch from this phone'}</h2>{camera.launch(!!f?.mine,online)}</div>:
           <div className="no-video"><Icon name="Video"/><b>{offline?'Video unavailable':camera.stream?'Waiting for fresh frames':watch.feedLost?'Camera disconnected':armed?'Private camera':'No camera streaming'}</b>
-            <small>{camera.stream?'Keep this tab open.':armed?'Check the source device for video.':'Open Set up camera on Windows.'}</small></div>}
+            <small>{camera.stream?'Keep this tab open.':armed?'Check the source device for video.':'On Windows choose Set up camera, then select a webcam or recorder.'}</small></div>}
         {video&&<div className="frame-readout">
           <small className={tentative&&!clearView?'uncertain-key':''}>{coverage.warning?'Detection limit reached':tentative&&!f?.points.length?'No confirmed person':coverage.label}
             {tentative&&!clearView&&<span> · Uncertain track</span>}</small><small>Frame · {time(f!.frameAt)}</small></div>}
@@ -269,16 +274,16 @@ function App(){
         <div className="spread log"><b>Windows hub</b><small>{online?'Connected':'Offline'}</small></div>
         <div className="spread log"><b>{f?.phone||watch?.source==='phone'?'Phone camera':watch?.input==='rtsp'||f?.connected?'Network camera':'Camera'}</b>
           <small>{!online?'Unknown':watch?.feedLost?'Video lost':armed?'Watching':video?'Preview':'Off'}</small></div>
-        <p>To add a recorder, choose Set up camera on the laptop. To remove a phone, open Home app & browser access there.</p></section>
+        <p>On Windows choose Set up camera → Network camera or recorder → Find my cameras. Remove a lost phone under Home app & browser access → Authorized devices.</p></section>
         <section className="panel"><h2>Laptop power</h2><h3>{online?supply[data.power.mode]:'Unknown'}</h3>
         <p>This measures the laptop supply only. A charger change cannot establish a household outage.</p>
         {data.power.events.map(e=><div className="spread log" key={e.at}><b>{supply[e.mode]}</b><small>{new Date(e.at).toLocaleString()}</small></div>)}</section></div>
         <section className="panel"><h2>Settings</h2>
         <details className="placement"><summary>Install on iPhone</summary>
         <p>In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if offered and tap Add. Open Relay Home from its icon. If asked to connect again, {qrOnly?'choose Scan laptop QR and approve a fresh code.':'request a browser code from the laptop.'}</p></details>
-        <details className="placement"><summary>Install on Android</summary><p>Open the Chrome menu. Choose Add to Home screen, then Install. Keep the native Android receiver for alerts while this app is closed.</p></details>
+        <details className="placement"><summary>Install on Android</summary><p>Open the Chrome menu. Choose Add to Home screen, then Install. Closed-app alerts need the separate native Android receiver, pairing and notification permission.</p></details>
         <details className="placement"><summary>Connection help</summary><p>Keep the laptop awake and both devices on the same private network. If you use Tailscale, reconnect it on both devices. Keep this page open to retry automatically. Never continue past a certificate warning.</p></details>
-        <p>Browser alerts update while open. Use the native Android receiver for background notifications.</p>
+        <p>Browser alerts update while open. Background notifications require the separately paired Android receiver.</p>
         <button disabled={!online} onClick={()=>open('logout')}>Disconnect this browser</button></section></div></>}
     {tab==='Lab'&&<LabTools tool={tool} pickTool={pickTool}/>}
     <nav aria-label="Main navigation">{tabs.map(t=><button key={t} disabled={!data&&t!=='Lab'&&t!=='Home'} aria-pressed={t===tab} onClick={()=>choose(t)}><Icon name={t}/>{t}</button>)}</nav>
@@ -287,8 +292,8 @@ function App(){
       <div className="spread"><h2 id="sheet-title">{sheet==='sos'?'Emergency alert':sheet==='logout'?'Disconnect browser?':sheet==='visitor'?'Allow one visitor':sheet==='arm'?directed?'Arm entrance':'Arm watch':sheet==='disarm'?'Disarm watch':'Incident details'}</h2><button className="icon" aria-label="Close" onClick={close}><Icon name="Close"/></button></div>
       {error&&<p role="alert">{error}</p>}
       {sheet==='sos'?<>
-        <p>Send an SOS to the linked Android receiver. Silent keeps the hub quiet. Loud also sounds the hub for 20 seconds. No emergency services are contacted.</p>
-        {(['silent','loud','stop'] as const).map(mode=><button key={mode} disabled={busy||!online} className={mode==='loud'?'sos':''} onClick={()=>void act({action:'sos',mode},mode==='stop'?'Hub sound stopped':'SOS requested')}>{mode==='silent'?'Silent SOS':mode==='loud'?'Loud SOS':'Stop hub sound'}</button>)}
+        <p>This action is live, even in Lab. SOS requests a notification on a linked Android receiver. Without one, nobody is notified. Silent keeps the hub quiet. Loud also sounds the hub for 20 seconds. No emergency services are contacted.</p>
+        {(['silent','loud','stop'] as const).map(mode=><button key={mode} disabled={busy||!online} className={mode==='loud'?'sos':''} onClick={()=>void act({action:'sos',mode},mode==='stop'?'Hub sound stopped':'SOS requested · Initial status')}>{mode==='silent'?'Silent SOS':mode==='loud'?'Loud SOS':'Stop hub sound'}</button>)}
       </>:sheet==='logout'?<button disabled={busy||!online} onClick={()=>void act({action:'logout'},'')}>Confirm disconnect</button>:
       selected?<Detail item={selected} data={data!} disabled={busy||!online} ack={()=>void act({action:'ack',id:sheet},'Acknowledged · Monitoring unchanged')}/>:
       (sheet==='arm'||sheet==='disarm'||sheet==='visitor')?<form onSubmit={e=>{

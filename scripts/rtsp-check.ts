@@ -94,7 +94,15 @@ async function run(){
         page.on('pageerror',e=>errors.push(e.message));
         const click=(name:string)=>page.getByRole('button',{name,exact:true}).click();
         await click('Theft watch');
+        await expect(page.getByText(/For live video from iPhone or Android/)).toBeVisible();
+        for(const width of [390,1366]){
+          await page.setViewportSize({width,height:width===390?844:768});
+          await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+          await page.screenshot({path:join(cwd,'source-'+width+'.png'),fullPage:true});
+        }
         await page.getByRole('button',{name:/Network camera or recorder/}).click();
+        await expect(page.getByRole('button',{name:'Find my cameras'})).toBeVisible();
+        await page.screenshot({path:join(cwd,'setup-desktop.png')});
         await page.setViewportSize({width:390,height:844});
         await expect(page.locator('header .appearance')).toBeHidden();
         await page.screenshot({path:join(cwd,'setup.png')});

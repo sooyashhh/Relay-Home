@@ -190,3 +190,5 @@ Low-light improvement is small. 3,727 night misses remain on two densely labelle
 29 Dec • No outstanding automated RC failure. First-use certificate trust, foreground phone-camera restrictions, heavy host stalls, missed people in low light, and absent physical and overnight trials remain limitations. No sensitivity or field reliability estimate should be inferred from the passing RC checks.
 
 30 Dec • Original RC1 could describe the final step of a 300 ms trip as 100 ms. It also hid SOS feedback on the connected Lab tab. Use the correction or disclose those limitations. No actual protection relay, meter or household evidence is claimed.
+
+30 Dec • Confirm arm exceeded 12 s once during concurrent build and browser activity. Unchanged isolated permission, sharing, PIN and revocation checks passed. Keep builds out of class. Legacy Windows setup still has earlier light and dark themes. Large web bundle warnings remain.

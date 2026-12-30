@@ -243,3 +243,5 @@ Examiner preflight • Use Open-Exam-Lab.cmd from this prepared checkout, the sa
 29 Dec • Academic RC1 is complete. Start with HANDOFF.md and evidence/entry/academic-rc.md. No additional workload repetitions pending. Keep physical testing and authorized residential review separate from the recorded, virtual and simulated evidence.
 
 30 Dec • FINAL ACADEMIC AUDIT AND POLISH. Preserve 1242982 and academic RC1 as rollback. No repeated stress tests. Review all major views in phone and desktop widths, check actual EE calculations and presentation claims, and keep physical tests deferred. No new release on GitHub.
+
+30 Dec • Corrected Windows staging uses npm.cmd run build:windows -- --phone --academic --audit then test:windows with those flags. The --audit flag selects a distinct cache. Refer to the original source at 1242982 for historical RC1 checks. Never replace a sealed archive.

@@ -7,8 +7,10 @@ import { createHash } from 'node:crypto';
 
 if (process.platform!=='win32'||process.arch!=='x64') throw Error('Use Windows x64');
 const academic=process.argv.includes('--academic');
+const audit=process.argv.includes('--audit');
+if(audit&&!academic)throw Error('Use --phone --academic --audit for the corrected edition');
 if(academic&&!process.argv.includes('--phone'))throw Error('Use --phone --academic for the academic candidate');
-const cache = resolve(academic?'.relay-cache/academic-rc':'.relay-cache/one-click');
+const cache = resolve(audit?'.relay-cache/academic-audit':academic?'.relay-cache/academic-rc':'.relay-cache/one-click');
 mkdirSync(cache,{recursive:true});
 if(academic){
   // Stage separately from sealed editions, reusing the previously verified inputs.

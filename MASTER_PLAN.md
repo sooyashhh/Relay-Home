@@ -246,3 +246,5 @@ Examiner lab • Reuse the existing PWA for fault injection, power triangle, tim
 29 Dec • RC1 independent release gates complete at 98644e6. Remaining academic work depends on authorized hall footage, presenter and room rehearsal, and later owner-supervised field verification. Keep physical claims pending.
 
 30 Dec • Final audit before fieldwork. Correct misleading displays, assess evidence boundaries, prepare FINAL_AUDIT.md and TEAM.md for three presenters, verify local independent operation. Preserve the existing release.
+
+30 Dec • Usability audit complete. Preserve the guided camera choices, explicit live SOS warning, and original offline route. Use a separate RC2 to present the corrections. The remaining evidence must be obtained with physical equipment and a consenting owner.

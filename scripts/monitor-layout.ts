@@ -66,11 +66,13 @@ async function run(){
     };
     await p.goto(origin+'/home/');
     await expect(btn('Connect to hub')).toBeVisible();
+    await shot('onboarding-desktop',1366,768);
     await shot('onboarding',390,844);
     const {code}=await (await admin('issue')).json();
     await p.getByLabel('Six-digit browser code').fill(code);await btn('Connect to hub').click();
     await expect(p.getByRole('heading',{name:'Disarmed'})).toBeVisible();
     await btn('Browser connected').click();
+    await shot('standby-desktop',1366,768);
     await shot('standby',390,844);
     let bitmap=landscape,points=strong,tentative=weak,seq=0;
     // Layout-only observation, distinct from the HTTPS inference suite.
@@ -95,10 +97,14 @@ async function run(){
     await p.keyboard.press('Tab');
     await expect(btn('Edit entrance')).toBeFocused();
     await btn('Edit entrance').click();
+    await shot('editor-desktop',1366,768);
     await shot('editor',390,844);
+    await expect(btn('Finish editing')).toBeInViewport({ratio:1});
+    await expect(btn('Arm entrance')).toBeInViewport({ratio:1});
     await btn('Finish editing').click();
     await btn('Hide camera overlays').focus();await p.keyboard.press('Enter');
     await expect(p.locator('.gate-overlay')).toHaveCount(0);
+    await shot('clear-desktop',1366,768);
     await shot('clear',390,844);
     await btn('Restore camera overlays').click();
     await expect(p.locator('.gate-overlay')).toBeVisible();
@@ -111,12 +117,14 @@ async function run(){
     expect(await btn('SOS').evaluate(el=>getComputedStyle(el).transitionDuration)).toBe('0s');
     await btn('SOS').click();
     await expect(p.getByRole('dialog')).toBeVisible();
+    await shot('emergency-desktop',1366,768);
     await shot('emergency',390,844);
     await p.keyboard.press('Escape');
     await expect(btn('SOS')).toBeFocused();
     await p.emulateMedia({reducedMotion:'no-preference',contrast:'no-preference'});
     for(const label of ['Activity','Hub','Lab']){
       await btn(label).click();
+      await shot(label+'-desktop',1366,768);
       await shot(label,390,844);
     }
     await btn('Home').click();

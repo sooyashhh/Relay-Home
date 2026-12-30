@@ -209,3 +209,5 @@ Open-Exam-Lab.cmd → scripts/exam-lab.ts serves allowlisted built PWA assets on
 29 Dec • RC1 acceptance covers independent production RTSP and HTTPS replay paths sharing CPU resources. The optional injected worker delay exists only in the test harness. No change to protection logic or shared mobile UI architecture.
 
 30 Dec • The same single-phase simulation rejects negative RMS values before evaluating resets. The electrical display now separates elapsed time since fault inception from time into the current step. The four-cycle time axis adapts with frequency.
+
+30 Dec • Connected PWA SOS returns the hub’s initial status on every tab. An offline examiner lab remains separate and cannot dispatch. The phone publication capability gates capture and the connection notice clears on camera failure or start. The Android native event link differs from PWA video sharing.

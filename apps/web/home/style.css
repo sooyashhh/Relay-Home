@@ -424,3 +424,20 @@ dialog::backdrop{background:#02040cc9}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
   .pairing .welcome,.lab .scope,.lab .wave,.lab .breaker{background:var(--charcoal);box-shadow:none}
 }
+
+.lab .sweep{margin:-8px 0 8px;font-variant-numeric:tabular-nums}
+.lab .sweep small{color:#c3c6db}
+@media(max-width:939px){
+  .monitoring:has(.editing) header{height:56px}
+  .monitoring:has(.editing) .protection{padding-block:0}
+  .monitoring:has(.editing) .protection h1{margin-top:4px}
+  .editing .control-deck{padding-block:8px;gap:8px}
+  .editing .control-deck .edit-zone{order:-1;background:#302b4e;color:var(--white)}
+  .monitoring:has(.camera-on) .protection{padding:4px 0 8px}
+  .monitoring:has(.camera-on) .protection h1{margin-top:4px}
+  .monitoring:has(.camera-on) .camera-on{margin-bottom:4px}
+}
+@media(min-width:940px){
+  .pairing .welcome{margin-top:16px;padding-block:24px;gap:16px}
+  .exam .study-results .section-title{margin-bottom:16px}
+}

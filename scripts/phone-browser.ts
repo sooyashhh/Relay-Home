@@ -38,17 +38,26 @@ async function run(){
         await expect(p.getByText(/Camera unavailable. Allow camera access/)).toBeVisible();
         expect(host.radio.read().id).toBeNull();
         await p.setViewportSize({width:320,height:680});
+        await expect(p.getByText(/Camera unavailable. Allow camera access/)).toHaveCSS('color','rgb(233, 172, 100)');
         await shot(p,'denied');
+        await p.setViewportSize({width:1366,height:768});
+        await shot(p,'denied-desktop');
         await p.setViewportSize({width:390,height:844});
         console.log('PASS denied camera access, no watch and 320 px recovery guidance');
       }
       await p.context().grantPermissions(['camera'],{origin});
+      if(label==='iPhone'){
+        await p.setViewportSize({width:1366,height:768});
+        await shot(p,'start-desktop');
+        await p.setViewportSize({width:390,height:844});
+      }
       await shot(p,'start');
       await use.click();
       await expect(p.getByAltText('Live phone camera')).toBeVisible({timeout:15000});
       await expect(laptop.getByAltText('Live phone camera')).toBeVisible({timeout:12000});
       await expect(laptop.getByRole('button',{name:'Arm entrance'})).toHaveCount(0);
       await expect(p.getByText('Video ready')).toBeVisible({timeout:20000});
+      await expect(p.getByText('Phone connected',{exact:true})).toHaveCount(0);
       await shot(p,'preview');
       if(label==='iPhone'){
         await button('Edit entrance').click();

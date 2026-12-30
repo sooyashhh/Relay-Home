@@ -220,3 +220,5 @@ Pinned four unmeasured PersonPath22 recordings at 408 labelled grid samples, wit
 29 Dec 23:27 IST • Verified GitHub feature/relay-final at 98644e6 after a clean secret and object scan. No main or v1.14 change. Final root suite 117/117. Native and delayed CPU overlapping camera tests passed alongside completed GPU, examiner and release acceptance. Final handoff follows this code checkpoint.
 
 30 Dec • Verified RC1 hash against rollback 1242982. Reviewed all six pages and nine slides and notes. Corrected fault timing log and added analytical grid and boundary checks. No detector or stress rerun.
+
+30 Dec 17:43 • Fixed mobile editor and setup feedback, connected Lab SOS, native phone and recorder guidance. Verified product flows, permissions, tablet and desktop coverage. Windows academic audit suite passed. Preparing RC2 with the examiner audit and team script.

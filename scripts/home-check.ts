@@ -111,14 +111,19 @@ async function run(){
       await expect(p.getByRole('heading',{name:'Entry detected'})).toBeVisible();
       await p.locator('.activity .row').first().click();await expect(p.getByRole('dialog',{name:'Incident details'})).toBeVisible();
       await expect(p.getByText(/Two people passing/)).toBeVisible();
-      await shot('incident');await shot('incident-small',320);
+      await shot('incident-desktop',1366);await shot('incident');await shot('incident-small',320);
       await expect.poll(()=>p.locator('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth)).toBe(true);
       await expect.poll(()=>p.locator('dialog').evaluate(d=>d.getBoundingClientRect().width)).toBe(320);
       await p.setViewportSize({width:390,height:844});
       await click('Acknowledge');await expect(p.getByRole('heading',{name:'Acknowledged'})).toBeVisible();
       expect(radio.read().id).toBe(id);
-      await click('SOS');await click('Silent SOS');await expect.poll(()=>alarms).toEqual(['silent']);
-      await click('Lab');await click('Run entry & overload drill');
+      await click('Lab');await click('SOS');
+      await expect(p.getByText(/This action is live, even in Lab/)).toBeVisible();
+      await click('Silent SOS');await expect.poll(()=>alarms).toEqual(['silent']);
+      const feedback=p.getByRole('button',{name:/SOS requested · Initial status · Test receiver/});
+      await expect(feedback).toBeInViewport({ratio:1});
+      await feedback.click();
+      await click('Run entry & overload drill');
       await expect(p.getByText('Simulated · Overcurrent trip')).toBeVisible();
       await expect(p.getByText('Tripped · Overcurrent')).toBeVisible();
       await expect(p.getByText(/Replay · One inward/)).toBeVisible();
@@ -136,7 +141,7 @@ async function run(){
       await click('Electrical lab');await click('Hub');
       await p.getByText('Install on iPhone').click();
       await expect(p.getByText(/In Safari, tap Share/)).toBeVisible();
-      await shot('devices');
+      await shot('devices-desktop',1366);await shot('devices');
       await click('Home');await click('Disarm watch');await p.getByLabel('Watch PIN').fill('264818');await click('Confirm disarm');
       await expect.poll(()=>radio.read().id).toBeNull();
     }finally{clearInterval(heartbeat);}

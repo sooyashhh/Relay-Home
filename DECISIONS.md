@@ -223,3 +223,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 29 Dec • Close the time-boxed reliability investigation with all three workload checks passing. Preserve the sealed academic candidate and known limits. Await owner field inputs before reporting home results. Keep GitHub source and evidence separate from the private handover ZIP.
 
 30 Dec • Preserve the dated paper, report and slides as measured evidence. Explain their scope and any superseded phrasing with a companion audit. Retain the exact RC1 files. A distinct RC2 is warranted for the integrated SOS and electrical corrections.
+
+30 Dec • Keep dated benchmark labels and annotate them in the examiner audit. Prefer a separate candidate over changing RC1 or requiring manual replacement of files. The offline launcher is the default for class. Connected SOS is live even on the Lab tab.

@@ -296,13 +296,14 @@ export function Watch({watch,online,send,linkPhone,cameraApi}:{
               catch{setWarning('Unable to link a camera. Check the laptop connection.');}
               finally{setBusy(false);}
             }}>
-              <Icon name="phone" size={36}/><b>Android phone</b>
-              <span>Use the phone as a camera and share its alerts with this laptop.</span>
+              <Icon name="phone" size={36}/><b>Android app</b>
+              <span>Link the native app for camera alerts. Video stays on the phone.</span>
               <strong>Link Android camera <Icon name="arrow"/></strong>
             </button>
           </div>}
         </div>
         {setup&&!cameraCode&&<>
+          <p className="privacy-line">For live video from iPhone or Android, open Home app &amp; browser access on this laptop. Pair by QR, then choose Use this phone as a camera on the phone.</p>
           <button className="nw-open" onClick={()=>setNetwork(true)} disabled={busy||!online}>
             <Icon name="laptop" size={24}/><span>Network camera or recorder<small>RTSP · Keep watching on the Windows hub</small></span><Icon name="arrow"/>
           </button>
@@ -319,7 +320,7 @@ export function Watch({watch,online,send,linkPhone,cameraApi}:{
             queue.current.push({signal,percent:0,observedAt:Date.now(),crossing});
             if(signal!=='familySeen')setLocalAlarm(signal);
           }}/>}
-        {setup&&<p className="privacy-line">No video or audio is recorded. Family profiles are optional and stay on each device.</p>}
+        {setup&&<p className="privacy-line">No continuous video or audio recording. Optional incident photos and family profiles stay on the camera device or hub.</p>}
         {setup&&warning&&<p role="alert">{warning}</p>}
       </section>
       {!setup&&<section className="guard-controls">
