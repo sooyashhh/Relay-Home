@@ -6,7 +6,7 @@ export default defineConfig({base:'/home/',build:{outDir:'../dist/home',emptyOut
   plugins:[{name:'home-shell',enforce:'post',generateBundle(_,bundle){
     const fixed=['assets/Inter-OFL.txt','manifest.webmanifest','icon-192.png','icon-512.png'];
     const files=['',...fixed,...Object.keys(bundle).filter(n=>n.startsWith('assets/'))].map(n=>'/home/'+n);
-    const hash=createHash('sha256').update('shell-2').update(JSON.stringify(files)).update(readFileSync(join(__dirname,'index.html')));
+    const hash=createHash('sha256').update('shell-3').update(JSON.stringify(files)).update(readFileSync(join(__dirname,'index.html')));
     for(const file of fixed)hash.update(readFileSync(join(__dirname,'public',file)));
     this.emitFile({type:'asset',fileName:'sw.js',source:`
 const name='relay-home-${hash.digest('hex').slice(0,16)}',files=${JSON.stringify(files)};
@@ -22,6 +22,17 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url);
  if(request.method!=='GET'||url.origin!==location.origin||url.search||request.headers.has('Authorization')||!files.includes(url.pathname))return;
+ // A previous release can still authenticate while lacking new controls. Prefer
+ // the hub's current HTML on navigation. Keep the complete install for offline use.
+ if(url.pathname==='/home/'&&request.mode==='navigate'){
+   event.respondWith(fetch('/home/',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(4000)})
+     .catch(async error=>{
+       const shell=await (await caches.open(name)).match('/home/');
+       if(!shell)throw error;
+       return shell;
+     }));
+   return;
+ }
  event.respondWith(caches.open(name).then(cache=>cache.match(url.pathname)).then(hit=>hit||fetch(request)));
 });`});
   }}],

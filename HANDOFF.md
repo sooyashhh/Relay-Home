@@ -1,5 +1,9 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
+## 1 January 2027 • Phone camera upgrade
+
+The owner confirmed iPhone 16 Safari came online, disarmed and then Video ready with live preview after seeing an obsolete cached interface. RC3 remains running. Browser regression reproduced stale HTML and passed after the shell fix. Next implement full-frame motion and automatic preview in Theft watch. Owner approved a graceful restart of the disarmed hub once verified. Preserve RC3 and the pairing. Check tests/watch.test.ts, scripts/phone-browser.ts, phone-check.ts and Windows candidate. No live arming or dispatch.
+
 ## Final academic audit • 30 December 2026 IST
 
 FINAL ACADEMIC AUDIT AND POLISH complete • 30 December 2026 IST. Worktree C:\Users\Suyashhh\Documents\ChatGPT\CPR on feature/relay-final. Read FINAL_AUDIT.md and deliverables/academic-29/TEAM.md before the viva. This section supersedes older “current” notes. No active tests or migrations. No physical phone or camera tests, home recordings or remote alerts. Never publish owner data, binaries, deck or screenshots. Unrelated Opensky installer and deliverables/android are untouched.

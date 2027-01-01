@@ -247,3 +247,5 @@ Examiner preflight • Use Open-Exam-Lab.cmd from this prepared checkout, the sa
 30 Dec • Corrected Windows staging uses npm.cmd run build:windows -- --phone --academic --audit then test:windows with those flags. The --audit flag selects a distinct cache. Refer to the original source at 1242982 for historical RC1 checks. Never replace a sealed archive.
 
 30 Dec • FINAL_AUDIT.md and deliverables/academic-29/TEAM.md are mandatory before examiner preparation. RC3 is the recommended sealed local ZIP. RC2 is the app tested in isolation, RC3 repairs only handout references and adds four research/rollback files. RC1 at 1242982 is immutable. Refer to HANDOFF.md for digests. Never rebuild or rerun stress by default.
+
+1 Jan 2027 • Check PWA upgrades with npm.cmd run test:phone-ui after build. A paired browser can still display a cached older app. Never delete trust or grants to refresh the shell.

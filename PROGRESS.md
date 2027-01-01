@@ -224,3 +224,5 @@ Pinned four unmeasured PersonPath22 recordings at 408 labelled grid samples, wit
 30 Dec 17:43 • Fixed mobile editor and setup feedback, connected Lab SOS, native phone and recorder guidance. Verified product flows, permissions, tablet and desktop coverage. Windows academic audit suite passed. Preparing RC2 with the examiner audit and team script.
 
 30 Dec 17:46 IST • Academic audit and independent release preparation complete. 30 viva answers, timed roles and handovers, all six rendered pages and nine slides reviewed. New FINAL_AUDIT.md, TEAM.md, improved viva equality answer and archive checks. RC3 sealed and RC1 rollback SHA-256 reconfirmed. No stress experiments repeated.
+
+1 Jan 2027 • Safari pairing and Video ready confirmed by owner. Reproduced old-shell reload in Chrome, implemented network-first navigation and passed phone UI and home checks.

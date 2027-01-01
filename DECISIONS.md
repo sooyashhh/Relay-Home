@@ -227,3 +227,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 30 Dec • Keep dated benchmark labels and annotate them in the examiner audit. Prefer a separate candidate over changing RC1 or requiring manual replacement of files. The offline launcher is the default for class. Connected SOS is live even on the Lab tab.
 
 30 Dec • Select RC3 for the handoff because link verification found missing local evidence in RC2. No application changes between the two. Retain the original evidence and deck, include the audit and ten-minute three-person route in the ZIP, and send only reviewed source and memory to feature/relay-final.
+
+1 Jan 2027 • Prefer current hub HTML at navigation. Never force a live camera tab to reload. A stale browser can use /home/?refresh=1 on the existing trusted origin once.

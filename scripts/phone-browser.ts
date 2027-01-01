@@ -31,6 +31,23 @@ async function run(){
       await admin('approve','examiner',(await (await admin('status')).json()).claim.id);
       const use=button('Use this phone as a camera');
       await expect(use).toBeVisible({timeout:10000});
+      if(label==='iPhone'){
+        // An older installed shell can still authenticate and display "Disarmed".
+        // Mark only the fixture's cached HTML, leaving JS, API and grant untouched.
+        await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+        await p.evaluate(async()=>{
+          const key=(await caches.keys()).find(k=>k.startsWith('relay-home-'))!;
+          const cache=await caches.open(key),html=await cache.match('/home/');
+          if(!html)throw Error('Offline shell missing');
+          await cache.put('/home/',new Response((await html.text()).replace('<head>','<head><meta name="previous-shell">'),
+            {headers:{'Content-Type':'text/html'}}));
+        });
+        await p.reload();
+        await expect(p.locator('meta[name="previous-shell"]')).toHaveCount(0);
+        await expect(use).toBeVisible();
+        await expect(p.getByRole('heading',{name:'Disarmed'})).toBeVisible();
+        console.log('PASS online navigation bypasses the old shell and keeps phone approval');
+      }
       if(label==='Android')await button('Front camera').click();
       if(label==='iPhone'){
         await p.context().grantPermissions([],{origin});
