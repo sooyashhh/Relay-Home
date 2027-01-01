@@ -2,7 +2,11 @@
 
 ## 1 January 2027 • Recorded CCTV testing
 
-Shared direct file review implemented on feature/relay-final from c265210. Owner reports disarmed hub exited, authorizes updating app and existing sign-in entry after tests. Windows security home → Test recorded CCTV or paired PWA → Lab → Recording → Choose CCTV video. Existing analysis pair and offline lab remain available. Direct tests are temporary and never contact anyone. Verified synthetic browser scans and PP63 regression. Next check .relay-cache/clip-*.log, verify --phone --academic --cctv-review on Chrome and Edge then copy the isolated verified EXE into %LOCALAPPDATA%\\Relay Home\\CCTV Review, retain Full Frame, switch startup and confirm HTTPS and retained grant. No physical alarm, camera or residential test authorized here.
+Implementation 8c73e76 on feature/relay-final, superseding the historical launch instructions below. The owner exited the disarmed Full Frame hub and authorized switching the app and startup. Verified Windows build installed and launched from %LOCALAPPDATA%\Relay Home\CCTV Review\Relay Home.exe. Relay Home.lnk on the desktop and the existing Relay Home Guard sign-in entry now target it, with --auto for sign-in. Previous shortcut backed up beside the new binary. Full Frame and academic rollback copies preserved. Chrome security home ready. Existing trusted HTTPS served the recording picker and phone camera action with one active iOS grant. No camera opened by us, no physical alarm, residential footage, phone file import or actual reboot tested.
+
+Next use the [recorded CCTV guide](deliverables/phone/RECORDED-CCTV.md). On Windows select Test recorded CCTV or on the approved web app refresh and choose Lab → Recording → Choose CCTV video. One file only, no analysis sidecar needed. Run short intervals first. On the laptop use Inward entry for a crossing and Whole frame motion with people checks for general presence. This is test-only output with an optional tone. SOS outside the test is live. Do not reset pairing. The owner will supply footage later. Reserve unseen footage and record true inward timestamps before revealing any results for academic scoring. Keep private files, results and credentials out of Git.
+
+From the repository root use npm.cmd run test:clip after build. See TEST_RESULTS.md for the full run and .relay-cache/clip-*.log locally. Code and app verified, no tests left running. Keep the installed copy and .relay-cache/cctv-review as rollback before any later build. No reason to repeat soak runs.
 
 ## 1 January 2027 • Phone camera upgrade
 

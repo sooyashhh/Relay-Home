@@ -232,3 +232,5 @@ Pinned four unmeasured PersonPath22 recordings at 408 labelled grid samples, wit
 1 Jan 2027 • Installed the verified full-frame hub separately, retained iOS approval and switched existing sign-in target at owner request. Hub started on the laptop with camera off. Added physical checklist in deliverables/phone/FULL-FRAME.md. No replacement of sealed RC3.
 
 1 Jan 2027 • Added single-video test with six selectable modes, adjustable area and gate, people, visitor and optional AI checks. Initial targeted and Chrome regression passes. No residential recording received. Existing iPhone preview confirmed earlier, no inference about its long-run reliability.
+
+1 Jan 2027 • 8c73e76 verified and installed. Desktop shortcut and sign-in now resolve to CCTV Review. Chrome opened, trusted HTTPS served both features and one current iOS grant remained. Old launcher preserved. Physical CCTV and new phone file import pending.

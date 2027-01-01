@@ -235,3 +235,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 1 Jan 2027 • Owner approved a disarmed restart and retargeting the existing Windows sign-in entry to the verified Full Frame hub. Keep one startup entry. Keep the prior files for rollback and require user action before sharing.
 
 1 Jan 2027 • Owner will arrange CCTV later. Support one-file recorded theft and alert tests now. Keep live dispatch and recordings separate. Timed, explainable local test warnings and optional tone only. Reuse laptop hub, PWA and existing scored workflow. Preserve old executable and authorization state on upgrade.
+
+1 Jan 2027 • With owner approval the earlier desktop shortcut and Full Frame sign-in target were switched to the same verified CCTV Review executable. Existing grants retained. The old executable copies remain available. No native iOS build, use the shared installable web app.

@@ -253,3 +253,5 @@ Examiner preflight • Use Open-Exam-Lab.cmd from this prepared checkout, the sa
 1 Jan 2027 • For the phone full-frame update use build:windows and test:windows with -- --phone --academic --full-frame. Separate cache from .relay-cache/academic-audit. Leave RC3 intact.
 
 1 Jan 2027 • Direct recorded CCTV. After npm.cmd run build, run npm.cmd run test:clip using the pinned PP63 file, FFmpeg, Chrome, OpenSSL and test DB. No biometrics on research footage. Keep private clips and derived data off Git. Build and verify the separate Windows edition with --phone --academic --cctv-review.
+
+1 Jan 2027 • Use deliverables/phone/RECORDED-CCTV.md for homeowner steps. Check test:clip, test:home, test:hall and test:exam after changing either intake. Preserve the deployed CCTV Review app and previous shortcut before a later verified disarmed upgrade.

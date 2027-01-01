@@ -202,3 +202,5 @@ Low-light improvement is small. 3,727 night misses remain on two densely labelle
 1 Jan 2027 • After a hub restart, sharing must be started by the phone owner. Browser camera access ends on lock or when Safari goes into the background. The installed build supersedes RC3 on the prepared laptop only. Actual room performance, motion false positives, lag, receipt and reboot remain open.
 
 1 Jan 2027 • Direct file review requires a browser-decodable fixed view with duration. Export H.264 MP4, up to 30 min per selected interval. AI sends uncompressed sampled pixels to the Windows hub. Prefer laptop for long scans. One AI scan at a time. This cannot verify live link loss, biometric liveness, recipient delivery, sirens or actual theft.
+
+1 Jan 2027 • No physical Safari file test, reboot, recipient or siren result from deployment. An approved browser session on the hub does not establish that a separately installed PWA shares its login. Close other AI scans before a retry. Live watch blocks AI.

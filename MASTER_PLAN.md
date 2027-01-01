@@ -258,3 +258,5 @@ Examiner lab • Reuse the existing PWA for fault injection, power triangle, tim
 1 Jan 2027 • Full-frame update installed and sign-in entry verified. Follow deliverables/phone/FULL-FRAME.md for the remaining owner-controlled physical trials. Continue the academic plan and preserve all archived results.
 
 1 Jan 2027 • Direct CCTV file test implemented. Finish Windows validation, then use authorized residential footage for rule checks. Reserve the original blinded crossing workflow for unviewed footage. Physical alerts and network failures require separate live checks.
+
+1 Jan 2027 • Direct recorded review deployed and checked. Remaining owner validation covers an authorized DVR export and physical Safari selection. Keep live delivery and the blinded academic evaluation as separate experiments.
