@@ -228,3 +228,5 @@ Pinned four unmeasured PersonPath22 recordings at 408 labelled grid samples, wit
 1 Jan 2027 • Safari pairing and Video ready confirmed by owner. Reproduced old-shell reload in Chrome, implemented network-first navigation and passed phone UI and home checks.
 
 1 Jan 2027 • Full-frame tile motion, Windows Theft watch unarmed mirror and smoother local phone view implemented. Regression after failed Confirm arm now keeps input and disables submit during a brief analysis gap. Lost feed still cancels. Verify isolated Windows package.
+
+1 Jan 2027 • Installed the verified full-frame hub separately, retained iOS approval and switched existing sign-in target at owner request. Hub started on the laptop with camera off. Added physical checklist in deliverables/phone/FULL-FRAME.md. No replacement of sealed RC3.

@@ -254,3 +254,5 @@ Examiner lab • Reuse the existing PWA for fault injection, power triangle, tim
 1 Jan 2027 • Owner tested Safari preview. Preserve approval on upgrade, make corner-to-corner monitoring available and mirror the unarmed preview on Theft watch.
 
 1 Jan 2027 • Full-frame and preview regression passed in isolation. Remaining device check covers real iPhone latency, mirrored preview before and after arm, supervised corner trials, still scene and interruption.
+
+1 Jan 2027 • Full-frame update installed and sign-in entry verified. Follow deliverables/phone/FULL-FRAME.md for the remaining owner-controlled physical trials. Continue the academic plan and preserve all archived results.

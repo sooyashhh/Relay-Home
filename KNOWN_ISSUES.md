@@ -198,3 +198,5 @@ Low-light improvement is small. 3,727 night misses remain on two densely labelle
 1 Jan 2027 • Older installed workers may serve the previous shell on first load. Open /home/?refresh=1 in the same trusted Safari session. Do not clear pairing data. RC3 Theft watch lacks an unarmed mirror and motion zone stops short of corners.
 
 1 Jan 2027 • RC3 packaged app cannot use full-frame motion. Use the updated Windows release and refresh Safari. Live local display and sampled hub analysis have different cadences. Physical frame rate, corner sensitivity and latency remain unmeasured. Shadows, lighting, handheld motion and small objects can affect alerts.
+
+1 Jan 2027 • After a hub restart, sharing must be started by the phone owner. Browser camera access ends on lock or when Safari goes into the background. The installed build supersedes RC3 on the prepared laptop only. Actual room performance, motion false positives, lag, receipt and reboot remain open.

@@ -2,7 +2,7 @@
 
 ## 1 January 2027 • Phone camera upgrade
 
-Continuing after 3ac1e9a on feature/relay-final. Safari owner confirmed Video ready before upgrade. Full-frame, unarmed mirror and local capture playback implemented. 6 watch tests, phone-browser and phone-check passed after fixing transient arm readiness. Windows verification under way in .relay-cache/full-frame. Owner authorized a graceful restart when disarmed. Preserve RC3, same HTTPS grant and profile. Never stop an active watch or perform a live alarm. Finish Windows checks, launch the new EXE, then ask for Safari reload at /home/?refresh=2 and a controlled physical comparison.
+Implementation 5cec1c9 after 3ac1e9a. On the prepared laptop the owner exited RC3 cleanly. The separate Full Frame build is installed and running at %LOCALAPPDATA%\Relay Home\Full Frame\Relay Home.exe. Sign-in target changed from Relay Home Security.exe to this EXE with --auto by owner request, value verified. Windows home ready, trusted HTTPS serves Whole frame motion, one valid iOS grant retained. No live alarm or actual reboot. Safari Video ready verified by owner before upgrade. Next follow deliverables/phone/FULL-FRAME.md in the same approved Safari session. Use /home/?refresh=2 if stale. Start sharing again and verify desktop Phone preview and physical motion before claims. Do not reset grants or repeat stress runs. RC3 ZIP preserved. Previous academic steps below still apply.
 
 ## Final academic audit • 30 December 2026 IST
 

@@ -231,3 +231,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 1 Jan 2027 • Prefer current hub HTML at navigation. Never force a live camera tab to reload. A stale browser can use /home/?refresh=1 on the existing trusted origin once.
 
 1 Jan 2027 • Provide a whole-frame option alongside existing inward crossing and local zones. Keep the old entry default to preserve alarm behavior. Show sampled tracks only on matching processed pixels. Leave arming, PIN and real alerts to the owner.
+
+1 Jan 2027 • Owner approved a disarmed restart and retargeting the existing Windows sign-in entry to the verified Full Frame hub. Keep one startup entry. Keep the prior files for rollback and require user action before sharing.
