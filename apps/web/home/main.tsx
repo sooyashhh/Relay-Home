@@ -292,7 +292,7 @@ function App(){
         <details className="placement"><summary>Connection help</summary><p>Keep the laptop awake and both devices on the same private network. If you use Tailscale, reconnect it on both devices. Keep this page open to retry automatically. Never continue past a certificate warning.</p></details>
         <p>Browser alerts update while open. Background notifications require the separately paired Android receiver.</p>
         <button disabled={!online} onClick={()=>open('logout')}>Disconnect this browser</button></section></div></>}
-    {tab==='Lab'&&<LabTools tool={tool} pickTool={pickTool}/>}
+    {tab==='Lab'&&<LabTools tool={tool} pickTool={pickTool} connected={online&&!!data}/>}
     <nav aria-label="Main navigation">{tabs.map(t=><button key={t} disabled={!data&&t!=='Lab'&&t!=='Home'} aria-pressed={t===tab} onClick={()=>choose(t)}><Icon name={t}/>{t}</button>)}</nav>
     </main>}
     <dialog ref={dialog} onCancel={close} aria-labelledby="sheet-title">
@@ -335,14 +335,14 @@ function Detail({item,data,disabled,ack}:{item:Item;data:HomeData;disabled:boole
 
 type Tool='electrical'|'home'|'recording'|'results';
 const Results=React.lazy(()=>import('./Results'));
-function LabTools({tool,pickTool}:{tool:Tool;pickTool:(t:Tool)=>void}){
+function LabTools({tool,pickTool,connected=false}:{tool:Tool;pickTool:(t:Tool)=>void;connected?:boolean}){
   return <><div className="switcher study" role="group" aria-label="Practice tools">
       <button aria-pressed={tool==='electrical'} onClick={()=>pickTool('electrical')}>Electrical lab</button>
       <button aria-pressed={tool==='home'} onClick={()=>pickTool('home')}>3D home</button>
       <button aria-pressed={tool==='recording'} onClick={()=>pickTool('recording')}>Recording</button>
       <button aria-pressed={tool==='results'} onClick={()=>pickTool('results')}>Results</button></div>
       <div hidden={tool!=='electrical'}><Lab/></div>
-      {tool==='recording'&&<React.Suspense fallback={<p>Opening local review…</p>}><Recorded/></React.Suspense>}
+      {tool==='recording'&&<React.Suspense fallback={<p>Opening local review…</p>}><Recorded connected={connected}/></React.Suspense>}
       {tool==='home'&&<React.Suspense fallback={<p>Opening practice home…</p>}><Practice/></React.Suspense>}
       {tool==='results'&&<React.Suspense fallback={<p>Opening measurements…</p>}><Results/></React.Suspense>}</>;
 }

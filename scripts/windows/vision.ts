@@ -5,7 +5,7 @@ import {watchLabels} from '../../packages/core/src/watch';
 
 // Keep the browser binding string-only. Trusted decoder calls can transfer
 // an RGBA buffer directly to the private worker.
-export type WorkerRequest=Omit<VisionRequest,'raw'>&{raw?:string|Buffer};
+export type WorkerRequest=Omit<VisionRequest,'raw'>&{raw?:string|Buffer;recordedAt?:number};
 export const noVision:VisionReply={signal:'visionLost',detail:watchLabels.visionLost};
 export function workerDeadline(request:WorkerRequest,cold:boolean,models=process.env.RELAY_DIRECTIONAL_MODELS){
   // Only graph compilation at initial preview. Active watches retain their
@@ -68,4 +68,14 @@ export function localVision(worker=resolve('vision.cjs')){
     }
   }
   return {inspect,close};
+}
+
+export function recordingVision(worker=resolve('vision.cjs')){
+  const engine=localVision(worker);
+  return {
+    close:engine.close,
+    inspect:({session,raw,at,profile,family,fall}:{session:string;raw:Buffer;at:number;
+      profile:NonNullable<VisionRequest['profile']>;family:boolean;fall:boolean})=>
+      engine.inspect({action:'sample',session,raw,recordedAt:at,profile,fallWatch:fall,mode:family?'family':'people'}),
+  };
 }

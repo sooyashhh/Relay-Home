@@ -6,6 +6,7 @@ import './security.css';
 import {Safety} from './Safety';
 import {BrowserAccess} from './BrowserAccess';
 import {describeEvent} from '../../../packages/core/src/incident-review';
+const ClipReview=React.lazy(()=>import('../home/ClipReview').then(m=>({default:m.ClipReview})));
 
 type Action='status'|'simulation'|'pair'|'pairPrivate'|'forget'|'test'|'night'|'stop'|'cancel';
 type Report={start:number;last:number;polls:number;gaps:number;maxGapMs:number;state:'running'|'interrupted'|'stopped'|'complete'};
@@ -103,6 +104,7 @@ export function SecurityHome({camera,simulate,toggle,dark,watch,online,token}:{
   const [state,setState]=useState<Connection>(),[busy,working]=useState(false);
   const [sheet,setSheet]=useState<Sheet|null>(null);
   const [activity,viewActivity]=useState(false);
+  const [review,showReview]=useState(false);
   const [problem,error]=useState(''),[unavailable,setUnavailable]=useState(false);
   const seq=useRef(0),dialog=useRef<HTMLDialogElement>(null);
   const h=state?.health,pair=state?.pair,night=h?.night,checking=night?.state==='running';
@@ -145,7 +147,7 @@ export function SecurityHome({camera,simulate,toggle,dark,watch,online,token}:{
   const phoneText=unavailable?'Reopen Relay Home':pair?'View pairing code':checking?'Overnight check · '+duration(night.last-night.start):linked?'Manage alerts':h?.paired?'Check connection':'Pair Android';
   const step=sheet==='code'&&!pair&&h?.paired?'manage':sheet;
   const close=()=>{if(!busy)open(null);};
-  const switchTab=(activity:boolean)=>{viewActivity(activity);window.scrollTo(0,0);};
+  const switchTab=(activity:boolean)=>{showReview(false);viewActivity(activity);window.scrollTo(0,0);};
   return <div className="security-shell">
     <header>
       <strong className="wordmark"><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round"><path d="M4 14 16 4l12 10v12H4Z"/><circle cx="16" cy="18" r="3.4" fill="currentColor" /></svg>Relay Home</strong>
@@ -159,6 +161,8 @@ export function SecurityHome({camera,simulate,toggle,dark,watch,online,token}:{
       </div>
     </header>
     <main className="security-home">
+      {review&&!activity?<><button className="text-action" onClick={()=>showReview(false)}>Back to security home</button>
+        <React.Suspense fallback={<p>Opening video test…</p>}><ClipReview token={token} connected={online}/></React.Suspense></>:<>
       <Safety/>
       {!activity&&<>
         {state?.phonePreview?<PhonePreview bitmap={online?state.phonePreview.bitmap:undefined}/>:<section className="camera-action">
@@ -171,6 +175,10 @@ export function SecurityHome({camera,simulate,toggle,dark,watch,online,token}:{
           </div>
         </section>}
         <div className="home-choices">
+          <button className="home-choice" aria-label="Test recorded CCTV" onClick={()=>{showReview(true);window.scrollTo(0,0);}}>
+            <span className="rh-symbol practice"><Icon name="play" size={25}/></span>
+            <span><strong>Test recorded CCTV</strong><span>Choose a video and review test alerts</span></span><Icon name="chevron"/>
+          </button>
           <button className="home-choice" disabled={!canPair}
             aria-label={pair?'View pairing code':h?.paired?'Manage phone alerts':'Pair Android'}
             onClick={()=>open(pair?'code':h?.paired?'manage':'consent')}>
@@ -186,6 +194,7 @@ export function SecurityHome({camera,simulate,toggle,dark,watch,online,token}:{
       </>}
       <Activity key={String(activity)} events={watch.events} full={activity} more={()=>switchTab(true)}/>
       <BrowserAccess token={token}/>
+      </>}
     </main>
     <dialog className="phone-sheet" ref={dialog} aria-labelledby="phone-heading" onCancel={e=>{e.preventDefault();close();}}>
       <div className="phone-top"><span className="rh-symbol"><Icon name="phone" size={23}/></span>

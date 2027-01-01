@@ -63,7 +63,8 @@ async function edit(req:VisionRequest):Promise<VisionReply>{
   return {names:[...all.keys()]};
 }
 async function scan(req:VisionRequest,positions:NonNullable<VisionReply['bodies']>,weak:NonNullable<VisionReply['support']>):Promise<VisionReply>{
-  const now=Date.now(),rgb=typeof req.raw==='string'?Buffer.from(req.raw,'base64'):req.raw!,family=req.mode==='family';
+  const start=Date.now(),now=req.session.startsWith('review-')?req.recordedAt??start:start;
+  const rgb=typeof req.raw==='string'?Buffer.from(req.raw,'base64'):req.raw!,family=req.mode==='family';
   if(rgb.length!==416*416*4)throw Error('Invalid frame');
   if(req.session!==session||now<recent)reset();
   if(now-recent>3500){live.clear();automatic.interrupt(now);count=seen=0;previous='';}
@@ -106,7 +107,7 @@ async function scan(req:VisionRequest,positions:NonNullable<VisionReply['bodies'
     const interrupted=automatic.interrupt(now,replay);
     if(interrupted){force=true;if(!signal)signal='personSeen';}
   }
-  if(Date.now()-now>6000)throw Error('Stale sample');
+  if(Date.now()-start>6000)throw Error('Stale sample');
   fell=posture.observe(req.fallWatch===true&&!group&&!replay&&!req.session.startsWith('preview-')?body:undefined,now);
   if(pending){
     count=0;previous='';seen++;
@@ -142,7 +143,8 @@ async function respond(request:VisionRequest){
       }
     }
     if(request.action==='sample'&&!request.session.startsWith('preview-')){
-      const result=visits.observe(reply.signal,!!reply.empty,performance.now(),request.profile??'Away');
+      const at=request.session.startsWith('review-')?request.recordedAt??performance.now():performance.now();
+      const result=visits.observe(reply.signal,!!reply.empty,at,request.profile??'Away');
       reply.extra=result.extra;
       if(fell)reply.extra.push('possibleFall');
       if(result.quiet)reply.signal=undefined;

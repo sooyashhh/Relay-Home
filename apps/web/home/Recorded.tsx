@@ -1,4 +1,5 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
+import {ClipReview} from './ClipReview';
 import {GateEditor,GateTools} from '../src/GateEditor';
 import {fullHeightGate,validGate,type Gate} from '../../../packages/core/src/gate';
 import {analyzeRecording,blockSize,parseRecording,sampleMs,scoreEntries,type Recording} from '../../../packages/core/src/recorded-review';
@@ -6,7 +7,7 @@ import {analyzeRecording,blockSize,parseRecording,sampleMs,scoreEntries,type Rec
 const time=(ms:number)=>Math.floor(ms/60000)+':'+((ms%60000)/1000).toFixed(1).padStart(4,'0');
 const pct=(v:number|null)=>v===null?'—':(100*v).toFixed(1)+'%';
 type Source={data:Recording;file:File};
-export default function Recorded(){
+export default function Recorded({connected=false}:{connected?:boolean}){
   const [source,set]=useState<Source>(),[error,warn]=useState(''),[pending,busy]=useState('');
   const token=useRef(0);
   const [first,remember]=useState<File>();
@@ -43,11 +44,11 @@ export default function Recorded(){
   }
   const picker=useRef<HTMLInputElement>(null);
   return <div className={source?"recorded reviewing":"recorded"}>
+    {!source&&<ClipReview connected={connected}/>}
     <div className="section-title"><span className="badge">Recorded · No dispatch</span>
-      <h1>Entrance review</h1>
-      {!source&&<p>Local playback only. The live watch runs separately.</p>}</div>
+      <h1>Entrance review</h1></div>
     {source?<Player {...source} clear={()=>set(undefined)}/>:<section className="panel intake">
-      <h2>Review a local recording</h2>
+      <h2>Score a previously analyzed video</h2>
       <p>On the laptop, run <b>Review-Hall.cmd</b> and choose a video. Select the analysis file from the folder shown in the launcher.</p>
       <input ref={picker} type="file" hidden multiple accept=".mp4,.m4v,.mov,.json" aria-label="Recording and analysis files"
         onChange={e=>{const files=Array.from(e.target.files??[]);e.target.value='';if(files.length)void select(files);}}/>

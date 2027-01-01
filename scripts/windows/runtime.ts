@@ -15,7 +15,7 @@ import {background} from './background';
 import {networkCamera} from './rtsp';
 import {lanPhone} from './lan';
 import {managedPhone,startHomeListener,startPrivatePhone} from './home-listener';
-import {localVision} from './vision';
+import {localVision,recordingVision} from './vision';
 import {incidentPhotos} from './photos';
 import {internetAlerts} from './internet-alerts';
 import {captureChoices,profiles} from '../../packages/core/src/protection';
@@ -168,6 +168,8 @@ async function verify(host:Host, viewer:Page, examiner:Page) {
 
 async function show(host:Host) {
   const vision=localVision();
+  const recorded=recordingVision();
+  host.radio.home.setReview(recorded.inspect);
   const decoder=resolve('decoder/ffmpeg.exe');
   if(check){
     const frame=execFileSync(decoder,['-v','error','-f','lavfi','-i','color=size=32x32','-frames:v','1',
@@ -208,7 +210,7 @@ async function show(host:Host) {
     if(local?.needsRestore)void host.radio.home.retryLan(local.restore).catch(()=>undefined);
   },30000);
   try{await runWindows(host,vision,photos,network,()=>!!managed||!!mobile||!!local?.origin||!!local?.needsRestore);}
-  finally{clearInterval(retry);network.close();vision.close();await local?.close();await mobile?.close();await managed?.close();}
+  finally{clearInterval(retry);network.close();vision.close();recorded.close();await local?.close();await mobile?.close();await managed?.close();}
 }
 
 async function runWindows(host:Host,vision:ReturnType<typeof localVision>,photos:ReturnType<typeof incidentPhotos>,
@@ -360,6 +362,10 @@ async function runWindows(host:Host,vision:ReturnType<typeof localVision>,photos
           }
         }
         await examiner.getByRole('button',{name:'Use light theme'}).click();
+        await examiner.getByRole('button',{name:'Test recorded CCTV'}).click();
+        await examiner.getByRole('button',{name:'Choose CCTV video'}).waitFor();
+        await examiner.getByRole('button',{name:'Back to security home'}).click();
+        console.log('PASS recorded CCTV intake');
         await examiner.getByRole('button',{name:'Home app & browser access'}).click();
         await examiner.getByRole('button',{name:'Enable home Wi-Fi'}).click();
         await examiner.getByRole('button',{name:'Show QR code'}).waitFor({timeout:35000});

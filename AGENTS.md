@@ -251,3 +251,5 @@ Examiner preflight • Use Open-Exam-Lab.cmd from this prepared checkout, the sa
 1 Jan 2027 • Check PWA upgrades with npm.cmd run test:phone-ui after build. A paired browser can still display a cached older app. Never delete trust or grants to refresh the shell.
 
 1 Jan 2027 • For the phone full-frame update use build:windows and test:windows with -- --phone --academic --full-frame. Separate cache from .relay-cache/academic-audit. Leave RC3 intact.
+
+1 Jan 2027 • Direct recorded CCTV. After npm.cmd run build, run npm.cmd run test:clip using the pinned PP63 file, FFmpeg, Chrome, OpenSSL and test DB. No biometrics on research footage. Keep private clips and derived data off Git. Build and verify the separate Windows edition with --phone --academic --cctv-review.

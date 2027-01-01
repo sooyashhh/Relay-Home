@@ -74,3 +74,5 @@ Implement incrementally alongside critical engineering without interrupting acti
 30 Dec • Final RC review inspected the Windows setup light and dark views, recorder, denial and sharing, offline room quiz and alert views. Preserve local projector-readable screenshots for QA only. Further presentation-room verification requires the students.
 
 1 Jan 2027 • Reuse Watch for above the phone feed. Local view shows the live camera with fixed zone geometry. Show hub analysis switches to sampled frames with matching markers. Inspect phone-whole, phone-theft-mirror and phone-whole-desktop in ignored cache.
+
+1 Jan 2027 • Shared Recorded CCTV intake uses one lavender Choose CCTV video action, a labelled no-dispatch state, full uncropped player, timeline and local acknowledgement. Mobile stacks controls and desktop uses two columns. Checked 390, 820 and 1366px screenshots. Refined gate contrast, selection visibility and jump to frame.

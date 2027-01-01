@@ -41,6 +41,8 @@ main.security-home{width:min(90%,var(--content));padding:clamp(24px,4.6vh,60px) 
 .security-shell .camera-action button{margin-top:25px;background:#b5f6d6;border:none;color:#103e37;min-height:49px;gap:18px;padding-inline:21px}
 .security-shell .camera-action button:hover:enabled{background:white;color:#0a4037}
 .home-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+@media(min-width:1080px){.home-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.security-shell .home-choices .home-choice{padding:20px 16px;gap:12px}}
+@media(min-width:721px) and (max-width:1079px){.home-choices .home-choice:first-child{grid-column:1/-1}}
 .security-shell .home-choice,.event-list{
   background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--paper-shadow)
 }

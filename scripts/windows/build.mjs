@@ -10,9 +10,11 @@ const academic=process.argv.includes('--academic');
 const audit=process.argv.includes('--audit');
 if(audit&&!academic)throw Error('Use --phone --academic --audit for the corrected edition');
 if(academic&&!process.argv.includes('--phone'))throw Error('Use --phone --academic for the academic candidate');
+const review=process.argv.includes('--cctv-review');
+if(review&&!academic)throw Error('Use --phone --academic --cctv-review');
 const full=process.argv.includes('--full-frame');
 if(full&&!academic)throw Error('Use --phone --academic --full-frame');
-const cache = resolve(full?'.relay-cache/full-frame':audit?'.relay-cache/academic-audit':academic?'.relay-cache/academic-rc':'.relay-cache/one-click');
+const cache = resolve(review?'.relay-cache/cctv-review':full?'.relay-cache/full-frame':audit?'.relay-cache/academic-audit':academic?'.relay-cache/academic-rc':'.relay-cache/one-click');
 mkdirSync(cache,{recursive:true});
 if(academic){
   // Stage separately from sealed editions, reusing the previously verified inputs.

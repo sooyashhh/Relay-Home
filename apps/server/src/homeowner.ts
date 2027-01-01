@@ -4,6 +4,8 @@ import {resolve} from 'node:path';
 import {z} from 'zod';
 import type {Store} from './store';
 import type {WatchState} from '@relay/core';
+import type {VisionReply} from '../../../packages/core/src/camera-sample';
+import {profiles,type Profile} from '../../../packages/core/src/protection';
 import {powerMonitor,type PowerMode,type HomeData,type HomeFrame} from '../../../packages/core/src/home';
 
 const digest=(value:string)=>createHash('sha256').update(value).digest('hex');
@@ -27,6 +29,52 @@ export type PhoneFeed={
 type Actions={read:()=>WatchState;ack:(id:string)=>Promise<void>;disarm:(id:string,pin:string)=>Promise<void>;
   camera:(body:unknown)=>Promise<unknown>|undefined};
 export async function homeowner(store:Store,actions:Actions){
+  type Review=(req:{session:string;raw:Buffer;at:number;profile:Profile;family:boolean;fall:boolean})=>Promise<VisionReply>;
+  let review:Review|undefined,reviewBusy=false;
+  let sequence:{id:string;next:number;expires:number}|undefined;
+  // Only fixed-size pixels are accepted. No file parser, paths, event writes,
+  // device commands, enrollment or notification targets in this route.
+  const reviewRoute=(examiner=false):express.RequestHandler[]=>[
+    async(req,res,next)=>{
+      const site=req.protocol+'://'+req.get('host');
+      if(req.get('origin')!==site||req.get('X-Relay-Home')!=='1'||!req.is('application/octet-stream'))
+        return void res.sendStatus(403);
+      if(examiner){
+        if(!loopback(req.socket.remoteAddress)||res.locals.role!=='examiner')return void res.sendStatus(403);
+      }else{
+        const name=req.secure?'__Host-relay-home=':'relay-local-home=';
+        const raw=req.headers.cookie?.split(/;\s*/).find(v=>v.startsWith(name))?.slice(name.length);
+        if(!raw||raw.length>64||!await store.authorized(digest(raw),site))return void res.sendStatus(401);
+        res.locals.reviewer=digest(raw);
+      }
+      next();
+    },
+    express.raw({type:'application/octet-stream',limit:416*416*4,inflate:false}),
+    async(req,res)=>{
+      const id=req.get('X-Review-Id'),at=Number(req.get('X-Review-Time')),profile=req.get('X-Review-Profile') as Profile;
+      const family=req.get('X-Review-Family')==='1';
+      if(family&&!examiner)return void res.sendStatus(403);
+      if(!id||!z.uuid().safeParse(id).success||!profiles.includes(profile)||!Number.isSafeInteger(at)||at<0||at>1800000||
+        !Buffer.isBuffer(req.body)||req.body.length!==416*416*4)return void res.sendStatus(400);
+      if(!examiner&&!await store.authorized(res.locals.reviewer,req.protocol+'://'+req.get('host')))return void res.sendStatus(401);
+      if(!review)return void res.sendStatus(503);
+      if(actions.read().id||reviewBusy)return void res.sendStatus(409);
+      const session='review-'+digest((res.locals.reviewer??'desktop')+id);
+      // A new scan may supersede a cancelled one. Never mix their visit histories.
+      if(at!==0&&(!sequence||sequence.id!==session||sequence.next!==at||sequence.expires<Date.now()))
+        return void res.sendStatus(409);
+      sequence=undefined;
+      reviewBusy=true;
+      try{
+        const out=await review({session,at,profile,raw:req.body,
+          family,fall:req.get('X-Review-Fall')==='1'});
+        if(!out.bodies)return void res.sendStatus(503);
+        sequence={id:session,next:at+200,expires:Date.now()+14000};
+        const {bodies,support,signal,extra,degraded}=out;
+        res.json({bodies,support,signal,extra,degraded});
+      }finally{reviewBusy=false;}
+    },
+  ];
   let phone:PhoneFeed|undefined;
   const power=powerMonitor(await store.powerEvents());
   let origin='',challenge='',validUntil=0,attempts=0,emergency:Emergency|undefined;
@@ -113,6 +161,7 @@ export async function homeowner(store:Store,actions:Actions){
         Number(req.get('X-Relay-Width')),Number(req.get('X-Relay-Height')),req.body);
       res.sendStatus(204);
     });
+    app.post('/review',...reviewRoute());
     app.use(express.json({limit:'3kb'}));
     app.post('/api',async(req,res)=>{
       if(remote&&lan?.enabled)res.set('X-Relay-Pairing','qr');
@@ -204,6 +253,7 @@ export async function homeowner(store:Store,actions:Actions){
     return app;
   }
   return {router,setup,
+    reviewRoute,setReview:(handler?:Review)=>{review=handler;},
     setPhone:(controller?:PhoneFeed)=>{phone=controller;},
     setOrigin:(address:string)=>{origin=address;invitation=undefined;},
     setLan:(controller:NonNullable<typeof lan>)=>{lan=controller;},

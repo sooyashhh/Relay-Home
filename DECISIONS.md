@@ -233,3 +233,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 1 Jan 2027 • Provide a whole-frame option alongside existing inward crossing and local zones. Keep the old entry default to preserve alarm behavior. Show sampled tracks only on matching processed pixels. Leave arming, PIN and real alerts to the owner.
 
 1 Jan 2027 • Owner approved a disarmed restart and retargeting the existing Windows sign-in entry to the verified Full Frame hub. Keep one startup entry. Keep the prior files for rollback and require user action before sharing.
+
+1 Jan 2027 • Owner will arrange CCTV later. Support one-file recorded theft and alert tests now. Keep live dispatch and recordings separate. Timed, explainable local test warnings and optional tone only. Reuse laptop hub, PWA and existing scored workflow. Preserve old executable and authorization state on upgrade.

@@ -1,5 +1,9 @@
 # Relay Home | Smart Home Security and Emergency Alert System
 
+## 1 January 2027 • Recorded CCTV testing
+
+Shared direct file review implemented on feature/relay-final from c265210. Owner reports disarmed hub exited, authorizes updating app and existing sign-in entry after tests. Windows security home → Test recorded CCTV or paired PWA → Lab → Recording → Choose CCTV video. Existing analysis pair and offline lab remain available. Direct tests are temporary and never contact anyone. Verified synthetic browser scans and PP63 regression. Next check .relay-cache/clip-*.log, verify --phone --academic --cctv-review on Chrome and Edge then copy the isolated verified EXE into %LOCALAPPDATA%\\Relay Home\\CCTV Review, retain Full Frame, switch startup and confirm HTTPS and retained grant. No physical alarm, camera or residential test authorized here.
+
 ## 1 January 2027 • Phone camera upgrade
 
 Implementation 5cec1c9 after 3ac1e9a. On the prepared laptop the owner exited RC3 cleanly. The separate Full Frame build is installed and running at %LOCALAPPDATA%\Relay Home\Full Frame\Relay Home.exe. Sign-in target changed from Relay Home Security.exe to this EXE with --auto by owner request, value verified. Windows home ready, trusted HTTPS serves Whole frame motion, one valid iOS grant retained. No live alarm or actual reboot. Safari Video ready verified by owner before upgrade. Next follow deliverables/phone/FULL-FRAME.md in the same approved Safari session. Use /home/?refresh=2 if stale. Start sharing again and verify desktop Phone preview and physical motion before claims. Do not reset grants or repeat stress runs. RC3 ZIP preserved. Previous academic steps below still apply.

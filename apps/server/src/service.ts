@@ -296,6 +296,7 @@ export async function createService(
     })});
   app.use('/home',home.router());
   app.post('/api/home-devices',home.setup);
+  app.post('/api/review',...home.reviewRoute(true));
   app.post('/api/watch/camera',async(req,res)=>{
     if(res.locals.role!=='examiner'||!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress??''))
       throw new RequestError(403,'Open local camera setup on the hub');
