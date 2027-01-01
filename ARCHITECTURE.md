@@ -215,3 +215,5 @@ Open-Exam-Lab.cmd → scripts/exam-lab.ts serves allowlisted built PWA assets on
 30 Dec • RC3 contains the exact tested RC2 executable and 137 identical Offline files. Separate headless local hub and loopback presentation mode need no OpenAI runtime, subscription, keys or developer PATH. Archive assembly validates handout references and hashes. External developer-source links are optional.
 
 1 Jan 2027 • Home navigation uses current static HTML without credentials and a four-second network deadline. The versioned offline install remains the fallback on fetch failure. Cache policy for hashed resources, frames and APIs is unchanged.
+
+1 Jan 2027 • Whole frame motion is a non-directional motion watch with exact unit rectangle. The shared 96×54 sampler estimates bounded exposure shift from median differences and compares twelve 24×18 tiles at 8% over at least 600 ms and three readings. The reported fraction still measures the whole frame. Face and person inference remain independent. The publisher can request localPreview on read to omit return pixels only for its own stream. Desktop reads do not extend a phone lease.

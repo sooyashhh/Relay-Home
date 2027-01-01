@@ -1,14 +1,20 @@
-import React,{useEffect,useRef,useState} from 'react';
-import {defaultZone,modeHelp,type Zone} from '../../../packages/core/src/watch';
+import React,{useCallback,useEffect,useRef,useState} from 'react';
+import {defaultZone,modeHelp,wholeFrame,type Zone} from '../../../packages/core/src/watch';
 import {profiles,type Profile} from '../../../packages/core/src/protection';
 
 type Api=(body:object)=>Promise<{stream:string}>;
 export function usePhoneCamera(api:Api,paired:boolean){
   const [stream,set]=useState(''),[starting,busy]=useState(false),[error,warn]=useState('');
-  const [front,flip]=useState(false),[mode,choose]=useState<'entry'|'door'|'window'|'item'|'motion'>('entry');
+  const [front,flip]=useState(false),[mode,choose]=useState<'entry'|'door'|'window'|'item'|'motion'|'whole'>('entry');
   const [profile,select]=useState<Profile>('Away'),[zone,move]=useState(defaultZone);
   const [family,match]=useState(false),[fallWatch,fall]=useState(false),[pictures,save]=useState(false);
   const video=useRef<HTMLVideoElement>(null);
+  const [processed,showHub]=useState(false);
+  const attach=useCallback((node:HTMLVideoElement|null)=>{
+    if(!node)return;
+    node.srcObject=video.current?.srcObject??null;
+    void node.play().catch(()=>{if(node.isConnected)showHub(true);});
+  },[]);
   const current=useRef<{end:()=>void}|undefined>(undefined);
   useEffect(()=>{
     const stop=()=>current.current?.end();
@@ -32,10 +38,10 @@ export function usePhoneCamera(api:Api,paired:boolean){
       if(key)void api({action:'phoneStop',stream:key}).catch(()=>undefined);
       set('');busy(false);warn(message);
     }
-    current.current={end};busy(true);warn('');
+    current.current={end};busy(true);warn('');showHub(false);
     try{
       media=await navigator.mediaDevices.getUserMedia({audio:false,video:{
-        facingMode:{ideal:front?'user':'environment'},width:{ideal:960},height:{ideal:540},frameRate:{ideal:15,max:30}}});
+        facingMode:{ideal:front?'user':'environment'},width:{ideal:960},height:{ideal:540},frameRate:{ideal:24,max:30}}});
       if(stopped){media.getTracks().forEach(t=>t.stop());return;}
       node.srcObject=media;
       const track=media.getVideoTracks()[0];
@@ -70,7 +76,7 @@ export function usePhoneCamera(api:Api,paired:boolean){
             lastGood=Date.now();warn('');
           }catch{if(!stopped)warn('Reconnecting to your hub…');}
         }
-        if(!stopped)timer=window.setTimeout(push,Math.max(40,200-(Date.now()-then)));
+        if(!stopped)timer=window.setTimeout(push,Math.max(40,160-(Date.now()-then)));
       }
       void push();
     }catch(e){
@@ -80,19 +86,22 @@ export function usePhoneCamera(api:Api,paired:boolean){
     }
   }
   const directional=mode==='entry';
-  const settings={stream,mode:directional?'motion':mode,directional,profile,family,fallWatch,zone,pictures:pictures?'priority':'off'};
+  const whole=mode==='whole';
+  const settings={stream,mode:directional||whole?'motion':mode,directional,profile,family,fallWatch,zone:whole?wholeFrame:zone,pictures:pictures?'priority':'off'};
   const buttons=<div className="switcher" role="group" aria-label="Phone lens">
     <button aria-pressed={!front} onClick={()=>flip(false)}>Rear camera</button>
     <button aria-pressed={front} onClick={()=>flip(true)}>Front camera</button></div>;
-  const options=<>
-    <label className="phone-select">Watch for
+  const selector=<label className="phone-select">Watch for
       <select value={mode} onChange={e=>choose(e.target.value as typeof mode)}>
+        <option value="whole">Whole frame motion</option>
         <option value="entry">Inward entry</option><option value="door">Door activity</option>
         <option value="window">Window activity</option><option value="item">Valuable moved</option>
         <option value="motion">Motion in a zone</option>
       </select>
-    </label>
-    {!directional&&<><small>{modeHelp[mode]} Tap the video to move the box.</small>
+    </label>;
+  const options=<>
+    {whole&&<small>Watches all four corners and the centre for sustained movement. Keep the phone still. No line crossing is required.</small>}
+    {!directional&&!whole&&<><small>{modeHelp[mode]} Tap the video to move the box.</small>
       <label className="zone-size">Area size<input type="range" min="15" max="85" value={Math.round(zone.width*100)}
         onChange={e=>move(region(zone.x+zone.width/2,zone.y+zone.height/2,Number(e.target.value)/100))}/></label></>}
     <details className="placement phone-options"><summary>Detection &amp; privacy</summary>
@@ -104,7 +113,11 @@ export function usePhoneCamera(api:Api,paired:boolean){
       <small>Only for suspected tampering, replay or repeated attempts. Up to 20 on the laptop.</small>
       <p>{directional?'Passing people stay quiet. A confirmed inward crossing triggers an alert.':'People, groups, lingering and repeat visits can also trigger alerts.'}</p>
     </details></>;
-  return {stream,error,directional,settings,options,zone,move,
+  return {stream,error,directional,settings,selector,options,zone,move,whole,
+    local:!!stream&&!processed,
+    view:<video muted playsInline autoPlay ref={attach} aria-label="Live local camera"
+      onResize={e=>{const v=e.currentTarget;if(v.videoHeight)v.parentElement?.style.setProperty('--frame-ratio',String(v.videoWidth/v.videoHeight));}}/>,
+    switchView:<button className="edit-zone" onClick={()=>showHub(!processed)}>{processed?'Show smooth live view':'Show hub analysis'}</button>,
     source:<video muted playsInline className="phone-sensor" aria-hidden="true" ref={video}/>,
     stop:<button className="stop-sharing" onClick={()=>current.current?.end()}>Stop sharing</button>,
     launch:(resume:boolean,online:boolean)=><>{!starting&&buttons}

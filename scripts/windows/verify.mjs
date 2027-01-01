@@ -12,7 +12,9 @@ const academic=process.argv.includes('--academic');
 const audit=process.argv.includes('--audit');
 if(audit&&!academic)throw Error('Use --phone --academic --audit for the corrected edition');
 if(academic&&!phone)throw Error('Use --phone --academic to check the complete candidate');
-const cache=audit?'.relay-cache/academic-audit':academic?'.relay-cache/academic-rc':'.relay-cache/one-click';
+const full=process.argv.includes('--full-frame');
+if(full&&!academic)throw Error('Use --phone --academic --full-frame');
+const cache=full?'.relay-cache/full-frame':audit?'.relay-cache/academic-audit':academic?'.relay-cache/academic-rc':'.relay-cache/one-click';
 const app = academic?resolve(cache,'Relay Home Academic RC.exe'):phone?resolve('.relay-cache/one-click/Relay Home Phone.exe'):
   process.argv.includes('--lan')?resolve('.relay-cache/one-click/Relay Home WiFi.exe'):
   process.argv.includes('--session3')?resolve('.relay-cache/one-click/Relay Home Session 3.exe'):

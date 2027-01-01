@@ -1,11 +1,12 @@
 import {execFile} from 'node:child_process';
 import {z} from 'zod';
-import {watchModes} from '../../packages/core/src/watch';
+import {isWholeFrame,watchModes} from '../../packages/core/src/watch';
 import {profiles,captureChoices} from '../../packages/core/src/protection';
 import type {incidentPhotos} from './photos';
 
 const unit=z.number().min(0).max(1);
-const zone=z.strictObject({x:unit,y:unit,width:unit.min(.15).max(.9),height:unit.min(.15).max(.9)})
+const zone=z.strictObject({x:unit,y:unit,width:unit.min(.15),height:unit.min(.15)})
+  .refine(a=>isWholeFrame(a)||a.width<=.9&&a.height<=.9)
   .refine(a=>a.x+a.width<=1.00001&&a.y+a.height<=1.00001);
 const stream=z.uuid(),pin=z.string().regex(/^\d{6}$/);
 export const phoneCommand=z.discriminatedUnion('action',[
@@ -13,7 +14,8 @@ export const phoneCommand=z.discriminatedUnion('action',[
   z.strictObject({action:z.literal('phoneStop'),stream}),
   z.strictObject({action:z.literal('phoneVisitor'),stream,id:z.uuid(),pin}),
   z.strictObject({action:z.literal('phoneArm'),stream,pin,gate:z.unknown(),mode:z.enum(watchModes),directional:z.boolean(),
-    zone,profile:z.enum(profiles),family:z.boolean(),fallWatch:z.boolean(),pictures:z.enum(captureChoices),sound:z.boolean()}),
+    zone,profile:z.enum(profiles),family:z.boolean(),fallWatch:z.boolean(),pictures:z.enum(captureChoices),sound:z.boolean()})
+    .refine(a=>!isWholeFrame(a.zone)||a.mode==='motion'&&!a.directional),
 ]);
 export type CameraSettings=Extract<z.infer<typeof phoneCommand>,{action:'phoneArm'}>;
 

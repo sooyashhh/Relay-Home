@@ -103,8 +103,35 @@ export const watchLabels: Record<WatchEvent['kind'], string> = {
 export type Zone = { x: number; y: number; width: number; height: number };
 export const frameW=96, frameH=54;
 export const defaultZone: Zone = {x:.275,y:.275,width:.45,height:.45};
+export const wholeFrame: Zone = {x:0,y:0,width:1,height:1};
+export function isWholeFrame(zone?:Zone){
+  return zone?.x===0&&zone.y===0&&zone.width===1&&zone.height===1;
+}
+
+// A full view has no outside reference. Estimate global exposure from the
+// median signed change. Check every cell, including all four corners.
+function measureWhole(previous:Uint8Array,current:Uint8Array){
+  const histogram=new Uint16Array(511),tiles=new Uint16Array(12);
+  let sum=0,squares=0,changed=0,peak=0;
+  for(let i=0;i<current.length;i++){
+    histogram[255+current[i]-previous[i]]++;
+    sum+=current[i];squares+=current[i]**2;
+  }
+  let median=0,remaining=current.length/2;
+  while(remaining>histogram[median])remaining-=histogram[median++];
+  const shift=Math.max(-42,Math.min(42,median-255));
+  for(let i=0;i<current.length;i++){
+    if(Math.abs(current[i]-previous[i]-shift)<=29)continue;
+    const tile=Math.floor(i/(frameW*18))*4+Math.floor(i%frameW/24);
+    peak=Math.max(peak,++tiles[tile]);changed++;
+  }
+  const mean=sum/current.length;
+  return {percent:Math.round(100*changed/current.length),peak:100*peak/(24*18),
+    obscured:mean<12||mean>246||squares/current.length-mean*mean<13};
+}
 export function measureFrame(previous:Uint8Array, current:Uint8Array, zone:Zone) {
   if (current.length!==frameW*frameH || current.length!==previous.length) throw Error('Invalid frame');
+  if(isWholeFrame(zone))return measureWhole(previous,current);
   let outside=0, light=0, inside=0, mean=0, sum2=0, changed=0;
   const inZone=(i:number)=>{
     const x=(i%frameW+.5)/frameW, y=(Math.floor(i/frameW)+.5)/frameH;
@@ -133,7 +160,7 @@ export function detector(baseline:Uint8Array, zone:Zone, mode:WatchMode,profile:
     const m=measureFrame(mode==='item'?baseline:prior,frame,zone);
     prior=frame;
     const signal:WatchSignal|null=m.obscured?'obscured':mode==='item'?
-      (m.percent>=20?'changed':null):(m.percent>=8?'movement':null);
+      (m.percent>=20?'changed':null):(('peak' in m?m.peak:m.percent)>=8?'movement':null);
     if(signal!==pending||now-last>1250||now<=last){pending=signal;since=now;count=0;}
     last=now;
     count++;

@@ -229,3 +229,5 @@ Use ideal sinusoidal Q = VI sin φ, apparent power S = VI and cycle-averaged P. 
 30 Dec • Select RC3 for the handoff because link verification found missing local evidence in RC2. No application changes between the two. Retain the original evidence and deck, include the audit and ten-minute three-person route in the ZIP, and send only reviewed source and memory to feature/relay-final.
 
 1 Jan 2027 • Prefer current hub HTML at navigation. Never force a live camera tab to reload. A stale browser can use /home/?refresh=1 on the existing trusted origin once.
+
+1 Jan 2027 • Provide a whole-frame option alongside existing inward crossing and local zones. Keep the old entry default to preserve alarm behavior. Show sampled tracks only on matching processed pixels. Leave arming, PIN and real alerts to the owner.

@@ -88,6 +88,14 @@ function Activity({events,full,more}:{events:WatchState['events'];full:boolean;m
   </section>;
 }
 
+export function PhonePreview({bitmap}:{bitmap?:string}){
+  return <section className="sharing-preview">
+    <div><small>Wi-Fi camera · Disarmed</small><h1>Phone preview</h1>
+    <p>Choose Whole frame motion or another watch on the phone, then arm it there. Keep the phone awake.</p></div>
+    {bitmap?<img alt="Phone camera preview" src={'data:image/bmp;base64,'+bitmap}/>:<p>Waiting for fresh video…</p>}
+  </section>;
+}
+
 export function SecurityHome({camera,simulate,toggle,dark,watch,online,token}:{
   token:string;
   camera:()=>void;simulate:()=>void;toggle:()=>void;dark:boolean;watch:WatchState;online:boolean;
@@ -120,7 +128,7 @@ export function SecurityHome({camera,simulate,toggle,dark,watch,online,token}:{
       finally{reading=false;}
     };
     void read();
-    const timer=setInterval(read,state?.phonePreview?400:1500);
+    const timer=setInterval(read,state?.phonePreview?200:1200);
     return ()=>{live=false;clearInterval(timer);};
   },[!!state?.phonePreview]);
   function open(next:Sheet|null){error('');setSheet(next);}
@@ -153,11 +161,7 @@ export function SecurityHome({camera,simulate,toggle,dark,watch,online,token}:{
     <main className="security-home">
       <Safety/>
       {!activity&&<>
-        {state?.phonePreview?<section className="sharing-preview">
-          <div><small>Wi-Fi camera · Disarmed</small><h1>Phone preview</h1>
-          <p>Position your phone, then choose a watch and arm it on the phone.</p></div>
-          {online&&state.phonePreview.bitmap?<img alt="Phone camera preview" src={'data:image/bmp;base64,'+state.phonePreview.bitmap}/>:<p>Waiting for fresh video…</p>}
-        </section>:<section className="camera-action">
+        {state?.phonePreview?<PhonePreview bitmap={online?state.phonePreview.bitmap:undefined}/>:<section className="camera-action">
           <HouseView/>
           <div className="security-content">
             <div className="eyebrow">Home security</div>

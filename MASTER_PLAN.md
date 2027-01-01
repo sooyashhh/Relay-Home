@@ -252,3 +252,5 @@ Examiner lab • Reuse the existing PWA for fault injection, power triangle, tim
 30 Dec • FINAL ACADEMIC AUDIT AND POLISH complete. Remaining work is owner and team dependent. Assign speakers, confirm department format, rehearse on actual projection, obtain consent and independent labels, then perform physical acceptance. Preserve all three local candidates. No residential rating or 24/7 assurance.
 
 1 Jan 2027 • Owner tested Safari preview. Preserve approval on upgrade, make corner-to-corner monitoring available and mirror the unarmed preview on Theft watch.
+
+1 Jan 2027 • Full-frame and preview regression passed in isolation. Remaining device check covers real iPhone latency, mirrored preview before and after arm, supervised corner trials, still scene and interruption.

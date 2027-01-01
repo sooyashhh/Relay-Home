@@ -13,7 +13,7 @@ import {homeFixture} from './home-fixture';
 import {localVision} from './windows/vision';
 import {networkCamera} from './windows/rtsp';
 import {incidentPhotos} from './windows/photos';
-import {defaultGate,defaultZone,fullHeightGate} from '@relay/core';
+import {defaultGate,defaultZone,wholeFrame,fullHeightGate} from '@relay/core';
 
 // Decode the recorded samples off the HTTPS server event loop. A long
 // synchronous extraction can strand an idle keep-alive socket between cases.
@@ -137,6 +137,25 @@ async function run(){
     await photos.flush();
     assert.equal((await photos.access('list','')).items?.length,1);
     console.log('PASS actual ONNX over HTTPS, quiet person, obstruction, encrypted snapshot, loss, recovery, PIN');
+    // Four independent corner trials with a static textured background.
+    const still=Buffer.from(frame);
+    for(let i=0;i<416*416;i++)still.fill(70+((i%416>>4)+(Math.floor(i/416)>>4))%2*50,i*4,i*4+3);
+    for(const [x0,y0] of [[0,0],[352,0],[0,352],[352,352]]){
+      const moving=Buffer.from(still);
+      for(let y=y0;y<y0+64;y++)for(let x=x0;x<x0+64;x++)moving.fill(210,(416*y+x)*4,(416*y+x)*4+3);
+      await start();await hold(still,1400);
+      const local=(await action({action:'read',localPreview:true})).frame;
+      assert(local.ready&&local.mine&&!local.bitmap);
+      assert((await read()).frame.bitmap);
+      const full=await action({action:'phoneArm',stream,pin,mode:'motion',gate:defaultGate,directional:false,
+        zone:wholeFrame,profile:'Away',family:false,fallWatch:false,pictures:'off',sound:false});
+      await hold(still,1000);
+      assert.equal(host.radio.read().alarm,null);
+      for(let i=0;i<10;i++){assert.equal(await post(i%2?still:moving),204);await wait(200);}
+      assert(host.radio.read().events.some(e=>e.id===full.id&&e.kind==='movement'));
+      await action({action:'disarm',pin,id:full.id});
+    }
+    console.log('PASS full-frame HTTPS, no return pixels to local view, quiet scene, four corner alerts and PIN disarm');
     for(const mode of ['item','door','window']){
       await start();await hold(frame,1200);
       const watch=await arm(mode);

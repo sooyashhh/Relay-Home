@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import type {HomeData,PowerMode} from '../../../packages/core/src/home';
-import {modeNames,watchLabels,type WatchIncident} from '../../../packages/core/src/watch';
+import {isWholeFrame,modeNames,watchLabels,type WatchIncident} from '../../../packages/core/src/watch';
 import {describeEvent} from '../../../packages/core/src/incident-review';
 import {cameraCoverage,defaultGate,validGate} from '../../../packages/core/src/gate';
 import {GateEditor,GateTools} from '../src/GateEditor';
@@ -62,6 +62,8 @@ function App(){
   const monitoring=useRef(tab==='Home');
   useEffect(()=>{monitoring.current=tab==='Home';},[tab]);
   const camera=usePhoneCamera(api,!!data?.canPublish);
+  const localPreview=useRef(false);
+  localPreview.current=camera.local;
   const noticeButton=useRef<HTMLButtonElement>(null);
   useEffect(()=>{if(notice.startsWith('SOS requested'))noticeButton.current?.scrollIntoView({block:'nearest'});},[notice]);
   useEffect(()=>{
@@ -81,15 +83,16 @@ function App(){
       const token=++generation.current;
       let interval=1100;
       try{
-        const result:HomeData=await api({action:'read',after});
+        const result:HomeData=await api({action:'read',after,...(localPreview.current?{localPreview:true}:{})});
         if(!active||token!==generation.current)return;
-        if(!result.frame?.ready){image='';after=0;}
+        if(!result.frame?.ready||localPreview.current&&result.frame.mine){image='';after=0;}
         else if(result.frame.bitmap){image=result.frame.bitmap;after=result.frame.seq;}
         if(result.frame)result.frame.bitmap=image;
         // A continuation can last just 600 ms. Sample the visible live view
         // at phone cadence, without overlapping requests or caching frames.
         const saving=(navigator as Navigator&{connection?:{saveData?:boolean}}).connection?.saveData;
-        if(result.frame?.phone||monitoring.current&&result.frame?.ready&&!saving)interval=350;
+        if(result.frame?.phone&&!localPreview.current&&!saving&&monitoring.current)interval=180;
+        else if(result.frame?.phone||monitoring.current&&result.frame?.ready&&!saving)interval=350;
         last.current=Date.now();set(result);change('online');
         if(document.visibilityState==='visible'){
           for(const i of result.incidents.slice(0,8)){
@@ -150,6 +153,7 @@ function App(){
   }
   const watch=data?.watch,armed=!!watch?.id,f=data?.frame;
   const own=!!f?.mine&&!!camera.stream;
+  const whole=f?.phone&&(armed?isWholeFrame(f.zone):own&&camera.whole);
   const directed=f?.phone?(armed?watch?.directional:own&&camera.directional):true;
   const alarm=watch?.alarm,ack=watch?.response?.phase==='acknowledged';
   const active=data?.incidents.find(i=>i.incidentId===watch?.response?.incidentId);
@@ -159,7 +163,7 @@ function App(){
       open('');notify('The watch changed. Review it before disarming.');
     }
     if(sheet==='visitor'&&(!own||watch?.id!==disarmTarget.current))open('');
-    if(sheet==='arm'&&(armed||!f?.healthy||!f.ready||f.phone&&!own)){
+    if(sheet==='arm'&&(armed||!f?.ready||f.phone&&!own||!f.phone&&!f.healthy)){
       open('');notify('Camera status changed. Review it before arming.');
     }
   },[sheet,watch?.id,armed,f?.healthy,f?.ready,f?.phone,own]);
@@ -167,10 +171,11 @@ function App(){
     document.querySelector('.shell')?.scrollTo(0,0);
     window.scrollTo(0,0);
   },[tab]);
-  const video=online&&f?.ready&&!!f.bitmap;
+  const local=own&&camera.local;
+  const video=online&&f?.ready&&(local||!!f.bitmap);
   useEffect(()=>{if(!video||tab!=='Home'||alarm)setClearView(false);},[video,tab,alarm]);
   useEffect(()=>{if(!video||armed||!directed||tab!=='Home')editZone(false);},[armed,video,directed,tab]);
-  const tentative=!!(video&&directed&&f?.tentative?.length);
+  const tentative=!!(video&&!local&&directed&&f?.tentative?.length);
   const coverage=cameraCoverage(f?.points.length??0,!!f?.healthy,f?.limited);
   const status=offline?'Hub offline':watch?.feedLost?'Camera offline':alarm?ack?'Acknowledged':alarm==='intrusion'?'Entry detected':'Check camera':armed?'Armed':'Disarmed';
   const pairing=phase==='pair'||!data&&tab!=='Lab';
@@ -191,7 +196,7 @@ function App(){
     <button onClick={()=>location.reload()}>Cancel</button></main></div>;
   return <div className={'shell'+(pairing?' pairing':' connected')+(tab==='Home'&&data?' monitoring':'')+(alarm&&!ack?' critical':'')}>
     {data?.canPublish&&camera.source}
-    {tab==='Home'&&video&&!clearView&&<div aria-hidden="true" className="live-backdrop" style={{backgroundImage:'url(data:image/bmp;base64,'+f!.bitmap+')'}}/>}
+    {tab==='Home'&&video&&!local&&!clearView&&<div aria-hidden="true" className="live-backdrop" style={{backgroundImage:'url(data:image/bmp;base64,'+f!.bitmap+')'}}/>}
     <header><Brand/>{data&&<button className="sos" disabled={!online} onClick={()=>open('sos')}><Icon name="SOS"/> SOS</button>}</header>
     {camera.stream&&<div className="camera-on"><span><i className="dot"/> {armed?'Camera on · Stopping triggers a fault':'Camera on · Keep this screen open'}</span>{camera.stop}</div>}
     {camera.error&&<p role="alert" className={armed?'urgent':'amber'}>{camera.error}</p>}
@@ -219,19 +224,20 @@ function App(){
     </main>:<main>
     {tab==='Home'&&data&&watch&&<>
       <div className="section-title protection"><div className="eyeline"><span className={'dot '+(online?'':'down')}/>{online?'Hub online':'Last known state'}{f?.fixture||watch.events[0]?.observation?.sourceKind==='replay'?' · Test replay':''}</div>
-        <h1 key={status} aria-live="polite">{status}</h1><p>{offline?'Reconnect before taking action.':armed?watch.directional?'Watching for inward crossings':modeNames[watch.mode]+' watch is active.':video?f?.phone?own?'Choose what to protect, then arm the watch.':'Set up the watch on the camera phone.':'Check the entrance and arm when ready.':'Monitoring is off.'}</p></div>
+        <h1 key={status} aria-live="polite">{status}</h1><p>{offline?'Reconnect before taking action.':armed?whole?'Watching for motion across the whole frame.':watch.directional?'Watching for inward crossings':modeNames[watch.mode]+' watch is active.':video?f?.phone?own?'Choose what to protect, then arm the watch.':'Set up the watch on the camera phone.':'Check the entrance and arm when ready.':'Monitoring is off.'}</p></div>
       {alarm&&active&&<button className="banner" onClick={()=>open(active.incidentId)}>{title(active)} · Review <Icon name="Arrow"/></button>}
       <div className={'monitor-grid'+(video?' streaming':' standby')+(clearView?' clear-view':'')+(editing?' editing':'')}>
       <section className="camera">
+        {video&&own&&!armed&&camera.selector}
         <div className="camera-stage" style={video?{'--frame-ratio':aspect} as React.CSSProperties:undefined}>
         <div className="spread camera-heading"><h2><Icon name="Video"/>{f?.phone?'Phone camera':watch.input==='rtsp'||f?.connected?'Entrance camera':armed?modeNames[watch.mode]+' camera':'Camera'}</h2>
           <span className="badge">{!online?'Offline':video?f?.healthy?coverage.warning?'Crowded view':'Video ready':'Analysis paused':armed?watch.feedLost?'Interrupted':'Events only':'Standby'}</span>
           {video&&<button className="focus-toggle" aria-label={clearView?'Show camera overlays':'Hide camera overlays'} aria-pressed={clearView}
             onClick={()=>setClearView(!clearView)} title={clearView?'Show overlays':'View clear footage'}><Icon name="Focus"/></button>}</div>
         {video&&coverage.warning&&<small role="status" className="coverage-note">{coverage.warning}</small>}
-        {video?<div className={'picture'+(armed||!directed||clearView||!editing?' locked':'')}><img onLoad={e=>{const img=e.currentTarget;setAspect(img.naturalWidth/img.naturalHeight);}} alt={f?.phone?'Live phone camera':'Current entrance camera frame'} src={'data:image/bmp;base64,'+f!.bitmap}/>
-          {!clearView&&(directed?<GateEditor gate={f?.gate??gate} change={edit} locked={armed||!editing} points={f?.points} tentative={f?.tentative}/>:
-            f?.phone&&(armed||own)&&<Area zone={f.zone??camera.zone} move={armed?undefined:camera.move}/>)}</div>:
+        {video?<div className={'picture'+(armed||!directed||clearView||!editing?' locked':'')}>{local?camera.view:<img onLoad={e=>{const img=e.currentTarget;setAspect(img.naturalWidth/img.naturalHeight);}} alt={f?.phone?'Live phone camera':'Current entrance camera frame'} src={'data:image/bmp;base64,'+f!.bitmap}/>}
+          {!clearView&&(directed?<GateEditor gate={f?.gate??gate} change={edit} locked={armed||!editing} points={local?[]:f?.points} tentative={local?[]:f?.tentative}/>:
+            f?.phone&&!whole&&(armed||own)&&<Area zone={f.zone??camera.zone} move={armed?undefined:camera.move}/>)}</div>:
           data.canPublish&&!camera.stream&&online&&(!armed&&!f?.connected||f?.mine)?
             <div className="phone-launch"><div className="symbol"><Icon name="Video"/></div>
             <h2>{f?.mine?'Resume sharing':'Watch from this phone'}</h2>{camera.launch(!!f?.mine,online)}</div>:
@@ -239,7 +245,7 @@ function App(){
             <small>{camera.stream?'Keep this tab open.':armed?'Check the source device for video.':'On Windows choose Set up camera, then select a webcam or recorder.'}</small></div>}
         {video&&<div className="frame-readout">
           <small className={tentative&&!clearView?'uncertain-key':''}>{coverage.warning?'Detection limit reached':tentative&&!f?.points.length?'No confirmed person':coverage.label}
-            {tentative&&!clearView&&<span> · Uncertain track</span>}</small><small>Frame · {time(f!.frameAt)}</small></div>}
+            {tentative&&!clearView&&<span> · Uncertain track</span>}</small><small>{local?'Local view · Hub':'Frame'} · {time(f!.frameAt)}</small></div>}
         </div>
         <div className="control-deck">
         {video&&<>
@@ -257,6 +263,7 @@ function App(){
               <p>Include the approach and the floor on both sides of the line. Drag the dots across the doorway and aim the arrow into the shaded area. Watch the foot marker as someone walks through. If they first appear inside, the camera can miss the entry.</p>
             </details></>}</>}</>}
         {video&&!armed&&own&&camera.options}
+        {video&&own&&camera.switchView}
         {armed&&own&&watch.mode==='door'&&!alarm&&!watch.feedLost&&<>{watch.allowUntil?<small>One visitor allowed for up to 30 seconds.</small>:
           !watch.events.some(e=>e.id===watch.id&&e.kind==='expected')&&<button onClick={()=>{disarmTarget.current=watch.id;open('visitor');}}>Allow one visitor</button>}</>}
         {armed&&watch.background?<button className="disarm-control" disabled={!online} onClick={()=>{disarmTarget.current=watch.id;open('disarm');}}>Disarm watch</button>:
@@ -297,14 +304,17 @@ function App(){
       </>:sheet==='logout'?<button disabled={busy||!online} onClick={()=>void act({action:'logout'},'')}>Confirm disconnect</button>:
       selected?<Detail item={selected} data={data!} disabled={busy||!online} ack={()=>void act({action:'ack',id:sheet},'Acknowledged · Monitoring unchanged')}/>:
       (sheet==='arm'||sheet==='disarm'||sheet==='visitor')?<form onSubmit={e=>{
-        e.preventDefault();const pin=new FormData(e.currentTarget).get('pin');e.currentTarget.reset();
+        e.preventDefault();
+        if(sheet==='arm'&&(!f?.ready||!f.healthy||armed||f.phone&&!own))return;
+        const pin=new FormData(e.currentTarget).get('pin');e.currentTarget.reset();
         if(sheet==='visitor')void act({action:'phoneVisitor',stream:camera.stream,id:disarmTarget.current,pin},'One doorway passage allowed for 30 seconds');
         else void act(sheet==='arm'?f?.phone?{action:'phoneArm',...camera.settings,pin,gate,sound}:{action:'arm',pin,gate,sound}:
           {action:'disarm',pin,id:disarmTarget.current},sheet==='arm'?'Watch armed':'Watch disarmed');
       }}><label>{sheet==='arm'?'Set a six-digit PIN':'Watch PIN'}<input type="password" autoComplete="off" inputMode="numeric" name="pin" required maxLength={6} pattern="[0-9]{6}"/></label>
         {sheet==='visitor'&&<p>Allows one doorway crossing in the next 30 seconds. Other alerts remain active.</p>}
         {sheet==='arm'&&<label><input type="checkbox" checked={sound} onChange={e=>ring(e.target.checked)}/> Play a sound on the hub</label>}
-        <button disabled={busy||!online} className="main-action">Confirm {sheet}</button></form>:<p>This incident has left recent activity.</p>}
+        {sheet==='arm'&&!f?.healthy&&<small role="status">Waiting for fresh analysis before arming…</small>}
+        <button disabled={busy||!online||sheet==='arm'&&!f?.healthy} className="main-action">Confirm {sheet}</button></form>:<p>This incident has left recent activity.</p>}
     </dialog>
   </div>;
 }

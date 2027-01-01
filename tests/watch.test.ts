@@ -1,10 +1,33 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { detector, defaultZone, frameH, frameW, measureFrame, type WatchEvent } from '@relay/core';
+import { detector, defaultZone, wholeFrame, frameH, frameW, measureFrame, type WatchEvent } from '@relay/core';
+import {phoneCommand} from '../scripts/windows/phone-camera';
 import { createWatch } from '../apps/server/src/watch';
 import { testService } from '../scripts/test-service';
 
 const source=Uint8Array.from({length:frameW*frameH},(_,i)=>70+(i*7%48));
+test('whole frame watches every tile, rejects brief motion and compensates exposure',()=>{
+  for(let row=0;row<3;row++)for(let col=0;col<4;col++){
+    const x=col===3?frameW-8:col*24,y=row===2?frameH-8:row*18;
+    const moving=source.map((v,i)=>i%frameW>=x&&i%frameW<x+8&&Math.floor(i/frameW)>=y&&Math.floor(i/frameW)<y+8?v+80:v);
+    const check=detector(source,wholeFrame,'motion');
+    assert.equal(check(moving,0).signal,null);
+    assert.equal(check(source,200).signal,null);
+    assert.equal(check(moving,400).signal,null);
+    assert.equal(check(source,600).signal,'movement');
+    assert.equal(check(source,800).signal,null);
+  }
+  const check=detector(source,wholeFrame,'motion');
+  for(let i=0;i<15;i++)assert.equal(check(i%2?source.map(v=>v+38):source,i*200).signal,null);
+  for(let i=0;i<9;i++)assert.equal(check(new Uint8Array(source.length),3000+i*200).signal,i===8?'obscured':null);
+});
+test('only non-directional motion accepts an exact full-frame phone zone',()=>{
+  const request={action:'phoneArm',stream:'82335e83-69c5-4fcc-abab-b8e98583a453',pin:'123456',mode:'motion',
+    zone:wholeFrame,directional:false,profile:'Away',family:false,fallWatch:false,pictures:'off',sound:false,gate:{}};
+  assert(phoneCommand.safeParse(request).success);
+  for(const changes of [{directional:true},{mode:'item'},{mode:'door'},{zone:{...wholeFrame,width:.98}},{zone:{...wholeFrame,x:.01}}])
+    assert(!phoneCommand.safeParse({...request,...changes}).success);
+});
 const removed=source.map((v,i)=>Math.abs(i%frameW-48)<15&&Math.abs(i/frameW-27)<10?v+80:v);
 test('watch rejects passing objects, brightness shifts and outside movement, distinguishes sustained changes and obstruction',()=>{
   const item=detector(source,defaultZone,'item');

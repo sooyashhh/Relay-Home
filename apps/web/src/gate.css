@@ -41,6 +41,8 @@ main.network-watch{display:block;max-width:1160px;margin:auto;padding:26px 4vw 5
 .nw-picture{width:fit-content;max-width:100%;position:relative;margin:54px auto 0}
 .nw-picture.locked{margin-top:0}
 .nw-picture img{display:block;width:auto;height:auto;max-height:52vh;max-width:100%;border-radius:12px}
+.nw-picture.nw-phone{width:min(100%,calc(62vh * var(--phone-ratio,1)))}
+.nw-picture.nw-phone img{width:100%;height:auto;max-height:none}
 .nw-open{display:flex;align-items:center;gap:16px;width:100%;border:none;background:#28272d;color:#eeeaff;border-radius:18px;margin:16px 0 0;padding:18px 22px;text-align:left;font-weight:650}
 .nw-open span{flex:1}
 .nw-open small{display:block;margin-top:5px;color:#cdc3ff;font-weight:450}

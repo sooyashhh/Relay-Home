@@ -3,6 +3,7 @@ import {resolve} from 'node:path';
 import {createHash,X509Certificate} from 'node:crypto';
 import {videoSource} from './camera-fixture';
 import {phoneSetup} from './phone-check';
+import {pairWindow} from './demo-session';
 
 async function run(){
   const {origin,cert,host,close,admin}=await phoneSetup();
@@ -20,6 +21,9 @@ async function run(){
     await laptop.getByLabel('Six-digit browser code').fill((await (await admin('issue')).json()).code);
     await laptop.getByRole('button',{name:'Connect to hub'}).click();
     await expect(laptop.getByRole('heading',{name:'Disarmed'})).toBeVisible();
+    const examiner=await pairWindow(browser,host,'examiner',true);
+    await examiner.getByRole('button',{name:'Theft watch',exact:true}).click();
+    await expect(examiner.getByRole('heading',{name:'Choose a camera'})).toBeVisible();
     for(const label of ['iPhone','Android']){
       const p=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:844},userAgent:'Mozilla/5.0 ('+label+')'});
       const errors:string[]=[];
@@ -70,13 +74,21 @@ async function run(){
       }
       await shot(p,'start');
       await use.click();
+      const local=p.getByLabel('Live local camera');
+      await expect(local).toBeVisible({timeout:15000});
+      await expect.poll(()=>local.evaluate((v:HTMLVideoElement)=>v.currentTime)).toBeGreaterThan(.2);
+      await button('Show hub analysis').click();
       await expect(p.getByAltText('Live phone camera')).toBeVisible({timeout:15000});
       await expect(laptop.getByAltText('Live phone camera')).toBeVisible({timeout:12000});
       await expect(laptop.getByRole('button',{name:'Arm entrance'})).toHaveCount(0);
       await expect(p.getByText('Video ready')).toBeVisible({timeout:20000});
       await expect(p.getByText('Phone connected',{exact:true})).toHaveCount(0);
       await shot(p,'preview');
+      await button('Show smooth live view').click();
+      await expect(local).toBeVisible();
       if(label==='iPhone'){
+        await expect(examiner.getByAltText('Phone camera preview')).toBeVisible();
+        await shot(examiner,'theft-mirror');
         await button('Edit entrance').click();
         await button('Full height').click();
         await expect(button('Full height')).toHaveAttribute('aria-pressed','true');
@@ -112,8 +124,31 @@ async function run(){
       await button('Confirm disarm').click();
       await expect(use).toBeVisible({timeout:10000});
       await expect.poll(()=>p.evaluate(()=>document.querySelector('video')?.srcObject===null)).toBe(true);
+      if(label==='iPhone'){
+        await use.click();
+        await expect(p.getByText('Video ready')).toBeVisible({timeout:20000});
+        await p.getByLabel('Watch for').selectOption('whole');
+        await expect(p.locator('.phone-area,.gate-overlay')).toHaveCount(0);
+        await button('Quiet hub').click();
+        await shot(p,'whole');
+        await button('Arm watch').click();
+        await p.getByLabel('Set a six-digit PIN').fill('352979');
+        await button('Confirm arm').click();
+        await expect(laptop.getByText('Watching for motion across the whole frame.')).toBeVisible();
+        await expect(examiner.getByRole('heading',{name:'Whole frame motion'})).toBeVisible();
+        await expect(examiner.getByAltText('Phone camera preview')).toBeVisible();
+        await shot(examiner,'whole-desktop');
+        await button('Disarm watch').click();
+        await p.getByLabel('Watch PIN').fill('352979');
+        await button('Confirm disarm').click();
+        await expect(use).toBeVisible();
+        await expect(examiner.getByAltText('Phone camera preview')).toHaveCount(0);
+        console.log('PASS whole-frame watch, unarmed and armed Windows mirror, release');
+      }
       if(label==='Android'){
         await use.click();
+        await expect(local).toBeVisible();
+        await button('Show hub analysis').click();
         await expect(p.getByAltText('Live phone camera')).toBeVisible();
         const sensor=await p.evaluateHandle(()=>(document.querySelector('video')!.srcObject as MediaStream).getVideoTracks()[0]);
         expect(await sensor.evaluate(track=>track.readyState)).toBe('live');

@@ -2,7 +2,7 @@
 
 ## 1 January 2027 • Phone camera upgrade
 
-The owner confirmed iPhone 16 Safari came online, disarmed and then Video ready with live preview after seeing an obsolete cached interface. RC3 remains running. Browser regression reproduced stale HTML and passed after the shell fix. Next implement full-frame motion and automatic preview in Theft watch. Owner approved a graceful restart of the disarmed hub once verified. Preserve RC3 and the pairing. Check tests/watch.test.ts, scripts/phone-browser.ts, phone-check.ts and Windows candidate. No live arming or dispatch.
+Continuing after 3ac1e9a on feature/relay-final. Safari owner confirmed Video ready before upgrade. Full-frame, unarmed mirror and local capture playback implemented. 6 watch tests, phone-browser and phone-check passed after fixing transient arm readiness. Windows verification under way in .relay-cache/full-frame. Owner authorized a graceful restart when disarmed. Preserve RC3, same HTTPS grant and profile. Never stop an active watch or perform a live alarm. Finish Windows checks, launch the new EXE, then ask for Safari reload at /home/?refresh=2 and a controlled physical comparison.
 
 ## Final academic audit • 30 December 2026 IST
 

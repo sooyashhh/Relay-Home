@@ -72,3 +72,5 @@ Implement incrementally alongside critical engineering without interrupting acti
 30 Dec • Inspected paired mobile/desktop screenshots of onboarding, monitor, setup, coverage, editor, alerts, incident sheet, settings and all lab tools. Retested 390 px edit completion and Arm entrance above the dock. Noncritical permission denial uses amber. The connected Lab now shows initial SOS status. Up-to-date desktop and mobile screenshots remain in .relay-cache/monitor-layout and .relay-cache/exam-check.
 
 30 Dec • Final RC review inspected the Windows setup light and dark views, recorder, denial and sharing, offline room quiz and alert views. Preserve local projector-readable screenshots for QA only. Further presentation-room verification requires the students.
+
+1 Jan 2027 • Reuse Watch for above the phone feed. Local view shows the live camera with fixed zone geometry. Show hub analysis switches to sampled frames with matching markers. Inspect phone-whole, phone-theft-mirror and phone-whole-desktop in ignored cache.

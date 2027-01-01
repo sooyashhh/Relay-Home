@@ -196,3 +196,5 @@ Low-light improvement is small. 3,727 night misses remain on two densely labelle
 30 Dec • The timed script is a budget, not a human performance. Physical permission and delivery, projector visibility, institutional submission requirements, private hall evaluation, power and overnight coverage remain open. The paper is a draft. Date the CPU pair, disclose night misses and avoid unverified field claims. See FINAL_AUDIT.md.
 
 1 Jan 2027 • Older installed workers may serve the previous shell on first load. Open /home/?refresh=1 in the same trusted Safari session. Do not clear pairing data. RC3 Theft watch lacks an unarmed mirror and motion zone stops short of corners.
+
+1 Jan 2027 • RC3 packaged app cannot use full-frame motion. Use the updated Windows release and refresh Safari. Live local display and sampled hub analysis have different cadences. Physical frame rate, corner sensitivity and latency remain unmeasured. Shadows, lighting, handheld motion and small objects can affect alerts.

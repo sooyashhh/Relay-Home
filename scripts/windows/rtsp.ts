@@ -224,7 +224,7 @@ export function networkCamera(radio:Radio,engine:Pick<ReturnType<typeof localVis
       // to expiry. A slow viewer never delays capture or the watch.
       let readAt=now;
       const epoch=sourceEpoch;
-      if(address&&image&&busy&&preferIncoming({seq,at:frameAt,image},completed,now,c.after)){
+      if((address||phone)&&image&&busy&&preferIncoming({seq,at:frameAt,image},completed,now,c.after)){
         await signal.wait();
         readAt=Date.now();
       }

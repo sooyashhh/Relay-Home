@@ -1,5 +1,6 @@
 import {Icon} from './HomeTour';
 import {NetworkWatch,type CameraApi} from './NetworkWatch';
+import {PhonePreview} from './SecurityHome';
 import {GateEditor,GateTools} from './GateEditor';
 import {defaultGate,validGate,presenceOnly,type Crossing} from '@relay/core';
 import {PeoplePanel,TrayPrompt,analyse} from './PeoplePanel';
@@ -232,8 +233,29 @@ export function Watch({watch,online,send,linkPhone,cameraApi}:{
     setZone({x:clamp(x),y:clamp(y),width,height:width});
   }
   const setup=!armed&&!preview;
+  const [shared,mirror]=useState<{bitmap?:string}>();
+  const reader=useRef(cameraApi);reader.current=cameraApi;
+  const idle=setup&&online&&!network&&!busy&&!cameraCode;
+  useEffect(()=>{
+    if(!idle){mirror(undefined);return;}
+    let active=true,timer:number,expiry:number;
+    async function check(){
+      try{
+        // Observe only. Opening the picker must never keep a camera alive.
+        const frame=await reader.current({action:'read',observer:true});
+        if(!active)return;
+        clearTimeout(expiry);
+        mirror(frame.phone?{bitmap:frame.ready?frame.bitmap:undefined}:undefined);
+        if(frame.phone)expiry=window.setTimeout(()=>mirror({}),1500);
+        timer=window.setTimeout(check,frame.phone?160:1200);
+      }catch{if(active){mirror(undefined);timer=window.setTimeout(check,4000);}}
+    }
+    void check();
+    return ()=>{active=false;clearTimeout(timer);clearTimeout(expiry);};
+  },[idle]);
   if(armed?watch.input==='rtsp'||watch.input==='wifi':network)return <NetworkWatch watch={watch} online={online}
     api={cameraApi} send={send} back={()=>setNetwork(false)}/>;
+  if(idle&&shared)return <main className="guard"><PhonePreview bitmap={shared.bitmap}/></main>;
   return <main className={'guard'+(setup?' source-choice':'')}>
     <div className="guard-title"><div><span className="eyebrow">Private camera</span>
       <h1>{setup?cameraCode?'Link your Android camera':'Choose a camera':armed?'Theft watch':'Set up your watch'}</h1></div><strong className={armed&&(alarm||failed)?'danger':''} role="status">{status}</strong></div>

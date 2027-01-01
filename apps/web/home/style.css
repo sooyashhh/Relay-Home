@@ -108,6 +108,8 @@ dialog::backdrop{background:#0d0b12ba}
 .camera-on .dot{margin-right:5px}
 .stop-sharing{font-size:.82rem;padding:9px 15px;min-height:44px}
 .phone-select,.zone-size{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.camera>.phone-select{grid-column:1/-1;margin-block:8px;gap:8px;flex-wrap:wrap;color:var(--white)}
+.camera>.phone-select select{flex:1 1 170px;max-width:100%;min-height:48px}
 .phone-select select{min-width:0;max-width:70%;font:inherit;background:#232839;color:#eee9ff;border-radius:14px;border:1px solid #605673;padding:12px}
 .phone-options label{display:flex;align-items:center;gap:9px;margin:14px 0 8px;cursor:pointer}
 .phone-options small{padding-left:30px}
@@ -160,7 +162,7 @@ nav svg{width:21px;height:21px}
 .camera-heading .badge{background:#24263c;color:#ddd7ff;font-weight:550;padding:4px 8px}
 .camera .coverage-note{padding:0 var(--gutter) 8px}
 .picture{position:relative;width:min(100%,calc(64dvh * var(--frame-ratio)));margin:56px auto 0}
-.picture img{display:block;width:100%;height:auto}
+.picture img,.picture video{display:block;width:100%;height:auto}
 .picture.locked{margin-top:0}
 .camera .gate-switch{left:var(--gutter);top:-52px}
 .camera .gate-switch button,.gate-tools button{background:#272b3f;border-radius:24px;padding:8px 12px;min-height:44px}

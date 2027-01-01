@@ -1,10 +1,10 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {cameraCoverage,defaultGate,validGate,watchLabels,type Gate,type Foot,type WatchState} from '@relay/core';
+import {cameraCoverage,defaultGate,isWholeFrame,modeNames,validGate,watchLabels,type Gate,type Foot,type WatchState,type Zone} from '@relay/core';
 import {GateEditor,GateTools} from './GateEditor';
 import {Safety} from './Safety';
 
 type Frame={networks?:{name:string;address:string}[];units?:string[];channels?:string[];saved?:boolean;connected:boolean;ready:boolean;healthy:boolean;seq:number;frameAt:number;gate?:Gate;
-  points:Foot[];tentative?:Foot[];limited?:boolean;issue?:string;bitmap?:string;fixture?:boolean};
+  points:Foot[];tentative?:Foot[];limited?:boolean;issue?:string;bitmap?:string;fixture?:boolean;zone?:Zone;phone?:boolean};
 export type CameraApi=(data:object)=>Promise<Frame>;
 export function NetworkWatch({watch,online,api,send,back}:{
   watch:WatchState;online:boolean;api:CameraApi;send:(data:object)=>Promise<WatchState>;back:()=>void;
@@ -38,11 +38,11 @@ export function NetworkWatch({watch,online,api,send,back}:{
         show({...result,bitmap:bmp});disconnect(false);
         if(result.gate)setGate(result.gate);
       }catch{if(active)disconnect(true);}
-      finally{if(active)timer=window.setTimeout(poll,320);}
+      finally{if(active)timer=window.setTimeout(poll,watch.input==='wifi'?160:320);}
     }
     void poll();
     return ()=>{active=false;clearTimeout(timer);};
-  },[connected,armed]);
+  },[connected,armed,watch.input]);
   const viewing=connected&&!!frame?.ready&&online&&!offline;
   const ready=viewing&&frame?.healthy;
   const coverage=cameraCoverage(frame?.points.length??0,!!ready,frame?.limited);
@@ -110,8 +110,11 @@ export function NetworkWatch({watch,online,api,send,back}:{
       <button type="button" onClick={cancel} disabled={pending}>Other cameras</button>
     </div>:<div className="nw-grid">
       <section className="nw-camera">
-        {viewing&&frame?.bitmap?<div className={'nw-picture'+(armed?' locked':'')}>
-          <img alt="Entrance camera preview" src={'data:image/bmp;base64,'+frame.bitmap}/>
+        {viewing&&frame?.bitmap?<div className={'nw-picture'+(armed?' locked':'')+(phone?' nw-phone':'')}>
+          <img alt={phone?'Phone camera preview':'Entrance camera preview'} onLoad={e=>{
+            const img=e.currentTarget;
+            if(phone)img.parentElement?.style.setProperty('--phone-ratio',String(img.naturalWidth/img.naturalHeight));
+          }} src={'data:image/bmp;base64,'+frame.bitmap}/>
           {(!phone||watch.directional)&&<GateEditor gate={gate} change={setGate} locked={armed||pending} points={frame.points} tentative={frame.tentative}/>}
         </div>:<div className="nw-blank" role="status"><b>{armed?'Monitoring interrupted':'Waiting for video'}</b>
           <p>{problem||'The hub is checking the stream and will reconnect automatically.'}</p></div>}
@@ -127,7 +130,7 @@ export function NetworkWatch({watch,online,api,send,back}:{
           else await api({action:'arm',gate,pin,sound});
         });
       }}>
-        <h2>{armed?'Entrance watch':'Mark the entrance'}</h2>
+        <h2>{armed?phone&&isWholeFrame(frame?.zone)?'Whole frame motion':phone&&!watch.directional&&watch.mode==='motion'?'Motion in a zone':modeNames[watch.mode]+' watch':'Mark the entrance'}</h2>
         {!armed?<><button type="button" disabled={pending||!ready} onClick={()=>void run(async()=>{await api({action:'save'});remember(true);warn('Saved securely on this Windows account.');})}>{saved?'Replace saved camera':'Save this camera'}</button>
           <small>Saving remembers one connection on this laptop. You still choose when to arm.</small><p>Drag the white line across the entrance. Choose Zone to move the corners. Point the arrow toward the protected side.</p>
           <GateTools gate={gate} change={setGate} locked={pending}/>

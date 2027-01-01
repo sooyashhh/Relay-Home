@@ -10,7 +10,7 @@ const digest=(value:string)=>createHash('sha256').update(value).digest('hex');
 const loopback=(ip?:string)=>['127.0.0.1','::1','::ffff:127.0.0.1'].includes(ip??'');
 const pin=z.string().regex(/^\d{6}$/);
 const api=z.discriminatedUnion('action',[
-  z.strictObject({action:z.literal('read'),after:z.int().nonnegative().optional()}),
+  z.strictObject({action:z.literal('read'),after:z.int().nonnegative().optional(),localPreview:z.boolean().optional()}),
   z.strictObject({action:z.literal('receipt'),id:z.uuid()}),
   z.strictObject({action:z.literal('ack'),id:z.uuid()}),
   z.strictObject({action:z.literal('disarm'),id:z.uuid(),pin}),
@@ -170,7 +170,10 @@ export async function homeowner(store:Store,actions:Actions){
       if(c.action==='read'){
         const frame=await actions.camera({action:'read',after:c.after}) as HomeFrame|undefined;
         const incidents=(await store.watchIncidents()).map(({evidenceRefs,...i})=>({...i,evidenceCount:evidenceRefs.length}));
-        if(frame?.phone)frame.mine=phone?.owns(digest(raw));
+        if(frame?.phone){
+          frame.mine=phone?.owns(digest(raw));
+          if(frame.mine&&c.localPreview)delete frame.bitmap;
+        }
         const data:HomeData={canPublish:remote&&!!phone,frame,incidents,watch:actions.read(),now:Date.now(),power:power.read(),emergency};
         return res.json(data);
       }
